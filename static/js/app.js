@@ -2976,7 +2976,7 @@ async function loadPartyInRoom() {
       // list has a fixed layout, so there's no equivalent risk.
       const artManifest = await _ensureSceneArtManifest();
       const avatarFor = name => {
-        const entry = artManifest && artManifest.npcs ? artManifest.npcs[name] : null;
+        const entry = _artEntryFor(artManifest, name);
         return entry && entry.default
           ? `<img class="pm-avatar" src="${_sceneArtUrl(entry.default)}" alt="">` : "";
       };
@@ -3052,6 +3052,19 @@ async function loadPartyInRoom() {
 // everything onto one canvas and using its own pixels as the background
 // is what makes the names genuinely part of the same image, not overlaid
 // on it.
+// A portrait entry for a person or creature by name: an NPC's own picture first, else the monster picture drawn for that
+// creature (manifest.monsters is keyed by the name as a slug: "Patrol Sentry" -> patrol_sentry; a numbered copy
+// "Patrol Sentry (2)" is the same creature).
+function _artEntryFor(manifest, name) {
+  if (!manifest || !name) return null;
+  const own = manifest.npcs ? manifest.npcs[name] : null;
+  if (own && own.default) return own;
+  const slug = String(name).replace(/\s*\(\d+\)\s*$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  const mon = manifest.monsters ? manifest.monsters[slug] : null;
+  if (!mon) return null;
+  return { default: typeof mon === "string" ? mon : (mon.default || null) };
+}
+
 let _sceneArtManifest = null;
 let _sceneArtManifestFor = null;
 
@@ -3443,7 +3456,7 @@ async function renderScenePanel(locationId, locNpcs) {
   const npcPortraits = (locNpcs || [])
     .filter(n => n.is_alive !== false)
     .map(n => {
-      const entry = manifest && manifest.npcs ? manifest.npcs[n.name] : null;
+      const entry = _artEntryFor(manifest, n.name);
       return entry && entry.default ? { name: n.name, path: _sceneArtUrl(entry.default) } : null;
     })
     .filter(Boolean)
@@ -8007,7 +8020,7 @@ async function loadNPCs() {
       const nameClass = npc.is_alive ? "nname" : "nname ndead";
       const npcSubline = [npc.race, npc.npc_class].filter(Boolean).join(" ");
       const hereTag = inRoom.includes(npc) ? ` <span class="quest-badge active">Here</span>` : "";
-      const artEntry = artManifest && artManifest.npcs ? artManifest.npcs[npc.name] : null;
+      const artEntry = _artEntryFor(artManifest, npc.name);
       const avatar = artEntry && artEntry.default
         ? `<img class="npc-item-avatar" src="${_sceneArtUrl(artEntry.default)}" alt="">` : "";
       div.innerHTML = `
@@ -8043,7 +8056,7 @@ function openNpcInfoModal(npcId) {
   // ensured it) rather than awaiting, so this can stay a plain sync
   // function like the rest of the modal-population code around it.
   const portrait = $("npc-info-portrait");
-  const artEntry = _sceneArtManifest && _sceneArtManifest.npcs ? _sceneArtManifest.npcs[npc.name] : null;
+  const artEntry = _artEntryFor(_sceneArtManifest, npc.name);
   if (artEntry && artEntry.default) {
     portrait.src = _sceneArtUrl(artEntry.default);
     portrait.classList.remove("hidden");

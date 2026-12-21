@@ -67,10 +67,14 @@ def load_art_manifest(template_name: str | None, campaigns_path: str = "campaign
         return empty
     locations = data.get("locations")
     npcs = data.get("npcs")
-    return {
+    monsters = data.get("monsters")
+    out = {
         "locations": locations if isinstance(locations, dict) else {},
         "npcs": npcs if isinstance(npcs, dict) else {},
     }
+    if isinstance(monsters, dict) and monsters:        # creature pictures, keyed by the creature's name as a slug
+        out["monsters"] = monsters
+    return out
 
 
 def resolve_art_file(template_name: str | None, campaigns_path: str, relative_path: str) -> Path | None:
