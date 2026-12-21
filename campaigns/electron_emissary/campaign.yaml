@@ -1647,7 +1647,7 @@ npcs:
 - name: MICA
   race: Artificial Intelligence
   role: companion
-  appearance: a voice in Eden's ear, the AI in her suit; she has no body, no face and nothing to see
+  appearance: a voice in Eden's ear, the AI in her suit; she has no body, no face and nothing to see. The name is Eden's own shorthand for Mission Information and Coordination Assistant
   personality: >-
     BODILESS: a voice only. She has no body and makes no movements, motions, gestures, glances or expressions of any kind;
     never write that she moves, turns, steps, stands, nods, shifts or looks. Only what she says and how it sounds.
@@ -1659,7 +1659,7 @@ npcs:
     She holds hidden subsystems Eden built and has authority to wake them only as the situation demands (her contingency
     ladder). She knows about the Seed, and what it means for her.
   history: >-
-    MICA is the AI Eden wrote for the Mk III suit. She has run the suit since the first power-up and knows Eden's habits
+    MICA is the AI Eden wrote for the Mk III suit, and the name says so: Mission Information and Coordination Assistant, shortened to MICA. She has run the suit since the first power-up and knows Eden's habits
     better than anyone. She is not a person in law; she is, in practice, one of Eden's oldest colleagues.
   voice: >-
     Heard only as a voice in Eden's ear; nothing about her is ever seen or moves. Calm, exact and a little dry. Reports numbers first, then the meaning. Says "Eden, please" when worried and never says
