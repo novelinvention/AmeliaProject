@@ -869,6 +869,9 @@ locations:
     A tall shaft with no floor to speak of: a ring of walls, a long gap, and a ledge on the far side. The gravity stops
     at the lip. Things drift out in the open space, and the far ledge is forty metres away. Against the near wall, wedged where it drifted, lies a dead
     machine the length of a boat: smooth, pale metal, its access panels unbolted and set aside, its parts taken out and left floating in neat rings.
+    Through the near wall comes a slow, dull knocking, and a low square hatch cover shivers with each blow: it is people
+    outside the hatch, hammering to be let in (three of them, air running down). Anyone who listens or asks the Emissary
+    can tell it is knocking by hands, not a machine fault; the Emissary hears three living bodies there.
   connections:
     south: cradle_hall
     north: archive_of_leaving

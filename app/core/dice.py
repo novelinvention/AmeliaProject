@@ -20,6 +20,9 @@ class RollResult:
     is_fumble: bool = False
 
     def describe(self) -> str:
+        # One die and nothing added: "[7] = 7" says the number twice, so say it once.
+        if self.modifier == 0 and len(self.dice_groups) == 1 and len(self.dice_groups[0]) == 1:
+            return f"{self.notation.strip()}: **{self.total}**"
         parts = []
         for group in self.dice_groups:
             parts.append(f"[{', '.join(str(d) for d in group)}]")
