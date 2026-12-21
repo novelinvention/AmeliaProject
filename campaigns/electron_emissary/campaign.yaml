@@ -909,20 +909,18 @@ locations:
     Chapter 4. A zero-g crossing. Three ways: the Pack (costs gas), the Winch (an anchor and a line), or the momentum idea
     (free, but it uses up the spare cell, which Eden can fetch back later). Nobody else is here: the gallery is
     sealed and empty apart from the dead machine.
-    OPTIONAL SCENE: two survey contractors, Tamsin Rook and Bram Kessler, and Imre Tolliver, Eden's friend from the base,
-    were caught on the plateau by the same shower and ran for cover together. Imre had come out looking for Eden when the radio
-    went quiet, and Tamsin and Bram let him share their shelter. A service port in the outside of this wall, a low square hatch, was uncovered by the impacts and a
-    moonquake. They are all outside it, hammering on the hatch with their air running down, and Eden hears it as a dull knocking
-    through the wall, and sees the hatch cover shiver. They cannot open it from outside. Eden can open it from within, but not
-    easily: the hatch is dust-seized and its seal reads only the vessel's own signal, so the Emissary has to be made to study it, which
-    takes the whole spare cell and a long time; the check is hard (Engineering or Arcana, DC 18, with the Emissary's help); a
-    failure sets the suit's systems back and burns the cell. If it works the hatch opens a hand's width, for one person at a
-    time, and shuts again in a minute: no one is let in easily, and never the whole party. One person gets in per success, hurt and
-    short of air, and Eden does not have enough cells to repeat it often, so she must choose who and how many. Imre will give
-    his place to the others and Tamsin will not leave Bram; they may argue over who goes first. If Imre is let in he goes with
-    Eden's side. Imre is called Imre by Eden, and Imre calls her Edie, and is badly shaken to hear her voice. Whether or not he is let
-    in, he gets round to the north tunnel on his own by the time Eden reaches Dr. Raman there. The Emissary offers once to neutralize them, as with any stranger, and does nothing unless Eden asks.
-    If she leaves them out, they survive in a rock cleft until the shower passes, Tamsin and Bram turn up alive in the epilogue, resentful, and Imre reaches the tunnel on his own.
+    OPTIONAL SCENE (the hatch): two survey contractors, Tamsin Rook and Bram Kessler, and Imre Tolliver, Eden's friend from the
+    base, were caught on the plateau by the same shower. Imre had come out looking for Eden when the radio went quiet, and
+    Tamsin and Bram let him share their shelter. A low square service hatch in the OUTSIDE of this wall was uncovered by the
+    impacts and a moonquake. The three of them are outside it, hammering on it with their air running down. They are NOT in
+    this room (they start at outside_hatch): Eden only hears a dull knocking through the wall and sees the hatch cover shiver.
+    They cannot open it from outside. If Eden asks the Emissary to open the hatch or let them in, the Emissary studies the seal
+    and holds it while they climb in, one at a time, hurt and short of air. That takes the whole crossing, so it is narrated at the
+    scene change into the Archive of Leaving (reactions hatch_emissary_asked and hatch_people_let_in): Tamsin and Bram rest in the
+    gallery shaft, and Imre follows Eden over the gap and is with her, badly shaken, calling her Edie. If she never asks, the knocking
+    stops (hatch_people_left_out): they shelter in a rock cleft until the shower passes, Tamsin and Bram turn up alive in the
+    epilogue, resentful, and Imre reaches the north tunnel on his own by the time Eden reaches Dr. Raman there. The Emissary
+    offers once to neutralize them, as with any stranger, and does nothing unless Eden asks.
     This scene does not touch the main story; the vessel's machines do not trouble the crossing.
     FINDING 3: a dead machine
     drifts here that the Emissary unbolted long ago and never rebuilt: it can learn a thing by opening it but could not read
@@ -937,6 +935,8 @@ locations:
       turning slowly. Wedged against the near wall is a long dead machine, a smooth pale metal case the length of a small boat.
       Its access panels have been unbolted and set aside, and its parts hang around it in neat floating rings: flat
       discs, thin rods, plain metal rings, each ring in order. At its heart is a small empty housing, scorched dark.
+      From somewhere in the near wall comes a dull, steady knocking, and a low square hatch cover shivers with each blow.
+      Someone is outside it and cannot get in.
     listen: >-
       Without air there is nothing to hear but your own suit, and the slow tick of something small knocking against the
       wall and floating away.
@@ -949,7 +949,23 @@ locations:
       the size of a fist, where something sat that was not a power cell. Whatever was in it is gone.
     ambient:
     - A pale shard turns end over end across the shaft and softly meets the far wall.
+    - Three knocks come through the wall, slow and tired, and stop.
     - Your breath fogs the inside of your visor, then clears.
+- id: outside_hatch
+  name: Outside the Hatch
+  type: outdoor
+  chapter: The Weightless Gallery
+  description: >-
+    The bare plateau rock outside the vessel's wall, in the lee of a slab, where a low square service port has been
+    uncovered. Nobody can reach it from inside the gallery except through the hatch.
+  connections: {}
+- id: service_port
+  name: The Service Port
+  type: dungeon
+  chapter: The Weightless Gallery
+  description: >-
+    The narrow service port behind the hatch in the gallery wall, a dust-seized passage the Emissary is studying.
+  connections: {}
 - id: archive_of_leaving
   name: Archive of Leaving
   type: dungeon
@@ -1858,9 +1874,9 @@ npcs:
     keeps the base's drawings, and he knows where a wall should be and is not. When the radio went quiet he walked out onto the plateau to look for her, and the shower caught him. He ran for the nearest cover and ended up with two survey contractors outside a service hatch in the vessel's wall, hammering to be let in.
   voice: >-
     Casual, quick and funny. Uses her nickname "Edie" and finishes her sentences. Talks with his hands, even in a suit.
-  location: weightless_gallery
+  location: outside_hatch
   location_by_chapter:
-    The Weightless Gallery: weightless_gallery
+    The Weightless Gallery: outside_hatch
     Company Men: breach_tunnel
   challenge_rating: '0'
   hp: 10
@@ -1889,7 +1905,7 @@ npcs:
     Weightless Gallery wall. They and Imre Tolliver are outside it, pounding on the hatch with their air running down, and cannot open it. They cut nothing and take nothing from the vessel. They cannot work out what
     the blue-faced drone with Eden is.
   voice: Friendly, patter-heavy and a little too quick. Names a price before she names a problem.
-  location: weightless_gallery
+  location: outside_hatch
   challenge_rating: '0'
   hp: 10
   armor_class: 11
@@ -1913,7 +1929,7 @@ npcs:
     Bram has worked with Tamsin for six years. He found the hatch and thinks the place is waiting for something, not
     wrecked. He does not trust the drone beside Eden.
   voice: Few words. Nods more than he speaks. Says "That's three" or "That's two" rather than prices.
-  location: weightless_gallery
+  location: outside_hatch
   challenge_rating: '0'
   hp: 10
   armor_class: 11
@@ -2166,6 +2182,30 @@ quests:
     advance_when:
       location: meridian_base_annex
 reactions:
+- id: hatch_emissary_asked
+  when: npc_conversation:the_emissary
+  topic: [hatch, let them in, let him in, let her in, open the door, open the port, knocking, knock, who is outside, someone outside, people outside, help them, let them inside]
+  then:
+  - type: world_event
+    effect: The Emissary turns to the low hatch in the wall and lays its probes against the seal. It studies it slowly and holds the seal while the people outside climb through, one at a time, hurt and short of air. It will take all the spare cell and the whole crossing.
+  - {type: npc_move, npc: Imre Tolliver, to: service_port}
+  - {type: npc_move, npc: Tamsin Rook, to: service_port}
+  - {type: npc_move, npc: Bram Kessler, to: service_port}
+- id: hatch_people_let_in
+  when: chapter_reached:The Archive of Leaving
+  then:
+  - type: world_event
+    if_npc_at: {npc: Imre Tolliver, location: service_port}
+    effect: While you crossed, the Emissary held the hatch seal and Imre, Tamsin and Bram climbed in through the service port, one at a time, coughing and short of air. Tamsin and Bram stayed in the gallery shaft to get their breath and to wait out the rest of the shower. Imre followed you over the gap, the way you did, and is here, badly shaken, calling you Edie.
+  - {type: npc_move, npc: Imre Tolliver, to: archive_of_leaving, if_npc_at: {npc: Imre Tolliver, location: service_port}}
+  - {type: npc_move, npc: Tamsin Rook, to: weightless_gallery, if_npc_at: {npc: Tamsin Rook, location: service_port}}
+  - {type: npc_move, npc: Bram Kessler, to: weightless_gallery, if_npc_at: {npc: Bram Kessler, location: service_port}}
+- id: hatch_people_left_out
+  when: chapter_reached:The Archive of Leaving
+  then:
+  - type: world_event
+    if_npc_at: {npc: Imre Tolliver, location: outside_hatch}
+    effect: Behind you the knocking on the gallery wall has stopped. Out on the plateau the three people locked outside have gone to shelter in a rock cleft until the shower passes. Imre will make his own way round to the north tunnel.
 - id: ch2_two_old_suits
   when: chapter_reached:The Hand in the Dark
   then:

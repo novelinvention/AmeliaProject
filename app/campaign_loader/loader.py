@@ -1724,13 +1724,19 @@ def _normalize_reactions(reactions: list) -> list[dict[str, Any]]:
         then = [a for a in r["then"] if isinstance(a, dict) and a.get("type")]
         if not then:
             continue
-        normalized.append({
+        entry = {
             "id":    r.get("id", f"reaction_{i + 1}"),
             "when":  str(r["when"]).strip().lower(),
             "then":  then,
             "once":  bool(r.get("once", True)),
             "fired": False,
-        })
+        }
+        topic = r.get("topic")
+        topic = [topic] if isinstance(topic, str) else topic
+        topic = [str(t).strip().lower() for t in (topic or []) if str(t).strip()]
+        if topic:
+            entry["topic"] = topic
+        normalized.append(entry)
     return normalized
 
 

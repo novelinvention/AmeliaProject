@@ -30,6 +30,8 @@ Its `then` list executes immediately, no LLM involved:
     - {type: world_event,     effect: ...}               → narrated next turn
     - {type: schedule_event,  in_days: N, effect: ...}   → added to the timeline
     - {type: npc_move,        npc: <name>, to: <loc_id>} → NPC relocates
+    any effect may add  if_npc_at: {npc: <name>, location: <loc_id>}  → runs only while that NPC is at that place
+    a reaction may add  topic: [words]  → (npc_conversation) fires only if the player's words contain one of them
     - {type: attune,          amount: N}                 → raises the suit's hidden Attunement gauge (app/world/powers.py)
     - {type: unlock_power,    power: <ability id>}       → a suit ability comes online
     - {type: damage_system,   system: <id>, amount: N}   → life-support integrity falls (and with it what it powers)
@@ -65,6 +67,17 @@ from app.db.repositories.world import WorldStateRepository
 logger = logging.getLogger(__name__)
 
 
+async def npc_condition_holds(db, campaign_id: int, cond: Any) -> bool:
+    """An effect's optional `if_npc_at: {npc: <name>, location: <loc_id>}`: true when there is no condition, or when that NPC
+    is at that place right now (so a reaction can narrate or move people only if an earlier reaction put them there)."""
+    if not isinstance(cond, dict):
+        return True
+    async with db.execute("SELECT location FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE",
+                          (campaign_id, str(cond.get("npc", "")).strip())) as cur:
+        row = await cur.fetchone()
+    return bool(row) and str(row["location"] or "").strip().lower() == str(cond.get("location", "")).strip().lower()
+
+
 def make_trigger(kind: str, subject: str) -> str:
     """Build a canonical trigger string: make_trigger('npc_death', 'Dororric Calillen')."""
     slug = subject.strip().lower().replace(" ", "_").replace("-", "_").replace("'", "")
@@ -94,8 +107,9 @@ async def spawn_item(db, campaign_id: int, location_id: str, name: str, descript
 class ReactionEngine:
     """Stateless service — reaction state lives in world_state per campaign."""
 
-    async def fire(self, campaign_id: int, trigger: str) -> list[dict[str, Any]]:
-        """Fire all unfired reactions matching *trigger*. Returns those fired."""
+    async def fire(self, campaign_id: int, trigger: str, text: str = "") -> list[dict[str, Any]]:
+        """Fire all unfired reactions matching *trigger*. Returns those fired. `text` is the player's words behind the
+        trigger (used by a reaction's optional `topic: [words]`, which fires it only if one of the words is in `text`)."""
         async with get_db() as db:
             ws = WorldStateRepository(db)
             raw = await ws.get(campaign_id, "reactions")
@@ -115,6 +129,9 @@ class ReactionEngine:
             if not isinstance(reaction, dict) or reaction.get("fired"):
                 continue
             if str(reaction.get("when", "")).strip().lower() != trigger:
+                continue
+            topic = reaction.get("topic")
+            if topic and not any(str(w).lower() in (text or "").lower() for w in topic):
                 continue
 
             logger.info("Campaign %d reaction fired: %s (on %s)",
@@ -143,6 +160,10 @@ class ReactionEngine:
 
     async def _execute(self, campaign_id: int, action: dict[str, Any]) -> None:
         kind = str(action.get("type", "")).strip().lower()
+
+        async with get_db() as db:
+            if not await npc_condition_holds(db, campaign_id, action.get("if_npc_at")):
+                return
 
         if kind == "lore":
             key = action.get("key", "reaction_lore")

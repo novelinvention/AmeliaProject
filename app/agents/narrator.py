@@ -2172,7 +2172,7 @@ class NarratorAgent:
                 addressed = await self.npc_agent.detect_npcs(campaign_id, player_action)
                 for npc in addressed:
                     await ReactionEngine().fire(
-                        campaign_id, make_trigger("npc_conversation", npc["name"])
+                        campaign_id, make_trigger("npc_conversation", npc["name"]), player_action
                     )
             except Exception as exc:
                 logger.warning("npc_conversation reaction trigger error: %s", exc)

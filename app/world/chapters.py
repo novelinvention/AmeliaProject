@@ -509,6 +509,9 @@ async def fire_db_reactions(db, campaign_id: int, wanted: set[str]) -> None:
         if slug not in wanted:
             continue
         for act in r.get("then", []):
+            from app.world.reactions import npc_condition_holds
+            if not await npc_condition_holds(db, campaign_id, act.get("if_npc_at")):
+                continue
             kind = str(act.get("type", "")).strip().lower()
             if kind == "npc_death":
                 await db.execute("UPDATE npcs SET is_alive = 0, hp = 0, travels_with_player = 0 "
