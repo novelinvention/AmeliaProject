@@ -639,7 +639,7 @@ async def advance_story(
             # ago, to name whatever chapter(s) this jump skips over.
             from_chapter_index = await get_current_chapter_index(db, campaign_id)
             chapter_moved = await advance_to_chapter(
-                db, campaign_id, stage_chapter
+                db, campaign_id, stage_chapter, defer_reactions=_defer_relocate
             ) or ""
             if chapter_moved:
                 # A book's chapter break is often a scene jump, not just
@@ -677,6 +677,17 @@ async def advance_story(
     # place" modal until the player's "Continue to the next scene" button (or the
     # narrator's next-turn catch-up). See apply_advance_steps / the
     # narrator's advance loop.
+    # The chapter's own reactions (people who follow the player, events) were held back with the move: they run when the
+    # player presses Continue, or at once if no scene is held after all.
+    _held_reactions: list[str] = []
+    if _defer_relocate and chapter_moved:
+        try:
+            from app.world.chapters import get_campaign_chapters
+            _chs = await get_campaign_chapters(db, campaign_id)
+            if _chs and from_chapter_index is not None and chapter_moved in _chs:
+                _held_reactions = _chs[from_chapter_index + 1:_chs.index(chapter_moved) + 1]
+        except Exception as exc:
+            logger.warning("held chapter reactions lookup failed: %s", exc)
     if _defer_relocate and chapter_moved and relocate_to:
         step["defer_relocate"] = True
         await db.execute(
@@ -686,8 +697,12 @@ async def advance_story(
              json.dumps({
                  "loc": relocate_to, "chapter": chapter_moved,
                  "from_chapter_index": from_chapter_index,
+                 "reactions": _held_reactions,
              })),
         )
+    elif _held_reactions:
+        from app.world.chapters import fire_chapter_reactions
+        await fire_chapter_reactions(db, campaign_id, _held_reactions)
     return [step]
 
 

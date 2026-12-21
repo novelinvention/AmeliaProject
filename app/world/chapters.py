@@ -443,7 +443,7 @@ async def filter_present_npcs(db, campaign_id: int, npcs: list[Any]) -> list[Any
     ]
 
 
-async def advance_to_chapter(db, campaign_id: int, chapter: str) -> str | None:
+async def advance_to_chapter(db, campaign_id: int, chapter: str, defer_reactions: bool = False) -> str | None:
     """Move the campaign's chapter high-water mark to `chapter`.
 
     Returns the title if the marker moved, else None (unknown chapter, or
@@ -458,6 +458,9 @@ async def advance_to_chapter(db, campaign_id: int, chapter: str) -> str | None:
     Five". Its import tagged 3 of 14 locations, two of them Chapter One,
     which left ten chapters unreachable and the badge stuck on Chapter One
     for an entire playthrough.
+
+    `defer_reactions`: the chapter_reached reactions are NOT fired here (the caller holds the scene and fires them with
+    fire_chapter_reactions when the player moves on, so the people who follow the player do not vanish from the room first).
 
     Does not commit -- same contract as advance_for_location.
     """
@@ -477,11 +480,20 @@ async def advance_to_chapter(db, campaign_id: int, chapter: str) -> str | None:
            SET value = excluded.value, updated_at = datetime('now')""",
         (campaign_id, _MARKER_KEY, str(new_index)),
     )
-    try:
-        await _fire_chapter_reactions(db, campaign_id, chapters[old_index + 1:new_index + 1])
-    except Exception as exc:                       # never block the story on a reaction
-        logger.warning("chapter reactions failed: %s", exc)
+    if not defer_reactions:
+        try:
+            await _fire_chapter_reactions(db, campaign_id, chapters[old_index + 1:new_index + 1])
+        except Exception as exc:                       # never block the story on a reaction
+            logger.warning("chapter reactions failed: %s", exc)
     return chapter
+
+
+async def fire_chapter_reactions(db, campaign_id: int, reached: list[str]) -> None:
+    """Fire the chapter_reached reactions of `reached` chapters that advance_to_chapter(defer_reactions=True) held back."""
+    try:
+        await _fire_chapter_reactions(db, campaign_id, [str(t) for t in reached or []])
+    except Exception as exc:                           # never block the story on a reaction
+        logger.warning("held chapter reactions failed: %s", exc)
 
 
 async def _fire_chapter_reactions(db, campaign_id: int, reached: list[str]) -> None:

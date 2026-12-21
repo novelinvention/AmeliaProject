@@ -1702,6 +1702,17 @@ class NarratorAgent:
         except Exception as exc:
             logger.warning("Reaction world-event drain error: %s", exc)
 
+        # ── People who came into or left this room while the player stayed put (a reaction, a chapter change) ──
+        try:
+            from app.world.room_presence import room_presence_notes
+            async with get_db() as _pdb:
+                world_events.extend(await room_presence_notes(
+                    _pdb, campaign_id, character.id, character.current_location, list(npcs_here or []),
+                    {n: s for n, s in zip(npcs_here or [], npcs_here_shown or [])}))
+                await _pdb.commit()
+        except Exception as exc:
+            logger.warning("Room presence error: %s", exc)
+
         # ── SRD mechanics for the character's active conditions ────────
         condition_mechanics: list[str] = []
         if character.conditions:

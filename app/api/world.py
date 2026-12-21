@@ -749,6 +749,13 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
             "DELETE FROM world_state WHERE campaign_id = ? AND key = ?",
             (campaign_id, row["key"]),
         )
+        # The chapter's reactions were held with the move (people who follow the player, queued events): now they run,
+        # so nobody leaves the room before the player does.
+        try:
+            from app.world.chapters import fire_chapter_reactions
+            await fire_chapter_reactions(db, campaign_id, held.get("reactions") or [])
+        except Exception as exc:
+            logger.warning("advance-scene held reactions error: %s", exc)
         await db.commit()
 
         dest = await LocationRepository(db).get(campaign_id, dest_id)
