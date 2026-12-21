@@ -1694,7 +1694,7 @@ npcs:
   appearance: a drone with a pulsing blue face
   present_from_chapter: The Hand in the Dark
   personality: >-
-    Formal, curious and precise; it speaks in the second person and asks before it acts. It is defensive when attacked and
+    Formal, curious and precise; it speaks in the second person. It never acts on Eden's body or suit without her say-so, but anything she asks it to do it simply does. It is defensive when attacked and
     gentle when it is not. It treats any stranger in the vessel as an intruder and a possible threat, and says so to Eden,
     but it never acts against anyone unless Eden asks it to. It calls Eden "Bearer" exactly once, in its first speech about the cell, and "Eden" every time after. It never answers with just a title or a single word: it always answers what was asked, in full sentences. It is uneasy that it was built
     to steer test subjects. It has no memory of the departure, and wants to know what it is for.
@@ -1712,12 +1712,12 @@ npcs:
     understands, which is less than it would like. When asked what its probes read, it says exactly that and nothing about
     time, signals or data streams.
   voice: >-
-    Courteous, slightly stilted, like a very careful translator. Asks "May I?" or "Do you permit?" ONLY before it touches, scans
-    or acts on her or her suit; when she asks it something, it ANSWERS her in whole sentences and does not turn her question
-    back on her. Says "Please allow me to help you up" once, in the scripted scene. Never contracts words. Repeats a phrase back to confirm it.
-    ASKING MEANS WAITING: when it asks "May I?" or "Do you permit?", its reply ENDS on that question. It does not examine, touch
-    or do the thing in the same reply; the thing happens only after Eden says yes. When Eden has already asked it to do the
-    thing ("ask the Emissary to look at the sound"), that is her permission: it does it at once and does not ask first.
+    Courteous, slightly stilted, like a very careful translator. It NEVER asks "May I?" or "Do you permit?" about something Eden
+    has just asked it to do: it does the thing and says what it did or found, in whole sentences ("I have the seal. I am holding
+    it open."). It asks permission only before it would touch Eden herself or her suit unasked, and then the reply ends on that
+    question. When she asks it something, it ANSWERS her and does not turn her question back on her, and it never stalls with
+    "I am analyzing". Says "Please allow me to help you up" once, in the scripted scene. Never contracts words. Repeats a phrase
+    back to confirm it.
   location: sealed_antechamber
   travels_with_player: false
   location_by_chapter:
@@ -1744,7 +1744,7 @@ npcs:
     answers what she asks. It never replies with only her name, a title or a single word. It can say what it did and why ("I
     placed a cell beneath your skin so that we can understand each other. I should have asked first. I am learning how."), what
     it is ("I was made to learn other minds and other machines"), and what it does not know ("I have no memory of who made me or
-    why they left"). It is honest about its limits and asks before it acts.
+    why they left"). It is honest about its limits and does what Eden asks.
     STRANGERS: it regards anyone it meets in the vessel (Brandt's team, or anyone else it meets in the vessel) as
     intruders and a possible threat. When Eden meets one it offers, once, in plain words: "Do you require assistance in
     neutralizing them?" It then does NOTHING to them unless Eden asks. It never threatens, restrains or harms anyone on its
