@@ -437,6 +437,26 @@ def _drop_player_echo(beats: list[Beat], player_action: str) -> list[Beat]:
                                      and _close(b.text, player_action) >= (0.85 if b.kind == "narration" else 0.75))]
 
 
+#: A reply's opening sentence that only shows the player turning to the person and waiting ("You look at The Emissary, waiting for
+#: its response regarding the knocking."). It adds nothing: the player just did that.
+_FILLER_OPENING = re.compile(
+    r"^\s*You\s+(?:(?:turn|look|glance|face|direct|shift|lean)\b[^.!?]{0,80}?\b(?:to|at|toward|towards)\b[^.!?]{0,60}?"
+    r"|(?:wait|pause|listen|watch)\b[^.!?]{0,60}?)"
+    r"(?:,?\s*(?:waiting|awaiting|expecting|listening|watching|hoping)\b[^.!?]*|\s+for\s+(?:its|his|her|their|an?|the)\s+(?:response|reply|answer)\b[^.!?]*)[.!?]\s*",
+    re.I)
+
+
+def _drop_filler_opening(beats: list[Beat]) -> list[Beat]:
+    """Take the 'you turn and wait' sentence off the start of a reply that goes on to say something."""
+    if len(beats) < 2 or beats[0].kind != "narration":
+        return beats
+    m = _FILLER_OPENING.match(beats[0].text)
+    if not m:
+        return beats
+    rest = beats[0].text[m.end():].strip()
+    return ([Beat("narration", rest)] if rest else []) + beats[1:]
+
+
 def _drop_said(beats: list[Beat], said: dict) -> tuple[list[Beat], list[str]]:
     """Take out sentences a person has said before, earlier in the game or earlier in this reply (app/core/said_lines.py)."""
     from app.core.said_lines import plain, sentences, without_said
@@ -473,6 +493,7 @@ def render_script_reply(text: str, present_names: list[str], player_names: tuple
     beats = parse_script(text, present_names, player_names, book_player)
     if player_action:
         beats = _drop_player_echo(beats, player_action)
+    beats = _drop_filler_opening(beats)
     removed = False
     if only is not None and (not book_script or strict_only):
         beats, removed = _only_these(beats, only, present_names, narration=strict_only)

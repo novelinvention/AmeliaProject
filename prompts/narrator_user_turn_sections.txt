@@ -201,6 +201,7 @@ The shape (fill it from this scene, never copy these placeholders):
 > (what is seen or done)
 (full name of someone here): (what they say)
 Only the people your reply is about speak. Someone with nothing to say is not given a line.
+Never open with a line about the player turning to someone, looking at them or waiting for an answer ("You look at the Emissary, waiting..."): the player just did that. Begin with the answer or what happens.
 When the player asks a question or gives an order to several people, each of them answers that, in their own voice, about their own post or part of it: a report gives the status, an order gets acknowledged or done. A greeting is not the answer. Nobody comments on the player, on noise or on anything the player did not raise.
 Put any [[...]] game tags after your last line. Write nothing else.
 
