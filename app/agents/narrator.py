@@ -3816,7 +3816,10 @@ class NarratorAgent:
         if self.config.enable_prompt_leak_guard and full_response and (
             _character_broke or detect_prompt_leak(full_response)
             or detect_dm_notes_leak(dm_notes, full_response,
-                                    allowed="\n".join(x for x in (book_dialogue_this_turn, scene_staging) if x))
+                                    allowed="\n".join(x for x in (
+                                        book_dialogue_this_turn, scene_staging, location_desc,
+                                        *_read_texts, *[v for v in (prewritten_prose or {}).values() if isinstance(v, str)],
+                                    ) if x))
         ):
             logger.warning(
                 "Detected %s for session=%s character=%s -- %sreplacing "

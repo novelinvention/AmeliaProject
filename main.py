@@ -46,6 +46,13 @@ from app.world.event_bus import CampaignEventBus
 
 
 def setup_logging(cfg) -> None:
+    import os
+    # A test run that starts the app (TestClient) must not write into the real game's logs/dnd.log, or empty the
+    # voice-decision log: its warnings and blocked-call errors were read as the game's own errors.
+    if "PYTEST_CURRENT_TEST" in os.environ:
+        root = logging.getLogger()
+        root.setLevel(logging.INFO)
+        return
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)
 
