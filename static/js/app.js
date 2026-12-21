@@ -4642,8 +4642,8 @@ const _IMPROV_STOPS = [
 ];
 function _improvisationLevel() {
   const el = $("new-campaign-improvisation");
-  const n = el ? parseInt(el.value, 10) : 2;
-  return Number.isFinite(n) ? Math.max(0, Math.min(4, n)) : 2;
+  const n = el ? parseInt(el.value, 10) : 0;
+  return Number.isFinite(n) ? Math.max(0, Math.min(4, n)) : 0;
 }
 function _showImprovisationStop() {
   const [name, help] = _IMPROV_STOPS[_improvisationLevel()];
