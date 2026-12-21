@@ -682,6 +682,10 @@ async def load_campaign_from_yaml(
                 chapters = data.get("chapters") or []
                 if chapters:
                     campaign_settings["chapters"] = chapters
+                # Voice-only speakers (a radio caller, a ship's computer): they speak in the narration but are no NPC.
+                _voices = normalize_voices(data.get("voices"))
+                if _voices:
+                    campaign_settings["voices"] = _voices
                 # {chapter_title: location_id} -- the earliest-chain-position
                 # location tagged with each chapter, derived at import time by
                 # tools/import_adventure.py's scaffold_story_progression. Lets
@@ -1223,7 +1227,7 @@ async def _inject_trading_post(
 
 
 #: campaign.yaml-derived settings a restart re-reads (everything else in settings is identity and stays).
-_RESTART_REFRESHED_SETTINGS = ("chapters", "chapter_starting_locations", "chapter_transitions", "glossary", "character_classes",
+_RESTART_REFRESHED_SETTINGS = ("voices", "chapters", "chapter_starting_locations", "chapter_transitions", "glossary", "character_classes",
                                "powers")
 
 
@@ -1713,6 +1717,26 @@ def _normalize_encounters(
                 entry["book_excerpt"] = {"text": str(be["text"]), "citation": str(be["citation"])}
         normalized.append(entry)
     return normalized
+
+
+def normalize_voices(raw) -> list[dict[str, Any]]:
+    """`voices:` in campaign.yaml -> [{name, gender, tone, effect, about}]. A voice-only speaker has a name, may say whether
+    it is a man or a woman and how it sounds (gruff / bright / calm), and `effect: radio` (the default) plays its lines
+    tinny and staticky; `effect: none` plays them clean."""
+    out: list[dict[str, Any]] = []
+    for v in raw or []:
+        if isinstance(v, str):
+            v = {"name": v}
+        if not isinstance(v, dict) or not str(v.get("name") or "").strip():
+            continue
+        out.append({
+            "name": str(v["name"]).strip(),
+            "gender": str(v.get("gender") or "").strip().lower(),
+            "tone": str(v.get("tone") or "").strip().lower(),
+            "effect": str(v.get("effect") or "radio").strip().lower(),
+            "about": str(v.get("about") or "").strip(),
+        })
+    return out
 
 
 def _normalize_reactions(reactions: list) -> list[dict[str, Any]]:

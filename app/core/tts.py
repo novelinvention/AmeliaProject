@@ -544,6 +544,9 @@ class TTSEngine:
                 if fi < len(frags) - 1:
                     samples_list.append(np.zeros(int(sr * _PAUSE_GAP_MS / 1000), dtype=fs.dtype))
             samples = np.concatenate(samples_list) if len(samples_list) > 1 else samples_list[0]
+            if seg.role == "speaker" and (npc_by_name.get(_norm_name(seg.speaker or "")) or {}).get("effect") == "radio":
+                from app.core.radio_effect import radio_voice
+                samples = radio_voice(samples, sr)
             start_ms = round((cur) / sr * 1000) + lead_ms
             pieces.append(samples)
             cur += len(samples)

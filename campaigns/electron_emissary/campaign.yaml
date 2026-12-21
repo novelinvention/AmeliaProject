@@ -81,6 +81,15 @@ protagonist_starting_equipment:
   weight: 1
   value_cp: 0
   quantity: 1
+# Voices heard over the radio. Not NPCs: nobody to find or talk to in a room, only a voice that speaks in the narration,
+# played tinny and staticky (`effect: radio`).
+voices:
+  - name: Meridian Base Control
+    gender: female
+    tone: calm
+    about: the base's radio operator, heard on the suit radio
+    effect: radio
+
 chapters:
 - Leonid Rain
 - The Hand in the Dark

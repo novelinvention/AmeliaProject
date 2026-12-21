@@ -1082,6 +1082,8 @@ class NarratorAgent:
             # pair ([], 0) for any campaign that doesn't set `chapters:`.
             from app.world.chapters import get_campaign_chapters, get_current_chapter_index
             campaign_chapters = await get_campaign_chapters(db, campaign_id)
+            from app.world.chapters import get_campaign_voices
+            campaign_voices = await get_campaign_voices(db, campaign_id)
             current_chapter_index = (
                 await get_current_chapter_index(db, campaign_id) if campaign_chapters else 0
             )
@@ -2484,6 +2486,7 @@ class NarratorAgent:
             brief_reply=brief_reply_this_turn,
             group_reply=group_reply_text,
             script_format=self.config.script_format,
+            voices=campaign_voices,
             carrying=_carrying,
             audience_young=(getattr(self.config, "audience", "young") == "young") and _check_ins,
             support_context=_support_text,
@@ -2539,9 +2542,12 @@ class NarratorAgent:
         def _render_script(text: str):
             """The script-format reply as prose plus its {quote -> speaker} map (app/core/script_format.py)."""
             from app.core.script_format import render_script_reply
-            return render_script_reply(text, list(npcs_here or []),
+            _vnames = [v["name"] for v in campaign_voices if v.get("name")]    # voice-only speakers may speak anywhere
+            return render_script_reply(text, list(npcs_here or []) + _vnames,
                                        (character.name, getattr(character, "protagonist_source_name", None)),
-                                       book_dialogue_this_turn, player_action, only=only_speakers, said=_said, strict_only=strict_only)
+                                       book_dialogue_this_turn, player_action,
+                                       only=(only_speakers | set(_vnames)) if only_speakers is not None else None,
+                                       said=_said, strict_only=strict_only)
 
         guards_active = (
             self.config.enable_repeat_guard

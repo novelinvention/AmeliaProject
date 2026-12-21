@@ -188,6 +188,7 @@ def narrator_user_turn(
     brief_reply: bool = False,
     group_reply: str = "",
     script_format: bool = False,
+    voices: list[dict] | None = None,
     carrying: list[str] | None = None,
     audience_young: bool = False,
     support_context: str = "",
@@ -477,6 +478,12 @@ def narrator_user_turn(
         # Last of the reply instructions: the model writes "> narration" / "Name: words" and the engine writes the prose
         # (app/core/script_format.py), so who speaks each line is never guessed.
         parts += ["", _section("script_format")]
+        _named = [v for v in (voices or []) if v.get("name")]
+        if _named:
+            parts += ["", "VOICES THAT ARE NOT IN THE ROOM (a radio, a speaker, a recording): you may give one of these a "
+                      "\"Name: words\" line when the scene calls for it, even though nobody is physically there: "
+                      + "; ".join(v["name"] + (f" ({v['about']})" if v.get("about") else "") for v in _named)
+                      + ". Never invent any other speaker who is not here."]
 
     if stationary_this_turn:
         # Placed as the literal last thing before generation starts,

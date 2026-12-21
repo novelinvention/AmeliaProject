@@ -924,6 +924,9 @@ class PiperTTSEngine:
             if not spoken:
                 continue
             samples = self._synth_raw_cached(spoken, voice, speed)
+            if seg.role == "speaker" and (npc_by_name.get(_norm_name(seg.speaker or "")) or {}).get("effect") == "radio":
+                from app.core.radio_effect import radio_voice
+                samples = radio_voice(samples, _SAMPLE_RATE)
             spoken_for_log = displayable(spoken)
             start_ms = round(cur / _SAMPLE_RATE * 1000) + lead_ms
             pieces.append(samples)

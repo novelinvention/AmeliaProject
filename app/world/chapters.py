@@ -50,6 +50,17 @@ async def get_campaign_chapters(db, campaign_id: int) -> list[str]:
     return chapters if isinstance(chapters, list) else []
 
 
+async def get_campaign_voices(db, campaign_id: int) -> list[dict]:
+    """The campaign's voice-only speakers (`voices:` in campaign.yaml), or []."""
+    async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+        row = await cur.fetchone()
+    try:
+        v = json.loads((row["settings"] if row else None) or "{}").get("voices")
+    except json.JSONDecodeError:
+        return []
+    return v if isinstance(v, list) else []
+
+
 async def get_chapter_starting_locations(db, campaign_id: int) -> dict[str, str]:
     """{chapter_title: location_id} for every declared chapter that has at
     least one location tagged with it -- {} if this campaign doesn't use

@@ -62,6 +62,15 @@ def _npc_cast_row(n) -> dict:
     }
 
 
+def voice_cast_row(v: dict) -> dict:
+    """The cast row of a voice-only speaker (campaign `voices:`): never 'present' (a bare "he says" is not about them),
+    flagged `effect` so the TTS engines can play the line through the radio filter."""
+    words = " ".join(w for w in (v.get("gender"), v.get("tone"), v.get("about")) if w)
+    return {"name": v["name"], "appearance": "", "race": "", "npc_class": "", "personality": words,
+            "history": "", "goals": "", "secrets": "", "faction": "", "present": False,
+            "effect": v.get("effect") or "radio"}
+
+
 async def _cast_npcs(campaign_id: int, location_id: str | None = None) -> list[dict]:
     """Per-NPC profiles the voice caster needs (name + the gender/tone
     fields it scans). When `location_id` is given, the NPCs physically
@@ -98,6 +107,13 @@ async def _cast_npcs(campaign_id: int, location_id: str | None = None) -> list[d
                 "history": getattr(hero, "background", "") or "", "goals": "", "secrets": "", "faction": "",
                 "present": True, "is_protagonist": True,
             })
+        try:
+            from app.world.chapters import get_campaign_voices
+            async with get_db() as db:
+                for v in await get_campaign_voices(db, campaign_id):
+                    rows.append(voice_cast_row(v))
+        except Exception:  # pragma: no cover
+            logger.debug("voice-only speakers not loaded", exc_info=True)
         return rows
     except Exception as exc:  # pragma: no cover - degrade to single voice
         logger.debug("voice-cast NPC load failed for campaign %s: %s", campaign_id, exc)
