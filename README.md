@@ -85,7 +85,7 @@ involved. But again, this is not made to compete with you.
 Feel free to contact me at [novelinvention@gmail.com](mailto:novelinvention@gmail.com) if you are interested in or need help
 with this engine.
 
-Special thanks to Mike Coville and his story an example novel as it was my first independent story imported and tested in the system.
+Special thanks to Mike Coville and the use of his story Lasso as an example novel as it was my first independent story imported and tested in the system.
 He was a great inspiration in the making of this engine.  Please see his collective works at [https://mikecoville.com]
 
 ## Creator and attribution
