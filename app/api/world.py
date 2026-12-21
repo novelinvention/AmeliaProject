@@ -233,6 +233,13 @@ async def list_locations(campaign_id: int):
             "SELECT DISTINCT current_location FROM player_characters WHERE campaign_id = ?", (campaign_id,)
         ) as cur:
             here = {r["current_location"] for r in await cur.fetchall()}
+        # Remember it: the starting room (the Salvage Dock) was never "moved into", so without this it
+        # read as unexplored again the moment the party walked out of it.
+        for loc_id in here:
+            await db.execute(
+                "UPDATE locations SET is_visited = 1 WHERE campaign_id = ? AND location_id = ? AND is_visited = 0",
+                (campaign_id, loc_id))
+        await db.commit()
     for l in locs:
         if l["location_id"] in here:
             l["is_visited"] = True
