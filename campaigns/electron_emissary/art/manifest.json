@@ -19,7 +19,8 @@
   "monsters": {
     "company_operator": "monsters/company_operator.png",
     "gate_sentinel": "monsters/gate_sentinel.png",
-    "warden_drone": "monsters/warden_drone.png"
+    "warden_drone": "monsters/warden_drone.png",
+    "patrol_sentry": "monsters/patrol_sentry.png"
   },
   "npcs": {
     "Ansel Korda": {

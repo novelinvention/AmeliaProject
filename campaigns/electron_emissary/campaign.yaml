@@ -2020,7 +2020,6 @@ quests:
       - sensor
       - sensors
       - power
-      min_exchanges: 2
     book_dialogue: |-
       The Emissary says: "I read heat, current, and the shape of things. I do not read words. I learn a thing by opening it."
       Eden Harper says: "And then you rebuild it?"
@@ -2074,7 +2073,6 @@ quests:
       - memory
       - socket
       - empty
-      min_exchanges: 2
     book_dialogue: |-
       The Emissary says: "Something was cut from me, and from the vessel, before the ones who made us left. I do not remember it. I only know the shape of the gap."
       Eden Harper says: "What would you be, with it?"

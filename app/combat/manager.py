@@ -365,6 +365,7 @@ class CombatManager:
             _bestiary_loot_ok = (await get_campaign_genre(db, campaign_id)) == "fantasy"
             npc_repo = NPCRepository(db)
             item_repo = ItemRepository(db)
+            used_ids: set[int] = set()
             for mc in monsters:
                 # npcs has a real (campaign_id, name) unique constraint --
                 # correct for rejecting a genuinely duplicate player-authored
@@ -380,9 +381,32 @@ class CombatManager:
                 # of colliding -- "wraith (2)", "wraith (3)", etc.
                 name = mc.name
                 suffix = 2
-                while await npc_repo.get_by_name(campaign_id, name):
+                reused = None
+                while True:
+                    async with db.execute(
+                        "SELECT id, is_alive, is_combat_temp FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE",
+                        (campaign_id, name),
+                    ) as cur:
+                        row = await cur.fetchone()
+                    if not row:
+                        break
+                    # A living scratch foe left from an earlier try at this same fight (the player lost or fled and
+                    # the encounter was offered again): it is the same enemy, so it fights again, restored. A fresh
+                    # "(2)" copy would leave the first one standing in the room, never in the fight and not hostile.
+                    if row["is_combat_temp"] and row["is_alive"] and row["id"] not in used_ids:
+                        reused = row["id"]
+                        break
                     name = f"{mc.name} ({suffix})"
                     suffix += 1
+                if reused is not None:
+                    used_ids.add(reused)
+                    await db.execute("UPDATE npcs SET hp = ?, max_hp = ?, location = ? WHERE id = ?",
+                                     (mc.hp, mc.max_hp, location, reused))
+                    mc.name = name
+                    mc.db_id = reused
+                    mc.pending_loot = []
+                    mc.pending_currency = {}
+                    continue
                 npc = await npc_repo.create(NPCCreate(
                     campaign_id=campaign_id,
                     name=name,

@@ -56,7 +56,7 @@
     },
     "weightless_gallery": {
       "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, creature, animal, worm, larva, organs, guts, intestines, flesh, blood, gore, dissected, tentacles, organic",
-      "prompt": "Looking across a tall circular alien shaft with no floor, a ring of curved walls around a huge empty gap, faint cold blue light from below. In the near foreground a pale silver metal cylinder, a sealed machine casing three metres long, floats against the wall with its flat panels unbolted and drifting beside it, and clean metal discs and rods floating in tidy rings around it. Far across the void a narrow ledge with a single light. Strong sense of depth. Cinematic science fiction concept art, moody low-key light, teal and deep violet, highly detailed, no people, no text."
+      "prompt": "Looking across a tall circular alien shaft with no floor, a ring of curved walls around a huge empty gap, faint cold blue light from below. In the near foreground, a long dead alien machine floats against the wall: a pale smooth metal torpedo-shaped capsule about three metres long, its hatches open, with its machine parts floating out around it in neat rings of flat discs, metal rods and plain rings, with a small scorched dark housing at its heart. Small debris floats in zero gravity. Far across the void, forty metres away, a narrow ledge with a single light. Strong sense of depth. Cinematic science fiction concept art, mysterious and edgy, moody low-key light, cool teal and deep violet tones with one warm accent, highly detailed, no people, no text."
     }
   },
   "monsters": {
@@ -67,6 +67,10 @@
     "gate_sentinel": {
       "negative": "",
       "prompt": "A Gate Sentinel, a squat armoured automatic gun turret in front three-quarter view: a heavy octagonal base of ribbed pale alien metal bolted to the floor, a bulky rotating housing on top with armoured plating, a single amber lens eye in the housing, and a short thick lance barrel with a glowing amber tip pointing forward. Looks like a heavy gun emplacement, menacing, the whole turret in frame. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "patrol_sentry": {
+      "negative": "",
+      "prompt": "A Patrol Sentry seen at a three-quarter angle: a pale grey-white four-legged automated walker, a smooth ceramic body like a low armoured beetle, long thin jointed legs, a folded lance mounted on its back that can swing forward, a row of small dull amber sensor lenses along its front, scuffed alien machinery, standing still. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
     },
     "warden_drone": {
       "negative": "",
