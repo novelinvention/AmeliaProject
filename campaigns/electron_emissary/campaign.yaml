@@ -235,7 +235,7 @@ world_lore:
 - key: the_dead_machine
   value: >-
     In the Weightless Gallery lies a machine the Emissary took apart long ago and never rebuilt. The Emissary can learn
-    by opening a thing, but it cannot learn a mind that will not hold still for it.
+    by opening a thing, but it could not read the part at its heart, an empty housing that was already dead and silent.
   discovered: false
 - key: the_quiet_argument
   value: >-
@@ -859,7 +859,7 @@ locations:
   description: >-
     A tall shaft with no floor to speak of: a ring of walls, a long gap, and a ledge on the far side. The gravity stops
     at the lip. Things drift out in the open space, and the far ledge is forty metres away. Against the near wall, wedged where it drifted, lies a dead
-    machine the length of a boat: pale, ribbed and split open along its seam, its insides drawn out and left in rings.
+    machine the length of a boat: smooth, pale metal, its access panels unbolted and set aside, its parts taken out and left floating in neat rings.
   connections:
     south: cradle_hall
     north: archive_of_leaving
@@ -925,8 +925,8 @@ locations:
     If she leaves them out, they survive in a rock cleft until the shower passes, Tamsin and Bram turn up alive in the epilogue, resentful, and Imre reaches the tunnel on his own.
     This scene does not touch the main story; the vessel's machines do not trouble the crossing.
     FINDING 3: a dead machine
-    drifts here that the Emissary opened up long ago and never rebuilt: it can learn a thing by opening it but cannot learn
-    a mind that will not hold still for it.
+    drifts here that the Emissary unbolted long ago and never rebuilt: it can learn a thing by opening it but could not read
+    the part at its heart, which was already dead and silent.
   prose:
     arrival: >-
       The floor ends. Beyond the lip, the shaft is wide and dim, and objects hang in the air without falling. Far across,
@@ -934,9 +934,9 @@ locations:
     return: The gallery shaft, the open gap, and the far ledge with its single light.
     look: >-
       The shaft is a cylinder of grey-white wall, fifty metres across. Small, pale objects drift through the open space,
-      turning slowly. Wedged against the near wall is a long dead machine, a pale ribbed shell the length of a small boat,
-      shaped like a seed pod and split along its seam. Its insides have been drawn out and hang around it in neat floating
-      rings: curled threads, smooth discs, ribbed tubes, each ring in order. At its heart is a small hollow, scorched dark.
+      turning slowly. Wedged against the near wall is a long dead machine, a smooth pale metal case the length of a small boat.
+      Its access panels have been unbolted and set aside, and its parts hang around it in neat floating rings: flat
+      discs, thin rods, plain metal rings, each ring in order. At its heart is a small empty housing, scorched dark.
     listen: >-
       Without air there is nothing to hear but your own suit, and the slow tick of something small knocking against the
       wall and floating away.
@@ -945,7 +945,7 @@ locations:
       some of them very old. The dead machine against the wall is about three metres long, built of the same pale metal as the
       vessel, with no wheels, no jets and no weapon: it looks made to be carried or to carry something small. Nothing is
       missing from it. Every part has been taken out in order and set in a ring around its body, and nothing was put back.
-      The seam was opened by fine tool marks, thin and exact, never cut or burned. At its centre is a small scorched hollow,
+      The panels were unbolted by fine tool marks, thin and exact, never cut or burned. At its centre is a small scorched housing,
       the size of a fist, where something sat that was not a power cell. Whatever was in it is gone.
     ambient:
     - A pale shard turns end over end across the shaft and softly meets the far wall.
@@ -2052,10 +2052,10 @@ quests:
     book_dialogue: |-
       Eden Harper says: "That thing by the wall. It's been opened. Did you do that?"
       The Emissary says: "I believe so. The marks are mine. I took it apart to learn it, and I did not understand it well enough to put it back."
-      The Emissary says: "Something sat in the hollow at its centre. It did not hold still for me. I cannot say what it was."
+      The Emissary says: "Something sat in the housing at its centre. It was already silent when I opened the case. I cannot say what it was."
     dm_notes: >-
-      Chapter 4. FINDING 3: a dead machine the Emissary opened and never rebuilt. It learns by opening a thing, but cannot
-      learn a mind that will not hold still. Inside, the gallery is empty apart from the optional hatch scene with two
+      Chapter 4. FINDING 3: a dead machine the Emissary opened and never rebuilt. It learns by opening a thing, but could not
+      read the silent part at its heart. Inside, the gallery is empty apart from the optional hatch scene with two
       contractors outside; the vessel's machines do not trouble the crossing.
   - description: Cross to the Archive of Leaving.
     completed: false

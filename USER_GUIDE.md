@@ -1,640 +1,346 @@
-# Amelia Project — User Guide
+# Amelia Project: User Guide
 
-## Table of Contents
+Amelia Project is a game engine for AI-narrated stories. It is not a game itself. It runs **campaigns**, which are the
+stories you play. You type what your character does, in your own words, and the story answers.
 
-1. [Getting Started](#1-getting-started)
-2. [The Interface](#2-the-interface)
-3. [Starting Your First Session](#3-starting-your-first-session)
-4. [Playing the Game](#4-playing-the-game)
-5. [Combat](#5-combat)
-6. [Character Systems](#6-character-systems)
-7. [Memory and World Navigation](#7-memory-and-world-navigation)
-8. [Building Campaigns from Web Content](#8-building-campaigns-from-web-content)
-9. [Making a campaign from a book](#9-making-a-campaign-from-a-book)
+Everything runs on your own computer. Nothing you type leaves it.
+
+> **Technology preview.** This is not finished software. The narrator is a small AI model, so it can invent details,
+> forget things or answer oddly. If a reply makes no sense, say it again in other words.
+
+## Contents
+
+1. [Install and start](#1-install-and-start)
+2. [Your first game](#2-your-first-game)
+3. [The screen](#3-the-screen)
+4. [Playing](#4-playing)
+5. [Moving around](#5-moving-around)
+6. [People](#6-people)
+7. [Combat](#7-combat)
+8. [Your character](#8-your-character)
+9. [Memory and the story so far](#9-memory-and-the-story-so-far)
+10. [Sound, voice and pictures](#10-sound-voice-and-pictures)
+11. [Changing the story while you play (Arch)](#11-changing-the-story-while-you-play-arch)
+12. [Making or importing a campaign](#12-making-or-importing-a-campaign)
+13. [Settings](#13-settings)
+14. [When something goes wrong](#14-when-something-goes-wrong)
 
 ---
 
-## 1. Getting Started
+## 1. Install and start
 
-### Prerequisites
+**You need:** Windows 10/11 or Linux, Python 3.11 to 3.13, and [Ollama](https://ollama.com/download). 16 GB of RAM is
+recommended and about 15 GB of free disk. A graphics card from NVIDIA makes replies much faster, but it is not required.
 
-| Requirement | Notes |
-|---|---|
-| Python 3.11+ | [python.org](https://python.org) |
-| Ollama | [ollama.ai](https://ollama.ai) — runs the local AI |
-| A modern browser | Chrome, Edge, or Firefox |
+**Windows**
 
-### Install Ollama and pull the required models
+1. Install Python (tick **Add python.exe to PATH**) and Ollama.
+2. Unzip the project somewhere simple, such as `C:\AmeliaProject`.
+3. Double-click **`Setup.bat`**. It downloads the libraries, the memory model, the voices and the narrator model.
+   This takes a while and needs internet. You only do it once.
+4. Double-click **`Play_AmeliaProject.bat`**. Your browser opens the game. Keep the black window open while you play.
 
-After installing Ollama, open a terminal and run:
+**Linux**
 
 ```bash
-ollama pull gemma4:e2b         # The narrative model (primary DM brain)
-ollama pull nomic-embed-text   # Semantic memory embeddings
+./setup.sh      # once
+./play.sh       # every time; opens your browser
 ```
 
-Both are required. The app will start without them, but narrative actions and memory search will fail until they are available.
+The game is at <http://127.0.0.1:8000>. Close the window, or press Ctrl+C in the terminal, to quit.
 
-### Install Python dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Configure (optional)
-
-Open `config.yaml` to adjust settings:
-
-```yaml
-app:
-  host: "127.0.0.1"   # Change to 0.0.0.0 to expose on your network
-  port: 8000
-  debug: false
-
-ollama:
-  base_url: "http://localhost:11434"
-  model: "gemma4:e2b"           # Swap to another Ollama model if preferred
-  embed_model: "nomic-embed-text"
-  timeout: 180                  # Seconds to wait for LLM response
-  temperature: 0.8              # Higher = more creative DM narration
-
-campaigns_path: "campaigns"    # Folder the template loader scans
-```
-
-### Start the server
-
-```bash
-python main.py
-```
-
-Open your browser to **http://localhost:8000**. The server logs to `logs/dnd.log` and the console.
-
-The small coloured dot in the top-right corner of the interface shows Ollama connectivity:
-
-- **Green** — Ollama is reachable and the model is ready.
-- **Red** — Ollama is not running or the model is not available. Start Ollama and the dot will refresh automatically every 30 seconds.
+Other commands: `Reset_Game.bat` or `./reset_game.sh` erases all saved games. `./setup.sh --importer` adds what the book
+importer needs. `./setup.sh --no-voices` skips the voices.
 
 ---
 
-## 2. The Interface
+## 2. Your first game
 
-The screen is divided into three columns with a top bar.
+1. When the page opens, read the welcome note and press **Got it**.
+2. Press **Campaigns**. If it asks for a PIN, the default is `0000`.
+3. Choose your options (see below). They apply to the campaign you load next.
+4. Click a campaign in the **Load Campaign Template** list. This project comes with **The Electron Emissary**.
+5. Pick your character, or press **New Character** and fill in the form.
+6. The story begins. Type what you do.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  🐉 Amelia Project  [Campaign Name · Session N]  [Campaigns]     │  ← Top bar
-├──────────────┬──────────────────────────────────┬───────────────┤
-│              │                                  │  Quests       │
-│  Character   │       Chat Log                   │  Spells       │
-│  Sheet       │   (DM narration appears here)    │  Items        │
-│              │                                  │  NPCs         │
-│  Health      ├──────────────────────────────────┤  Memory       │
-│  Combat      │  [d4][d6][d8][d10][d12][d20][d100] [Custom]     │
-│  Stats       │  ┌──────────────────────────────┐ [Send]        │
-│  Conditions  │  │ Describe your action…        │               │
-│  Exits       │  └──────────────────────────────┘               │
-└──────────────┴──────────────────────────────────┴───────────────┘
-```
+### Options on the campaign screen
 
-### Left sidebar — Character Sheet
-
-| Section | What it shows |
+| Option | What it does |
 |---|---|
-| **Character** | Name, Race/Class/Level, XP earned |
-| **Health** | Animated HP bar with current/max. Bar turns gold below 50%, red below 25% |
-| **Combat** | AC, Speed (ft), Proficiency bonus, current Location |
-| **Ability Scores** | STR/DEX/CON/INT/WIS/CHA scores with modifier |
-| **Conditions** | Active conditions (Poisoned, Stunned, etc.) shown as red badges |
-| **Exits** | Clickable direction buttons for the current location |
+| **How far may the story leave the book?** | A slider from *Match the book* to *Wild*. Left: the narrator sticks to the story. Right: it improvises more. |
+| **You type in / Narrator responds in** | Play in another language. English, Spanish, French, German, Italian, Portuguese, Japanese, Chinese, Korean and Russian. You cannot change this after the game starts. |
+| **Narrator style: friendly check-ins** | The narrator asks how you are feeling, and cheers you on. Made for younger players. Fixed once the game starts. |
+| **Start in a trading post** | Begin in a shop where you can buy supplies. Turn it off to begin in the story's first scene. |
+| **Eliminate vehicle scenes / Prune sparse locations** | Make the map shorter by skipping rooms where nothing happens. |
 
-### Center — Chat and Input
+The same screen lets you restart or delete a campaign, create your own, or import one from a book.
 
-The chat log shows three message types:
-- **Dungeon Master** (gold left border) — the AI's narrative response
-- **You** (right-aligned) — your action as typed
-- **System** (centered, italic) — game events like rolls, level-ups, errors
+### Making a character
 
-The **dice row** provides one-click rolls for standard dice. The custom field accepts any notation: `2d6+3`, `1d20`, `4d6`.
-
-The **action input** is a resizable text area. Press **Enter** to send, **Shift+Enter** for a new line.
-
-### Right sidebar — Tabs
-
-| Tab | Contents |
-|---|---|
-| **Quests** | Active quests with stage checkboxes |
-| **Spells** | XP progress, spell slot pips, known spells and cantrips |
-| **Items** | Inventory with Equip/Use buttons |
-| **NPCs** | All NPCs in the campaign with HP and alignment |
-| **Memory** | The DM's semantic memory — events, decisions, lore, NPC notes |
+Give your character a name, a race, a class and (if you like) a background. Then set the six ability scores. You can
+**roll 4d6 and drop the lowest** or use the **standard array**. Some campaigns have their own classes. The Electron
+Emissary uses **EVA Engineer**.
 
 ---
 
-## 3. Starting Your First Session
+## 3. The screen
 
-### Step 1 — Open the Campaigns modal
+```
+┌ Top bar: Objective · About · Campaigns · Arch · Start Combat · model · Music · Voice ┐
+├───────────────┬─────────────────────────────────────────────┬───────────────────────┤
+│ Character     │  Story                                      │ Quests                │
+│ sheet         │                                             │ Suit / Spells         │
+│               ├─────────────────────────────────────────────┤ Items                 │
+│ Exits         │  Dice · Describe your action…   [Send]      │ NPCs                  │
+│ Area map      │  Look Around · Hint · Rest                  │ Memory                │
+└───────────────┴─────────────────────────────────────────────┴───────────────────────┘
+```
 
-Click **Campaigns** in the top bar. You will see:
-- A grid of any campaigns already created.
-- A **Load Campaign Template** section showing templates from the `campaigns/` folder.
-- A **Create New Campaign** form at the bottom.
+### Top bar
 
-### Step 2 — Load a template or create a campaign
-
-**Using the built-in template:**
-Click **The Sunken Tomb of Valoria** under Load Campaign Template. The template loads all locations, NPCs, and quests into the database instantly and opens the character selection screen.
-
-**Creating a blank campaign:**
-Fill in the form fields:
-
-| Field | Description |
+| Button | What it does |
 |---|---|
-| Campaign Name | The title shown in the top bar |
-| Setting | World setting (Forgotten Realms, Eberron, Homebrew, etc.) |
-| Description | Shown in the campaign card |
-| DM Tone | Controls the AI's narration style (see below) |
+| **Objective** | Shows what you are trying to do and why. You can ask it a question. |
+| **About** | Information about the book the campaign comes from. |
+| **Campaigns** | Switch, create, restart or delete a campaign. Needs the PIN. |
+| **Arch** | Reshape the running story. See [section 11](#11-changing-the-story-while-you-play-arch). Needs the PIN. |
+| **Start Combat / End Combat** | Begin or end a fight by hand. |
+| **Model** | Change the narrator model for everyone. Needs the PIN. |
+| **Music, Voice** | Background music and read-aloud. See [section 10](#10-sound-voice-and-pictures). |
 
-**DM Tone options:**
+The small dot beside the model name is green when the narrator is ready and red when it cannot be reached.
 
-| Tone | Style |
+### Left side: your character
+
+Your name, hit points, armour class, speed, ability scores, any conditions (such as Poisoned), the **Exits** from the
+room you are in and the **Area Map**.
+
+### Right side: tabs
+
+| Tab | What it holds |
 |---|---|
-| Serious / Dark Fantasy | Immersive, dramatic, detailed descriptions |
-| Light / Humorous | Playful with comic asides |
-| Tactical / Minimal | Combat-focused, concise narration |
-| Chaotic / Unpredictable | Random events, wild twists |
-| Horror / Gothic | Atmospheric dread, slow-burn tension |
-
-### Step 3 — Select or create a character
-
-After choosing a campaign you will see the character selection screen.
-
-**Selecting an existing character** — click any character card.
-
-**Creating a new character:**
-1. Click **New Character**.
-2. Fill in Name, Race, Class, Background, and Alignment.
-3. Set ability scores using one of three methods:
-   - **Manual** — type directly into the STR/DEX/CON/INT/WIS/CHA fields.
-   - **Roll 4d6 Drop Lowest** — click the button; the server rolls and fills the fields.
-   - **Standard Array** — fills in 15/14/13/12/10/8 in order.
-4. Click **Create Character**.
-
-> **Tip:** Class matters. Wizards, Clerics, Druids, Bards, Sorcerers, Warlocks, Paladins, and Rangers have spell slots tracked in the Spells tab. Fighters, Rogues, Barbarians, and Monks do not.
-
-### Step 4 — Play begins
-
-A session is created automatically. The top bar updates to show the campaign name and session number. Your character sheet populates, and the action input is ready.
+| **Quests** | What you are working on, with each step ticked off as you do it. |
+| **Suit** (or **Spells**) | In a campaign with a suit, its power, systems and abilities. In a magic campaign, your spell slots and spells. |
+| **Items** | What you carry. Equip or use things here. |
+| **NPCs** | Every person in the story. See [section 6](#6-people). |
+| **Memory** | What the narrator remembers. See [section 9](#9-memory-and-the-story-so-far). |
 
 ---
 
-## 4. Playing the Game
+## 4. Playing
 
-### Writing actions
+### Say what you do
 
-Type naturally. The DM interprets free-form English:
+Type in the box and press **Enter** (**Shift+Enter** for a new line). Write it the way you would tell a friend:
 
-```
-I look around the tavern and try to catch the innkeeper's eye.
+- `I look at the control panel.`
+- `Ask MICA what the readout means.`
+- `I pick up the cutter and put it in my bag.`
+- `"Who are you?" I say to the stranger.`
 
-I search the body of the fallen guard for keys or anything useful.
+Words in quotes, or a request that names a person, are treated as talking to them.
 
-I ask Marta if she has seen any strangers passing through recently.
+### Three helpers under the box
 
-I try to pick the lock on the iron door.
+- **Look Around** describes the room and who is in it. You can also type `/look`.
+- **Hint** asks the narrator what you could try next.
+- **Rest** takes a long rest and restores your hit points. Only when no fight is on.
 
-I cast Detect Magic and scan the sarcophagus.
+### Ask for help
 
-I equip my longsword and shield.
-```
+Type `help` for tips and commands. If you seem stuck or upset, the narrator will notice and try to help. It never
+makes you feel bad for being confused.
 
-You do not need to follow a rigid syntax. The AI determines whether your action requires a dice roll, resolves combat, updates world state, or is purely narrative.
+### Dice
 
-### Common action patterns
+The dice row rolls any die with one click. The box next to it takes dice notation such as `2d6+3`. The game rolls
+for your attacks and checks by itself, and shows you the result.
 
-| Intent | Example phrasing |
-|---|---|
-| **Explore** | "I search the room", "I examine the chest", "I look for traps" |
-| **Move** | "I go north", "I head to the tavern", "I walk toward the ruins" — or click an Exit button |
-| **Talk** | "I speak to Edric", "I ask the guard about the missing villagers" |
-| **Interact** | "I open the door", "I pull the lever", "I light a torch" |
-| **Attack** | Use the Combat system (see Section 5), or describe: "I draw my sword and attack the skeleton" |
-| **Cast spell** | "I cast Fireball at the group of goblins", "I use Healing Word on myself" |
-| **Use item** | "I drink the healing potion", "I equip the chainmail" — or click a button in the Items tab |
-| **Rest** | Click **Short Rest** or **Long Rest** in the Spells tab |
+### Scenes and chapters
 
-### The dice roller
+When a scene is finished, a **Continue to the next scene →** button appears. Some stories are divided into chapters, and
+a short screen tells you when a new one starts.
 
-Click any die button to roll it immediately. The result appears in the chat log with a critical/fumble colour if the d20 hits 20 or 1.
+### Objective and quests
 
-For the custom field, enter any standard notation and press **Enter** or click **Roll**:
-
-```
-2d6+3      Roll 2d6 and add 3
-4d6        Roll 4 six-sided dice
-1d100      Percentile roll
-3d8-2      Roll 3d8 minus 2
-```
-
-### Reading the response
-
-The DM's response streams word-by-word in real time (you will see a blinking cursor while it is generating). After the response finishes, your character sheet refreshes automatically to reflect any HP changes, new conditions, or location changes.
-
-### Navigating the world
-
-The **Exits** panel in the lower-left shows clickable direction buttons for your current location. Clicking one sends a movement action automatically. You can also type movement commands in the chat.
-
-### Quest tracking
-
-The **Quests** tab shows all active quests and their stages. Check a stage checkbox to mark it complete. Unchecking re-opens it. Quest stage advancement is tracked per-campaign.
+The **Objective** button explains your goal. In the box under it you can ask things like "Why do I need to go there?" and
+you get an answer based only on what the story has already told you. The **Quests** tab lists each step. Ticking happens
+by itself as you play.
 
 ---
 
-## 5. Combat
+## 5. Moving around
 
-### Starting a combat encounter
+**Press the Exits buttons.** Each room lists its exits in the left panel, and the Area Map shows where they lead.
 
-1. Click **⚔ Start Combat** in the top bar. (It appears once a character is loaded.)
-2. The combat modal lists all living NPCs in the campaign. Check the ones you want to fight.
-3. Click **Begin Encounter**.
+**Typing "go east" does not move you.** If you type a move, the game lights up the right Exits button and tells you to
+press it. It stays lit until you do. For a place that is not next door, it gives you the whole route in compass words
+("north to the Gallery, then east to the Tunnel") and lights the first button.
 
-Initiative is rolled automatically for all combatants. The combat tracker appears above the input area.
+This keeps the story and the map from drifting apart, so the narrator never describes you somewhere you are not.
 
-### Reading the combat tracker
+In a group game, the **Individual / Party** switch decides whether everyone moves alone or the whole group follows
+whoever moves.
 
-Each combatant appears as a chip showing:
-- **Initiative roll** (small text, top)
-- **Name** (player name in white, enemy in red)
-- **HP / Max HP** (turns gold below 50%, red below 25%)
+---
 
-The chip with a gold border and glow is the current turn.
+## 6. People
 
-### Taking your turn
+Open the **NPCs** tab to see everyone in the story. People in your room are listed first and marked **Here**.
 
-When it is your turn, the **YOUR TURN** panel appears with four action buttons:
+- The **coloured circle** by each name shows how they feel about you. Green is friendly, yellow is neutral, red is
+  hostile, and an empty circle means they have no opinion of you yet. **Click the circle** to see what changed their mood.
+- **Click a person** to open their card. It shows their picture and what you know about them. The **Ask a question** box
+  answers from what is known. It never tells you their secrets.
+
+People remember what you say and do. Help someone and they warm to you. Ignore their question, or attack them,
+and they remember that too.
+
+A character can be in a room and not speak. Name them, or say what you ask them, and they answer.
+
+---
+
+## 7. Combat
+
+A fight starts when the story calls for it or when you press **Start Combat**. Everyone rolls for turn order.
+
+On your turn, choose:
 
 | Button | Effect |
 |---|---|
-| **Attack** | Roll to hit against the selected target, then damage |
-| **Dodge** | Impose disadvantage on attacks against you until next turn |
-| **Dash** | Double movement speed this turn |
-| **Disengage** | Move without provoking opportunity attacks |
+| **Attack** | Roll to hit the target you picked, then roll damage. |
+| **Dodge** | Attacks against you are harder until your next turn. |
+| **Dash** | Move farther this turn. |
+| **Disengage** | Leave the fight cleanly. No parting blows, but no experience points, and the danger is still there if you return. |
+| **Use Item** | Use something you carry. |
+| **Systems** | In a suit campaign, use one of the suit's systems on the target. |
 
-**Selecting a target:** Choose from the dropdown before attacking. It only shows living enemy NPCs.
+Pick the target from the list first. The game then runs the enemies' turns by itself and narrates the result.
 
-**Weapon dice override:** The `1d8 (weapon)` field lets you specify damage dice manually (e.g., `2d6` for a greatsword, `1d4` for a dagger). Leave blank to use the default for your equipped weapon.
+Many fights can be avoided. An encounter may offer **another way**: talk, sneak, stand still, or use something clever.
+Try it by typing what you do. Failing is not always fatal, and some enemies stand down if you do the right thing.
 
-After your action resolves, the DM narrates the result and enemy turns execute automatically in initiative order.
-
-### Ending combat
-
-Combat ends automatically when all enemies are defeated or the party falls. You can also click **✕ End Combat** in the top bar to end it manually (useful for narrative resolutions or fleeing).
-
-**XP and levelling up:** When enemies are defeated, XP is awarded. If you hit a level threshold, a **Level Up!** modal appears. Click **Level Up Now** to apply it immediately, or **Later** to dismiss and level up from the Spells tab button when ready. HP increases and spell slots recalculate automatically.
+A fight ends when every enemy is down or when you leave. You earn experience for winning. If your character falls, the
+game offers a choice of how to continue.
 
 ---
 
-## 6. Character Systems
-
-### Spell slots (casters only)
-
-Open the **Spells** tab. The top section shows your XP and progress to next level. Below that are spell slot pips — one circle per slot at each spell level. Filled circles are available; empty circles are spent.
-
-Slots are consumed automatically when the AI detects you casting a spell during gameplay. You can also track them manually.
+## 8. Your character
 
 ### Resting
 
-Two rest buttons appear at the top of the Spells tab:
+- **Short Rest** and **Long Rest** buttons are in the Spells/Suit tab. A long rest restores hit points and spell slots.
+- Resting takes game time, and the story keeps moving.
 
-| Rest | Effect |
-|---|---|
-| **Short Rest** | Restores Warlock spell slots; partial HP recovery for some classes |
-| **Long Rest** | Restores all spell slots and full HP |
+### Items
 
-The rules follow D&D 5e conventions: full casters restore all slots on long rest, Warlocks restore all slots on short rest.
+Press an item in the **Items** tab to equip or use it. Where a shop is available, a shop window opens so you can buy and
+sell.
 
-### Inventory and items
+### Levelling up
 
-Open the **Items** tab to see your inventory. Each item shows its name, quantity, and an action button:
+When you earn enough experience, a **Level Up** window appears. Press **Level Up Now** to apply it, or **Later**.
 
-| Item type | Button behaviour |
-|---|---|
-| **Weapon / Armor** | **Equip** to wear it. Equipped items show a green checkmark. Click again to unequip. |
-| **Potion / Consumable** | **Use** to apply the effect. Healing potions restore HP using the appropriate dice. |
+### Spells and suits
 
-Equipping armor recalculates your AC automatically based on armor type and DEX modifier:
-- Light armor: base AC + full DEX modifier
-- Medium armor: base AC + DEX modifier (max +2)
-- Heavy armor: base AC, no DEX contribution
-- Shield: adds a flat bonus on top of worn armor
-
-Currency (pp/gp/sp/cp) is shown at the bottom of the inventory list. The DM awards gold and items as part of encounter resolution.
-
-### Level up
-
-When level-up conditions are met, a modal appears. Clicking **Level Up Now** posts to the server, which:
-1. Calculates the new level and HP gain (using your class hit die + CON modifier).
-2. Recalculates your proficiency bonus.
-3. Updates spell slot maximums for caster classes.
-4. Returns the updated character sheet.
+Casters see their spell slots as circles, one per slot, with their known spells below. In a suit campaign the tab
+is called **Suit**. It shows the suit's power, heat, life-support systems and the abilities you can use. Systems
+that fail cause a problem you can fix. They do not hurt you directly.
 
 ---
 
-## 7. Memory and World Navigation
+## 9. Memory and the story so far
 
-### The Memory tab
+The narrator keeps a memory of the game so it can stay consistent.
 
-The Memory tab shows the DM's semantic memory — a searchable log that the AI consults before each response to give it context about the ongoing story.
+- The **Memory** tab shows what it holds: events, decisions, lore and notes about people.
+- **Summarize Session** writes a short summary of what has happened so far.
+- The narrator also reads this memory before each reply. That is how a person you met an hour ago still knows you.
 
-Memory entries are created automatically during play. Types:
-- **event** — things that happened (a battle, a discovery, an NPC death)
-- **decision** — choices the party made
-- **lore** — world facts loaded from the campaign template or revealed during play
-- **npc** — notes on NPC interactions and relationship changes
-
-Use the **All types** filter dropdown to narrow the list.
-
-### Session summarizer
-
-The **Summarize Session** button in the Memory tab sends the current session's event log to the AI and generates a narrative recap. The summary is stored as a memory entry and used in future sessions to maintain continuity across multiple play sessions.
-
-### World navigation
-
-Location connections in the Exits panel are bidirectional — if a room has a south exit to the dungeon, the dungeon has a north exit back. Movement updates the Location field in your character sheet and tells the DM your new position, so it can describe the new room and its contents.
+Because the narrator is a small model, it can still slip. If it contradicts something, say so in the chat and carry on.
 
 ---
 
-## 8. Building Campaigns from Web Content
+## 10. Sound, voice and pictures
 
-The campaign template system lets you load a fully populated world — complete with locations, NPCs, quests, and lore — from a single YAML file. This section explains how to take content from D&D wikis, published module descriptions, or homebrew sites and convert it into a working template.
+- **Music** turns on background music. Some campaigns choose a track for each room. With the PIN you can pick the
+  track for each room yourself (**Choose room music…**).
+- **Voice** reads the narration aloud and lets you choose the voice. Different characters speak with different voices.
+  This works offline.
+- **Pictures.** Campaigns can include a cover, a picture for each room and a portrait for each person. Hover over the
+  scene to see it. A campaign without pictures simply shows none.
 
-### Folder structure
+---
 
-Each template lives in its own subfolder under `campaigns/`:
+## 11. Changing the story while you play (Arch)
 
-```
-campaigns/
-└── my-campaign/
-    └── campaign.yaml
-```
+**Arch** is a built-in architect. Press **Arch**, enter the PIN, and tell it in plain words what to change, for example
+*"add a blacksmith named Torvin to the forge"*. It works out the edits, shows you what it plans, and applies them only
+after you agree. **History** lists every change it has made. Type **Help** inside it to see what it can do.
 
-The folder name (`my-campaign`) is the template's internal ID shown in the Load Template button. The display name comes from the `name` field inside the file.
+---
 
-After adding a new folder, the template appears automatically the next time you open the Campaigns modal — no restart needed.
+## 12. Making or importing a campaign
 
-### Full YAML schema
+There are three ways to get a new story.
 
-```yaml
-# ── Campaign metadata ─────────────────────────────────────────────
-name: "The Temple of Elemental Evil"        # Required. Shown in the UI.
-description: >                              # Optional. Shown on the campaign card.
-  A classic adventure in the World of Greyhawk. The forces of elemental
-  chaos stir beneath Hommlet as the party investigates dark rumours.
-setting: "Greyhawk"                         # Any string — shown on the campaign card.
-tone: "serious"                             # serious | light | tactical | chaotic | horror
+**Create your own.** Press **Campaigns**, then **Create your own campaign**. A workshop asks about your idea and helps
+you shape the story. When you are happy, press **Build campaign**. It builds one act of the story, which has not been
+play-tested yet, so expect rough edges.
 
-# ── World lore ────────────────────────────────────────────────────
-# Lore entries are stored in the AI's semantic memory (ChromaDB).
-# The DM retrieves the most relevant entries before each response.
-# Use these for world facts, history, faction info, and setting details.
-world_lore:
-  - key: "village_of_hommlet"              # Short unique slug (no spaces)
-    value: >
-      Hommlet is a village of about 200 souls on the edge of the Gnarley
-      Forest. Governed by a council of elders, it is outwardly peaceful
-      but riddled with spies from the Temple. The Welcome Wench inn is
-      the social hub and a good source of rumours.
+**Import from a book you own.** Press **Import a new adventure** and follow the screens, or use the command-line
+importer (`tools/import_adventure.py`). It reads the book, finds the places, people and plot, and writes a campaign.
+Every import ends with an automatic check and repair pass. This works best on stories with clear places and
+characters, and a small local model will make mistakes. Check the result, and use the **Campaign Doctor** (the 🩺
+beside a campaign) to ask the model to find and propose fixes. You confirm each change before it is saved.
 
-  - key: "the_temple"
-    value: >
-      The Temple of Elemental Evil lies two days south of Hommlet. It was
-      defeated 20 years ago but the evil within was never fully purged.
-      Four elemental nodes — Earth, Air, Fire, Water — power the inner
-      sanctum. The Zuggtmoy demon queen is still imprisoned in the lowest
-      level.
+**Have Claude write one.** `CLAUDE_IMPORT.md` explains how to use the Claude skill in `.claude/skills/claude-import`
+to author a complete campaign by hand from a book.
 
-# ── Locations ─────────────────────────────────────────────────────
-# Each location is a node in the world graph. Players navigate between
-# them via direction buttons or typed movement commands.
-locations:
-  - id: "hommlet_inn"                       # Required. Must be unique within the campaign.
-    name: "The Welcome Wench Inn"           # Display name shown in the UI.
-    type: "room"                            # room | city | wilderness | dungeon
-    description: >
-      A well-kept two-storey inn with a roaring fire and the smell of
-      mutton stew. The innkeeper Ostler Gundigoot greets travellers with
-      a practised smile. A noticeboard lists bounties and local notices.
-    connections:
-      east: "hommlet_square"               # Each key is a direction; value is another location id.
-      north: "hommlet_mill"
+Campaigns made from published books are for your own private use. They cannot be shared. Campaigns you create from your
+own ideas belong to you.
 
-  - id: "hommlet_square"
-    name: "Hommlet Village Square"
-    type: "city"
-    description: >
-      A muddy square ringed by a smithy, a trader's post, and a small
-      shrine to St. Cuthbert. Villagers give travellers wary looks.
-    connections:
-      west: "hommlet_inn"                  # Must mirror hommlet_inn's east connection.
-      south: "south_road"
+Every campaign is a folder under `campaigns/` with a `campaign.yaml` and, optionally, an `art` folder with pictures.
+To check one for problems, run:
 
-  - id: "south_road"
-    name: "South Road"
-    type: "wilderness"
-    description: >
-      A rutted track through scrubby fields. Crows watch from fence posts.
-      Two days' walk south leads to the Temple ruins.
-    connections:
-      north: "hommlet_square"
-
-# ── NPCs ─────────────────────────────────────────────────────────
-# NPCs appear in the NPCs tab and can be selected as combat opponents.
-# The AI uses personality, goals, and secrets when roleplaying them.
-npcs:
-  - name: "Ostler Gundigoot"
-    race: "Human"
-    npc_class: ""                           # Optional — Fighter, Wizard, etc.
-    faction: "Hommlet Locals"
-    alignment: "True Neutral"
-    personality:
-      traits: "Jovial surface manner hiding deep suspicion of outsiders."
-      ideals: "Profit and a quiet life."
-      bonds: "Has run this inn for 30 years. His regulars are family."
-      flaws: "Sells information to both sides for the right price."
-    goals:
-      - "Keep the inn profitable"
-      - "Stay out of trouble with the Temple's agents"
-    secrets:
-      - "He knows a Temple agent is among his regulars but will not say who"
-    history: >
-      Third-generation innkeeper. Survived the Temple's last rise by
-      keeping his head down and his prices fair.
-    hp: 12
-    max_hp: 12
-    armor_class: 10
-    challenge_rating: "0"                  # String: "0", "1/4", "1/2", "1", "5", etc.
-    location: "hommlet_inn"               # Optional — starting location id.
-
-  - name: "Lareth the Beautiful"
-    race: "Human"
-    npc_class: "Cleric"
-    faction: "Temple of Elemental Evil"
-    alignment: "Chaotic Evil"
-    personality:
-      traits: "Disarmingly charming until crossed. Then merciless."
-      ideals: "Power and the glory of Lolth."
-      bonds: "Devoted to the demon queen Lolth who granted him his gifts."
-      flaws: "His vanity makes him underestimate opponents who don't fear him."
-    goals:
-      - "Rebuild the Temple's network in Hommlet"
-      - "Eliminate the party if they interfere"
-    secrets:
-      - "He is the Temple's spy inside Hommlet"
-      - "A secret tunnel connects his quarters to the Temple"
-    history: >
-      A fallen cleric of Lolth who maintains a facade as a travelling
-      merchant. Incredibly dangerous in combat.
-    hp: 30
-    max_hp: 30
-    armor_class: 14
-    str_score: 14
-    dex_score: 12
-    con_score: 13
-    int_score: 12
-    wis_score: 17
-    cha_score: 16
-    challenge_rating: "4"
-
-# ── Quests ───────────────────────────────────────────────────────
-# Each quest appears in the Quests tab. Stages are shown as checkboxes.
-quests:
-  - name: "Rumours from the Road"
-    description: >
-      Travellers speak of strange lights near the old Temple site and
-      disappearing merchants on the south road. Investigate the source.
-    stages:
-      - description: "Gather rumours from the Welcome Wench and the village"
-        completed: false
-      - description: "Locate the source of the merchant disappearances"
-        completed: false
-      - description: "Find and deal with Lareth the Beautiful"
-        completed: false
-    rewards:
-      gp: 100
-      xp: 400
-      items: ["Lareth's spellbook", "Temple intelligence documents"]
+```bash
+python tools/story_flow_check.py campaigns/<name>/campaign.yaml
 ```
 
-### Connection rules
-
-Location connections must be **bidirectional and consistent**. If location A has `east: B`, then location B must have `west: A`. Missing the reverse connection creates a one-way door — players can enter but not leave.
-
-> **Tip:** Sketch your map on paper first. Draw each room and label the exits. Then transcribe the connections pair by pair, always doing both sides at once.
-
-### Converting web content step by step
-
-**1. Find your source material**
-
-Good sources include:
-- D&D wiki sites (e.g., forgotten-realms.fandom.com, greyhawkonline.com)
-- Homebrew PDF descriptions — copy room-by-room text
-- Published module summaries on DMs Guild or DriveThruRPG
-- AI-generated descriptions you wrote in a chat session
-- Any plain text adventure outline
-
-**2. Extract the location graph**
-
-List every distinct area in your source. For each one, note:
-- What it looks like (2–4 sentences for the AI to draw on)
-- What direction leads where
-
-Convert vague spatial descriptions ("the dungeon has three rooms") into explicit connection maps.
-
-**3. Extract NPCs**
-
-For each named character:
-- Copy any stat block if available (HP, AC, CR)
-- Note their personality in a sentence or two
-- Identify their goal and at least one secret (the AI uses secrets to drive roleplaying)
-- If no stat block exists, estimate: commoner = HP 4, AC 10, CR 0; guard = HP 11, AC 16, CR 1/8; veteran = HP 58, AC 17, CR 3
-
-Standard CR-to-HP rough guide:
-
-| CR | Approx HP | Approx AC |
-|---|---|---|
-| 0 | 4–10 | 10 |
-| 1/4 | 10–18 | 12 |
-| 1/2 | 18–36 | 13 |
-| 1 | 36–60 | 13 |
-| 2 | 52–85 | 14 |
-| 5 | 130–170 | 15 |
-| 10 | 200–270 | 17 |
-
-**4. Extract lore**
-
-World lore entries are retrieved by semantic search — the AI pulls the most relevant ones before each response. Use them for:
-- Regional history that players might ask about
-- Faction descriptions and their goals
-- Local legends, myths, or rumours
-- Rules of the world (magic limitations, divine law, etc.)
-
-Keep each entry focused on a single topic. Several short entries (one per topic) work better than one large wall of text.
-
-**5. Write quests**
-
-Break the main story into 3–5 stages with concrete, observable objectives. The player checks them off as they progress. The AI does not track quest completion automatically — the checkboxes in the UI are manual.
-
-**6. Load and test**
-
-1. Save your file as `campaigns/<folder-name>/campaign.yaml`.
-2. Open the app and click **Campaigns**.
-3. Click your template name under **Load Campaign Template**.
-4. Select or create a character and start playing.
-5. Open the **NPCs** and **Memory** tabs to verify your data loaded correctly.
-
-### Troubleshooting templates
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| Template not in list | File not named `campaign.yaml` or not inside a subfolder | Check path: `campaigns/my-campaign/campaign.yaml` |
-| "Failed to load template" error | YAML syntax error | Validate with `python -c "import yaml; yaml.safe_load(open('campaigns/my-campaign/campaign.yaml'))"` |
-| Exits not showing | Connection not bidirectional | Add the reverse direction to the target location |
-| NPC not in list | Missing required `name` field | Add `name:` to the NPC block |
-| Lore not retrieved by AI | Entry too long or too broad | Split into shorter, more focused entries |
-
-### YAML formatting tips
-
-- Use `>` (folded scalar) for multi-sentence text — it collapses line breaks into spaces.
-- Use `|` (literal scalar) to preserve line breaks (useful for poetry or formatted text).
-- Indent consistently with 2 spaces — tabs cause parse errors.
-- String values that start with a number must be quoted: `challenge_rating: "1/4"`.
-- Lists use `- ` (dash space) prefix for each item.
+It walks the story the way the engine will and reports anything that would trap or block a player.
 
 ---
 
-*For technical details on the API, agents, and spell/item engine see the source code and inline docstrings.*
+## 13. Settings
 
----
+Open `config.yaml` in the project folder. The ones you are likely to want:
 
-## 9. Making a campaign from a book
-
-The importer turns a story or an adventure module into a campaign. Open it from the **Import a new adventure** link in the
-Campaigns window (the page is `/importer`), or run `tools/import_adventure.py` from a terminal.
-
-> **Import only works you have the right to use. A campaign made from a book is for your own use: don't share it, and
-> don't put it in a shared or public repository.**
-
-A source can be a PDF, a text file (`.txt`), an HTML file or a web address. You do not need a PDF.
-
-### Where to find free stories
-
-These sites are free and legal to download from. Check each work's own terms.
-
-| Site | What it offers |
+| Setting | Meaning |
 |---|---|
-| [Project Gutenberg](https://www.gutenberg.org) | Public-domain stories as plain text or HTML. No PDFs, and none are needed. |
-| [Standard Ebooks](https://standardebooks.org) | Carefully edited public-domain classics, as EPUB (convert to text or HTML before importing). |
-| [Internet Archive](https://archive.org) | Has PDFs. Take public-domain items only; it also lists copyrighted books for lending, and scan quality varies. |
-| [Baen Free Library](https://www.baen.com/allbooks/category/index/id/2012) | Free modern science fiction and fantasy novels. Still copyrighted: for your own use only. |
+| `app.port` | The port the game uses. Default 8000. |
+| `app.host` | `127.0.0.1` means only this computer. `0.0.0.0` shares it on your network. |
+| `campaigns_pin` | The PIN for the Campaigns, Arch and Model buttons. Change it if others use your network. |
+| `ollama.model` | The narrator model. Run `ollama pull <name>` first. |
+| `ollama.temperature` | How creative the narration is. 0 is the most steady. |
+| `tts.enabled`, `tts.default_voice` | Voice on or off, and the starting voice. |
 
-A text file or web page is usually better than a scanned PDF: some PDFs have a scrambled or missing text layer and need
-OCR before the importer can read them.
+Restart the game after you change `config.yaml`. The **Model** button in the top bar changes the narrator for the
+current session only. It goes back to `config.yaml` at the next restart.
+
+---
+
+## 14. When something goes wrong
+
+| What you see | What to do |
+|---|---|
+| The dot beside the model is red, or "cannot reach the narrator" | Make sure Ollama is running, and that Setup finished downloading the model. |
+| The first reply is very slow | The model is loading. Later replies are faster. |
+| Replies are slow every time | Use a smaller model, or a computer with an NVIDIA card. |
+| The narrator invents something or forgets | Say it again in other words. Press **Hint**. |
+| Typing "go east" does nothing | Press the lit Exits button. See [section 5](#5-moving-around). |
+| A picture did not change after an update | Reload the page with Ctrl+Shift+R. |
+| You want to start over | **Campaigns**, then restart the campaign. To erase everything, use `Reset_Game`. |
+
+Logs are in the `logs` folder. `logs/dnd.log` is the one to send if you report a bug.
+
+Created by Michael Niles. Use of this code, in whole or in part, requires attribution. See `ATTRIBUTION.md`.
