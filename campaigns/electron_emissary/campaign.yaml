@@ -1453,6 +1453,7 @@ locations:
       the socket are old and tidy. Someone took their time.
     ambient:
     - The hum drops a half-tone and rises again.
+  hint_more: Ask the Emissary whether Korda's plan is right. It can examine the machine in his case and tell you what it would do.
   encounters:
   - id: the_empty_socket
     trigger: on_enter
@@ -1464,8 +1465,11 @@ locations:
       He is not a fighter; he will use the operators, or an offer. If Eden carries the Seed through the Emissary with both
       their consents, the vessel wakes as an ally.
     situation: >-
-      Ansel Korda stands at the platform's edge with a case open at his feet and a machine inside it, humming. He smiles
-      his warm, public smile, as if this were a meeting he had planned. The Emissary stands between you and him, and both of you want it to move.
+      Ansel Korda is waiting on the platform. He founded Cosmos-XY, the company that sent you to the plateau, and he came to
+      the Moon for the opening of the new base. A case lies open at his feet with a machine inside it, humming. He smiles his
+      warm, public smile and speaks first: "Eden. Good, you made it. I hoped it would be you. This vault wakes for whoever
+      seats the right core, and I have brought one. It only needs your friend's help to fit." The Emissary stands between you
+      and him, and both of you want it to move.
     canon_note: >-
       The finale. Three outcomes. KEEPER: the Seed is carried through the Emissary with MICA's and the Emissary's consent;
       the vessel wakes as an ally and Korda is stopped. CLOSED DOOR: Eden collapses and seals the vault. KORDA'S PRIZE:
@@ -2420,6 +2424,20 @@ reactions:
   - type: attune
     amount: 6
   once: true
+- id: emissary_judges_korda
+  when: npc_conversation:the_emissary
+  once: false
+  topic: [korda, his core, the core, his case, the case, the machine, his plan, his offer, his machine, can i trust, should i trust, trust him, is he right, is it right, is this right, is it safe, is this safe, right or wrong, good idea, what does he want, what is he doing, what is he planning, is he telling the truth, does he mean]
+  then:
+  - type: world_event
+    if_npc_at: {npc: Ansel Korda, location: heart_vault}
+    effect: >-
+      Eden has asked the Emissary to judge Korda's plan, and it examines the machine in his case with its probes before it
+      answers, as a protector would. Narrate the Emissary's finding in its own plain, careful words: the core in the case
+      is not made in the vessel's way, so to the vessel it is only a stone; if Korda seats it through the Emissary, the
+      vessel will wake the old pruning order, a guardian that treats living people as the enemy, Eden among them. The
+      Emissary tells her it advises against helping him, and that it will build nothing for Korda unless Eden asks it to.
+      The choice is Eden's and it says so.
 - id: ch8_socket
   when: chapter_reached:The Empty Socket
   then:
