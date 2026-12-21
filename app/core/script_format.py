@@ -442,7 +442,7 @@ def _drop_player_echo(beats: list[Beat], player_action: str) -> list[Beat]:
 _FILLER_OPENING = re.compile(
     r"^\s*You\s+(?:(?:turn|look|glance|face|direct|shift|lean)\b[^.!?]{0,80}?\b(?:to|at|toward|towards)\b[^.!?]{0,60}?"
     r"|(?:wait|pause|listen|watch)\b[^.!?]{0,60}?)"
-    r"(?:,?\s*(?:waiting|awaiting|expecting|listening|watching|hoping)\b[^.!?]*|\s+for\s+(?:its|his|her|their|an?|the)\s+(?:response|reply|answer)\b[^.!?]*)[.!?]\s*",
+    r"(?:,?\s*(?:waiting|awaiting|expecting|listening|watching|hoping|asking|addressing|requesting|appealing|speaking|calling)\b[^.!?]*|\s+for\s+(?:its|his|her|their|an?|the)\s+(?:response|reply|answer)\b[^.!?]*)[.!?]\s*",
     re.I)
 
 

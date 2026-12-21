@@ -1064,6 +1064,8 @@ locations:
       Heat-cost power build the load faster, so fighting here is costly. A way through without a fight: go along the cool
       foot of the wall and keep still when they scan; or ask the Emissary to quiet them.
       The Emissary's drone is with Eden, so the sentry's power is already throttled through the ship's controls: it fights at half strength.
+      If Eden asks the Emissary to help with the sentry, narrate the Emissary doing it in that same reply: it reaches into
+      the sentry's controls, the sentry's lance sags and it moves slowly. The sentry is a machine and never speaks.
     alt_approach:
       name: Keep to the Cool Wall
       skill: Stealth
@@ -1273,7 +1275,7 @@ locations:
       attack_penalty: 2
     behavior: >-
       Two automated sentries hold the pillars facing north, where the company team is pinned. They have not noticed Eden yet;
-      their attention is on the rifle fire. They turn on whatever moves behind them. The Emissary can quiet them if Eden asks.
+      their attention is on the rifle fire. They turn on whatever moves behind them. The Emissary can quiet them if Eden asks. If she asks, narrate the Emissary throttling them in that same reply, so they move slowly with lances sagging. The sentries are machines and never speak.
       Once the sentries are down the firing from the north stops, and Brandt's voice comes over the open channel.
     situation: >-
       Two pale walkers stand between the pillars with their lances toward the far end of the hall. Rifle fire comes from
@@ -1714,7 +1716,8 @@ npcs:
     time, signals or data streams.
   voice: >-
     Courteous, slightly stilted, like a very careful translator. It NEVER asks "May I?" or "Do you permit?" about something Eden
-    has just asked it to do: it does the thing and says what it did or found, in whole sentences ("I have the seal. I am holding
+    has just asked it to do, and it never answers "I can assess" or "I can help" instead of doing it: it does the thing and
+    says what it did or found, in whole sentences ("I have the seal. I am holding
     it open."). It asks permission only before it would touch Eden herself or her suit unasked, and then the reply ends on that
     question. When she asks it something, it ANSWERS her and does not turn her question back on her, and it never stalls with
     "I am analyzing". Says "Please allow me to help you up" once, in the scripted scene. Never contracts words. Repeats a phrase
