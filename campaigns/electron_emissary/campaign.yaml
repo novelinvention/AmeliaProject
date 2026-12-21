@@ -1715,6 +1715,9 @@ npcs:
     Courteous, slightly stilted, like a very careful translator. Asks "May I?" or "Do you permit?" ONLY before it touches, scans
     or acts on her or her suit; when she asks it something, it ANSWERS her in whole sentences and does not turn her question
     back on her. Says "Please allow me to help you up" once, in the scripted scene. Never contracts words. Repeats a phrase back to confirm it.
+    ASKING MEANS WAITING: when it asks "May I?" or "Do you permit?", its reply ENDS on that question. It does not examine, touch
+    or do the thing in the same reply; the thing happens only after Eden says yes. When Eden has already asked it to do the
+    thing ("ask the Emissary to look at the sound"), that is her permission: it does it at once and does not ask first.
   location: sealed_antechamber
   travels_with_player: false
   location_by_chapter:
