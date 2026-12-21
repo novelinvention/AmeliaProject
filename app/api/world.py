@@ -662,6 +662,33 @@ async def _pending_mandatory_encounter(engine, campaign_id: int, character_id: i
         return ""
 
 
+async def _unfought_room_encounter(engine, campaign_id: int, character_id: int) -> dict | None:
+    """The mandatory on_enter encounter in the room the character stands in that has not been resolved, or None.
+
+    The other checks only see a fight the player was TOLD about this turn; once any turn passed, or a fight was fled,
+    nothing held the exit and the story step waiting on that fight was left behind. This looks at the room itself: a
+    mandatory encounter that is not resolved holds the exit. `mandatory: false` opts out. It also puts the encounter
+    back under the Begin Encounter button so the player is never held with no way to pay it."""
+    if not engine:
+        return None
+    try:
+        loc_id = await _character_location(character_id)
+        loc = await engine.get_location(campaign_id, loc_id) if loc_id else None
+        for enc in ((loc or {}).get("state") or {}).get("encounters") or []:
+            if enc.get("resolved") or not enc.get("mandatory", True):
+                continue
+            if enc.get("trigger", "on_enter") != "on_enter":
+                continue
+            import json as _json
+            await engine.set_state(campaign_id, f"last_encounter_{character_id}", _json.dumps(enc))
+            await engine.set_state(campaign_id, f"pending_entry_{character_id}",
+                                   _json.dumps({"encounter": enc, "mechanics": []}))
+            return enc
+    except Exception as exc:
+        logger.warning("Room-encounter movement check failed: %s", exc)
+    return None
+
+
 async def _character_location(character_id: int) -> str:
     async with get_db() as db:
         char = await CharacterRepository(db).get(character_id)
@@ -994,6 +1021,16 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
                 "upon them. Begin the encounter (fleeing is an option once it "
                 "has started)."
             ),
+        )
+
+    room_enc = await _unfought_room_encounter(engine, campaign_id, body.character_id)
+    if room_enc:
+        _names = ", ".join(str(c.get("name") or c.get("ref") or "") for c in room_enc.get("creatures") or []
+                           if c.get("name") or c.get("ref")) or str(room_enc.get("npc_participant") or "the encounter")
+        raise HTTPException(
+            status_code=400,
+            detail=(f"{char_name} cannot leave: {_names} still stands between them and the way on. "
+                    "Begin the encounter."),
         )
 
     new_loc = await engine.move_character(
