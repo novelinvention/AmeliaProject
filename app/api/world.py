@@ -53,7 +53,7 @@ async def get_story_progress(campaign_id: int):
 
 
 @router.get("/{campaign_id}/current-objective")
-async def get_current_objective(campaign_id: int):
+async def get_current_objective(campaign_id: int, request: Request):
     """The current single story beat, structured for a clickable "why"
     popup (see app/world/story_progress.py's current_objective_detail) --
     the same beat app/agents/narrator.py's automatic arrival/narration
@@ -73,7 +73,9 @@ async def get_current_objective(campaign_id: int):
     endpoints above; the frontend hides the badge then."""
     from app.db.repositories.character import QuestRepository
     from app.world.story_progress import current_objective_detail
+    from app.world.story_unstick import unstick_story
 
+    await unstick_story(campaign_id, getattr(request.app.state, "event_bus", None))   # a satisfied step never leaves the player stuck
     async with get_db() as db:
         quests = await QuestRepository(db).list_for_campaign(
             campaign_id, discovered_only=False
@@ -221,8 +223,10 @@ async def ask_objective_question(campaign_id: int, body: ObjectiveQuestionReques
 
 
 @router.get("/{campaign_id}/locations")
-async def list_locations(campaign_id: int):
+async def list_locations(campaign_id: int, request: Request):
     from app.world.chapters import get_campaign_chapters, get_current_chapter_index, hide_locked_exits
+    from app.world.story_unstick import unstick_story
+    await unstick_story(campaign_id, getattr(request.app.state, "event_bus", None))     # a satisfied step never leaves an exit locked
     async with get_db() as db:
         locs = await LocationRepository(db).list_for_campaign(campaign_id)
         chapters = await get_campaign_chapters(db, campaign_id)
