@@ -32,6 +32,7 @@ Its `then` list executes immediately, no LLM involved:
     - {type: npc_move,        npc: <name>, to: <loc_id>} → NPC relocates
     any effect may add  if_npc_at: {npc: <name>, location: <loc_id>}  → runs only while that NPC is at that place
     a reaction may add  topic: [words]  → (npc_conversation) fires only if the player's words contain one of them
+    - {type: location_text,   location: <loc_id>, description: ..., prose: {look: ..., ambient: [...]}}  → a room reads differently from now on
     - {type: attune,          amount: N}                 → raises the suit's hidden Attunement gauge (app/world/powers.py)
     - {type: unlock_power,    power: <ability id>}       → a suit ability comes online
     - {type: damage_system,   system: <id>, amount: N}   → life-support integrity falls (and with it what it powers)
@@ -82,6 +83,41 @@ def make_trigger(kind: str, subject: str) -> str:
     """Build a canonical trigger string: make_trigger('npc_death', 'Dororric Calillen')."""
     slug = subject.strip().lower().replace(" ", "_").replace("-", "_").replace("'", "")
     return f"{kind}:{slug}"
+
+
+async def set_location_text(db, campaign_id: int, action: dict[str, Any]) -> bool:
+    """`type: location_text` -- a room reads differently once something has happened in it. `location`: the room id;
+    `description`: its new description (optional); `prose`: {slot: text} to replace pre-written slots (look, arrival, ambient...
+    a list for ambient), a slot set to an empty value is removed. Anything not named is left alone."""
+    import json as _json
+    loc = str(action.get("location", "")).strip()
+    if not loc:
+        return False
+    async with db.execute("SELECT state FROM locations WHERE campaign_id = ? AND location_id = ?", (campaign_id, loc)) as cur:
+        row = await cur.fetchone()
+    if not row:
+        return False
+    try:
+        state = _json.loads(row["state"] or "{}")
+    except (TypeError, ValueError):
+        state = {}
+    prose = action.get("prose")
+    if isinstance(prose, dict):
+        cur_prose = state.get("prose") if isinstance(state.get("prose"), dict) else {}
+        for slot, text in prose.items():
+            if text in (None, "", []):
+                cur_prose.pop(str(slot), None)
+            else:
+                cur_prose[str(slot)] = text
+        state["prose"] = cur_prose
+    desc = str(action.get("description", "")).strip()
+    if desc:
+        await db.execute("UPDATE locations SET description = ?, state = ? WHERE campaign_id = ? AND location_id = ?",
+                         (desc, _json.dumps(state), campaign_id, loc))
+    else:
+        await db.execute("UPDATE locations SET state = ? WHERE campaign_id = ? AND location_id = ?",
+                         (_json.dumps(state), campaign_id, loc))
+    return True
 
 
 async def spawn_item(db, campaign_id: int, location_id: str, name: str, description: str = "") -> bool:
@@ -232,6 +268,11 @@ class ReactionEngine:
             async with get_db() as db:
                 await spawn_item(db, campaign_id, str(action.get("location", "")).strip(),
                                  str(action.get("name", "")).strip(), str(action.get("description", "")).strip())
+                await db.commit()
+
+        elif kind == "location_text":
+            async with get_db() as db:
+                await set_location_text(db, campaign_id, action)
                 await db.commit()
 
         elif kind == "npc_move":

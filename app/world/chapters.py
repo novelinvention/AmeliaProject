@@ -528,6 +528,9 @@ async def fire_db_reactions(db, campaign_id: int, wanted: set[str]) -> None:
                 await db.execute("UPDATE npcs SET is_alive = 0, hp = 0, travels_with_player = 0 "
                                  "WHERE campaign_id = ? AND name = ? COLLATE NOCASE",
                                  (campaign_id, str(act.get("npc", "")).strip()))
+            elif kind == "location_text":
+                from app.world.reactions import set_location_text
+                await set_location_text(db, campaign_id, act)
             elif kind == "npc_move":
                 await db.execute("UPDATE npcs SET location = ? WHERE campaign_id = ? AND name = ? COLLATE NOCASE",
                                  (str(act.get("to", "")).strip(), campaign_id, str(act.get("npc", "")).strip()))

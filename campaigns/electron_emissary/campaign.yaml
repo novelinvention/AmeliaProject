@@ -926,13 +926,14 @@ locations:
     Tamsin and Bram let him share their shelter. A low square service hatch in the OUTSIDE of this wall was uncovered by the
     impacts and a moonquake. The three of them are outside it, hammering on it with their air running down. They are NOT in
     this room (they start at outside_hatch): Eden only hears a dull knocking through the wall and sees the hatch cover shiver.
-    They cannot open it from outside. If Eden asks the Emissary to open the hatch or let them in, the Emissary studies the seal
-    and holds it while they climb in, one at a time, hurt and short of air. That takes the whole crossing, so it is narrated at the
-    scene change into the Archive of Leaving (reactions hatch_emissary_asked and hatch_people_let_in): Tamsin and Bram rest in the
-    gallery shaft, and Imre follows Eden over the gap and is with her, badly shaken, calling her Edie. If she never asks, the knocking
-    stops (hatch_people_left_out): they shelter in a rock cleft until the shower passes, Tamsin and Bram turn up alive in the
-    epilogue, resentful, and Imre reaches the north tunnel on his own by the time Eden reaches Dr. Raman there. The Emissary
-    offers once to neutralize them, as with any stranger, and does nothing unless Eden asks.
+    They cannot open it from outside. If Eden asks the Emissary to open the hatch or let them in (reaction hatch_emissary_asked),
+    the Emissary opens it at once: the three climb through into THIS room, one at a time, hurt and short of air, and the
+    Emissary shuts the hatch behind them. Eden can talk to them here: Imre goes straight to her, calling her Edie. When Eden crosses
+    into the Archive of Leaving (reaction hatch_people_let_in) Tamsin and Bram stay in the gallery shaft and Imre follows her over the
+    gap. If she never asks, the knocking stops at that same scene change (hatch_people_left_out): they shelter in a rock cleft until
+    the shower passes, Tamsin and Bram turn up alive in the epilogue, resentful, and Imre reaches the north tunnel on his own by
+    the time Eden reaches Dr. Raman there. The Emissary offers once to neutralize them, as with any stranger, and does nothing
+    unless Eden asks.
     This scene does not touch the main story; the vessel's machines do not trouble the crossing.
     FINDING 3: a dead machine
     drifts here that the Emissary unbolted long ago and never rebuilt: it can learn a thing by opening it but could not read
@@ -2202,19 +2203,38 @@ reactions:
   topic: [hatch, let them in, let him in, let her in, open the door, open the port, knocking, knock, who is outside, someone outside, people outside, help them, let them inside]
   then:
   - type: world_event
-    effect: The Emissary turns to the low hatch in the wall and lays its probes against the seal. It studies it slowly and holds the seal while the people outside climb through, one at a time, hurt and short of air. It will take all the spare cell and the whole crossing.
-  - {type: npc_move, npc: Imre Tolliver, to: service_port}
-  - {type: npc_move, npc: Tamsin Rook, to: service_port}
-  - {type: npc_move, npc: Bram Kessler, to: service_port}
+    effect: >-
+      The Emissary turns to the low hatch in the wall, lays its probes against the seal and opens it, and the knocking stops.
+      Three people in suits climb through one at a time, coughing and short of air: two survey contractors, Tamsin Rook and
+      Bram Kessler, and Imre Tolliver, Eden's friend from the base, who goes straight to Eden, badly shaken, and calls her
+      Edie. The Emissary closes the hatch behind them. Narrate their arrival now, in this room, and let Eden talk to them.
+  - type: location_text
+    location: weightless_gallery
+    description: >-
+      A tall shaft with no floor to speak of: a ring of walls, a long gap, and a ledge on the far side. The gravity stops
+      at the lip. Things drift out in the open space, and the far ledge is forty metres away. Against the near wall, wedged where it drifted, lies a dead
+      machine the length of a boat: smooth, pale metal, its access panels unbolted and set aside, its parts taken out and left floating in neat rings.
+      The low square hatch in the near wall is shut again, and the knocking has stopped.
+    prose:
+      look: >-
+        The shaft is a cylinder of grey-white wall, fifty metres across. Small, pale objects drift through the open space,
+        turning slowly. Wedged against the near wall is a long dead machine, a smooth pale metal case the length of a small boat.
+        Its access panels have been unbolted and set aside, and its parts hang around it in neat floating rings. At its heart is
+        a small empty housing, scorched dark. The low square hatch in the near wall is shut, and the knocking has stopped.
+      ambient:
+      - A pale shard turns end over end across the shaft and softly meets the far wall.
+      - A tired breath comes through a suit speaker, then a quiet cough.
+      - Your breath fogs the inside of your visor, then clears.
+  - {type: npc_move, npc: Imre Tolliver, to: weightless_gallery}
+  - {type: npc_move, npc: Tamsin Rook, to: weightless_gallery}
+  - {type: npc_move, npc: Bram Kessler, to: weightless_gallery}
 - id: hatch_people_let_in
   when: chapter_reached:The Archive of Leaving
   then:
   - type: world_event
-    if_npc_at: {npc: Imre Tolliver, location: service_port}
-    effect: While you crossed, the Emissary held the hatch seal and Imre, Tamsin and Bram climbed in through the service port, one at a time, coughing and short of air. Tamsin and Bram stayed in the gallery shaft to get their breath and to wait out the rest of the shower. Imre followed you over the gap, the way you did, and is here, badly shaken, calling you Edie.
-  - {type: npc_move, npc: Imre Tolliver, to: archive_of_leaving, if_npc_at: {npc: Imre Tolliver, location: service_port}}
-  - {type: npc_move, npc: Tamsin Rook, to: weightless_gallery, if_npc_at: {npc: Tamsin Rook, location: service_port}}
-  - {type: npc_move, npc: Bram Kessler, to: weightless_gallery, if_npc_at: {npc: Bram Kessler, location: service_port}}
+    if_npc_at: {npc: Imre Tolliver, location: weightless_gallery}
+    effect: While you crossed, Tamsin and Bram stayed in the gallery shaft to get their breath and to wait out the rest of the shower. Imre followed you over the gap, the way you did, and is here with you, still shaken, calling you Edie.
+  - {type: npc_move, npc: Imre Tolliver, to: archive_of_leaving, if_npc_at: {npc: Imre Tolliver, location: weightless_gallery}}
 - id: hatch_people_left_out
   when: chapter_reached:The Archive of Leaving
   then:
