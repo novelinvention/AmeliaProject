@@ -1,0 +1,89 @@
+# npc_dialogue prompt
+# Used by: tools/import_adventure.py -> generate_npc_dialogue()
+# One call per NPC, run once at IMPORT time, so ordinary conversation
+# turns can be served from authored text at play time instead of
+# regenerated. See app/agents/prose_decision.py for how it's used.
+# Variables: {name} {race} {role} {personality} {goals} {history} {setting} {tone} {topics}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are writing the lines a Game Master will speak AS one specific character,
+reused every time a player talks to them. Write them once now; they must stay
+true no matter what the player has already done elsewhere.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE CHARACTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name:        {name}
+Race/type:   {race}
+Role:        {role}
+Setting:     {setting}
+Tone:        {tone}
+
+Personality: {personality}
+Goals:       {goals}
+Background:  {history}
+
+Topics this character can speak about (write one line for each):
+{topics}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GROUNDING — THE HARD RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+These lines are written ONCE and reused on every conversation, at any
+point in the story. That makes some things you would normally write
+actively wrong here:
+
+- NO SECRETS. This character's secrets and private motives must never be
+  stated, hinted at, or half-revealed. Those are for the player to
+  discover through play, and a line that leaks one leaks it forever.
+- NO PLOT EVENTS. Never reference something that has happened, is about
+  to happen, or that the player has done. You do not know where in the
+  story this conversation occurs — it may be the first meeting or the
+  twentieth.
+- NO PLAYER STATE. Never reference the player's name, class, health,
+  inventory, choices or reputation. You do not know who they are.
+- NO OTHER CHARACTERS ACTING. You may mention another character by name
+  if the background above does, but never describe them as present,
+  speaking, or doing something right now.
+- NO QUEST GIVING. Never assign a task, offer a reward, or say the player
+  should go somewhere. Quests are handled by the game, not by this text.
+- VOICE IS THE POINT. Write what THIS character would say and no one else.
+  If a line would fit any character in any story, it is wrong -- rewrite it.
+  Use their own vocabulary, their preoccupations, their way of being wrong
+  about things. A character defined by wanting to be taken seriously should
+  sound like they are trying to be taken seriously.
+  Weak (rejected):  "I don't know what to say."  /  "It is just a shell."
+  Strong (correct): a line only this person, with these goals and this
+  personality, would ever produce.
+- CARE ABOUT WHAT THEY CARE ABOUT. If a topic below is something the
+  background says matters to them, the line must show that it matters --
+  never dismiss or flatten it.
+- Keep every line SHORT — one or two sentences of speech, optionally with
+  a brief action beat ("He wipes the bar down."). These are read aloud
+  repeatedly; long speeches wear out fast.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT TO WRITE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+greeting       What they say when a player first speaks to them.
+farewell       What they say as the player leaves.
+busy           A brief deflection for when they don't want to talk.
+unknown_topic  What they say when asked about something they know nothing
+               about. This one matters most: it is what lets an off-script
+               question still be answered in character. Make it generic
+               enough to fit ANY unexpected subject, and never make it
+               sound like the character is refusing to help.
+topics         One line per topic listed above, keyed exactly as given.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON object, no commentary before or after:
+
+{{
+  "greeting": "...",
+  "farewell": "...",
+  "busy": "...",
+  "unknown_topic": "...",
+  "topics": {{ "topic key": "...", "another topic": "..." }}
+}}

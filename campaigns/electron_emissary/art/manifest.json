@@ -1,0 +1,56 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "_trading_post": "cover_titled.png",
+    "archive_of_leaving": "locations/archive_of_leaving.png",
+    "breach_tunnel": "locations/breach_tunnel.png",
+    "cave_mouth": "locations/cave_mouth.png",
+    "cradle_hall": "locations/cradle_hall.png",
+    "heart_vault": "locations/heart_vault.png",
+    "meridian_base_annex": "locations/meridian_base_annex.png",
+    "relay_spire": "locations/relay_spire.png",
+    "rock_overhang": "locations/rock_overhang.png",
+    "sealed_antechamber": "locations/sealed_antechamber.png",
+    "test_plateau": "locations/test_plateau.png",
+    "thermal_gallery": "locations/thermal_gallery.png",
+    "warden_foundry": "locations/warden_foundry.png",
+    "weightless_gallery": "locations/weightless_gallery.png"
+  },
+  "monsters": {
+    "company_operator": "monsters/company_operator.png",
+    "gate_sentinel": "monsters/gate_sentinel.png",
+    "warden_drone": "monsters/warden_drone.png"
+  },
+  "npcs": {
+    "Ansel Korda": {
+      "default": "npcs/ansel_korda.png"
+    },
+    "Bram Kessler": {
+      "default": "npcs/bram_kessler.png"
+    },
+    "Captain Kell": {
+      "default": "npcs/captain_kell.png"
+    },
+    "Dale Brandt": {
+      "default": "npcs/dale_brandt.png"
+    },
+    "Imre Tolliver": {
+      "default": "npcs/imre_tolliver.png"
+    },
+    "Lucia Ferreira": {
+      "default": "npcs/lucia_ferreira.png"
+    },
+    "Priya Raman": {
+      "default": "npcs/priya_raman.png"
+    },
+    "Tamsin Rook": {
+      "default": "npcs/tamsin_rook.png"
+    },
+    "The Emissary": {
+      "default": "npcs/the_emissary.png"
+    },
+    "Tomas Akintola": {
+      "default": "npcs/tomas_akintola.png"
+    }
+  }
+}

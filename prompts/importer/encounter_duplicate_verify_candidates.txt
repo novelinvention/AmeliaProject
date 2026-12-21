@@ -1,0 +1,69 @@
+# encounter_duplicate_verify_candidates prompt
+# Used by: tools/import_adventure.py -> verify_duplicate_encounters()
+# Runs AFTER find_duplicate_encounter_candidates() (deterministic, no LLM):
+# that pass flags every location with 2+ on_enter encounters as a candidate
+# -- a deliberately coarse signal (multiple encounters extracted at the same
+# location, often from overlapping chunks describing the same real moment
+# with different guessed creature counts/types and a different or absent
+# named participant each time). This prompt's only job is to judge each
+# ALREADY-NARROWED candidate location's own encounters, not to scan the
+# whole campaign for duplicates on its own.
+# Variables: {candidate_groups}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are reviewing a small number of CANDIDATE duplicate-encounter groups
+from a tabletop RPG campaign extracted from a single work of fiction. Each
+group is every `on_enter` encounter recorded at ONE location. Text extracted
+once per chunk sometimes produces several separate encounter records for one
+real scene -- each chunk guessing a different creature count/type and a
+different (or no) named participant for what was really the same moment.
+
+Your job for EACH candidate location below: decide which of its encounters,
+if any, are genuinely the SAME real scene described more than once, versus
+genuinely DIFFERENT threats that happen to occur at the same location.
+
+Two signals matter more than the surface wording:
+
+1. Read what each entry actually says: its `behavior`, `situation`, and
+   `canon_note`. The SAME real scene reads as the same core moment retold --
+   the same kind of threat, the same rough action, even if the wording,
+   guessed creature count, or named participant differs between entries.
+   Genuinely different encounters describe a DIFFERENT moment: a different
+   antagonist, a different stated reason for the threat, or content that
+   only makes sense at a different point in the story (e.g. one entry
+   clearly happens before a character arrives, another clearly after).
+2. A location legitimately revisited at a different point in the story can
+   have more than one REAL encounter recorded there -- a hub visited across
+   separate chapters, for instance. Multiple entries at the same location is
+   not itself proof of duplication; only judge entries duplicates when they
+   actually describe the same moment.
+
+When genuinely uncertain, do not group the entries -- two real, distinct
+encounters wrongly merged into one is a worse failure than two records for
+the same encounter staying unmerged (an unmerged duplicate is just a minor
+redundancy; a wrongly-merged real encounter silently deletes actual content
+and can strand a quest stage that depended on the deleted one).
+
+Candidate locations:
+{candidate_groups}
+
+For each location where you're confident two or more of its encounters
+describe the same real scene, return that location's `location_id` and the
+`member_ids` of the encounters that are duplicates of each other -- normally
+every encounter at that location, but you may drop one you judge to be a
+genuinely different encounter while grouping the rest, as long as at least 2
+remain grouped. Skip any location where you conclude none of its encounters
+are real duplicates -- simply omit it from your answer. A location can only
+ever contribute ONE group (its encounters either belong to one duplicate
+cluster or they don't).
+
+Return ONLY a JSON array, no commentary before or after:
+[
+  {{
+    "location_id": "...",
+    "member_ids": ["...", "..."]
+  }}
+]
+
+If none of the candidate locations have genuine duplicate encounters, return
+an empty array: []

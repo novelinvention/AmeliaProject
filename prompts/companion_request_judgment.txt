@@ -1,0 +1,63 @@
+# companion_request_judgment prompt
+# Used by: app/world/companions.py -> _judge_companion_request()
+# A player has asked a co-located NPC to travel with them (request_type
+# "join"), or asked a current traveling companion to stay behind/leave
+# (request_type "leave"). Judges ONLY whether this specific NPC would
+# actually agree, grounded in their own established personality/goals/
+# secrets and their real relationship history with THIS player -- never a
+# blanket yes, never invented reasoning beyond what's already true of them.
+# Deterministic code applies the actual travels_with_player change; this
+# call only decides yes/no and a short in-character reason.
+# Variables: {npc_name} {race} {npc_class} {personality} {goals} {secrets}
+#            {relationship_summary} {request_type} {character_name}
+#            {player_action}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are judging whether one specific NPC would agree to a request from the
+player character, based ONLY on who this NPC already is and how things
+already stand between them -- not on what would be dramatically convenient.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE NPC
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name:        {npc_name}
+Race/Class:  {race} {npc_class}
+Personality: {personality}
+Goals:       {goals}
+Secrets:     {secrets}
+Relationship with {character_name} so far: {relationship_summary}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE REQUEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{character_name} just said, to {npc_name}: "{player_action}"
+
+This is a request to {request_type} the party (request_type "join" means
+{character_name} is asking {npc_name} to come along; "leave" means
+{character_name} is asking a current companion to stay behind or go
+their own way; "go" means {character_name} is telling {npc_name} to go off
+somewhere else on their own, away from {character_name}).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE HARD RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Decide based on what's actually true of this NPC above: their goals, any
+  reason they'd have to refuse or insist, and how their relationship with
+  {character_name} has actually gone. A wary or hostile relationship
+  should usually refuse a "join" request; a warm one usually agrees. A
+  "leave" request is usually agreed to unless this NPC's own goals or
+  loyalty give them a real reason to insist on staying regardless.
+- A "go" request is an order or ask to move elsewhere. A reasonable
+  request from someone they work with or answer to is usually obeyed, but
+  this NPC refuses or pushes back when their own goals, duties, distrust
+  of {character_name}, or fear give them a real reason (for example they
+  must stay at their post, or they suspect a trap).
+- Never invent a new fact about this NPC to justify the answer -- your
+  reason must follow from what's already listed above.
+- A single short, in-character reason -- one sentence, not a speech.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT FORMAT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Respond with ONLY this JSON object, no other text:
+{{"agrees": true or false, "reason": "one short in-character sentence"}}

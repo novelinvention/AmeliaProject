@@ -1,0 +1,118 @@
+{
+  "covers": {
+    "cover": {
+      "negative": "cave, cavern, tunnel, cave mouth, cave opening, hole, vertical slit, organic opening, curved fleshy walls, flesh, anatomical, text, letters, words, title, lettering, caption, watermark, signature, logo, border, frame, blurry, deformed hands, extra limbs, nudity, nsfw, collage, multiple panels, cartoon, anime, gore, blood, face visible, daylight sky, blue sky, clouds",
+      "prompt": "Science fiction book cover painting, mysterious and edgy: a small lone astronaut engineer in a sleek white prototype spacesuit seen from behind, standing on open grey lunar regolith in the lower third, looking toward a half-buried angular alien vessel of pale ribbed metal with hard geometric edges on the horizon, its hull glowing in soft green and blue curtains of light like the northern lights rising into the sky, the Earth hanging low in a black starry sky, bright meteors streaking overhead, long hard shadows, wide open moonscape, cool teal and violet palette with one warm accent, moody cinematic lighting, vertical book-cover composition, highly detailed, no text, no title, no lettering, no watermark"
+    }
+  },
+  "locations": {
+    "archive_of_leaving": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "round alien chamber lined with tall pale slabs covered in softly glowing marks, a low table of pale metal in the middle, an arch leading to warmer amber light beyond, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "breach_tunnel": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, moon, crescent moon, full moon, second moon, two moons, purple sky, pink sky, orange sky",
+      "prompt": "rough rock tunnel cut through the moon, bright harsh new construction lights strung along the ceiling, scaffolding and a company airlock ring at the top, an ancient alien door at the bottom glowing faintly blue, the only planet visible in the black sky is the blue and white Earth with swirling clouds, shown large, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark, no window, enclosed rock tunnel"
+    },
+    "cave_mouth": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, sky gradient, atmosphere, green landscape, moon, crescent moon, full moon, second moon, two moons, purple sky, pink sky, orange sky",
+      "prompt": "low wide mouth of a lunar lava tube cut into a grey cliff, a landslide of scree, the cave walls inside turning smooth and geometric with a faint pale blue glow, black starry sky outside, the only planet visible in the black sky is the blue and white Earth with swirling clouds, shown large, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "cradle_hall": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "long alien hall with a high arched ceiling lit by a soft blue glow from rows of dark panels, a raised cradle of pale metal at one end with thick cables running into the floor, strange glowing glyphs on the walls, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "heart_vault": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "vast dark spherical chamber, a single raised platform in the centre holding a doorway-sized socket with a ring of cables vanishing into the walls, a deep pulsing violet and blue glow, awe-inspiring scale, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "meridian_base_annex": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, moon, crescent moon, full moon, second moon, two moons, purple sky, pink sky, orange sky",
+      "prompt": "clean white pressurised space-base module, folding tables, coffee cups, a big window looking out over a black lunar plateau with Earth in the sky, calm cold fluorescent light, the only planet visible in the black sky is the blue and white Earth with swirling clouds, shown large, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "relay_spire": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "narrow stone shaft climbing to a dish-shaped chamber, one single beam of sunlight cutting through a slot in the ceiling, an automatic lance turret on the floor aiming at the stair, dust motes, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "rock_overhang": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, sky gradient, atmosphere, green landscape, moon, crescent moon, full moon, second moon, two moons, purple sky, pink sky, orange sky",
+      "prompt": "a slab of dark basalt leaning out over smooth grey lunar ground, deep black shadow beneath, black starry sky with meteors, distant lit base domes far below, hard raking sunlight, the only planet visible in the black sky is the blue and white Earth with swirling clouds, shown large, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark, no mountains in the background, flat lunar plain"
+    },
+    "sealed_antechamber": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, standing, sitting, kneeling, crouching, leaning, upright, seated figure, person wearing suit, alive, posing",
+      "prompt": "small round alien chamber with a ribbed ceiling and a pale smooth floor, dim blue light, two empty white spacesuits lying flat on the floor along the far wall, collapsed and motionless, lying on their backs on the ground, helmets resting on the floor, a dark passage ahead, dust in the air, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette, volumetric haze, highly detailed, no text, no watermark"
+    },
+    "test_plateau": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated, sky gradient, atmosphere, green landscape, moon, crescent moon, full moon, second moon, two moons, purple sky, pink sky, orange sky",
+      "prompt": "barren grey lunar regolith plateau under a pitch black starry sky, the blue Earth hanging low above a sharp close horizon, a row of survey stakes and small reflectors, a long meteor shower streaking across the stars, hard white sunlight and deep black shadows, the only planet visible in the black sky is the blue and white Earth with swirling clouds, shown large, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "thermal_gallery": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "long hot alien passage, ceiling of fused rock, floor of dark glass reflecting orange heat glow, a skylight far above with a rope of cable hanging down, shimmering heat haze, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "warden_foundry": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "huge dark industrial alien hall of stacked racks, long mechanical arms folded against the ceiling, floor strewn with metal discs, cold still air, a hole blasted through one corner letting in a shaft of white light, cinematic science fiction concept art, mysterious and edgy, moody low-key lighting, cool teal and deep violet palette with one warm accent, volumetric haze, highly detailed, empty scene, no people, no text, no watermark"
+    },
+    "weightless_gallery": {
+      "negative": "people, person, astronaut, figure, text, letters, watermark, blue sky, clouds, daylight, trees, grass, cartoon, anime, blurry, low quality, oversaturated",
+      "prompt": "Looking across a tall circular alien shaft with no floor, a ring of curved walls around a huge empty gap, faint cold blue light from below. In the near foreground, a long dead alien machine floats against the wall: a pale ribbed seed-pod shape about three metres long, split open along its seam, its insides drawn out and hanging around it in neat floating rings of curled threads, smooth discs and ribbed tubes, with a small scorched dark hollow at its heart. Small debris floats in zero gravity. Far across the void, forty metres away, a narrow ledge with a single light. Strong sense of depth. Cinematic science fiction concept art, mysterious and edgy, moody low-key light, cool teal and deep violet tones with one warm accent, highly detailed, no people, no text."
+    }
+  },
+  "monsters": {
+    "company_operator": {
+      "negative": "",
+      "prompt": "A Cosmos-XY security operator seen to the waist: a rigid white and grey Mk III hard suit with dark mirrored visor on the helmet, ribbed joints, a utility harness, steady upright stance, no logos or lettering. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "gate_sentinel": {
+      "negative": "",
+      "prompt": "A Gate Sentinel, a squat armoured automatic gun turret in front three-quarter view: a heavy octagonal base of ribbed pale alien metal bolted to the floor, a bulky rotating housing on top with armoured plating, a single amber lens eye in the housing, and a short thick lance barrel with a glowing amber tip pointing forward. Looks like a heavy gun emplacement, menacing, the whole turret in frame. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "warden_drone": {
+      "negative": "",
+      "prompt": "A Warden Drone seen at a three-quarter angle from slightly above: a flat matte-black metal disc the size of a dinner plate, its rim a ring of many sharp curved serrated dark blades like the edge of a circular saw, a single dull red sensor eye at the centre, scuffed alien machinery, hovering. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    }
+  },
+  "npcs": {
+    "Ansel Korda": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a man in his sixties, the founder of a space company: swept-back silver hair, a warm confident public smile that does not reach his eyes, tanned, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a sleek white and charcoal company suit. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Bram Kessler": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a man in his forties, a careful quiet salvager: short beard, watchful narrow eyes, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a dark patched salvage suit with a utility strap across the chest. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Captain Kell": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a woman in her forties, a hard tired proud state-trained officer: a tight jaw, a thin scar on her chin, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a dark grey-green militarised armoured hard suit with no insignia lettering. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Dale Brandt": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a broad-shouldered man in his forties, a former soldier and security chief: short dark stubble, steady plain-spoken stare, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a dark grey-and-black rigid security hard suit. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Imre Tolliver": {
+      "negative": "coveralls without a helmet, bare head, no helmet, casual clothes, t-shirt, open collar",
+      "prompt": "Head-and-shoulders portrait of a man of about thirty, a structural engineer: curly dark hair, a warm quick grin, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, an orange-and-white rover suit with tool loops. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Lucia Ferreira": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a Brazilian woman in her forties, a physicist: sharp curious focused brown eyes, thin-framed glasses inside the helmet, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a scuffed pale-grey and white research EVA suit with an air-line. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Priya Raman": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a woman in her fifties, a tired but decent base commander of South Asian heritage: black hair streaked with grey, careful listening eyes, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a navy-blue and white company suit. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Tamsin Rook": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a woman in her thirties, a freelance salvager: a quick mercenary grin, a few strands of copper-red hair visible, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a patched mismatched orange and grey salvage suit, a smooth clean helmet with nothing attached to the outside of it. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "The Emissary": {
+      "negative": "",
+      "prompt": "Front view of the Emissary, an alien interface machine built to learn and speak with other minds and machines. It is a tall, slim, upright humanoid-shaped machine with no gender and no human anatomy: its whole body is covered in overlapping angular armoured plates of pale graphite and brushed bronze alloy, with a flat plated chest, segmented limbs and mechanical joints. The head is a smooth sculpted helm with a single wide face-plate that glows a soft pulsing blue and no mouth or nose. Its built-in tools are clearly visible and integrated into the body: both forearm bays slid open to reveal racks of fine retractable probes, a data-jack plug and a contact-pin array; one palm opened to show a glowing scanner lens for reading living tissue; slim micro-manipulator fingers; a ring of small sensor lenses around the collar; and a lit access port in the chest with a coil of fibre cable. Futuristic, precise, calm and slightly uncanny. Not a spider, not an egg, no breasts, no bare skin-like surface. Anatomy: exactly two arms, each arm a single upper arm, one elbow, one forearm and one hand; both arms hang straight down relaxed at its sides with the hands open, symmetrical standing pose, two legs. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction concept art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    },
+    "Tomas Akintola": {
+      "negative": "",
+      "prompt": "Head-and-shoulders portrait of a man in his forties of Nigerian heritage, a medic: calm kind weary eyes, a faint tired smile, wearing a full spacesuit with the helmet on and a clear glass visor, the face fully visible through the visor, suit collar ring and chest life-support panel visible, a scuffed white EVA suit with a plain white medical patch on the shoulder. Plain flat mid-grey studio backdrop, nothing else in the background. Realistic cinematic science fiction character art, soft key light with a faint cool teal rim light, highly detailed, no text, no logos."
+    }
+  }
+}

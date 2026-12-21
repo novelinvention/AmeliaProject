@@ -1,0 +1,129 @@
+# location_fragmentation_verify_candidates prompt
+# Used by: tools/import_adventure.py -> verify_location_fragmentation_candidates()
+# Runs AFTER find_location_fragmentation_candidates() (deterministic, no
+# LLM): that pass flags location groups that are structurally suspicious,
+# via two independent signals -- (1) distinct named NPCs scattered
+# one-per-room across a straight, directly-connected chain, or (2) any
+# location directly connected to one with its own `encounters` entry,
+# regardless of that neighbor's own NPC count -- and this prompt's only
+# job is to confirm, reject, or adjust each ALREADY-NARROWED group, not to
+# scan for fragmentation on its own. See location_fragmentation_detect.txt
+# for the broader, unprompted scan this complements (both run in main();
+# their results are merged before consolidation).
+#
+# 2026-08-16: signal (2) deliberately casts a much wider net than signal
+# (1) (any location touching an encounter-bearing one, chained via
+# whichever OTHER locations also happen to have encounters) -- confirmed
+# real that this can bundle a whole story's main path into ONE candidate
+# group where only one adjacent PAIR within it is actually the same room
+# (e.g. a 6-location group where only "The Hound" and "Harrow Tavern/Inn",
+# the same brawl scene before/after, were really a match; the rest were
+# genuinely distinct rooms that merely happen to sit along the same
+# corridor of encounters). The model reviewing that group rejected it
+# WHOLESALE rather than pulling the one real pair out of it -- this
+# prompt previously treated each candidate group as one all-or-nothing
+# unit to accept or reject, with no instruction that a noisy group might
+# contain a smaller true sub-cluster (or several). Rewritten below to make
+# that explicit.
+# Variables: {candidate_groups}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are reviewing a small number of CANDIDATE location groups from a
+tabletop RPG campaign extracted from a single work of fiction. Each group
+was flagged by a structural signal, not a guess -- either distinct named
+NPCs scattered one-per-room across a directly-connected chain (exactly
+what happens when one continuous scene gets extracted once per text
+chunk, each fragment holding only the NPC(s) that chunk happened to
+mention), or a location sitting next to one with a notable encounter.
+
+IMPORTANT: a candidate group is a STARTING POOL of locations worth
+checking against each other, NOT a claim that the whole group is one
+place. The second signal above is deliberately broad -- it can bundle
+several genuinely DIFFERENT real rooms into one group just because they
+happen to sit along the same stretch of encounters. Do not evaluate a
+group as a single yes/no. For EACH group, work out which specific pairs
+or clusters of its members (2 or more) are actually the same physical
+place, and treat everything else in that group as unrelated:
+- The right answer for one group might be "all of them," "none of them,"
+  "just these two," or even "these two are one place AND, separately,
+  those other two are a different, second place" -- return each such
+  true cluster you find as its own separate entry in your answer, all
+  drawn from members of the same input group.
+- Never let a large candidate group talk you into a wide or a wholesale
+  merge just because the structural signal grouped them together --
+  judge every specific pair on the actual room descriptions, the same
+  way you would for a group of only two.
+
+Your job for every pair of locations you're weighing: decide whether they
+are genuinely the SAME physical place -- somewhere a party could stand in
+only one location at a time -- or genuinely different, connected rooms
+that merely sit next to each other on the map (a hallway leading to a
+guard room is not the guard room).
+
+Two rules matter more than the wording of any one description:
+
+1. If a room is reached from another via stairs, a staircase, or any
+   other level change mentioned in the text, it is a DIFFERENT room, even
+   if the same event (a fight, a chase) continues there and even if both
+   locations' notes mention the same characters or the same event.
+2. If two members describe what reads as the identical room at two
+   different moments in the story (introduced calmly, then revisited
+   later mid-action or showing an aftermath from something that happened
+   THERE, not just nearby), with no stairs or level change between them,
+   they very likely ARE the same room -- even if the wording is
+   completely different, and even if none of their NPCs are the same
+   name. A cast of different named NPCs (an innkeeper, a brawler, a
+   guard) split one-per-entry across a straight chain of connected rooms
+   is not evidence they are different places -- it is exactly what one
+   scene's cast looks like after being extracted once per chunk.
+
+A location that's merely thematically related, nearby, or part of the
+same building complex is NOT automatically the same place -- a corridor
+and the room it leads to are not the same place just because they
+connect.
+
+Each group below also lists its immediate map neighbors as CONTEXT ONLY,
+marked as such -- these are not part of the candidate and were not
+flagged by the structural signal (usually because they have no NPC of
+their own). Only pull a context neighbor into a group's member_ids if the
+locations themselves make this obviously necessary -- for instance, a
+neighbor whose own description is plainly the same room description from
+a different chunk, or whose only content is a generic one-line
+settlement/hallway blurb sitting between two members you are already
+merging, with no content of its own that would be lost by folding it in.
+Never invent a location id that is not written below, in a group or its
+context neighbors.
+
+Candidate groups:
+{candidate_groups}
+
+For every true cluster of 2 or more members you're confident IS one
+physical place, provide one entry:
+- canonical_name: a short, clear name for the unified location
+- canonical_description: one sentence describing the place, covering
+  what every merged member mentions, not just one member's narrow slice
+- member_ids: the EXACT ids belonging to THIS specific cluster, spelled
+  exactly as listed above (from the candidate group itself, or -- rarely
+  -- a context neighbor that clearly belongs). Only the ids that are
+  genuinely this one place -- never the whole input group by default.
+
+A single input candidate group can produce zero, one, or several output
+entries above, each with its own distinct member_ids -- return one entry
+per true cluster you find, not one entry per input group. Any member not
+part of a confirmed cluster (including an entire group where nothing
+matched) is simply left out of your answer -- a missed merge is a
+smaller problem than wrongly combining two real, distinct rooms, and a
+smaller problem than defaulting a whole noisy group to "no" just because
+most of it doesn't match.
+
+Return ONLY a JSON array, no commentary before or after:
+[
+  {{
+    "canonical_name": "...",
+    "canonical_description": "...",
+    "member_ids": ["...", "...", "..."]
+  }}
+]
+
+If nothing in any candidate group is genuinely the same place as
+anything else, return an empty array: []

@@ -1,0 +1,24 @@
+# Used by: tools/campaign_builder/build.py  stage "cast", one call per person
+# Variables: {brief} {antagonist} {people} {person} {creatures}
+You are writing one character of a story-driven role-playing adventure so that a narrator can play them.
+
+THE APPROVED STORY (binding):
+{brief}
+
+THE ANTAGONIST AND ENDINGS:
+{antagonist}
+
+THE CAST:
+{people}
+
+WRITE THIS PERSON: {person}
+
+"personality" must make their gender clear. "history" is who they are when the story opens, never what happens
+later. "voice" describes how they talk; "sample_lines" are two things they might really say. "relationships" covers
+the protagonist and everyone they have a real tie to, using the exact names above. "fights_like" is the closest of:
+{creatures}
+
+Answer with JSON only:
+{{"race": "Human", "personality": "...", "wants": "...", "fears": "...", "secret": "...", "history": "...",
+ "voice": "...", "sample_lines": ["..."], "fights_like": "commoner",
+ "relationships": [{{"npc": "...", "description": "how they see and treat them", "standing": "friend|family|partner|mentor|ally|colleague|superior|subordinate|rival|enemy|acquaintance|stranger", "address_as": "...", "known_before_story": true}}]}}

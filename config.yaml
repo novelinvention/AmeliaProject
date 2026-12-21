@@ -1,0 +1,57 @@
+# Amelia Project settings. Edit, then restart the game.
+app:
+  name: "Amelia Project"
+  host: "127.0.0.1"          # only this computer. Use "0.0.0.0" to let others on your network join (see USER_GUIDE.md).
+  port: 8000
+  debug: false
+
+database:
+  path: "data/dnd.db"
+
+campaigns_path: "campaigns"
+
+# PIN needed to open the campaign picker (switch / create / delete a campaign) and the in-game music editor.
+# Checked on the server only. Change it if other people can reach your game.
+campaigns_pin: "0000"
+
+ollama:
+  base_url: "http://localhost:11434"
+  model: "gemma4:e2b"          # the narrator. Any model Ollama can run works; bigger is slower and usually better.
+  embed_model: "nomic-embed-text"
+  timeout: 300
+  temperature: 0.0             # 0.0 = steady, repeatable narration. The "How far may the story leave the book?" slider
+                               # in the new-game screen raises it for more invention.
+  num_ctx: 8192
+
+tts:                           # "Read to me": spoken narration, on your computer. Needs the voices from Setup.
+  enabled: true
+  engine: "piper"
+  default_voice: "bm_lewis"
+  eager: true
+  llm_speaker_attribution: false
+  autoread_default: true
+  cache_max_mb: 500
+  lead_silence_ms: 1000
+  tail_silence_ms: 150
+
+memory:
+  max_context_events: 15
+  embed_provider: builtin      # runs on the CPU, no extra server. Downloaded once into data/embedder.
+  embed_dir: data/embedder/nomic-embed-text-v1.5
+  embed_download: true
+  summary_interval: 10
+
+narration:
+  enable_repeat_guard: true
+  enable_drift_guard: true
+  enable_dice_guard: true
+  enable_encounter_guard: true
+  enable_combat_narration_guard: true
+  enable_scene_split: true
+  enable_prose_slot_filter: true
+  enable_prompt_leak_guard: true
+  enable_speaker_markers: false
+
+logging:
+  level: "INFO"
+  file: "logs/dnd.log"

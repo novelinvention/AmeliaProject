@@ -1,0 +1,48 @@
+# Used by: tools/campaign_builder/build.py  stage "plot"
+# Variables: {brief} {antagonist} {people} {places} {creatures} {feedback}
+You are plotting the first act of a story-driven role-playing adventure for ONE player, who plays the protagonist.
+
+THE APPROVED STORY (binding):
+{brief}
+
+THE ANTAGONIST AND ENDINGS:
+{antagonist}
+
+THE CAST:
+{people}
+
+THE PLACES:
+{places}
+
+THE FIGHTS THE PLAYER WANTS:
+{fight_rule}
+
+Write 6 to 9 beats in the order they happen. Rules:
+- "kind" is fight, talk, investigate or journey. Never the same kind twice in a row.
+- The first beat is "talk" and forces a hard choice.
+- "place" is one of the place names above, exactly.
+- A fight happens in a place no earlier beat has used. An investigate or journey beat is in a different place from
+  the beat before it.
+- An investigate or journey beat names "find": the one thing the player must get there before the story moves on
+  (two to five words, like "Dunnock's blood map"). Each is different, and the objective names it.
+- A talk beat names "talk_to" (never the protagonist) and a one-word "topic" the player will ask about.
+- A fight names either "foe" (a person from the cast) or "creature" with "count" 1 or 2. Use "foe" only for a
+  showdown with that person.
+- "creature" only picks how strong the enemy is (one of: {creatures}). "enemy" says what it really is in THIS story,
+  in the player's own terms where they named it ("Sentry Drone", "Reef Stalker"), "attack" names how it strikes
+  ("Cutting Laser") and "looks" describes it in one sentence.
+- Someone who has been a "foe" may be killed there, so no later beat talks to them.
+- Every beat has two different "ways" through it and says what "change"s.
+- Every main character appears in at least two beats' "people".
+- The last beat is the confrontation that ends the act, and the act ends on something that changes what the player
+  thought was true.
+- "objective" is one sentence shown to the player. It names where to go or whom to speak to (and the topic), and
+  gives away nothing hidden.
+Also give each essential truth the player must work out, with three separate clues in different places.
+{feedback}
+Answer with JSON only:
+{{"act_name": "...", "summary": "what the player is told before starting",
+ "beats": [{{"title": "...", "objective": "...", "kind": "talk", "place": "...", "people": ["..."], "talk_to": "...",
+   "topic": "...", "foe": "", "creature": "", "enemy": "",
+   "attack": "", "looks": "", "count": 1, "find": "", "ways": ["...", "..."], "change": "..."}}],
+ "revelations": [{{"truth": "...", "clues": [{{"place": "...", "thing": "a torn pay slip", "clue": "..."}}]}}]}}

@@ -1,0 +1,112 @@
+# location_fragmentation_detect prompt
+# Used by: tools/import_adventure.py -> detect_fragmented_locations()
+# One call over the WHOLE location list (not pairwise, not per-chunk) --
+# same shape as quest_fragmentation_detect.txt's disambiguation call.
+# Per-chunk extraction reliably names and describes "this place"
+# independently for each chunk it appears in, so one real physical place
+# often ends up split across several differently-worded location entries
+# that don't share enough vocabulary for word-overlap dedup to catch.
+# Variables: {location_list}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+#
+# 2026-08-14, rewritten after a real over-merge: an earlier version of
+# this prompt opened with an UNVERIFIED example claiming "Old Keep",
+# "Harrow - Old Keep", and "Harrow Palace Hall" were all one room. Reading
+# the actual source text (to_import/The Last Wish...pdf, the wraith fight,
+# pages 27-31) confirmed that guess was WRONG: the hall, the gallery
+# (reached by stairs up), and the crypt (reached by stairs down) are three
+# genuinely different rooms the fight moves through, not one. That wrong
+# example kept out-competing later corrective instructions across several
+# rewrites -- consistently produced a single 6-7-location cluster
+# swallowing the whole sequence, even after explicitly warning against
+# exactly that. Rebuilt from scratch around the CONFIRMED-correct example
+# instead of trying to patch the wrong one with more caveats.
+#
+# The confirmed-correct example: "Main Hall of Harrow Castle" (calm, dimly
+# lit, early in the fight) and "Harrow Palace Hall" (damaged, plaster
+# crumbling from the ceiling) ARE the same room at two different moments
+# -- the source text's climax line is literally "even the plaster
+# crumbled from the ceiling," confirming the second entry's damage
+# description is THIS room, not a different one. "Darkness" (a character
+# held captive, eyes adjusting to darkness, in the same hall before the
+# fight) is very likely the same room too. The gallery and the crypt,
+# despite being part of the same continuous fight and mentioned in the
+# same GM notes, are NOT this room -- both are reached via a distinct
+# staircase up or down from the hall.
+You are reviewing a list of locations extracted from a single work of
+fiction, one chunk at a time. Because extraction happened independently
+per chunk, the SAME physical place sometimes got named and described more
+than once, each time from a different angle, with little or no shared
+wording, and sometimes as different SCENES of the same room (e.g. calm
+and undamaged early on, then damaged and littered with rubble after a
+fight there).
+
+Your job: read every location's id, name, description, GM notes, and
+connections below, and group together any that are genuinely the SAME
+physical place -- somewhere a party could stand in only one location at a
+time.
+
+Two rules matter more than the wording of the description:
+
+1. If a room is reached from another room via stairs, a staircase, or any
+   other level change mentioned in the text, it is a DIFFERENT room, even
+   if the same event (a fight, a chase) continues there and even if the
+   GM notes for both mention the same characters or the same event. A
+   hall, the gallery above it reached by stairs, and a crypt below it
+   reached by different stairs are three different rooms, not one,
+   regardless of how connected the story makes them feel.
+2. If two entries describe what reads as the identical room at two
+   different moments in the story (introduced calmly, then revisited
+   later showing damage or an aftermath from something that happened
+   THERE, not just nearby), with no stairs or level change between them,
+   they very likely ARE the same room -- even if the wording is
+   completely different.
+
+A real worked example of both rules together: a fight starts in "Main
+Hall of Harrow Castle" (described calmly, dimly lit), briefly moves up a
+staircase to a "Gallery," a monster twice flees down a different
+staircase into a "Crypt" below, and the fight finally ends back where it
+started, now described as "Harrow Palace Hall" (damaged, plaster crumbling
+from the ceiling -- the direct result of the fight that happened in the
+FIRST room). Correct grouping: "Main Hall of Harrow Castle" and "Harrow
+Palace Hall" ARE the same room (rule 2 -- same room, before/after) and
+should be grouped together. "Gallery" and "Crypt" are NOT the same room
+as either hall entry or as each other (rule 1 -- each reached by its own
+staircase) and must stay ungrouped, even though all four locations share
+GM notes mentioning the same fight.
+
+A location that's merely thematically related, nearby, or part of the
+same building complex is NOT automatically the same place -- a palace's
+throne room and its separate crypt are not the same place just because
+both are "in the palace."
+
+Most real campaigns have at least some fragmentation like this, but not
+every location is a fragment of another -- a location with no duplicate
+should simply not appear in any group. When genuinely unsure whether two
+entries are the same room or two different connected rooms, do NOT group
+them -- a missed duplicate is a smaller problem than merging two real,
+distinct rooms into one.
+
+Locations (id | name | description | GM notes | connects to):
+{location_list}
+
+For each group of 2 or more locations you're confident are the same
+physical place, provide:
+- canonical_name: a short, clear name for the unified location
+- canonical_description: one sentence describing the place, covering
+  what every fragment mentions, not just one fragment's narrow slice of it
+- member_ids: the EXACT ids of every location (as given above) that
+  belongs in this group, spelled exactly as listed
+
+Return ONLY a JSON array, no commentary before or after:
+[
+  {{
+    "canonical_name": "...",
+    "canonical_description": "...",
+    "member_ids": ["...", "...", "..."]
+  }}
+]
+
+If nothing here is fragmented -- every location is already its own
+distinct place -- return an empty array: []

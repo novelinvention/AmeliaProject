@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/dnd.db*
+data/chroma/
+data/embedder/
+data/tts/piper/
+data/tts/cache/
+data/tts_prefs.json
+logs/
+*.log
+campaigns/*/_extracts/
+to_import/
+config.local.yaml

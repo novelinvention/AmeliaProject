@@ -1,0 +1,75 @@
+# protagonist_alias_detect prompt
+# Used by: tools/import_adventure.py -> detect_protagonist_aliases()
+# One call over the WHOLE npc list (not pairwise, not per-chunk) -- same
+# shape as quest_fragmentation_detect.txt's disambiguation call. Unlike
+# that pass, this one is anchored on a single, already-known target (the
+# campaign's protagonist_name), not a general "find any duplicate" search
+# -- confirmed real: a story that keeps its protagonist anonymous for a
+# stretch (travelling incognito, an unnamed narrator revealed later) gets
+# extracted, chunk by chunk, as several separate NPC records under
+# whatever placeholder name that chunk used ("Stranger", "Outsider
+# (Valish)", "stranger (Valish)"), none of which share a name with the
+# real "Alden of Vale" record from the chunk where he's finally named.
+# Variables: {protagonist_name}, {npc_list}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+#
+# 2026-08-14: rewritten after a real miss -- "Stranger" (role: "traveler",
+# no lexical overlap with "Alden of Vale" at all) went uncaught while
+# "Outsider (Valish)"/"stranger (Valish)" (which DO share "Rivia"/"Valish")
+# were caught. Confirmed this isn't a model-capability gap: the model just
+# wasn't being asked to look for name-derivation clues specifically, only
+# general plot-role similarity. {npc_list} now also carries each
+# character's own quoted dialogue (up to 2 lines) when extracted, not just
+# a personality/role summary -- real speech is a much stronger contextual
+# signal for "is this the same person" than a short adjective list.
+You are reviewing a list of characters extracted from a single work of
+fiction, one chunk at a time. The story's protagonist is:
+
+    {protagonist_name}
+
+Some stories keep their protagonist's identity hidden for a while --
+travelling under an assumed name, described only as "the stranger" or
+"the traveler" -- before revealing who they really are. Because
+extraction happened independently per chunk, each of those anonymous
+appearances can get recorded as its own separate character, under
+whatever placeholder name that chunk used, with no link back to the
+protagonist's real name.
+
+Your job: read every character's name, location, description, and (where
+given) quoted dialogue below, and decide which ones (if any) are actually
+the protagonist appearing under a placeholder identity, BEFORE their real
+name is used. Do not include the protagonist's own real-named entry
+itself. Do not include a character who is a genuinely different person,
+even one who is also mysterious, unnamed, or travels alongside the
+protagonist -- only include an entry if it describes the protagonist
+himself.
+
+Look for BOTH of these signals, not just one:
+- **Name-derivation clues**: a nickname, epithet, or descriptor built from
+  part of the protagonist's own name, title, or place of origin. For
+  example, if the protagonist is "Alden of Vale", a character called
+  "the Valish" or "Outsider (Valish)" is very likely Alden travelling
+  incognito -- "Valish" is derived from "Rivia". Read the protagonist's
+  full name carefully for this kind of hidden connection before deciding
+  a placeholder character is unrelated.
+- **Behavioral/contextual match**: the placeholder character's own
+  description or quoted dialogue reads as the same person as the
+  protagonist even with NO name connection at all -- matching
+  personality, skills, manner of speech, or narrative role (e.g. a lone,
+  guarded traveler appearing exactly where and when the protagonist's
+  own story places him, before his real name has been used anywhere in
+  the story yet).
+
+Most campaigns have no protagonist aliasing at all -- if every character
+here (other than the protagonist's own named entry) is a distinct person,
+return an empty list.
+
+Characters (name | location | description | quotes when available):
+{npc_list}
+
+Return ONLY a JSON array of the exact names (as given above) that are
+protagonist aliases, no commentary before or after:
+["...", "..."]
+
+If none of these are protagonist aliases, return an empty array: []

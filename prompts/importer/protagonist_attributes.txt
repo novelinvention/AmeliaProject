@@ -1,0 +1,93 @@
+# protagonist_attributes prompt
+# Used by: tools/import_adventure.py -> generate_protagonist_attributes()
+# Real problem this solves: a fresh character created to embody the
+# story's own detected protagonist (app/api/characters.py's
+# protagonist_source_name path) otherwise starts from the same standard
+# array or manual entry as any brand-new adventurer, with nothing about
+# how the source material actually depicts their competence/experience
+# feeding into their ability scores -- an elite veteran operative and a
+# green recruit both start identically.
+#
+# Grounding policy mirrors protagonist_starting_equipment.txt exactly:
+# source text first, real-world knowledge of a recognized published
+# character second (their established competence is common knowledge, not
+# invention), a generic "capable professional" estimate only as a last
+# resort. Never invent specific feats/backstory beyond what's needed to
+# judge relative competence across the six abilities.
+#
+# Variables: {protagonist_name} {race} {npc_class} {history} {personality}
+#   {story_title} {story_description} {start_level}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are rating a tabletop RPG protagonist's six ability scores, based on
+how competent and experienced the source material actually shows them to
+be. This character does NOT start at level 1 -- the story's own portrayal
+of their power puts them at roughly level {start_level}, so score them as
+a character of that experience: after that many levels' worth of growth
+and training, not as a raw beginner.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE STORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Title: {story_title}
+{story_description}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE CHARACTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: {protagonist_name}
+Race: {race}
+Class/role: {npc_class}
+Personality: {personality}
+
+What's established about them in the source text:
+{history}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TASK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Judge how this character's demonstrated skill and experience should be
+reflected in their six ability scores, in this priority order:
+
+1. Whatever the text above already establishes (a described physical
+   feat, a stated area of expertise, an explicit personality trait like
+   "brilliant" or "quick-witted").
+2. Use the story's own title/description above to identify which real,
+   published work this is, if it's one you recognize -- if you know this
+   character's established competence (e.g. an elite, veteran field
+   operative, a master swordsman, a renowned scholar), reflect that
+   confidently even where these notes don't spell out every detail.
+3. Only if neither above gives you anything specific -- invent a
+   plausible, ORDINARY-COMPETENT profile fitting their race/class/role:
+   not a legendary prodigy, just someone reasonably capable at what they
+   do.
+
+A standard array (15, 14, 13, 12, 10, 8) is the FLOOR for anyone the text
+or your own knowledge establishes as skilled at their role -- not a
+ceiling. For a character of level ~{start_level} the abilities their
+competence is actually about should sit well above that: a hardened,
+veteran professional's key stat (a warrior's STR or DEX, a scholar's INT,
+a leader's CHA) lands around 18-20, with 16-18 for their strong
+supporting abilities. Leave abilities the source says nothing about
+unremarkable (10-13) rather than inflating everything -- experience makes
+someone exceptional at what they DO, not at everything.
+
+Do not invent specific feats or backstory beyond what's needed to judge
+these six numbers -- this is a rating task, not a new characterization.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON object, no commentary before or after:
+
+{{
+  "str_score": 10,
+  "dex_score": 10,
+  "con_score": 10,
+  "int_score": 10,
+  "wis_score": 10,
+  "cha_score": 10,
+  "reasoning": "One short sentence explaining the notable scores, if any."
+}}
+
+Every score must be a whole number from 8 to 20.

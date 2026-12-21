@@ -1,0 +1,38 @@
+# Used by: tools/campaign_builder/build.py  stage "scenes", one call per beat
+# Variables: {brief} {antagonist} {people} {beat} {before} {after}
+You are writing the game master's notes for one scene of a story-driven role-playing adventure.
+
+THE APPROVED STORY (binding):
+{brief}
+
+THE ANTAGONIST AND ENDINGS:
+{antagonist}
+
+THE CAST:
+{people}
+
+WHAT HAS HAPPENED BEFORE:
+{before}
+
+THIS SCENE:
+{beat}
+
+WHAT HAPPENS LATER (do not reveal or settle any of it here):
+{after}
+
+The player is the protagonist: in "situation", "alt" and "outcomes" call them "you", never by name.
+A fight has ONE opponent, the one named in this scene, or the creatures named; give them no helpers.
+No outcome may kill, remove or capture anyone, take the player's gear, or close a way the later scenes need. A lost
+fight costs pride, time or health, and the story still goes on.
+
+"dm_notes": what is going on, how each person behaves, what they give away and what it takes, and how both ways
+through work. "lines": up to four lines of dialogue people here might say, each in its speaker's own voice.
+For a fight also give: "situation" (present tense, what the player sees just before it starts, nothing hidden),
+"behavior" (how the opponent fights and when they give up), "alt" (a way to resolve it without fighting; "skill" is
+one of Persuasion, Deception, Intimidation, Insight, Stealth, Performance, Athletics, Acrobatics, Investigation,
+Perception, Arcana, History, Survival, Medicine, Religion, Nature, Animal Handling, Sleight of Hand) and "outcomes".
+
+Answer with JSON only:
+{{"dm_notes": "...", "lines": [{{"who": "...", "line": "..."}}], "situation": "...", "behavior": "...",
+ "alt": {{"name": "...", "skill": "Persuasion", "dc": 12, "success": "...", "failure": "...", "failure_forces_combat": "yes"}},
+ "outcomes": {{"decisive_win": "...", "merciful_or_partial_win": "...", "loss_or_flight": "..."}}}}

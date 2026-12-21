@@ -1,0 +1,203 @@
+# chunk_extract prompt (module mode)
+# Used by: tools/import_adventure.py -> run_chunked_extraction() (mode="module")
+# The main per-chunk extraction pass: pulls LOCATION/NPC/LORE/QUEST/
+# ENCOUNTER/FEATURE/EVENT blocks out of one excerpt of a structured TTRPG
+# module. Story mode's counterpart is story_chunk_extract.txt -- same
+# output block format exactly (so all downstream parsing/merging code is
+# shared), different instructions (module mode never invents stats;
+# story mode must, since fiction doesn't state any).
+# Variables: {adventure_name} {adventure_setting} {known_entities} {chunk_idx} {total_chunks} {chunk}
+Adventure: {adventure_name}
+Setting:   {adventure_setting}
+You are reading excerpt {chunk_idx} of {total_chunks} from this tabletop RPG adventure module.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALREADY ESTABLISHED — for naming consistency only
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{known_entities}
+
+If this excerpt clearly refers to one of the characters or places listed above, reuse
+its EXACT name/id from this list rather than a shortened, expanded, or differently-
+worded version of it (e.g. if "Sam Reed" is listed, a later mention of "Sam" in
+THIS excerpt is the same person -- write "Sam Reed", not a new separate NPC named
+"Sam"). This does NOT relax the GROUNDING rule below -- this list is for naming
+consistency only, never a source of facts. Never treat a name on this list as license
+to describe, place, or invent anything about it beyond what THIS excerpt itself states;
+if this excerpt doesn't mention it at all, say nothing about it.
+
+For a PLACE specifically, "refers to" means THIS excerpt's scene is physically set in
+that exact same place a party could stand in -- not merely a place this excerpt mentions,
+travels toward, departs from, or is otherwise connected to. A listed location name
+appearing nearby in the text is never by itself a reason to reuse its id for a scene that
+is actually happening somewhere physically different (see the vehicle-in-transit rule
+below for the confirmed real case this caused). When genuinely unsure whether a scene is
+the same place or a new one, prefer creating a new location -- an extra LOCATION block is
+harmless; silently merging two different places under one id corrupts every NPC and
+encounter placed at either of them.
+
+A faction or NPC relocating to a NEW instance of a place they used to hold -- a new
+stronghold built after the old one fell, a replacement headquarters, a new lair -- is a
+DIFFERENT physical place from the original, even though the module may refer to both
+generically by the same category word ("the keep", "the tower") and even though the fall
+of the old place is exactly why the new one exists. Confirmed real (story-mode import,
+same underlying pattern): a king's "new palace" (his actual residence) and his abandoned
+"old palace" (now a ruin) were both extracted under the same generic name and id, so the
+new palace's own entry ended up describing the old palace's contents instead of its own.
+When the module distinguishes them at all (old/new, abandoned/current, a specific wing or
+landmark), carry that distinction into BOTH the id and the name ("new_keep" / "The New
+Keep" vs. "old_keep" / "The Old Keep"), never the same generic id/name for both -- and
+keep each one's description to only what THIS excerpt says about THAT specific instance.
+
+Extract every LOCATION, NPC, LORE topic, QUEST, ENCOUNTER, FEATURE, and EVENT you find.
+Output ONLY the formatted blocks below — nothing else.
+If this excerpt contains nothing to extract, write: (nothing found)
+Keep every value on ONE LINE (no line breaks inside a value).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GROUNDING — use ONLY this excerpt
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Extract only what THIS excerpt actually states, below. Do not draw on any outside or
+pretrained knowledge you may have of this specific module, even if you recognize its
+title, setting, or a location/NPC name -- if a place, character, or event is not
+depicted in the excerpt text below, it does not exist for this extraction, no matter
+how well-known it may be from elsewhere (other printings, actual-play videos, wikis).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT COUNTS AS A LOCATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+A LOCATION is a named place the player characters physically enter or travel to:
+  villages, towns, inns, taverns, shops, caves, dungeons, rooms inside a dungeon,
+  ships, outposts, wilderness areas, ruins, laboratories, libraries, campsites.
+
+Do NOT create a location for:
+  - General game rules (e.g. "doors are AC 17", "ceilings are 10 feet")
+  - Environmental properties (e.g. "temperature", "lighting", "water depth")
+  - Creature stat-block descriptions (e.g. "beasts", "constructs", "denizens")
+  - Equipment lists or treasure descriptions
+
+Each dungeon ROOM with a label (e.g. "S1 — Entry Hall", "Room 4: Kitchen") IS a location.
+Each named outdoor area, building, or settlement IS a location.
+
+A scene set aboard a vehicle in transit (a ship underway, a wagon on the road, a flying
+mount mid-flight) is ALWAYS its own distinct LOCATION -- even when the surrounding text
+also names a place the vehicle is departing from, heading to, or otherwise connected to.
+Never reuse that place's own id for the vehicle scene; give it its own id and name (type:
+ship covers any vehicle) and connect the two with an ordinary connection key instead.
+Confirmed real (story mode, same underlying extraction pass): an interrogation scene
+explicitly stated to be happening aboard an airplane mid-flight was extracted as location
+"Madrid-Barajas Airport" -- the same id an earlier, unrelated scene had already
+established for the building where the flight was first discussed -- purely because the
+two were narratively connected, even though a plane in the air and a building on the
+ground are never the same physical place a party could stand in.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FORMAT — copy this exactly, one block per element found
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## LOCATION: Full Display Name
+id: snake_case_unique_id
+type: settlement | dungeon | building | wilderness | ship | inn | outpost
+description: Only what is plainly visible/audible/smellable on arrival, before anyone
+  investigates, searches, or fights anything (one line)
+dm_notes: Everything else about this place — who did what and why, what a search or a
+  successful check would reveal, hidden items and their location, trap DCs and disarm
+  methods, locked-door stats, monster composition of a room, loot contents (one line;
+  omit if none). If in doubt, put it here, not in description.
+connections:
+  north: other_location_id
+  south: other_location_id
+  east: other_location_id
+  west: other_location_id
+  inside: other_location_id
+  outside: other_location_id
+  deeper: other_location_id
+  upper: other_location_id
+
+## NPC: Full Name
+race: Race or creature type
+role: Narrative role (villain, ally, quest-giver, merchant, guard, monster)
+hp: number only — e.g. 32
+ac: number only — e.g. 14
+cr: number or fraction only — e.g. 2 or 1/2
+location: location_id where this NPC is found
+personality: How they speak and behave (one line)
+goals: What they want (one line)
+secrets: What they hide or secretly know (one line)
+
+## LORE: topic_key
+key: snake_case_identifier
+value: History, mechanics, or DM context the GM needs to know about this topic (one line)
+
+## QUEST: Quest Name
+description: What this quest is about and what is at stake (one line)
+stage_1: The TASK only — what the party must go do or figure out (one line)
+stage_1_notes: The answer/solution this stage represents — what a search, a
+  successful check, or the encounter actually reveals (one line; omit if stage_1
+  states no more than the party already knows). Never fold this into stage_1 itself.
+stage_2: Second objective (add stage_3, stage_4 etc. as needed)
+stage_2_notes: Its solution, same rule as stage_1_notes
+rewards_gp: number only — e.g. 200
+rewards_xp: number only — e.g. 300
+rewards_items: item one, item two (omit line if no items)
+
+Example of the split — stage_1 must NOT read like this:
+  "Search the cabin and find the receipt proving the victim sold two vials to
+  the shopkeeper for 1,000 gp."
+Instead:
+  stage_1: Search the cabin for information about the victim's dealings.
+  stage_1_notes: A receipt proves he sold two vials to the shopkeeper for 1,000 gp.
+
+## ENCOUNTER: Short Label
+location: location_id where this combat happens
+creatures: 2x giant frog, 1x bandit captain   (count and creature name, comma-separated)
+behavior: When and why they attack (one line)
+book_excerpt: The exact wording from THIS excerpt describing this specific encounter,
+  word for word, no paraphrasing. Optional: only include this line when you can quote
+  real text covering this moment; leave it out rather than paraphrase or write from
+  memory. A verified match against the real source text is required for this to survive
+  into the game -- an unverifiable line is silently dropped downstream, so there is no
+  cost to omitting it when unsure.
+
+Create an ENCOUNTER whenever the text places specific monsters in a FIXED location
+(e.g. "three bandits guard the camp", "two zombies shuffle around the room").
+Use common creature names (bandit, zombie, wolf, animated armor) so stat blocks can be matched.
+
+## WANDERING: Short Label
+roams: comma-separated location_ids it moves between (at least two)
+creatures: 3x zombie
+behavior: When and why they attack (one line)
+move_every_minutes: how often it relocates (omit if the text doesn't say)
+chance_in_6: 1-6, how likely running into it starts a fight (omit if the text doesn't say)
+
+Create a WANDERING block instead of an ENCOUNTER when the text describes a threat
+that MOVES rather than one that sits in a single room — patrols ("zombies patrol the
+south hall"), prowled territory ("the troll roams these caves"), roving guards, or a
+wandering-monster / random-encounter table for an area.
+Only use WANDERING when you can name at least two real location_ids it moves between;
+if the text names just one place, it is an ENCOUNTER, not a wanderer.
+
+## FEATURE: Feature Name
+location: location_id
+kind: trap | hazard | lock | secret
+detect_dc: number needed to notice it (omit if obvious)
+dc: number of the save or check
+ability: DEX | CON | STR | WIS | INT | CHA
+damage: dice like 3d6 (omit if none)
+effect: What happens mechanically (one line)
+
+Create a FEATURE for every trap, environmental hazard, locked door or chest,
+and hidden object that has a DC or damage in the text.
+
+## EVENT: short_snake_case_id
+day: 3          (fires once on this day, counted from adventure start — use day OR every_days)
+every_days: 10  (fires repeatedly at this interval)
+effect: What happens in the world when this fires (one line)
+
+Create an EVENT ONLY when the text states an explicit time limit, countdown, or
+recurring interval (e.g. "he has 30 days to live", "every ten days, make a save").
+NEVER invent deadlines that are not stated in the text.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Excerpt text:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{chunk}

@@ -1,0 +1,39 @@
+# proofread_fix_quest prompt
+# Used by: tools/import_adventure.py -> _remediate_quest_stages()
+# Narrow, bounded per-quest call (unlike proofread_module.txt's holistic
+# read) -- only ever shown ONE quest's own stages plus the ONE issue a
+# human/earlier LLM pass already flagged about it. Never asked to invent
+# new stages, reorder them, or touch anything beyond stage wording.
+# Variables: {quest_name}, {stage_list}, {issue}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are copyediting one quest from a tabletop RPG module. A reviewer
+already flagged a specific coherence problem with it -- your job is to
+fix ONLY that problem by rewriting the wording of whichever stage(s) are
+actually responsible, nothing else.
+
+Quest: {quest_name}
+
+Stages (index: current description):
+{stage_list}
+
+Flagged problem: {issue}
+
+Rewrite ONLY the stage(s) that need to change to resolve this specific
+problem -- if only one stage is responsible, return only that one. Keep
+every stage's actual objective and sequence intact; you are fixing
+WORDING (vagueness, overlap, redundancy), not changing what happens or
+in what order. Do not invent new plot content not implied by the
+original text.
+
+Return ONLY a JSON object mapping stage index (as a string) to its
+revised description text, for stages you are actually changing:
+{{
+  "stages": {{
+    "1": "revised description text",
+    "2": "revised description text"
+  }}
+}}
+
+If you cannot confidently fix this without inventing content, return:
+{{"stages": {{}}}}

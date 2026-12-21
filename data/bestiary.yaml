@@ -1,0 +1,526 @@
+# SRD 5.1 Bestiary — generic creature stat blocks
+# ---------------------------------------------------------------------------
+# Content: System Reference Document 5.1, © Wizards of the Coast LLC,
+# licensed under Creative Commons Attribution 4.0 International
+# (https://creativecommons.org/licenses/by/4.0/legalcode). See NOTICE.md.
+#
+# SCOPE — this file is a CLOSED, STATIC library. It holds ONLY generic,
+# nameless stock adversaries straight out of the SRD (bandit, guard, goblin,
+# skeleton, wolf, ...). It must NEVER contain:
+#   * a named unique villain (Strahd, the Wraith, a module's boss)
+#   * a campaign-specific variant of a creature
+#   * anything whose name or trait text can be traced to one specific
+#     published adventure or work of fiction
+# Those live in that campaign's own top-level `bestiary:` block instead.
+# The importer and `--inline` write to per-campaign blocks, never here.
+# tests/test_bestiary_frozen.py locks the key set so an import can't append.
+#
+# Used to instantiate generic (unnamed) monsters for location encounters.
+# Each entry key is the creature ref used in campaign.yaml `encounters:` blocks.
+#
+# Fields: name, size, type, ac, hp (average), hit_dice, speed,
+#         str/dex/con/int/wis/cha, cr, attacks (first = primary), traits.
+
+commoner:
+  name: Commoner
+  size: Medium
+  type: humanoid
+  ac: 10
+  hp: 4
+  hit_dice: 1d8
+  speed: 30
+  abilities: {str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10}
+  cr: "0"
+  attacks:
+    - {name: Club, attack_bonus: 2, damage_dice: 1d4, damage_type: bludgeoning}
+  traits: ""
+
+bandit:
+  name: Bandit
+  size: Medium
+  type: humanoid
+  ac: 12
+  hp: 11
+  hit_dice: 2d8+2
+  speed: 30
+  abilities: {str: 11, dex: 12, con: 12, int: 10, wis: 10, cha: 10}
+  cr: "1/8"
+  attacks:
+    - {name: Scimitar, attack_bonus: 3, damage_dice: 1d6+1, damage_type: slashing}
+    - {name: Light Crossbow, attack_bonus: 3, damage_dice: 1d8+1, damage_type: piercing, range: 80/320}
+  traits: ""
+  loot:
+    - {name: Scimitar, item_type: weapon, value_cp: 2500, weight: 3}
+    - {name: Light Crossbow, item_type: weapon, value_cp: 2500, weight: 5}
+  currency: "2d6"
+
+bandit_captain:
+  name: Bandit Captain
+  size: Medium
+  type: humanoid
+  ac: 15
+  hp: 65
+  hit_dice: 10d8+20
+  speed: 30
+  abilities: {str: 15, dex: 16, con: 14, int: 14, wis: 11, cha: 14}
+  cr: "2"
+  attacks:
+    - {name: Scimitar, attack_bonus: 5, damage_dice: 1d6+3, damage_type: slashing}
+    - {name: Dagger, attack_bonus: 5, damage_dice: 1d4+3, damage_type: piercing}
+  traits: "Multiattack: two scimitar attacks and one dagger attack. Parry: +2 AC vs one melee attack per round."
+  loot:
+    - {name: Scimitar, item_type: weapon, value_cp: 2500, weight: 3}
+    - {name: Dagger, item_type: weapon, value_cp: 200, weight: 1}
+    - {name: Fine Clothes, item_type: gear, value_cp: 1000, weight: 6}
+  currency: "4d6"
+
+cultist:
+  name: Cultist
+  size: Medium
+  type: humanoid
+  ac: 12
+  hp: 9
+  hit_dice: 2d8
+  speed: 30
+  abilities: {str: 11, dex: 12, con: 10, int: 10, wis: 11, cha: 10}
+  cr: "1/8"
+  attacks:
+    - {name: Scimitar, attack_bonus: 3, damage_dice: 1d6+1, damage_type: slashing}
+  traits: "Dark Devotion: advantage on saves against being charmed or frightened."
+
+cult_fanatic:
+  name: Cult Fanatic
+  size: Medium
+  type: humanoid
+  ac: 13
+  hp: 33
+  hit_dice: 6d8+6
+  speed: 30
+  abilities: {str: 11, dex: 14, con: 12, int: 10, wis: 13, cha: 14}
+  cr: "2"
+  attacks:
+    - {name: Dagger, attack_bonus: 4, damage_dice: 1d4+2, damage_type: piercing}
+  traits: "Spellcasting (WIS, DC 11): command, inflict wounds, hold person, spiritual weapon. Dark Devotion."
+
+acolyte:
+  name: Acolyte
+  size: Medium
+  type: humanoid
+  ac: 10
+  hp: 9
+  hit_dice: 2d8
+  speed: 30
+  abilities: {str: 10, dex: 10, con: 10, int: 10, wis: 14, cha: 11}
+  cr: "1/4"
+  attacks:
+    - {name: Club, attack_bonus: 2, damage_dice: 1d4, damage_type: bludgeoning}
+  traits: "Spellcasting (WIS, DC 12): bless, cure wounds, sanctuary."
+
+priest:
+  name: Priest
+  size: Medium
+  type: humanoid
+  ac: 13
+  hp: 27
+  hit_dice: 5d8+5
+  speed: 25
+  abilities: {str: 10, dex: 10, con: 12, int: 13, wis: 16, cha: 13}
+  cr: "2"
+  attacks:
+    - {name: Mace, attack_bonus: 2, damage_dice: 1d6, damage_type: bludgeoning}
+  traits: "Spellcasting (WIS, DC 13): cure wounds, guiding bolt, spirit guardians, spiritual weapon."
+
+guard:
+  name: Guard
+  size: Medium
+  type: humanoid
+  ac: 16
+  hp: 11
+  hit_dice: 2d8+2
+  speed: 30
+  abilities: {str: 13, dex: 12, con: 12, int: 10, wis: 11, cha: 10}
+  cr: "1/8"
+  attacks:
+    - {name: Spear, attack_bonus: 3, damage_dice: 1d6+1, damage_type: piercing}
+  traits: ""
+
+# Generic trained combatant -- an escort, a mercenary, a professional
+# with a weapon and a plan. Genre-neutral (no scimitar, no crossbow):
+# the campaign's own `name`/prose supplies the flavour, and non-fantasy
+# loot is suppressed at instantiation (app/combat/manager.py).
+soldier:
+  name: Soldier
+  size: Medium
+  type: humanoid
+  ac: 14
+  hp: 22
+  hit_dice: 4d8+4
+  speed: 30
+  abilities: {str: 14, dex: 14, con: 13, int: 10, wis: 11, cha: 10}
+  cr: "1/2"
+  attacks:
+    - {name: Weapon, attack_bonus: 4, damage_dice: 1d8+2, damage_type: piercing}
+  traits: ""
+
+thug:
+  name: Thug
+  size: Medium
+  type: humanoid
+  ac: 11
+  hp: 32
+  hit_dice: 5d8+10
+  speed: 30
+  abilities: {str: 15, dex: 11, con: 14, int: 10, wis: 10, cha: 11}
+  cr: "1/2"
+  attacks:
+    - {name: Mace, attack_bonus: 4, damage_dice: 1d6+2, damage_type: bludgeoning}
+    - {name: Heavy Crossbow, attack_bonus: 2, damage_dice: 1d10, damage_type: piercing, range: 100/400}
+  traits: "Multiattack: two mace attacks. Pack Tactics: advantage when an ally is within 5 ft of the target."
+
+veteran:
+  name: Veteran
+  size: Medium
+  type: humanoid
+  ac: 17
+  hp: 58
+  hit_dice: 9d8+18
+  speed: 30
+  abilities: {str: 16, dex: 13, con: 14, int: 10, wis: 11, cha: 10}
+  cr: "3"
+  attacks:
+    - {name: Longsword, attack_bonus: 5, damage_dice: 1d8+3, damage_type: slashing}
+    - {name: Shortsword, attack_bonus: 5, damage_dice: 1d6+3, damage_type: piercing}
+  traits: "Multiattack: two longsword attacks; one shortsword if wielding both."
+
+mage:
+  name: Mage
+  size: Medium
+  type: humanoid
+  ac: 12
+  hp: 40
+  hit_dice: 9d8
+  speed: 30
+  abilities: {str: 9, dex: 14, con: 11, int: 17, wis: 12, cha: 11}
+  cr: "6"
+  attacks:
+    - {name: Dagger, attack_bonus: 5, damage_dice: 1d4+2, damage_type: piercing}
+  traits: "Spellcasting (INT, DC 14): fire bolt, magic missile, misty step, fireball, counterspell, cone of cold."
+
+goblin:
+  name: Goblin
+  size: Small
+  type: humanoid
+  ac: 15
+  hp: 7
+  hit_dice: 2d6
+  speed: 30
+  abilities: {str: 8, dex: 14, con: 10, int: 10, wis: 8, cha: 8}
+  cr: "1/4"
+  attacks:
+    - {name: Scimitar, attack_bonus: 4, damage_dice: 1d6+2, damage_type: slashing}
+    - {name: Shortbow, attack_bonus: 4, damage_dice: 1d6+2, damage_type: piercing, range: 80/320}
+  traits: "Nimble Escape: can Disengage or Hide as a bonus action."
+  loot:
+    - {name: Scimitar, item_type: weapon, value_cp: 2500, weight: 3}
+    - {name: Shortbow, item_type: weapon, value_cp: 2500, weight: 2}
+  currency: "1d6"
+
+orc:
+  name: Orc
+  size: Medium
+  type: humanoid
+  ac: 13
+  hp: 15
+  hit_dice: 2d8+6
+  speed: 30
+  abilities: {str: 16, dex: 12, con: 16, int: 7, wis: 11, cha: 10}
+  cr: "1/2"
+  attacks:
+    - {name: Greataxe, attack_bonus: 5, damage_dice: 1d12+3, damage_type: slashing}
+    - {name: Javelin, attack_bonus: 5, damage_dice: 1d6+3, damage_type: piercing, range: 30/120}
+  traits: "Aggressive: bonus-action move toward a hostile creature it can see."
+
+skeleton:
+  name: Skeleton
+  size: Medium
+  type: undead
+  ac: 13
+  hp: 13
+  hit_dice: 2d8+4
+  speed: 30
+  abilities: {str: 10, dex: 14, con: 15, int: 6, wis: 8, cha: 5}
+  cr: "1/4"
+  attacks:
+    - {name: Shortsword, attack_bonus: 4, damage_dice: 1d6+2, damage_type: piercing}
+    - {name: Shortbow, attack_bonus: 4, damage_dice: 1d6+2, damage_type: piercing, range: 80/320}
+  traits: "Vulnerable to bludgeoning. Immune to poison and exhaustion."
+
+zombie:
+  name: Zombie
+  size: Medium
+  type: undead
+  ac: 8
+  hp: 22
+  hit_dice: 3d8+9
+  speed: 20
+  abilities: {str: 13, dex: 6, con: 16, int: 3, wis: 6, cha: 5}
+  cr: "1/4"
+  attacks:
+    - {name: Slam, attack_bonus: 3, damage_dice: 1d6+1, damage_type: bludgeoning}
+  traits: "Undead Fortitude: on dropping to 0 HP (not radiant/crit), CON save DC 5+damage to stay at 1 HP. Immune to poison."
+
+ghoul:
+  name: Ghoul
+  size: Medium
+  type: undead
+  ac: 12
+  hp: 22
+  hit_dice: 5d8
+  speed: 30
+  abilities: {str: 13, dex: 15, con: 10, int: 7, wis: 10, cha: 6}
+  cr: "1"
+  attacks:
+    - {name: Claws, attack_bonus: 4, damage_dice: 2d4+2, damage_type: slashing}
+    - {name: Bite, attack_bonus: 2, damage_dice: 2d6+2, damage_type: piercing}
+  traits: "Claws: target must save CON DC 10 or be paralyzed 1 minute (elves immune). Immune to poison."
+
+wolf:
+  name: Wolf
+  size: Medium
+  type: beast
+  ac: 13
+  hp: 11
+  hit_dice: 2d8+2
+  speed: 40
+  abilities: {str: 12, dex: 15, con: 12, int: 3, wis: 12, cha: 6}
+  cr: "1/4"
+  attacks:
+    - {name: Bite, attack_bonus: 4, damage_dice: 2d4+2, damage_type: piercing}
+  traits: "Pack Tactics: advantage when an ally is within 5 ft of the target. Bite: STR save DC 11 or knocked prone."
+
+giant_rat:
+  name: Giant Rat
+  size: Small
+  type: beast
+  ac: 12
+  hp: 7
+  hit_dice: 2d6
+  speed: 30
+  abilities: {str: 7, dex: 15, con: 11, int: 2, wis: 10, cha: 4}
+  cr: "1/8"
+  attacks:
+    - {name: Bite, attack_bonus: 4, damage_dice: 1d4+2, damage_type: piercing}
+  traits: "Pack Tactics: advantage when an ally is within 5 ft of the target."
+
+giant_spider:
+  name: Giant Spider
+  size: Large
+  type: beast
+  ac: 14
+  hp: 26
+  hit_dice: 4d10+4
+  speed: 30
+  abilities: {str: 14, dex: 16, con: 12, int: 2, wis: 11, cha: 4}
+  cr: "1"
+  attacks:
+    - {name: Bite, attack_bonus: 5, damage_dice: 1d8+3, damage_type: piercing}
+  traits: "Bite: CON save DC 11, 2d8 poison on fail (half on success). Web (recharge 5-6): restrains target. Web Walker."
+
+giant_frog:
+  name: Giant Frog
+  size: Medium
+  type: beast
+  ac: 11
+  hp: 18
+  hit_dice: 4d8
+  speed: 30
+  abilities: {str: 12, dex: 13, con: 11, int: 2, wis: 10, cha: 3}
+  cr: "1/4"
+  attacks:
+    - {name: Bite, attack_bonus: 3, damage_dice: 1d6+1, damage_type: piercing}
+  traits: "Bite grapples (escape DC 11). Swallow: can swallow a grappled Small target. Amphibious; swim 30 ft; standing leap 20 ft."
+
+giant_toad:
+  name: Giant Toad
+  size: Large
+  type: beast
+  ac: 11
+  hp: 39
+  hit_dice: 6d10+6
+  speed: 20
+  abilities: {str: 15, dex: 13, con: 13, int: 2, wis: 10, cha: 3}
+  cr: "1"
+  attacks:
+    - {name: Bite, attack_bonus: 4, damage_dice: 1d10+2, damage_type: piercing}
+  traits: "Bite grapples (escape DC 13). Swallow: can swallow a grappled Medium target, 3d6 acid per turn inside. Amphibious; standing leap 20 ft."
+
+swarm_of_bats:
+  name: Swarm of Bats
+  size: Medium
+  type: swarm
+  ac: 12
+  hp: 22
+  hit_dice: 5d8
+  speed: 0
+  abilities: {str: 5, dex: 15, con: 10, int: 2, wis: 12, cha: 4}
+  cr: "1/4"
+  attacks:
+    - {name: Bites, attack_bonus: 4, damage_dice: 2d4, damage_type: piercing}
+  traits: "Fly 30 ft. Swarm: can occupy another creature's space; can't regain HP or gain temp HP. Bites deal half damage when swarm is below half HP. Echolocation; resistant to bludgeoning/piercing/slashing."
+
+animated_armor:
+  name: Animated Armor
+  size: Medium
+  type: construct
+  ac: 18
+  hp: 33
+  hit_dice: 6d8+6
+  speed: 25
+  abilities: {str: 14, dex: 11, con: 13, int: 1, wis: 3, cha: 1}
+  cr: "1"
+  attacks:
+    - {name: Slam, attack_bonus: 4, damage_dice: 1d6+2, damage_type: bludgeoning}
+  traits: "Multiattack: two slam attacks. Immune to poison, psychic, blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified. False Appearance: indistinguishable from normal armor while motionless."
+
+flying_sword:
+  name: Flying Sword
+  size: Small
+  type: construct
+  ac: 17
+  hp: 17
+  hit_dice: 5d6
+  speed: 0
+  abilities: {str: 12, dex: 15, con: 11, int: 1, wis: 5, cha: 1}
+  cr: "1/4"
+  attacks:
+    - {name: Longsword, attack_bonus: 3, damage_dice: 1d8+1, damage_type: slashing}
+  traits: "Fly 50 ft (hover). Immune to poison, psychic, and most conditions. False Appearance: looks like a normal sword while motionless."
+
+rug_of_smothering:
+  name: Rug of Smothering
+  size: Large
+  type: construct
+  ac: 12
+  hp: 33
+  hit_dice: 6d10
+  speed: 10
+  abilities: {str: 17, dex: 14, con: 10, int: 1, wis: 3, cha: 1}
+  cr: "2"
+  attacks:
+    - {name: Smother, attack_bonus: 5, damage_dice: 2d6+3, damage_type: bludgeoning}
+  traits: "Smother: Medium or smaller target is grappled (escape DC 13), restrained, blinded, at risk of suffocating; damage repeats each turn. Damage Transfer: takes half of any damage dealt to the smothered creature."
+
+ice_mephit:
+  name: Ice Mephit
+  size: Small
+  type: elemental
+  ac: 11
+  hp: 21
+  hit_dice: 6d6
+  speed: 30
+  abilities: {str: 7, dex: 13, con: 10, int: 9, wis: 11, cha: 12}
+  cr: "1/2"
+  attacks:
+    - {name: Claws, attack_bonus: 3, damage_dice: 1d4+1, damage_type: slashing, extra: "plus 1d4 cold"}
+  traits: "Fly 30 ft. Frost Breath (recharge 6): 15-ft cone, DC 10 CON, 2d4 cold. Death Burst: explodes on death, DC 10 DEX or 2d4 slashing. Immune to cold and poison; vulnerable to fire."
+
+giant_crab:
+  name: Giant Crab
+  size: Medium
+  type: beast
+  ac: 15
+  hp: 13
+  hit_dice: 3d8
+  speed: 30
+  abilities: {str: 13, dex: 15, con: 11, int: 1, wis: 9, cha: 3}
+  cr: "1/8"
+  attacks:
+    - {name: Claw, attack_bonus: 3, damage_dice: 1d6+1, damage_type: bludgeoning}
+  traits: "Claw grapples (escape DC 11); two claws, one grapple each. Amphibious; swim 30 ft."
+
+giant_octopus:
+  name: Giant Octopus
+  size: Large
+  type: beast
+  ac: 11
+  hp: 52
+  hit_dice: 8d10+8
+  speed: 10
+  abilities: {str: 17, dex: 13, con: 13, int: 4, wis: 10, cha: 4}
+  cr: "1"
+  attacks:
+    - {name: Tentacles, attack_bonus: 5, damage_dice: 2d6+3, damage_type: bludgeoning}
+  traits: "Swim 60 ft. Tentacles grapple (escape DC 16), target restrained. Ink Cloud (1/day). Underwater Camouflage; Water Breathing."
+
+wight:
+  name: Wight
+  size: Medium
+  type: undead
+  ac: 14
+  hp: 45
+  hit_dice: 6d8+18
+  speed: 30
+  abilities: {str: 15, dex: 14, con: 16, int: 10, wis: 13, cha: 15}
+  cr: "3"
+  attacks:
+    - {name: Longsword, attack_bonus: 4, damage_dice: 1d8+2, damage_type: slashing}
+    - {name: Life Drain, attack_bonus: 4, damage_dice: 1d6+2, damage_type: necrotic, extra: "CON save DC 13 or max HP reduced by damage taken"}
+  traits: "Multiattack: two longsword attacks, or life drain + longsword. Sunlight Sensitivity. Resistant to necrotic and nonmagical bludgeoning/piercing/slashing; immune to poison."
+
+flesh_golem:
+  name: Flesh Golem
+  size: Medium
+  type: construct
+  ac: 9
+  hp: 93
+  hit_dice: 11d8+44
+  speed: 30
+  abilities: {str: 19, dex: 9, con: 18, int: 6, wis: 10, cha: 5}
+  cr: "5"
+  attacks:
+    - {name: Slam, attack_bonus: 7, damage_dice: 2d8+4, damage_type: bludgeoning}
+  traits: "Multiattack: two slams. Berserk when below 40 HP. Immutable Form; Lightning Absorption (heals from lightning); slowed by fire (Aversion of Fire). Immune to lightning, poison, nonmagical weapons not made of adamantine."
+
+mimic:
+  name: Mimic
+  size: Medium
+  type: monstrosity
+  ac: 12
+  hp: 58
+  hit_dice: 9d8+18
+  speed: 15
+  abilities: {str: 17, dex: 12, con: 15, int: 5, wis: 13, cha: 8}
+  cr: "2"
+  attacks:
+    - {name: Pseudopod, attack_bonus: 5, damage_dice: 1d8+3, damage_type: bludgeoning, extra: "adhesive — target grappled (escape DC 13)"}
+    - {name: Bite, attack_bonus: 5, damage_dice: 1d8+3, damage_type: piercing, extra: "plus 1d8 acid"}
+  traits: "Shapechanger: mimics an object. Adhesive; Grappler; False Appearance while motionless."
+
+werebear:
+  name: Werebear
+  size: Medium
+  type: humanoid (shapechanger)
+  ac: 11
+  hp: 135
+  hit_dice: 18d8+54
+  speed: 30
+  abilities: {str: 19, dex: 10, con: 17, int: 11, wis: 12, cha: 12}
+  cr: "5"
+  attacks:
+    - {name: Claw (bear form), attack_bonus: 7, damage_dice: 2d8+4, damage_type: slashing, extra: "DC 14 CON or cursed with were­bear lycanthropy"}
+    - {name: Greataxe (humanoid), attack_bonus: 7, damage_dice: 1d12+4, damage_type: slashing}
+  traits: "Multiattack: two attacks. Shapechanger (bear, hybrid, humanoid). Immune to nonmagical non-silvered weapons. Keen Smell."
+
+white_dragon_wyrmling:
+  name: White Dragon Wyrmling
+  size: Medium
+  type: dragon
+  ac: 16
+  hp: 32
+  hit_dice: 5d8+10
+  speed: 30
+  abilities: {str: 14, dex: 10, con: 14, int: 5, wis: 10, cha: 11}
+  cr: "2"
+  attacks:
+    - {name: Bite, attack_bonus: 4, damage_dice: 1d10+2, damage_type: piercing, extra: "plus 1d4 cold"}
+  traits: "Fly 60 ft, burrow 15 ft, swim 30 ft. Cold Breath (recharge 5-6): 15-ft cone, DC 12 CON, 5d8 cold (half on success). Immune to cold. Ice Walk."

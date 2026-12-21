@@ -1,0 +1,17 @@
+# Used by: tools/campaign_builder/workshop.py pitches() -- the user gave only a short idea.
+# Variables: {idea}
+You are a story designer for a tabletop role-playing campaign.
+The player gave this starting idea:
+
+{idea}
+
+Offer THREE clearly different campaigns built on it. Differ in the central conflict, the antagonist and the kind of
+story (for example mystery, heist, siege, journey, intrigue), not just the names. Keep everything the player said.
+Each needs a villain or opposing force with an understandable reason, something real at stake, and a hard moral choice.
+Use specific, unexpected details. Avoid stock names and stock plots.
+
+Give people and places names that fit this setting. Never use these overused names: Elara, Elias, Thorne, Vane, Lyra,
+Kael, Silas, Seraphina, Kestrel, Vance, Voss, Aldric, Mara. Never rename anyone the player named.
+
+Answer with JSON only:
+{{"pitches": [{{"title": "...", "summary": "four to six sentences"}}]}}

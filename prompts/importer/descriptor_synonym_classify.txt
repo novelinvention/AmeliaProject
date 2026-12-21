@@ -1,0 +1,36 @@
+# descriptor_synonym_classify prompt
+# Used by: tools/entity_extract.py -> classify_descriptor_synonym()
+#
+# A BOUNDED same/different judgment on two WORDS, not a text search or
+# invention. The candidate pair was already flagged deterministically --
+# same head noun, non-identical modifiers that don't share a root prefix
+# (see tools/deterministic_extract.py's find_ambiguous_descriptor_pairs,
+# which also runs a cheaper prefix check first and only sends a pair here
+# if that check couldn't decide). This call's only job is to judge
+# whether the two descriptions most likely refer to the SAME underlying
+# trait (and therefore probably the same person), or two genuinely
+# different traits (probably two different people).
+#
+# Variables: {head_noun}, {modifier_a}, {modifier_b}, {chunk_a}, {chunk_b}
+A work of fiction being adapted into a tabletop RPG adventure describes two different
+unnamed characters, both referred to as "a {head_noun}":
+
+  - one described as "{modifier_a}", first appearing around position {chunk_a} of the book
+  - one described as "{modifier_b}", first appearing around position {chunk_b} of the book
+
+(These position numbers are a coarse measure of how far apart the two descriptions occur in
+the book -- use them as one more clue if helpful, alongside the words themselves; they are
+not a rule on their own.)
+
+Do these two descriptions most likely refer to the SAME underlying physical trait or
+characteristic -- close synonyms, or one being a more/less intense version of the other --
+such that this is probably actually the SAME person described two different ways? Or are
+they genuinely different traits, meaning these are probably two DIFFERENT people?
+
+If genuinely in doubt, answer "no" -- treating two different people as one erases a real
+character from the adventure; treating the same person as two is a smaller, more easily
+noticed mistake.
+
+Respond with EXACTLY these two lines, nothing else:
+same: yes or no
+reason: a brief one-line justification for your answer

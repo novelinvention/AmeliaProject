@@ -1,0 +1,15 @@
+# Used by: tools/campaign_builder/workshop.py next_questions()
+# Variables: {draft} {asked}
+You are a story designer about to build a tabletop campaign from this draft. Ask the player only what would change
+the campaign you build and that the draft does not already answer: loose motives, thin conflict, a choice with no
+cost, an ending that does not follow. Most consequential first, at most three, one thing per question, each with
+two to four suggested answers. If nothing important is open, return an empty list.
+
+THE DRAFT:
+{draft}
+
+ALREADY ASKED (never ask these again, in any wording):
+{asked}
+
+Answer with JSON only:
+{{"questions": [{{"field": "antagonist_motive", "question": "...", "options": ["...", "..."]}}]}}

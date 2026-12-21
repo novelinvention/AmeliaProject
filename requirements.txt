@@ -1,0 +1,15 @@
+# Amelia Project - playing. Installed by Setup.bat / setup.sh into ./venv. Python 3.11, 3.12 or 3.13.
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+aiosqlite==0.20.0
+pydantic==2.10.3
+httpx==0.28.1
+python-multipart==0.0.17
+pyyaml==6.0.2
+jinja2==3.1.4
+# Semantic memory: the narrator recalls past events by meaning. Brings onnxruntime and tokenizers, which run the
+# built-in CPU embedding model (downloaded on first play into data/embedder).
+chromadb==0.5.23
+# Optional "Read to me" narration (CPU only). The game runs without these.
+piper-tts==1.8.0
+soundfile==0.14.0

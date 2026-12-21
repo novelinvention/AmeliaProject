@@ -1,0 +1,55 @@
+# identify_protagonist_chapter prompt
+# Used by: tools/import_adventure.py -> identify_protagonist_chapter()
+#
+# Story-mode --skip-preamble support (2026-08-24). Confirmed real, live
+# (a modern-thriller campaign, an author): the book opens with a ~10-page
+# cold-open prologue centered on a different character (Sonya Elelen, a
+# Russian sleeper agent) before Sam Reed -- the book's actual
+# protagonist -- is introduced at all. Without knowing WHICH detected
+# chapter is genuinely the protagonist's own starting point, the importer
+# has no way to distinguish "the book's first scene" (the cold open) from
+# "the protagonist's first scene" (Chapter 1), and starting_location ends
+# up resolving to the wrong one.
+#
+# Deliberately narrow and bounded: each candidate chapter's own SHORT
+# opening excerpt only (never the whole chapter, and never the whole
+# book) -- this call is a judgment question ("which of these openings is
+# genuinely this character's own story"), not an extraction task, so it
+# doesn't need to see more than each candidate's own first few hundred
+# characters to answer it.
+#
+# Variables: {protagonist_name}, {chapter_listing}
+You are helping adapt a work of fiction into a playable game centered on one
+specific character. The character this game will be played as has already been
+identified as:
+
+{protagonist_name}
+
+Below is the opening of each detected chapter/section of this book, in book
+order. Some early chapters may be a prologue or cold open centered on a
+DIFFERENT character before {protagonist_name} is ever introduced -- if so, that
+is expected, not an error to flag.
+
+{chapter_listing}
+
+Which of these chapters is the one where {protagonist_name}'s OWN story
+genuinely begins -- the first chapter that actually follows this character,
+not merely mentions them in passing from another character's point of view?
+If {protagonist_name} is already the clear focus from the very first chapter
+listed (no cold open at all), say so -- pick chapter [0] in that case, don't
+force a later one to seem like a better fit.
+
+Base your answer only on what these excerpts actually show. If you genuinely
+cannot tell from the excerpts given, respond with -1 and leave
+starting_location_name empty.
+
+Once you've picked a chapter, also name the location where THAT chapter's own
+excerpt opens -- the plain-English name of wherever the scene is physically
+set at the very start of that excerpt (e.g. "a busy airport in Madrid", not a
+character's name or an action).
+
+Respond with ONLY a JSON object:
+{{
+  "chapter_index": <the bracketed number of your answer, or -1>,
+  "starting_location_name": "<plain-English location name from the chosen chapter's own opening, or empty string if chapter_index is -1>"
+}}

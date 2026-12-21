@@ -1,0 +1,71 @@
+# npc_duplicate_verify_candidates prompt
+# Used by: tools/import_adventure.py -> verify_npc_duplicate_candidates()
+# Runs AFTER find_npc_duplicate_candidates() (deterministic, no LLM): that
+# pass flags NPC name pairs that _dedup_npcs_fuzzy's own word-overlap/
+# substring merge already declined to auto-combine, but that still look
+# like the same person under a different name form -- either a spelling
+# variant ("Selarzel" / "Lord Segelen") or a title/qualifier added to an
+# otherwise-identical name ("Wenotor" / "Wenotor (Princess)"). This prompt's
+# only job is to confirm or reject each ALREADY-NARROWED candidate group,
+# not to scan the whole NPC list for duplicates on its own.
+# Variables: {candidate_groups}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are reviewing a small number of CANDIDATE duplicate-NPC groups from a
+tabletop RPG campaign extracted from a single work of fiction. Each group
+was flagged by a name-similarity signal, not a guess: the names either
+share an identical core once a title or a "(qualifier)"/", qualifier" is
+stripped off, or are near-identical spelling variants of each other. Text
+extracted once per chunk sometimes produces two separate NPC records for
+one real character -- once under a plain name, once under a fuller or
+slightly misspelled form.
+
+Your job for EACH candidate group below: decide whether its members are
+genuinely the SAME character, or genuinely DIFFERENT characters whose
+names merely happen to look similar.
+
+Two things matter more than the names themselves:
+
+1. Read what each entry actually says about the character -- their race,
+   role, personality, goals, location, and DM notes. The SAME character
+   should read as broadly consistent across entries (the same kind of
+   person, doing consistent things, even if described from different
+   angles or at different points in the story). Details that flatly
+   contradict each other (a different race, an opposed role such as ally
+   vs. villain, or clearly incompatible actions happening at the same
+   time) mean these are two DIFFERENT people who simply share a name or
+   title, not one person -- reject the group in that case.
+2. A "(qualifier)" or ", qualifier" is not automatically safe to fold in.
+   It sometimes genuinely names a SECOND character folded into the same
+   record by mistake during extraction, rather than describing the first
+   character further. Confirmed real case this rule exists for: a record
+   named "Lord Segelen (Ulorric)" that was actually two different courtiers
+   conflated into one entry, not one person with two names. When a
+   qualifier reads as a description of the SAME person (a title, an
+   epithet, a role -- "Wenotor (Princess)" is just Wenotor's title), the group
+   is a genuine duplicate. When it reads as introducing a second,
+   independently-named person, it is not, even though the surface name
+   pattern looks identical to the safe case.
+
+When genuinely uncertain, reject the group rather than merge it -- two
+real, distinct characters wrongly combined into one is a worse failure
+than two records for the same character staying unmerged.
+
+Candidate groups:
+{candidate_groups}
+
+For each group you're confident is genuinely the SAME character, return
+its member_names -- normally every name in the group, but you may drop
+one member you judge to be a different person while keeping the rest
+confirmed, as long as at least 2 remain. Skip any group you conclude is
+NOT a real duplicate at all -- simply omit it from your answer.
+
+Return ONLY a JSON array, no commentary before or after:
+[
+  {{
+    "member_names": ["...", "..."]
+  }}
+]
+
+If none of the candidate groups are genuinely the same character, return
+an empty array: []

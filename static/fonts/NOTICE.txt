@@ -1,0 +1,3 @@
+NotoSerifDisplay-Regular.ttf and NotoSerifDisplay-Italic.ttf: Noto Serif Display, copyright The Noto Project
+Authors. Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), which allows
+free use, bundling and redistribution with software. Used for the book cover title and author line.

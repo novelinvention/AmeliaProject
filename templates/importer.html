@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure Importer — Amelia Project</title>
+<style>
+  :root{
+    --bg-dark:#0f0f13; --bg-panel:#17171e; --bg-card:#1e1e28; --bg-input:#141419;
+    --border:#2e2e3e; --accent:#c9a84c; --accent-dim:#7d6530;
+    --text-primary:#e8e0cc; --text-muted:#7a7a8c; --text-dim:#4a4a5a;
+    --red:#c94c4c; --green:#4caf6a; --blue:#4c82c9;
+    --radius:6px; --transition:.18s ease;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg-dark);color:var(--text-primary);
+       font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  code,pre,.mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+  h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.02em}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);
+     margin:0 0 10px;font-weight:600}
+  header{display:flex;align-items:center;gap:16px;padding:12px 20px;
+         border-bottom:1px solid var(--border);background:var(--bg-panel);position:sticky;top:0;z-index:5}
+  header .sep{flex:1}
+  header .book{color:var(--accent);font-size:20px}
+  .wrap{max-width:1400px;margin:0 auto;padding:20px;display:grid;
+        grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px}
+  @media (max-width:1000px){.wrap{grid-template-columns:1fr}}
+  .panel{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-weight:600;margin-bottom:3px}
+  .help{color:var(--text-muted);font-size:12px;margin-top:3px}
+  button.linklike{background:none;border:none;padding:4px 0;margin-top:4px;color:var(--accent);
+    cursor:pointer;font-size:12px;text-decoration:underline}
+  button.linklike:hover{color:var(--accent-dim)}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;background:var(--bg-input);color:var(--text-primary);
+    border:1px solid var(--border);border-radius:var(--radius);padding:7px 9px;font-size:13px}
+  input:focus,select:focus,textarea:focus{outline:1px solid var(--accent-dim);border-color:var(--accent-dim)}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{background:var(--bg-input);color:var(--text-muted);border:1px solid var(--border);
+              border-radius:var(--radius);padding:6px 11px;font-size:12px;cursor:pointer;transition:var(--transition)}
+  .seg button:hover{color:var(--text-primary)}
+  .seg button.on{background:var(--accent);color:#1a1a10;border-color:var(--accent);font-weight:600}
+  .toggle{display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:7px 0}
+  .toggle input{margin:2px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none}
+  .toggle .tl{font-weight:600}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  details.grp{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;background:var(--bg-card)}
+  details.grp>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:12px;
+                      text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);list-style:none}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary::before{content:"▸ ";color:var(--text-dim)}
+  details.grp[open]>summary::before{content:"▾ "}
+  details.grp>.body{padding:4px 12px 12px}
+  .adv{opacity:.75}
+  .art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:8px}
+  .art-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:6px;cursor:pointer;font-size:12px}
+  .art-card.sel{border-color:var(--accent)}
+  .art-card.cover img,.art-card.cover .art-none{aspect-ratio:2/3}
+  .art-card img,.art-card .art-none{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block;background:var(--bg-input)}
+  .art-card .art-none{display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:11px;text-align:center}
+  .art-card .art-name{margin-top:4px;word-break:break-word}
+  .art-card .art-tag{color:var(--accent);font-size:10px}
+  .art-editor{margin-top:12px;border:1px solid var(--accent-dim);border-radius:var(--radius);padding:10px;background:var(--bg-panel)}
+  .art-editor textarea{width:100%;min-height:120px;font-size:13px}
+  .art-editor .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .btn{background:var(--accent);color:#1a1a10;border:none;border-radius:var(--radius);
+       padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:var(--transition)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+  .btn.ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
+  .btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+  .cmd{background:#0b0b0f;border:1px solid var(--border);border-radius:var(--radius);
+       padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#b9c9a9}
+  .warnline{color:var(--accent);font-size:12px;margin-top:6px}
+  .errline{color:var(--red);font-size:12px;margin-top:6px}
+  .chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;
+        text-transform:uppercase;letter-spacing:.04em}
+  .chip.running{background:rgba(76,130,201,.2);color:var(--blue)}
+  .chip.succeeded{background:rgba(76,175,106,.2);color:var(--green)}
+  .chip.failed,.chip.cancelled{background:rgba(201,76,76,.2);color:var(--red)}
+  .phase{font-size:16px;font-weight:600;margin:10px 0 4px}
+  .elapsed{color:var(--text-muted);font-size:12px}
+  ol.sections{list-style:none;margin:12px 0;padding:0;max-height:230px;overflow:auto}
+  ol.sections li{padding:3px 0;color:var(--text-muted);font-size:13px}
+  ol.sections li.done::before{content:"✔ ";color:var(--green)}
+  ol.sections li.active{color:var(--text-primary);font-weight:600}
+  ol.sections li.active::before{content:"● ";color:var(--accent)}
+  pre.log{background:#08080b;border:1px solid var(--border);border-radius:var(--radius);
+          padding:10px;font-size:11.5px;line-height:1.45;height:340px;overflow:auto;white-space:pre-wrap;color:#c7c7cf}
+  .result{border:1px solid var(--green);border-radius:var(--radius);padding:12px;margin-top:12px;background:rgba(76,175,106,.07)}
+  .result.bad{border-color:var(--red);background:rgba(201,76,76,.07)}
+  .result h3{margin:0 0 6px;font-size:14px}
+  .muted{color:var(--text-muted)}
+  .recent{font-size:12px}
+  .recent div{padding:4px 0;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+  .recent .rc-cmd{color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+</style>
+</head>
+<body>
+<header>
+  <span class="book">▣</span>
+  <h1>Adventure Importer</h1>
+  <span class="sep"></span>
+  <span id="host-tag" class="muted mono" style="font-size:12px"></span>
+  <a href="/">← Back to game</a>
+</header>
+
+<div class="wrap">
+  <!-- ────────── configuration ────────── -->
+  <div>
+    <div class="panel">
+      <h2>Operation</h2>
+      <div class="seg" id="ops"></div>
+      <div class="help" id="op-help"></div>
+    </div>
+
+    <div class="panel" id="source-panel">
+      <h2>Source</h2>
+      <p class="help" id="copyright-note">Import only works you have the right to use. A campaign made from a book is for your own use: don't share it, and don't put it in a shared or public repository.</p>
+      <details class="grp" id="free-stories">
+        <summary>Where to find free stories</summary>
+        <div class="body">
+          <p class="help">A source can be a PDF, a text file (.txt), an HTML file or a web address; you do not need a PDF.
+          These sites are free and legal to download from. Check each work&rsquo;s own terms.</p>
+          <p class="help"><a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer">Project Gutenberg</a>
+          &mdash; public-domain stories as plain text or HTML (no PDFs needed).<br>
+          <a href="https://standardebooks.org" target="_blank" rel="noopener noreferrer">Standard Ebooks</a>
+          &mdash; carefully edited public-domain classics, as EPUB (convert to text or HTML first).<br>
+          <a href="https://archive.org" target="_blank" rel="noopener noreferrer">Internet Archive</a>
+          &mdash; has PDFs; take public-domain items only, and scan quality varies.<br>
+          <a href="https://www.baen.com/allbooks/category/index/id/2012" target="_blank" rel="noopener noreferrer">Baen Free Library</a>
+          &mdash; free modern sci-fi and fantasy novels. Still copyrighted: for your own use only.</p>
+        </div>
+      </details>
+      <div id="source-body"></div>
+    </div>
+
+    <div class="panel" id="identity-panel">
+      <h2>Identity</h2>
+      <div id="identity-body"></div>
+    </div>
+
+    <div class="panel" id="model-panel">
+      <h2>Model</h2>
+      <div id="model-body"></div>
+      <div id="stage-models-body"></div>
+    </div>
+
+    <div class="panel" id="options-panel">
+      <h2>Options</h2>
+      <div id="groups"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Command</h2>
+      <div class="cmd mono" id="cmd">…</div>
+      <div id="cmd-note"></div>
+      <div style="margin-top:14px;display:flex;gap:10px">
+        <button class="btn" id="run-btn">Run import</button>
+        <button class="btn danger" id="cancel-btn" style="display:none">Cancel</button>
+      </div>
+    </div>
+
+    <div class="panel" id="music-panel" style="display:none">
+      <h2>Music (optional)</h2>
+      <div class="help">Finds free background music that fits the story's feel, downloads it into the campaign, picks a
+        track for each place and one for fights, and adds the credit the license requires (shown in the game's About
+        and Music windows). Where each track goes is a <b>best guess</b>: a report lists every choice, and any can be changed in the
+        game's Music window. Needs internet. Music is Creative Commons (credit required); nothing is used without its license.</div>
+      <label class="lbl" for="music-campaign">Campaign</label>
+      <select id="music-campaign"></select>
+      <div class="help" id="music-counts"></div>
+      <label class="toggle"><input type="checkbox" id="music-plan"><span><b>Just show the plan</b><div class="help">Lists what it would
+        choose; downloads and changes nothing.</div></span></label>
+      <label class="toggle"><input type="checkbox" id="music-replace"><span><b>Replace the music the campaign already has</b><div class="help">The
+        campaign file is backed up first. Without this, a campaign that already has music is left alone.</div></span></label>
+      <div style="margin-top:12px"><button class="btn" id="music-run" disabled>Find music</button></div>
+      <div id="music-note"></div>
+    </div>
+
+    <div class="panel" id="art-panel" style="display:none">
+      <h2>Art (optional, after an import)</h2>
+      <div class="help">Draws a background for each place and a portrait for each person, one picture at a time, and the
+        game shows them beside the story. Needs the GPUs, so it runs on its own after an import, not during one. Pictures that
+        already exist are kept, so a stopped run carries on where it left off.</div>
+      <label class="lbl" for="art-campaign">Campaign</label>
+      <select id="art-campaign"></select>
+      <div class="help" id="art-counts"></div>
+      <label class="lbl" for="art-model" style="margin-top:10px">Image model</label>
+      <select id="art-model"><option value="sdxl">SDXL (better pictures, slower)</option><option value="turbo">Turbo (faster, rougher)</option></select>
+      <label class="toggle"><input type="checkbox" id="art-full-vram"><span><b>Use all of the GPU's memory</b><div class="help">Faster, but
+        needs about 16 GB free on one card.</div></span></label>
+      <label class="toggle"><input type="checkbox" id="art-force"><span><b>Redo pictures that already exist</b></span></label>
+      <label class="toggle"><input type="checkbox" id="art-unload"><span><b>Free the GPUs first</b><div class="help">Unloads the models the model server
+        holds, including the story-teller of a game being played right now. When the art finishes they are loaded again.</div></span></label>
+      <div class="help" id="art-gpus"></div>
+      <div style="margin-top:12px"><button class="btn" id="art-run" disabled>Generate art</button></div>
+      <div id="art-note"></div>
+
+      <details id="art-gallery" style="margin-top:14px">
+        <summary><b>Pictures and their descriptions</b> (see what exists, change a description, redraw just some)</summary>
+        <div class="help" style="margin-top:6px">Click a picture to see the description the image model is given. You can rewrite it,
+          then regenerate that one picture. Tick several and press <b>Regenerate Selected</b>: it shows each ticked picture's description so you can change any of them, then regenerates them in one go. The picture it replaces is kept,
+          so you can put it back. Edits are saved with the campaign's art and are used by every later art run.</div>
+        <div id="art-grid-box"></div>
+        <div style="margin-top:10px"><button class="btn" id="art-redraw-sel" disabled>Regenerate Selected</button>
+          <span class="help" id="art-sel-count" style="display:inline;margin-left:8px"></span></div>
+        <div id="art-editor"></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ────────── status ────────── -->
+  <div>
+    <div class="panel" id="status-panel">
+      <h2>Status</h2>
+      <div id="status-body"><p class="muted">Configure an import on the left and press <b>Run import</b>.
+        Progress and the tool's full log stream here.</p></div>
+    </div>
+    <div class="panel">
+      <h2>Recent imports</h2>
+      <div class="recent" id="recent"><p class="muted">None yet this session.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const LS = "importer.spec.v1";
+
+let CATALOG = null, SOURCES = [], CAMPAIGNS = [], MODELS = { models: [], default: "" };
+let POV = { key: null, loading: false, data: null, error: null };
+let spec = {
+  operation: "import", source: "", source_kind: "file", name: "", protagonist: "", pov: "",
+  mode: "", output: "", model: "", ollama_url: "",
+  extraction_strategy: "chunked", grounding_filter: "warn",
+  skip_thin_chunks: false, generate_traps: false, batch_prose: false,
+  batch_secrets_traps: false, batch_encounter_branches: false,
+  start_page: null, end_page: null, keep_chapters: false, skip_preamble: false,
+  export_module: false, dungeongen_url: "http://localhost:5050",
+  debug_llm: false, force_prose: false,
+};
+try { Object.assign(spec, JSON.parse(localStorage.getItem(LS) || "{}")); } catch {}
+
+let stream = null, activeJob = null, tick = null;
+
+async function boot() {
+  const [opt, src, camp, mod] = await Promise.all([
+    fetch("/api/importer/options").then(r => r.json()),
+    fetch("/api/importer/sources").then(r => r.json()),
+    fetch("/api/importer/campaigns").then(r => r.json()),
+    fetch("/api/importer/models").then(r => r.json()),
+  ]);
+  CATALOG = opt; SOURCES = src; CAMPAIGNS = camp; MODELS = mod;
+  if (!spec.model) spec.model = mod.default;
+  if (!spec.ollama_url) spec.ollama_url = opt.import_host;
+  $("#host-tag").textContent = "import host: " + opt.import_host;
+  renderOps(); renderSource(); renderIdentity(); renderModel(); renderGroups();
+  refreshPreview();
+  loadRecent(); loadArt(); loadMusic();
+}
+
+/* ---- operation ---- */
+function renderOps() {
+  const box = $("#ops"); box.innerHTML = "";
+  CATALOG.operations.forEach(o => {
+    const b = el("button", spec.operation === o.id ? "on" : "", o.label);
+    b.onclick = () => { spec.operation = o.id; save(); renderOps(); renderSource(); renderIdentity(); renderGroups(); refreshPreview(); };
+    box.appendChild(b);
+  });
+  $("#op-help").textContent = (CATALOG.operations.find(o => o.id === spec.operation) || {}).help || "";
+}
+
+const FILE_OPS = ["import", "list-chapters", "extract-only", "add-quotes", "backfill-cast"];
+const DIR_OPS  = ["from-extracts", "check-campaign", "backfill-prose", "backfill-dialogue",
+                  "research-relationships", "apply-relationships"];
+
+/* ---- source ---- */
+function renderSource() {
+  const body = $("#source-body"); body.innerHTML = "";
+  if (FILE_OPS.includes(spec.operation)) {
+    const seg = el("div", "seg");
+    ["file", "url"].forEach(k => {
+      const b = el("button", spec.source_kind === k ? "on" : "", k === "file" ? "File in to_import/" : "Web URL");
+      b.onclick = () => { spec.source_kind = k; spec.source = ""; spec.pov = ""; save(); renderSource(); renderIdentity(); refreshPreview(); };
+      seg.appendChild(b);
+    });
+    body.appendChild(field("", seg));
+    if (spec.source_kind === "file") {
+      const sel = el("select");
+      sel.appendChild(new Option("— choose a file —", ""));
+      SOURCES.forEach(s => sel.appendChild(new Option(`${s.name}  ·  ${s.kind}, ${s.size_kb} KB`, s.name)));
+      sel.value = spec.source;
+      sel.onchange = () => { spec.source = sel.value; spec.pov = ""; save(); renderIdentity(); refreshPreview(); };
+      body.appendChild(field("Source file", sel,
+        SOURCES.length ? "" : "to_import/ is empty — drop a PDF or .txt there."));
+    } else {
+      const inp = el("input"); inp.type = "text"; inp.placeholder = "https://example.com/adventure";
+      inp.value = spec.source;
+      inp.oninput = () => { spec.source = inp.value.trim(); spec.pov = ""; save(); renderIdentity(); refreshPreview(); };
+      body.appendChild(field("Source URL", inp,
+        "An https:// page — the importer fetches and reads it. Viewpoint candidates aren't detected " +
+        "for a URL source; type a name below if needed."));
+    }
+  } else if (DIR_OPS.includes(spec.operation)) {
+    const sel = el("select");
+    sel.appendChild(new Option("— choose a campaign —", ""));
+    CAMPAIGNS.filter(c => spec.operation === "from-extracts" ? c.has_extracts : c.has_yaml)
+      .forEach(c => sel.appendChild(new Option(campLabel(c) + (c.has_extracts ? "  · has extracts" : ""), c.name)));
+    sel.value = spec.source;
+    sel.onchange = () => { spec.source = sel.value; save(); refreshPreview(); };
+    const note = spec.operation === "from-extracts"
+      ? "Only campaigns with an _extracts/ folder are shown."
+      : spec.operation === "apply-relationships"
+      ? "Reads _relationship_research_draft.yaml from this campaign -- run 'Research NPC relationships' on it first."
+      : "Reads campaigns/<name>/campaign.yaml.";
+    body.appendChild(field("Campaign directory", sel, note));
+  }
+}
+
+/* ---- identity ---- */
+function renderIdentity() {
+  const body = $("#identity-body"); body.innerHTML = "";
+  const op = spec.operation;
+  const showMode = ["import", "from-extracts"].includes(op);
+  const showName = ["import", "from-extracts", "list-chapters", "extract-only", "add-quotes"].includes(op);
+  const showOut = ["import", "from-extracts"].includes(op);
+  const showProt = ["import", "from-extracts"].includes(op) && spec.mode !== "module";
+  if (op === "add-quotes" || op === "backfill-cast") {
+    const sel = el("select");
+    sel.appendChild(new Option("— target campaign —", ""));
+    CAMPAIGNS.filter(c => c.has_yaml).forEach(c => sel.appendChild(new Option(campLabel(c), c.name)));
+    sel.value = spec.output;
+    sel.onchange = () => { spec.output = sel.value; save(); refreshPreview(); };
+    body.appendChild(op === "add-quotes"
+      ? field("Add quotes to campaign", sel, "The existing campaign to merge quotes into.")
+      : field("Campaign to give a Cast Guide", sel,
+              "Relationships, backgrounds and voices are added to this campaign. The source file " +
+              "above is its book; set the page range below if the campaign covers only part of it."));
+  }
+  if (showMode) {
+    const opt = CATALOG.groups.flatMap(g => g.options).find(o => o.key === "mode");
+    const seg = el("div", "seg");
+    (opt.choices).forEach(c => {
+      const b = el("button", (spec.mode || "") === c.value ? "on" : "", c.label);
+      b.onclick = () => { spec.mode = c.value; save(); renderIdentity(); renderGroups(); refreshPreview(); };
+      seg.appendChild(b);
+    });
+    body.appendChild(field("Import mode", seg, opt.help));
+  }
+  if (showName) body.appendChild(textField("name", "Campaign name", "(use the source's own title)"));
+  if (showProt) body.appendChild(textField("protagonist", "Protagonist name", "(auto-detected)"));
+  if (showProt && op === "import") { maybeFetchPovCandidates(); body.appendChild(renderPovField()); }
+  if (showOut) body.appendChild(textField("output", "Output folder (under campaigns/)", "campaigns/<auto-slug>/"));
+  if (!body.children.length) body.appendChild(el("p", "muted", "Nothing to set for this operation."));
+  $("#identity-panel").style.display = body.children.length ? "" : "none";
+}
+
+/* ---- point-of-view (--pov): dropdown of detected candidates, or type one ---- */
+function povFetchKey() {
+  return spec.source_kind === "file"
+    ? `${spec.source}|${spec.start_page ?? ""}|${spec.end_page ?? ""}`
+    : null;  // no candidate detection for a web URL source
+}
+
+let povFetchT = null;
+function maybeFetchPovCandidates() {
+  const key = povFetchKey();
+  if (!key || !spec.source) { POV = { key: null, loading: false, data: null, error: null }; return; }
+  if (POV.key === key) return;  // already have, are fetching, or failed this exact key
+  clearTimeout(povFetchT);
+  // Debounced: a page-range number field fires this once per keystroke ("2","23","233"),
+  // and each real fetch costs real seconds -- only the settled value should ever hit the network.
+  povFetchT = setTimeout(() => fetchPovCandidates(key), 700);
+}
+
+async function fetchPovCandidates(key) {
+  POV = { key, loading: true, data: null, error: null };
+  renderIdentity();
+  const params = new URLSearchParams({ source: spec.source });
+  if (spec.start_page != null) params.set("start_page", spec.start_page);
+  if (spec.end_page != null) params.set("end_page", spec.end_page);
+  try {
+    const r = await fetch("/api/importer/pov-candidates?" + params);
+    const d = await r.json();
+    if (povFetchKey() !== key) return;  // source/pages changed while this was in flight
+    if (d.ok) POV = { key, loading: false, data: d, error: null };
+    else POV = { key, loading: false, data: null, error: d.error || "could not detect candidates" };
+  } catch (e) {
+    if (povFetchKey() === key) POV = { key, loading: false, data: null, error: String(e) };
+  }
+  renderIdentity();
+}
+
+function renderPovField() {
+  const wrap = el("div", "field");
+  wrap.appendChild(el("label", "lbl", "Play only this viewpoint"));
+  const candidates = (POV.data && POV.data.candidates) || [];
+  const usingCustom = spec.pov && !candidates.some(c => c.name === spec.pov);
+  if (candidates.length && !usingCustom) {
+    const sel = el("select");
+    sel.appendChild(new Option("— keep every viewpoint —", ""));
+    candidates.forEach(c => sel.appendChild(
+      new Option(`${c.name}  ·  leads ${c.chapter_count}/${c.total_chapters} chapters`, c.name)));
+    sel.appendChild(new Option("Other (type a name)…", "__other__"));
+    sel.value = spec.pov || "";
+    sel.onchange = () => {
+      if (sel.value === "__other__") { spec.pov = " "; save(); renderIdentity(); return; }  // switch to text input
+      spec.pov = sel.value; save(); renderIdentity(); refreshPreview();
+    };
+    wrap.appendChild(sel);
+  } else {
+    const inp = el("input"); inp.type = "text";
+    inp.placeholder = candidates.length ? "" : "(keep every viewpoint)";
+    inp.value = usingCustom ? spec.pov : (spec.pov || "").trim();
+    inp.oninput = () => { spec.pov = inp.value; save(); refreshPreview(); };
+    wrap.appendChild(inp);
+    if (candidates.length) {
+      const back = el("button", "linklike", "\u2190 choose from detected candidates");
+      back.type = "button";
+      back.onclick = () => { spec.pov = ""; save(); renderIdentity(); };
+      wrap.appendChild(back);
+    }
+  }
+  let help = "Story mode, for a book that alternates viewpoint characters. Only the chapters told "
+    + "from this character's point of view are imported; every other viewpoint's chapters are "
+    + "dropped first. Also sets the protagonist.";
+  if (POV.loading) help = "Detecting prospective protagonists from the book's chapters (can take " +
+    "up to a minute on a long PDF)\u2026";
+  else if (POV.error) help = "Could not detect candidates automatically (" + POV.error + ") \u2014 " +
+    "type a name below, or leave blank to keep every viewpoint.";
+  else if (POV.data && !candidates.length) help = `No repeated chapter viewpoint found across ` +
+    `${POV.data.total_chapters} chapter(s) \u2014 type a name below if the book does alternate ` +
+    `viewpoints, or leave blank to keep every viewpoint.`;
+  else if (candidates.length) help = `Detected from ${POV.data.total_chapters} chapter(s) ` +
+    `(${POV.data.method === "heading" ? "chapter headings name each viewpoint" :
+        "narration mentions"}). Pick one, "Other" to type a name not listed, or leave as ` +
+    `"keep every viewpoint" for a single-POV book.`;
+  wrap.appendChild(el("div", "help", help));
+  return wrap;
+}
+
+/* ---- model ---- */
+function renderModel() {
+  const body = $("#model-body"); body.innerHTML = "";
+  if (spec.operation === "check-campaign" || spec.operation === "apply-relationships") {
+    body.appendChild(el("p", "muted", "This operation makes no model calls."));
+    return;
+  }
+  const sel = el("select");
+  (MODELS.models || []).forEach(m => sel.appendChild(new Option(m, m)));
+  if (!MODELS.models.includes(spec.model)) sel.appendChild(new Option(spec.model + " (not on host)", spec.model));
+  sel.value = spec.model;
+  sel.onchange = () => { spec.model = sel.value; save(); renderStageModels(); refreshPreview(); };
+  body.appendChild(field("Import model", sel, MODELS.error ? MODELS.error : `From ${MODELS.host}`));
+
+  const d = el("details", "grp");
+  d.appendChild(el("summary", null, "Advanced"));
+  const inner = el("div", "body");
+  const hostIn = el("input"); hostIn.type = "text"; hostIn.value = spec.ollama_url;
+  hostIn.oninput = () => { spec.ollama_url = hostIn.value.trim(); save(); refreshPreview(); };
+  inner.appendChild(field("Import Ollama host", hostIn,
+    "Where the import model is served. Defaults to config.yaml ollama.import_base_url; this machine (localhost) is fine."));
+  d.appendChild(inner); body.appendChild(d);
+}
+
+/* ---- a model for each part of the import ----
+   Plain Ollama: shown open and pre-filled with suggestions (from what is installed). With the ollama-o-llama router:
+   collapsed under "Advanced", nothing pre-filled, nothing needed. A rebuild or backfill keeps the models the campaign
+   was imported with unless a part is changed here. Choices travel as --stage-model (see IMPORTER_STAGE_MODELS.md). */
+let STAGE = null, stageLoading = false, stageKey = null, stageTimer = null, stageOpen = null;
+const RESUME_OPS = ["from-extracts", "backfill-prose", "backfill-dialogue", "backfill-cast", "research-relationships"];
+const NO_MODEL_OPS = ["check-campaign", "audit-creatures", "apply-relationships"];
+const stageGroup = () => RESUME_OPS.includes(spec.operation) ? "resume" : "import";
+function stageCampaign() {
+  if (!RESUME_OPS.includes(spec.operation)) return "";
+  return (spec.operation === "backfill-cast" ? spec.output : spec.source) || "";
+}
+function stageChoices() {
+  spec.stage_models_by = spec.stage_models_by || { import: {}, resume: {} };
+  spec.stage_models_by[stageGroup()] = spec.stage_models_by[stageGroup()] || {};
+  return spec.stage_models_by[stageGroup()];
+}
+function stageTouch() { spec.stage_touched = { ...(spec.stage_touched || {}), [stageGroup()]: true }; }
+
+function maybeReloadStageModels() {
+  const key = [NO_MODEL_OPS.includes(spec.operation) ? "none" : stageGroup(), spec.ollama_url || "", stageCampaign()].join("|");
+  if (key === stageKey) return;
+  stageKey = key;
+  renderStageModels();
+  clearTimeout(stageTimer);
+  stageTimer = setTimeout(loadStageModels, 600);
+}
+
+async function loadStageModels() {
+  if (NO_MODEL_OPS.includes(spec.operation)) { STAGE = null; renderStageModels(); return; }
+  stageLoading = true; renderStageModels();
+  const q = new URLSearchParams({ host: spec.ollama_url || "" });
+  if (stageCampaign()) q.set("campaign", stageCampaign());
+  try {
+    const r = await fetch("/api/importer/stage-models?" + q.toString());
+    STAGE = r.ok ? await r.json() : { available: false };
+  } catch { STAGE = { available: false }; }
+  stageLoading = false;
+  applyStageDefaults();
+  if (STAGE && STAGE.modelSwitched) renderModel();      // the main model dropdown now shows the installed model
+  renderStageModels();
+  refreshPreview();
+}
+
+function applyStageDefaults() {
+  if (!STAGE || !STAGE.available || STAGE.backend === "unreachable") return;
+  const choices = stageChoices();
+  const names = new Set((STAGE.installed || []).map(m => m.name));
+  STAGE.dropped = [];
+  // Plain Ollama: the main model from config.yaml may be a router-only name (`import`) that this server does not have.
+  // Use an installed model instead (the one suggested for reading the book), and say so.
+  STAGE.modelSwitched = null;
+  if (STAGE.backend === "ollama" && names.size && !names.has(spec.model)) {
+    const pick = ((STAGE.suggestions || {}).extraction || {}).model || (STAGE.installed.find(m => !m.embedding) || {}).name;
+    if (pick) { STAGE.modelSwitched = { from: spec.model, to: pick }; spec.model = pick; }
+  }
+  if (names.size) for (const k of Object.keys(choices)) if (!names.has(choices[k])) { STAGE.dropped.push(choices[k]); delete choices[k]; }
+  // Untouched on plain Ollama: pre-fill every suggested part that has no choice yet (so a model installed after the page
+  // was first opened, such as the embedding model, shows up too). Once the person changes anything, nothing is added.
+  if (STAGE.backend === "ollama" && stageGroup() === "import" && !(spec.stage_touched || {}).import) {
+    for (const [role, sug] of Object.entries(STAGE.suggestions || {})) if (!choices[role]) choices[role] = sug.model;
+  }
+  save();
+}
+
+function renderStageModels() {
+  const box = $("#stage-models-body"); box.innerHTML = "";
+  if (NO_MODEL_OPS.includes(spec.operation)) return;
+  if (stageLoading && !STAGE) { box.appendChild(el("p", "muted", "Checking the model server…")); return; }
+  if (!STAGE || !STAGE.available) return;
+  if (STAGE.backend === "unreachable") {
+    box.appendChild(el("p", "muted", "Could not reach the model server to list its models, so choosing a model for each part is not offered."));
+    return;
+  }
+  const router = STAGE.backend === "router", resume = stageGroup() === "resume", choices = stageChoices();
+  const d = el("details", "grp");
+  d.open = stageOpen === null ? !router : stageOpen;
+  d.addEventListener("toggle", () => { stageOpen = d.open; });
+  d.appendChild(el("summary", null, router ? "Advanced: models for each part of the import (not needed with the router)"
+                                           : "Models for each part of the import"));
+  const inner = el("div", "body");
+  inner.appendChild(el("p", "help", router
+    ? "The ollama-o-llama router is running, so every part uses the one model above and nothing needs choosing. You can still give a part its own model from the router's list."
+    : "This server is plain Ollama, so each part of the import can use a different installed model: a big one for reading the book, a smaller one for the many short checks. Suggestions are filled in from what is installed (size and context window); change any you like."));
+  if (resume) inner.appendChild(el("p", "help", "This campaign keeps the models it was imported with unless you change one here."));
+  if (STAGE.modelSwitched) inner.appendChild(el("p", "help",
+    `The main model set in config.yaml (${STAGE.modelSwitched.from}) is not installed on this server, so the main model was set to ${STAGE.modelSwitched.to}. Change it in the Import model list above if you like.`));
+  if ((STAGE.dropped || []).length) inner.appendChild(el("p", "warnline", "Removed saved choices that are not on this server: " + STAGE.dropped.join(", ")));
+
+  const bar = el("div");
+  if (!router && !resume && Object.keys(STAGE.suggestions || {}).length) {
+    const b = el("button", "linklike", "Use the suggestions");
+    b.onclick = () => { for (const k of Object.keys(choices)) delete choices[k];
+      for (const [role, sug] of Object.entries(STAGE.suggestions)) choices[role] = sug.model;
+      stageTouch(); save(); renderStageModels(); refreshPreview(); };
+    bar.appendChild(b); bar.appendChild(document.createTextNode("  "));
+  }
+  const one = el("button", "linklike", "Same model for everything");
+  one.onclick = () => { for (const k of Object.keys(choices)) delete choices[k]; stageTouch(); save(); renderStageModels(); refreshPreview(); };
+  bar.appendChild(one);
+  inner.appendChild(bar);
+
+  const installed = STAGE.installed || [];
+  const minCtx = STAGE.min_ctx || 32768;
+  for (const r of STAGE.roles) {
+    const sel = el("select");
+    const kept = resume ? (STAGE.saved.roles || {})[r.id] : "";
+    sel.appendChild(new Option(kept ? `Keep: ${kept} (saved with this campaign)`
+      : `Same as the main model (${r.id === "embedding" ? "the config default" : spec.model})`, ""));
+    installed.filter(m => r.id === "embedding" ? m.embedding : !m.embedding)
+      .forEach(m => sel.appendChild(new Option(m.describe && router === false ? `${m.name}  —  ${m.describe}` : m.name, m.name)));
+    sel.value = choices[r.id] || "";
+    sel.onchange = () => { if (sel.value) choices[r.id] = sel.value; else delete choices[r.id];
+      stageTouch(); save(); renderStageModels(); refreshPreview(); };
+    const f = field(r.title, sel, r.blurb);
+    const info = installed.find(m => m.name === choices[r.id]);
+    const sug = (STAGE.suggestions || {})[r.id];
+    if (info && sug && sug.model === info.name) f.appendChild(el("div", "help", "Suggested: " + sug.reason));
+    if (info && r.id !== "embedding") {
+      if (info.context_length && info.context_length < minCtx)
+        f.appendChild(el("div", "warnline", `⚠ Supports only ${Math.floor(info.context_length / 1024)}k tokens of context; the importer asks for ${Math.floor(minCtx / 1024)}k or more, so long prompts will be cut short.`));
+      if (info.thinking) f.appendChild(el("div", "help", "Thinks before it answers: every call in this part will be slower."));
+    }
+    inner.appendChild(f);
+  }
+  const distinct = new Set(Object.entries(choices).filter(([k]) => k !== "embedding").map(([, v]) => v));
+  if (distinct.size > 3) inner.appendChild(el("div", "warnline",
+    "⚠ Each different model has to be loaded when its part starts (30 to 120 seconds for a big one), and on a shared GPU it can push out other models. Two or three different models is sensible."));
+  d.appendChild(inner); box.appendChild(d);
+}
+
+/* ---- option groups ---- */
+function renderGroups() {
+  const box = $("#groups"); box.innerHTML = "";
+  const op = spec.operation;
+  const showGroup = {
+    extraction: op === "import",
+    quality: op === "import",
+    pages: ["import", "list-chapters", "extract-only", "backfill-cast"].includes(op),
+    output_extras: true,
+  };
+  CATALOG.groups.filter(g => ["extraction", "quality", "pages", "output_extras"].includes(g.id))
+    .forEach(g => {
+      if (!showGroup[g.id]) return;
+      const opts = g.options.filter(o => optApplies(o, op));
+      if (!opts.length) return;
+      const d = el("details", "grp"); if (g.id === "output_extras") d.open = false; else d.open = true;
+      d.appendChild(el("summary", null, g.title));
+      const body = el("div", "body");
+      opts.forEach(o => body.appendChild(renderOpt(o)));
+      d.appendChild(body); box.appendChild(d);
+    });
+  $("#options-panel").style.display = box.children.length ? "" : "none";
+}
+
+function optApplies(o, op) {
+  if (o.story_only && spec.mode === "module") return false;
+  if (o.key === "force_prose" && !["backfill-prose", "backfill-dialogue"].includes(op)) return false;
+  if (o.key === "inline" && op !== "audit-creatures") return false;
+  if (op === "backfill-cast" && !["start_page", "end_page", "debug_llm"].includes(o.key)) return false;
+  if (o.key === "debug_llm" && ["check-campaign", "audit-creatures", "apply-relationships"].includes(op)) return false;
+  if (["extraction_strategy", "grounding_filter", "skip_thin_chunks", "generate_traps",
+       "batch_prose", "batch_secrets_traps", "batch_encounter_branches", "start_page",
+       "end_page", "keep_chapters", "skip_preamble", "export_module", "dungeongen_url"]
+      .includes(o.key) && !["import", "list-chapters", "extract-only"].includes(op)
+      && !(o.key === "export_module" && op === "from-extracts")) {
+    if (!(["import"].includes(op))) {
+      // page-range keys allowed on list/extract; the rest import-only
+      if (!["start_page", "end_page", "keep_chapters"].includes(o.key)) return false;
+    }
+  }
+  return true;
+}
+
+function renderOpt(o) {
+  if (o.type === "flag") return toggle(o.key, o.label + (o.advanced ? "  ·  advanced" : ""), o.help);
+  const f = el("div", "field" + (o.advanced ? " adv" : ""));
+  f.appendChild(el("label", "lbl", o.label));
+  let ctrl;
+  if (o.type === "choice") {
+    ctrl = el("select");
+    o.choices.forEach(c => ctrl.appendChild(new Option(c.label, c.value)));
+    ctrl.value = spec[o.key] ?? o.default ?? "";
+    ctrl.onchange = () => { spec[o.key] = ctrl.value; save(); renderIdentity(); renderGroups(); refreshPreview(); };
+  } else if (o.type === "int") {
+    ctrl = el("input"); ctrl.type = "number"; if (o.min != null) ctrl.min = o.min;
+    ctrl.value = spec[o.key] ?? "";
+    ctrl.oninput = () => { spec[o.key] = ctrl.value === "" ? null : parseInt(ctrl.value, 10); save();
+      if (o.key === "start_page" || o.key === "end_page") renderIdentity();  // pov candidates depend on the page range
+      refreshPreview(); };
+  } else {
+    ctrl = el("input"); ctrl.type = "text"; ctrl.placeholder = o.default || "";
+    ctrl.value = spec[o.key] ?? "";
+    ctrl.oninput = () => { spec[o.key] = ctrl.value; save(); refreshPreview(); };
+  }
+  f.appendChild(ctrl);
+  if (o.help) f.appendChild(el("div", "help", o.help));
+  return f;
+}
+
+/* ---- small builders ---- */
+function field(labelText, ctrl, help) {
+  const f = el("div", "field");
+  if (labelText) f.appendChild(el("label", "lbl", labelText));
+  f.appendChild(ctrl);
+  if (help) f.appendChild(el("div", "help", help));
+  return f;
+}
+function textField(key, label, ph) {
+  const inp = el("input"); inp.type = "text"; inp.placeholder = ph || "";
+  inp.value = spec[key] || "";
+  inp.oninput = () => { spec[key] = inp.value; save(); refreshPreview(); };
+  return field(label, inp);
+}
+function toggle(key, label, help) {
+  const wrap = el("label", "toggle");
+  const cb = el("input"); cb.type = "checkbox"; cb.checked = !!spec[key];
+  cb.onchange = () => { spec[key] = cb.checked; save();
+    if (key === "export_module") renderGroups();
+    refreshPreview(); };
+  const txt = el("div");
+  txt.appendChild(el("div", "tl", label));
+  if (help) txt.appendChild(el("div", "help", help));
+  wrap.appendChild(cb); wrap.appendChild(txt);
+  return wrap;
+}
+function save() { localStorage.setItem(LS, JSON.stringify(spec)); }
+
+/* ---- preview ---- */
+let previewT = null;
+function refreshPreview() {
+  maybeReloadStageModels();
+  clearTimeout(previewT);
+  previewT = setTimeout(async () => {
+    const r = await fetch("/api/importer/preview", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload()),
+    }).then(r => r.json());
+    $("#cmd").textContent = r.ok ? r.command : "…";
+    const note = $("#cmd-note"); note.innerHTML = "";
+    if (!r.ok) note.appendChild(el("div", "errline", r.error));
+    (r.warnings || []).forEach(w => note.appendChild(el("div", "warnline", "⚠ " + w)));
+    $("#run-btn").disabled = !r.ok || (activeJob && activeJob.status === "running");
+  }, 250);
+}
+function payload() {
+  const p = { ...spec };
+  delete p.source_kind;
+  if (p.start_page === "" ) p.start_page = null;
+  if (p.end_page === "") p.end_page = null;
+  // a model per import role: only what is chosen for THIS kind of run (a rebuild or backfill keeps the campaign's own
+  // models unless a part is changed); nothing for operations that make no model calls
+  p.stage_models = NO_MODEL_OPS.includes(spec.operation) ? null : ((spec.stage_models_by || {})[stageGroup()] || {});
+  delete p.stage_models_by; delete p.stage_touched;
+  return p;
+}
+
+/* ---- run + stream ---- */
+$("#run-btn").onclick = async () => {
+  $("#run-btn").disabled = true;
+  const r = await fetch("/api/importer/run", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload()),
+  });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    $("#status-body").innerHTML = `<p class="errline">${e.detail || "Could not start import."}</p>`;
+    refreshPreview();
+    return;
+  }
+  const { job_id } = await r.json();
+  openStream(job_id);
+  loadRecent();
+};
+$("#cancel-btn").onclick = async () => {
+  if (activeJob) await fetch(`/api/importer/jobs/${activeJob.id}/cancel`, { method: "POST" });
+};
+
+function openStream(jobId) {
+  if (stream) stream.close();
+  activeJob = { id: jobId, status: "running", sections: [], phase: "", tail: [] };
+  renderStatus();
+  stream = new EventSource(`/api/importer/jobs/${jobId}/stream`);
+  stream.onmessage = ev => {
+    const d = JSON.parse(ev.data);
+    if (d.type === "snapshot") Object.assign(activeJob, d);
+    else if (d.type === "line") activeJob.tail.push(d.text);
+    else if (d.type === "phase") activeJob.phase = d.phase;
+    else if (d.type === "section") { if (!activeJob.sections.includes(d.section)) activeJob.sections.push(d.section); }
+    else if (d.type === "done") { Object.assign(activeJob, d); stream.close(); stream = null; clearInterval(tick); loadRecent(); if (ART.avail) { CAMPAIGNS_RELOAD().then(() => { GAL.items = null; if ($("#art-gallery").open) loadGallery(); }); } }
+    if (activeJob.tail.length > 500) activeJob.tail = activeJob.tail.slice(-500);
+    renderStatus();
+  };
+  stream.onerror = () => { /* SSE auto-retries; keep the panel as-is */ };
+  clearInterval(tick);
+  tick = setInterval(renderStatus, 1000);
+}
+
+function renderStatus() {
+  const j = activeJob; if (!j) return;
+  const body = $("#status-body"); body.innerHTML = "";
+  const head = el("div"); head.style.display = "flex"; head.style.gap = "10px"; head.style.alignItems = "center";
+  head.appendChild(el("span", "chip " + j.status, j.status));
+  const secs = Math.round((Date.now() / 1000) - (j.started_at || Date.now() / 1000));
+  head.appendChild(el("span", "elapsed", j.status === "running"
+    ? fmt(secs) + " elapsed" : fmt(j.elapsed || secs) + " total"));
+  body.appendChild(head);
+
+  if (j.phase) body.appendChild(el("div", "phase", j.phase));
+
+  if (j.sections && j.sections.length) {
+    const ol = el("ol", "sections");
+    j.sections.forEach((s, i) => {
+      const last = i === j.sections.length - 1;
+      const li = el("li", (j.status === "running" && last) ? "active" : "done", s);
+      ol.appendChild(li);
+    });
+    body.appendChild(ol);
+  }
+
+  const pre = el("pre", "log");
+  pre.textContent = (j.tail || []).join("\n");
+  body.appendChild(pre);
+  pre.scrollTop = pre.scrollHeight;
+
+  $("#cancel-btn").style.display = j.status === "running" ? "" : "none";
+  $("#run-btn").disabled = j.status === "running";
+
+  if (j.status === "succeeded" && j.result_campaign) {
+    const r = el("div", "result");
+    r.appendChild(el("h3", null, "Import complete"));
+    r.appendChild(el("div", null, "Campaign folder: "));
+    r.lastChild.appendChild(el("code", "mono", "campaigns/" + j.result_campaign + "/"));
+    const act = el("div"); act.style.marginTop = "10px"; act.style.display = "flex"; act.style.gap = "8px";
+    const load = el("button", "btn", "Load as template");
+    load.onclick = async () => {
+      load.disabled = true; load.textContent = "Loading…";
+      const rr = await fetch(`/api/campaigns/load-template/${encodeURIComponent(j.result_campaign)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+      });
+      if (rr.ok) { const c = await rr.json(); load.textContent = "Loaded (campaign " + c.id + ")"; }
+      else { load.textContent = "Load failed"; load.disabled = false; }
+    };
+    const open = el("a", "btn ghost", "Open game"); open.href = "/";
+    open.style.textDecoration = "none"; open.style.display = "inline-block";
+    act.appendChild(load); act.appendChild(open);
+    r.appendChild(act);
+    body.appendChild(r);
+  } else if (j.status === "failed" || j.status === "cancelled") {
+    const r = el("div", "result bad");
+    r.appendChild(el("h3", null, j.status === "cancelled" ? "Import cancelled" : "Import failed"));
+    if (j.error) r.appendChild(el("div", "muted", j.error));
+    body.appendChild(r);
+  }
+}
+
+function fmt(s) { s = Math.max(0, Math.round(s)); return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + (s % 60) + "s"; }
+
+/* ---- recent ---- */
+
+/* A campaign's own title with its folder name: the folder is often just the source file ("pg62"). */
+function campLabel(c) { return c.title && c.title !== c.name ? `${c.title}  (${c.name})` : c.name; }
+
+/* ---- music (Linux only; the server says whether it is available) ---- */
+const MUSIC = { avail: false };
+async function loadMusic() {
+  let st; try { st = await (await fetch("/api/importer/music/status")).json(); } catch (e) { return; }
+  MUSIC.avail = !!st.available;
+  $("#music-panel").style.display = MUSIC.avail ? "" : "none";
+  if (!MUSIC.avail) return;
+  const sel = $("#music-campaign"); const keep = sel.value; sel.innerHTML = "";
+  CAMPAIGNS.filter(c => c.has_yaml).forEach(c => sel.appendChild(new Option(campLabel(c), c.name)));
+  if (keep) sel.value = keep;
+  await refreshMusic();
+}
+async function refreshMusic() {
+  const name = $("#music-campaign").value; if (!name) return;
+  let st; try { st = await (await fetch("/api/importer/music/status?campaign=" + encodeURIComponent(name))).json(); } catch (e) { return; }
+  const c = st.campaign || {};
+  $("#music-counts").textContent = c.has_block
+    ? `Already has music: ${c.files} files, ${c.placed ?? 0} of ${c.wanted_locations ?? "?"} places assigned.`
+    : `No music yet (${c.wanted_locations ?? "?"} places).`;
+  $("#music-run").disabled = !!(activeJob && activeJob.status === "running");
+}
+$("#music-campaign").onchange = refreshMusic;
+$("#music-run").onclick = async () => {
+  $("#music-run").disabled = true; $("#music-note").innerHTML = "";
+  const r = await fetch("/api/importer/music/run", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ campaign: $("#music-campaign").value, plan_only: $("#music-plan").checked,
+                           replace_existing: $("#music-replace").checked }) });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    $("#music-note").innerHTML = `<p class="errline">${typeof e.detail === "string" ? e.detail : "Could not start music."}</p>`;
+    $("#music-run").disabled = false; return;
+  }
+  openStream((await r.json()).job_id); loadRecent();
+};
+
+/* ---- art (Linux only; the server says whether it is available) ---- */
+const ART = { avail: false };
+async function CAMPAIGNS_RELOAD() { try { CAMPAIGNS = await (await fetch("/api/importer/campaigns")).json(); } catch (e) {} await loadArt(); await loadMusic(); }
+async function loadArt() {
+  let st; try { st = await (await fetch("/api/importer/art/status")).json(); } catch (e) { return; }
+  ART.avail = !!st.available;
+  $("#art-panel").style.display = ART.avail ? "" : "none";
+  if (!ART.avail) return;
+  const sel = $("#art-campaign"); const keep = sel.value; sel.innerHTML = "";
+  CAMPAIGNS.filter(c => c.has_yaml).forEach(c => sel.appendChild(new Option(campLabel(c), c.name)));
+  if (keep) sel.value = keep;
+  await refreshArt();
+}
+async function refreshArt() {
+  const name = $("#art-campaign").value; if (!name) return;
+  let st; try { st = await (await fetch("/api/importer/art/status?campaign=" + encodeURIComponent(name))).json(); } catch (e) { return; }
+  const c = st.campaign || {};
+  $("#art-counts").textContent = c.has_manifest
+    ? `Has ${c.locations} of ${c.wanted_locations ?? "?"} place pictures and ${c.npcs} of ${c.wanted_npcs ?? "?"} portraits.`
+    : `No pictures yet (${c.wanted_locations ?? "?"} places, ${c.wanted_npcs ?? "?"} people).`;
+  const g = st.gpus || [];
+  $("#art-gpus").textContent = g.length ? "Free GPU memory: " + g.map(x => `${x.name} ${(x.free_mib / 1024).toFixed(1)} of ${(x.total_mib / 1024).toFixed(0)} GB`).join("; ") : "";
+  const running = activeJob && activeJob.status === "running";
+  $("#art-run").disabled = running;
+  galCount();
+}
+$("#art-campaign").onchange = () => { GAL.items = null; $("#art-grid-box").innerHTML = ""; $("#art-editor").innerHTML = ""; refreshArt(); if ($("#art-gallery").open) loadGallery(); };
+$("#art-run").onclick = async () => {
+  $("#art-run").disabled = true; $("#art-note").innerHTML = "";
+  const r = await fetch("/api/importer/art/run", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ campaign: $("#art-campaign").value, model: $("#art-model").value,
+      full_vram: $("#art-full-vram").checked, force: $("#art-force").checked, unload_models: $("#art-unload").checked }) });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    $("#art-note").innerHTML = `<p class="errline">${typeof e.detail === "string" ? e.detail : "Could not start art."}</p>`;
+    $("#art-run").disabled = false; return;
+  }
+  const d = await r.json();
+  if ((d.unloaded || []).length) $("#art-note").appendChild(el("div", "help", "Unloaded: " + d.unloaded.join(", ")));
+  openStream(d.job_id); loadRecent();
+};
+
+/* ---- art gallery: list pictures, edit the description behind one, redraw chosen ones ---- */
+const GAL = { items: null, sel: new Map(), open: null };
+const GAL_KINDS = [["cover", "covers", "Book cover"], ["location", "locations", "Places"], ["npc", "npcs", "People"], ["monster", "monsters", "Creatures"]];
+const GAL_GROUP = { location: "locations", npc: "npcs", monster: "monsters", cover: "covers" };
+const galId = (kind, key) => kind + "::" + key;
+async function loadGallery() {
+  const name = $("#art-campaign").value; if (!name) return;
+  GAL.sel = new Map(); GAL.open = null; $("#art-editor").innerHTML = "";
+  try {
+    const r = await fetch("/api/importer/art/items?campaign=" + encodeURIComponent(name));
+    GAL.items = r.ok ? await r.json() : null;
+  } catch (e) { GAL.items = null; }
+  renderGallery();
+}
+function renderGallery() {
+  const box = $("#art-grid-box"); box.innerHTML = "";
+  const name = $("#art-campaign").value;
+  if (!GAL.items) { box.appendChild(el("p", "muted", "Could not list the pictures.")); return; }
+  GAL_KINDS.forEach(([kind, group, label]) => {
+    const rows = GAL.items[group] || []; if (!rows.length) return;
+    const drawn = rows.filter(x => x.image).length;
+    box.appendChild(el("div", "lbl", `${label} (${drawn} of ${rows.length} drawn)`));
+    const grid = el("div", "art-grid");
+    rows.forEach(x => {
+      const card = el("div", "art-card" + (kind === "cover" ? " cover" : "") + (GAL.sel.has(galId(kind, x.key)) ? " sel" : ""));
+      card.title = x.key;
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = GAL.sel.has(galId(kind, x.key));
+      cb.onclick = ev => { ev.stopPropagation(); cb.checked ? GAL.sel.set(galId(kind, x.key), [kind, x.key]) : GAL.sel.delete(galId(kind, x.key)); card.classList.toggle("sel", cb.checked); galCount(); };
+      if (x.image) { const im = document.createElement("img"); im.loading = "lazy"; im.alt = x.name;
+        im.src = `/api/importer/art/image?campaign=${encodeURIComponent(name)}&path=${encodeURIComponent(x.image)}&v=${x.v}`; card.appendChild(im); }
+      else card.appendChild(el("div", "art-none", "not drawn yet"));
+      const nm = el("div", "art-name"); nm.appendChild(cb); nm.appendChild(document.createTextNode(" " + x.name));
+      if (x.edited) nm.appendChild(el("div", "art-tag", "description edited"));
+      card.appendChild(nm);
+      card.onclick = () => openArtEditor(kind, x);
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+  });
+  galCount();
+}
+function galCount() {
+  const n = GAL.sel.size;
+  $("#art-sel-count").textContent = n ? `${n} ticked` : "";
+  const running = activeJob && activeJob.status === "running";
+  $("#art-redraw-sel").disabled = !n || running;
+}
+async function openArtEditor(kind, x) {
+  const name = $("#art-campaign").value; const ed = $("#art-editor");
+  ed.innerHTML = ""; GAL.open = galId(kind, x.key);
+  const q = `campaign=${encodeURIComponent(name)}&kind=${kind}&key=${encodeURIComponent(x.key)}`;
+  let p; try { const r = await fetch("/api/importer/art/prompt?" + q); if (!r.ok) throw 0; p = await r.json(); }
+  catch (e) { ed.appendChild(el("p", "errline", "Could not load the description.")); return; }
+  const box = el("div", "art-editor"); ed.appendChild(box);
+  box.appendChild(el("b", null, x.name));
+  box.appendChild(el("div", "help", p.edited ? "This description has been edited by hand."
+    : "This description was built automatically from the book text. Change it if the picture came out wrong (for example: say what the thing looks like, add what to leave out)."));
+  box.appendChild(el("label", "lbl", "Description for the image model"));
+  const ta = document.createElement("textarea"); ta.value = p.prompt; box.appendChild(ta);
+  box.appendChild(el("label", "lbl", "Leave out (things not to draw)"));
+  const na = document.createElement("textarea"); na.value = p.negative; na.style.minHeight = "56px"; box.appendChild(na);
+  const row = el("div", "row"); box.appendChild(row);
+  const note = el("div", "help"); box.appendChild(note);
+  const save = async () => {
+    const r = await fetch("/api/importer/art/prompt", { method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ campaign: name, kind, key: x.key, prompt: ta.value, negative: na.value }) });
+    if (!r.ok) { note.textContent = "Could not save."; return false; }
+    x.edited = (await r.json()).edited; return true;
+  };
+  const mk = (label, cls, fn) => { const b = el("button", "btn " + cls, label); b.onclick = fn; row.appendChild(b); return b; };
+  mk("Save description", "ghost", async () => { if (await save()) { note.textContent = "Saved."; renderGallery(); } });
+  mk("Save and regenerate this one", "", async () => { if (await save()) redrawArt([[kind, x.key]]); });
+  mk("Back to the built description", "ghost", () => { ta.value = p.built_prompt; na.value = p.built_negative; note.textContent = "Press Save to keep this."; });
+  if (x.has_previous) mk("Put back the earlier picture", "ghost", async () => {
+    const r = await fetch("/api/importer/art/restore", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ campaign: name, kind, key: x.key }) });
+    if (r.ok) { await loadGallery(); } else note.textContent = (await r.json().catch(() => ({}))).detail || "Could not put it back.";
+  });
+  box.scrollIntoView({ block: "nearest" });
+}
+async function openBatchEditor(pairs) {
+  const name = $("#art-campaign").value; const ed = $("#art-editor");
+  ed.innerHTML = ""; GAL.open = null;
+  const box = el("div", "art-editor"); ed.appendChild(box);
+  box.appendChild(el("b", null, `Regenerate ${pairs.length} selected`));
+  box.appendChild(el("div", "help", "Change any description below before they are drawn. Leave one alone to use it as it is."));
+  const rows = [];
+  for (const [kind, key] of pairs) {
+    const q = `campaign=${encodeURIComponent(name)}&kind=${kind}&key=${encodeURIComponent(key)}`;
+    let p; try { const r = await fetch("/api/importer/art/prompt?" + q); if (!r.ok) throw 0; p = await r.json(); } catch (e) { continue; }
+    const item = ((GAL.items || {})[GAL_GROUP[kind]] || []).find(x => x.key === key);
+    box.appendChild(el("label", "lbl", (item && item.name) || key));
+    const ta = document.createElement("textarea"); ta.value = p.prompt; ta.style.minHeight = "84px"; box.appendChild(ta);
+    const det = document.createElement("details"); det.appendChild(el("summary", "help", "Leave out (things not to draw)"));
+    const na = document.createElement("textarea"); na.value = p.negative; na.style.minHeight = "50px"; det.appendChild(na); box.appendChild(det);
+    rows.push({ kind, key, ta, na, p });
+  }
+  const row = el("div", "row"); box.appendChild(row);
+  const note = el("div", "help"); box.appendChild(note);
+  const go = el("button", "btn", `Regenerate ${rows.length}`); row.appendChild(go);
+  const cancel = el("button", "btn ghost", "Cancel"); cancel.onclick = () => { ed.innerHTML = ""; }; row.appendChild(cancel);
+  go.onclick = async () => {
+    go.disabled = true;
+    for (const r of rows) {
+      if (r.ta.value === r.p.prompt && r.na.value === r.p.negative) continue;      // untouched: keep whatever is saved
+      const res = await fetch("/api/importer/art/prompt", { method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ campaign: name, kind: r.kind, key: r.key, prompt: r.ta.value, negative: r.na.value }) });
+      if (!res.ok) { note.textContent = "Could not save a description."; go.disabled = false; return; }
+    }
+    ed.innerHTML = "";
+    await redrawArt(rows.map(r => [r.kind, r.key]));
+  };
+  box.scrollIntoView({ block: "nearest" });
+}
+
+async function redrawArt(pairs) {
+  const body = { campaign: $("#art-campaign").value, model: $("#art-model").value,
+    full_vram: $("#art-full-vram").checked, unload_models: $("#art-unload").checked,
+    locations: [], npcs: [], monsters: [], cover: false };
+  pairs.forEach(([kind, key]) => { if (kind === "cover") body.cover = true; else body[GAL_GROUP[kind]].push(key); });
+  $("#art-note").innerHTML = "";
+  const r = await fetch("/api/importer/art/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    $("#art-note").innerHTML = `<p class="errline">${typeof e.detail === "string" ? e.detail : "Could not start art."}</p>`;
+    return;
+  }
+  const d = await r.json();
+  if ((d.unloaded || []).length) $("#art-note").appendChild(el("div", "help", "Unloaded: " + d.unloaded.join(", ")));
+  openStream(d.job_id); loadRecent();
+}
+$("#art-redraw-sel").onclick = () => openBatchEditor([...GAL.sel.values()]);
+$("#art-gallery").addEventListener("toggle", ev => { if (ev.target.open && !GAL.items) loadGallery(); });
+
+async function loadRecent() {
+  const jobs = await fetch("/api/importer/jobs").then(r => r.json()).catch(() => []);
+  const box = $("#recent"); box.innerHTML = "";
+  if (!jobs.length) { box.appendChild(el("p", "muted", "None yet this session.")); return; }
+  jobs.forEach(j => {
+    const d = el("div");
+    d.appendChild(el("span", "chip " + j.status, j.status));
+    const c = el("span", "rc-cmd mono", "import_adventure.py " + (j.argv || []).join(" "));
+    d.appendChild(c);
+    // Every job is re-viewable -- a running one reconnects the live stream
+    // (the import keeps going server-side even if the browser was closed).
+    const b = el("button", "btn ghost", j.status === "running" ? "watch" : "view");
+    b.style.padding = "3px 9px"; b.style.fontSize = "11px";
+    b.onclick = () => openStream(j.id);
+    d.appendChild(b);
+    box.appendChild(d);
+  });
+}
+
+// If an import is running when the page loads (e.g. after the browser was
+// closed and reopened), reconnect to it automatically.
+async function reattachRunning() {
+  const jobs = await fetch("/api/importer/jobs").then(r => r.json()).catch(() => []);
+  const live = jobs.find(j => j.status === "running");
+  if (live && (!activeJob || activeJob.id !== live.id)) openStream(live.id);
+}
+
+boot()
+  .then(reattachRunning)
+  .catch(e => { $("#status-body").innerHTML = `<p class="errline">Failed to load: ${e}</p>`; });
+</script>
+</body>
+</html>

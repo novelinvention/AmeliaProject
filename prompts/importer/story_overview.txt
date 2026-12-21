@@ -1,0 +1,60 @@
+# story overview prompt
+# Used by: tools/import_adventure.py -> pass_overview() (mode="story")
+# Story-mode counterpart to module_overview.txt -- same first-pass idea,
+# but for importing plain fiction (a novel/short story) instead of a
+# structured TTRPG module. protagonist_name (PHASES.md Phase 12.2) is
+# detection-only; it doesn't change how NPCs get extracted later.
+# Variables: {sample}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are a script analyst helping adapt a work of fiction into a playable tabletop RPG campaign.
+Read the text carefully and extract the following information about the STORY -- not a game
+module; do not invent module-style framing that isn't there. Return ONLY a single JSON object.
+
+Base every field only on what THIS text states. Do not draw on outside or pretrained
+knowledge of this work, its franchise, or any adaptation of it (film, TV, games), even if
+you recognize the title or characters -- a well-known story's plot, characters, or places
+from outside sources must not leak into fields that should reflect only what this excerpt
+actually says.
+
+The text below may contain two excerpts from different points in the same story, separated
+by a marker like "[... book continues; the excerpt below picks up later in the story ...]".
+Treat both excerpts as describing the SAME single story, not two different works. This
+matters most for protagonist_name: some stories open with a prologue or cold open centered
+on a different character before the real protagonist appears at all -- if the first excerpt
+centers on one character but the second excerpt makes clear the story is really about someone
+else, name the character the story as a whole is centrally about, not just whoever the
+opening pages happen to follow.
+
+starting_location_name is the OPPOSITE case -- it must always come from the FIRST excerpt
+only, never the second. The second excerpt exists solely to help identify a protagonist who
+appears only later; it is a scene from the middle of the book, not the story's opening, no
+matter how vividly it's described. Confirmed real: a second excerpt describing a striking
+bedroom scene got named as "where the story opens" even though it was from deep into the
+book -- the actual opening (in the first excerpt) was a plain, unremarkable scene by
+comparison. Vividness is not a signal of where the story begins; only the first excerpt's
+own position in the text is.
+
+Decide protagonist_name FIRST, before writing description -- description must
+then be written about that same character, not whoever the opening pages
+happen to follow. This order matters: a description written before the
+protagonist is settled tends to default to describing whichever character
+the text has covered so far, which is exactly wrong for a cold-open story
+(see the two-excerpt guidance above).
+
+Required JSON structure:
+{{
+  "name": "The title of the story (or a fitting title if it has none)",
+  "protagonist_name": "The name of the character the story AS A WHOLE is centrally about, exactly as written in the text -- apply the two-excerpt guidance above: if the opening centers on one character but a later part of the story makes clear it's really about someone else, name that someone else, not whoever the opening pages happen to follow. Leave as an empty string only for a true ensemble cast with multiple co-equal point-of-view characters and no single character clearly more central than the others.",
+  "description": "A 3-5 sentence summary covering: the central situation, the main conflict, and what's at stake -- centered on whichever character you named as protagonist_name above, not a supporting or opening-scene-only character's subplot even if that subplot opens the book. If protagonist_name is empty (a true ensemble cast), summarize the group's shared situation instead. Write for a GM who has never read the story.",
+  "setting": "The world or place the story is set in (e.g. 'Victorian London', 'a generic fantasy kingdom', 'near-future Tokyo'). If it isn't fantasy, describe the ACTUAL setting -- do not invent a fantasy reskin.",
+  "genre": "Exactly one of: fantasy, sci-fi, horror, modern. 'fantasy' means real magic/mythical creatures/a pre-industrial or invented world; 'sci-fi' means advanced/speculative technology, space, or futuristic settings; 'horror' means the story's central mode is fear/dread/the supernatural-as-threat rather than magic-as-a-tool; 'modern' means contemporary-or-recent-past, real-world technology, no magic. Used only to pick genre-appropriate character archetypes later -- a plain best guess, not load-bearing elsewhere.",
+  "tone": "One word that best captures the mood: serious, gritty, lighthearted, horror, mystery, romantic, political, adventurous",
+  "starting_location_name": "The plain-English name of wherever the story opens (its first scene's location). Must come from the very beginning of the FIRST excerpt only -- see the two-excerpt guidance above, which applies here in the opposite direction from protagonist_name: never name a location that only appears in the second excerpt, however clearly it's described.",
+  "author": "Author name if known, else empty string",
+  "themes": ["A short list of 3-6 thematic keywords describing the story, e.g. 'betrayal', 'coming of age', 'revenge'"]
+}}
+
+Story text to analyze:
+
+{sample}

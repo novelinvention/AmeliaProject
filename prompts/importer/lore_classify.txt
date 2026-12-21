@@ -1,0 +1,35 @@
+# lore_classify prompt (Phase 4 of EXTRACTION_REARCHITECTURE_PLAN.md)
+# Used by: tools/entity_extract.py -> classify_lore_candidate()
+#
+# A BOUNDED per-candidate classification, not a per-chunk free-form scan.
+# The candidate passage was already flagged deterministically (keyword
+# proximity, see tools/deterministic_extract.py's flag_lore_candidates) --
+# this call's only job is to judge whether THIS passage is genuine
+# backstory/worldbuilding worth recording, and if so phrase a one-line
+# summary from it. It is never asked to search for lore itself.
+#
+# Variables: {passage}
+Below is a short passage from a work of fiction being adapted into a tabletop RPG
+adventure.
+
+Passage:
+{passage}
+
+Does this passage reveal genuine backstory, history, or worldbuilding context that a Game
+Master would need to know to run a richer, truer-to-the-book scene -- a revealed motive, a
+piece of history that explains why characters act as they do, a belief or fear that drives
+the plot? Ordinary logistics, small talk, or incidental detail with no bearing on the
+story's substance do NOT count, even if the passage is long.
+
+If genuinely in doubt, answer "no" -- a missed lore entry costs nothing; a false one
+clutters the game with trivia dressed up as significant.
+
+Respond with EXACTLY these three lines, nothing else:
+lore: yes or no
+value: If lore is "yes", a one-line summary of the backstory/worldbuilding fact, using ONLY
+  what this passage states -- no outside or pretrained knowledge of this work, its
+  franchise, or any adaptation of it. If lore is "no", write "N/A".
+title: If lore is "yes", a short (3-6 word) evocative heading for this entry, like a section
+  title a GM could scan at a glance -- NOT a restatement or truncation of the value sentence
+  above (bad: "A Proclamation Offers A Three"; good: "The King's Proclamation"). If lore is
+  "no", write "N/A".

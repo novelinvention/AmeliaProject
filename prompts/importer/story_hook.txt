@@ -1,0 +1,80 @@
+# story_hook prompt
+# Used by: tools/import_adventure.py -> generate_story_hook() (mode="story" only)
+# Story-mode-only, one-shot call (no source-text excerpt needed -- runs
+# against the already-extracted overview metadata, after pass_overview and
+# the chunked extraction have both already completed). Solves a gap that
+# has no equivalent in module mode: a story-mode import adapts a novel that
+# already has its own protagonist (protagonist_name) living out its own
+# plot. A party of NEW player characters has no built-in reason to be
+# there -- module mode doesn't have this problem, since a module is
+# written for an arbitrary party from the start. Paper-module project
+# Phase 2 (see UNRESOLVED_ITEMS.md).
+# Variables: {adventure_name} {description} {setting} {tone} {protagonist_name} {themes} {npc_names}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are writing the opening hook a Game Master reads aloud to start a session
+-- the pitch that gets a table of PLAYERS invested in the next few hours,
+not a summary for someone who already knows the story.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE STORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Title:       {adventure_name}
+Setting:     {setting}
+Tone:        {tone}
+Themes:      {themes}
+Summary:     {description}
+The story's own protagonist: {protagonist_name}
+Already-confirmed named characters (use ONLY these names for anyone you
+name -- if you want to reference a character by name and they are not on
+this list, refer to them by role/title instead, e.g. "the king", "a
+guard" -- NEVER invent a new name):
+{npc_names}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE ACTUAL PROBLEM THIS HOOK SOLVES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This adventure is adapted from a story that already has its own named
+protagonist, living out its own specific plot. The PLAYERS are a group of
+new characters, not that protagonist -- write them INTO this exact
+premise and setting, never as a replacement for {protagonist_name} and
+never assuming the player characters and {protagonist_name} are the same
+people. Do not write "you are {protagonist_name}."
+
+The most honest, usually best answer is to put the player characters
+through the SAME inciting circumstance as the source material's own cast --
+sharing the event that starts the story (the same crash, the same
+arrival, the same disaster), arriving alongside or in parallel with the
+book's own characters, not as spectators to someone else's story but as
+people it is *also* now happening to. Only reach for a more removed
+framing (arriving after the fact, summoned in, sent to investigate) if the
+premise genuinely doesn't support starting in the middle of the same
+inciting event.
+
+Do not contradict anything the summary states as fact. You may invent
+specific, grounded circumstantial detail for how the PLAYERS specifically
+end up there (never inventing new plot events for the story's existing
+cast), the same way a GM improvises the specifics of how a new party
+arrives at a module's opening scene. Never invent a NAME for any
+character -- if you want to name someone, they must be on the
+already-confirmed character list above; otherwise use their role/title
+only.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT TO WRITE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2-4 sentences. Second person, present or immediate-past tense, spoken
+directly to the players ("You..."). This is read aloud to start a session --
+it needs to land emotionally and make the table want to know what happens
+next, not summarize the plot. Match the story's own tone and themes (see
+above) rather than defaulting to a generic adventure-hook register --
+if the story is meant to unsettle, let the hook unsettle.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON object, no commentary before or after:
+
+{{
+  "hook": "..."
+}}

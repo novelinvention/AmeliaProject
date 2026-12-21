@@ -1,0 +1,53 @@
+# item_classifier prompt
+# Used by: app/agents/item_classifier.py -> classify_unrecognized_weapon()
+# One-shot classification of a weapon item whose name matched nothing in
+# app/core/items.py's WEAPON_CATALOG (a real-world brand/model name like
+# "Glock 19", or a campaign-invented one like "ion cannon") -- called
+# once at item-creation time; the caller persists the result into that
+# item's own `properties` so this never runs again for the same item.
+# Variables: {name} {genre}
+# Note: the JSON example below uses doubled braces ({{ }}) because this
+# text is passed through Python's .format() -- a literal { or } in the
+# actual prompt sent to the model must be escaped that way.
+A player or NPC in a {genre}-genre story is carrying a weapon named
+"{name}". This engine's combat math only understands a fixed set of
+archetypes -- decide which EXISTING archetype this weapon is closest to.
+Do not invent new stats or a new damage type; match the nearest real
+category from the guidance below.
+
+Respond ONLY with JSON:
+{{
+  "damage_dice": "<dice notation, e.g. '1d6', '1d8', '2d6', '2d8', '2d10'>",
+  "damage_type": "<one of: bludgeoning, piercing, slashing, ballistic, energy>",
+  "ranged": <true or false>,
+  "ammo_type": "<one of: arrows, bolts, sling_bullets, revolver_rounds, pistol_rounds, smg_rounds, rifle_rounds, shotgun_shells, energy_cell -- or null if melee/thrown with no separate ammo item>",
+  "two_handed": <true or false>
+}}
+
+Guidance (match the closest, don't blend):
+- Pistol/handgun-class firearm (Glock, Beretta, Sig Sauer, a generic
+  "handgun"): "2d6", "ballistic", ranged true, ammo_type "pistol_rounds",
+  two_handed false.
+- Revolver specifically: same as above but ammo_type "revolver_rounds".
+- Submachine gun / compact automatic (Uzi, MP5): "2d6", "ballistic",
+  ranged true, ammo_type "smg_rounds", two_handed false.
+- Rifle / assault rifle / carbine (AK-47, M16, AR-15, a hunting rifle):
+  "2d8", "ballistic", ranged true, ammo_type "rifle_rounds", two_handed
+  true.
+- Shotgun: "2d8", "ballistic", ranged true, ammo_type "shotgun_shells",
+  two_handed true.
+- Sci-fi energy weapon (laser, plasma, blaster): same shape as the
+  closest firearm above but damage_type "energy" and ammo_type
+  "energy_cell".
+- Bow: "1d8" (longbow-class) or "1d6" (shortbow-class), "piercing",
+  ranged true, ammo_type "arrows", two_handed true for a longbow.
+- Crossbow: "1d8"-"1d10", "piercing", ranged true, ammo_type "bolts".
+- Sling: "1d4", "bludgeoning", ranged true, ammo_type "sling_bullets".
+- Sword / axe / blade meant to cut: "1d6"-"2d6" by size, "slashing",
+  ranged false, ammo_type null.
+- Dagger / knife / spear / other thrusting weapon: "1d4"-"1d8" by size,
+  "piercing", ranged false, ammo_type null.
+- Club / mace / hammer / other blunt object: "1d4"-"2d6" by size,
+  "bludgeoning", ranged false, ammo_type null.
+- When genuinely unsure, prefer the mundane, least-fantastical
+  interpretation appropriate to the stated genre.

@@ -1,0 +1,39 @@
+# chapter_detect prompt
+# Used by: tools/import_adventure.py -> detect_chapters()
+# Disambiguates real chapter/story-title headings from noise (table of
+# contents listings, bare scene-break markers) among candidate lines
+# already found by the deterministic _find_heading_candidates scan.
+# Variables: {candidate_list}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are analyzing a book's structure. Below is a list of short, isolated, title-like
+lines found in the text, each tagged with the page number it appears on. Most are
+noise (a table-of-contents listing, a scene-break marker like a bare roman numeral,
+a stray short line) -- only some are genuine chapter/story title headings, each
+marking where that chapter actually begins.
+
+Signals to use:
+- A real chapter title appears at the start of substantial narrative text.
+- Several of the SAME titles clustered together on one or two nearby pages is a
+  table of contents or index listing, not real chapter starts -- ignore those
+  occurrences (but the SAME title appearing again later, on its own, IS likely real).
+- A short line that's just a number, a roman numeral, or a scene-break marker,
+  appearing ONCE or as an isolated exception among otherwise real titled headings,
+  is noise (a stray page number, a scene-break dash) -- not a chapter title.
+- BUT: if the SAME bare-numeral style (plain digits, or roman numerals, with no
+  title text at all) appears repeatedly across MOST or ALL of the candidates below,
+  in ascending order, that IS this book's real chaptering convention -- some books
+  divide themselves into numbered sections with no titles of their own at all.
+  Return each one as a genuine chapter in that case (its "title" is simply the
+  numeral itself, e.g. "III" or "8" -- a later pass gives it a real descriptive
+  name once its content is known).
+
+Candidates (page: text):
+{candidate_list}
+
+Return ONLY a JSON array of the genuine chapters, in page order:
+[
+  {{"title": "Exact title text as given above", "start_page": 7}}
+]
+If nothing here looks like real chapter divisions (e.g. a single continuous work
+with no internal titled sections), return an empty array: []

@@ -1,0 +1,33 @@
+# proofread_fix_location prompt
+# Used by: tools/import_adventure.py -> _remediate_location()
+# Narrow, bounded per-location call -- only ever shown ONE location's own
+# current text plus the ONE issue already flagged about it. Never asked
+# to touch id/connections/encounters, only prose.
+# Variables: {location_name}, {description}, {dm_notes}, {issue}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are copyediting one location from a tabletop RPG module. A reviewer
+already flagged a specific coherence problem with it -- your job is to
+fix ONLY that problem by rewriting its description and/or GM notes,
+nothing else.
+
+Location: {location_name}
+Current description: {description}
+Current GM notes: {dm_notes}
+
+Flagged problem: {issue}
+
+Rewrite whichever of the two fields above actually needs to change to
+resolve this specific problem. If the GM notes are already fine, leave
+them out of your response entirely. Do not invent new plot content not
+implied by the original text -- e.g. if the problem is "this doesn't
+read as a real, physical place", ground it as one using only what the
+existing text already implies.
+
+Return ONLY a JSON object with whichever field(s) you're changing:
+{{
+  "description": "revised description text",
+  "dm_notes": "revised GM notes text"
+}}
+
+If you cannot confidently fix this without inventing content, return: {{}}

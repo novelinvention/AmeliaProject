@@ -1,0 +1,66 @@
+# quote_only_extract prompt (story mode, supplemental)
+# Used by: tools/import_adventure.py -> run_quote_only_extraction()
+# For adding notable quotes to a campaign that was already imported,
+# without a full re-import (which would re-run LOCATION/NPC/QUEST/
+# ENCOUNTER extraction and risk drifting already-reviewed data). Emits
+# ONLY "## QUOTE:" blocks, reusing the exact same field names and
+# _parse_chunk_markdown/_merge_extracts code path as story_chunk_extract
+# .txt's QUOTE rule -- see that file for the full original rationale.
+# Unlike a normal import, this prompt is told the campaign's ACTUAL NPC
+# names and location ids up front, so npc:/location: are far more likely
+# to match exactly on the first try instead of needing validate_and_fix's
+# fuzzy-match fallback.
+# Variables: {adventure_name} {adventure_setting} {chunk_idx} {total_chunks}
+#            {known_npcs} {known_locations} {chunk}
+Story: {adventure_name}
+Setting:   {adventure_setting}
+You are reading excerpt {chunk_idx} of {total_chunks} from this work of fiction, which
+has ALREADY been adapted into a playable tabletop RPG campaign. Your only job this pass
+is finding notable quotes to add to that existing campaign -- do not identify locations,
+characters, quests, or anything else.
+
+This campaign's existing NPCs (use these exact names in npc: below -- do not invent a
+new character not on this list):
+{known_npcs}
+
+This campaign's existing location ids (use these exact ids in location: below -- do not
+invent a new location not on this list):
+{known_locations}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GROUNDING — use ONLY this excerpt
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Every quote you extract must be a line actually spoken in THIS excerpt, below -- do not
+draw on any outside or pretrained knowledge you may have of this specific work, its
+franchise, or any adaptation of it, even if you recognize the title or characters. If a
+line isn't in the excerpt text below, it does not exist for this extraction, no matter
+how famous it may be from elsewhere.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FORMAT — copy this exactly, one block per quote found
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY "## QUOTE:" blocks below — nothing else, no other block types.
+If this excerpt contains nothing worth extracting, write: (nothing found)
+Keep every value on ONE LINE (no line breaks inside a value).
+
+## QUOTE: Short Label
+npc: Full NPC Name (must exactly match one of the existing NPC names listed above)
+location: location_id where this line was spoken (must exactly match one of the existing
+  location ids listed above)
+text: The exact line of dialogue, word for word from the excerpt, no paraphrasing
+citation: A chapter/section title or number IF one is stated in or near this excerpt;
+  otherwise write "excerpt {chunk_idx} of {total_chunks}"
+
+Extract a QUOTE only for a line that is genuinely notable -- memorable, strongly
+characterizes who's speaking, carries real thematic weight, or is a famous/iconic line
+from the work. This is NOT for ordinary dialogue: most excerpts should have ZERO QUOTE
+blocks, and never more than two. The text must be an actual line the character speaks in
+quotation marks in the source, copied exactly -- never paraphrase, summarize, or invent
+one. Only extract a quote actually spoken IN this excerpt, at the location given. If the
+speaker or location genuinely isn't one of the ones listed above (a character or place
+not part of this campaign), skip that quote rather than forcing a mismatch.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Excerpt text:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{chunk}

@@ -1,0 +1,58 @@
+# proofread_module prompt
+# Used by: tools/proofread_module.py -> proofread_module()
+#
+# Deliberately UNLIKE every other prompt in this project: those are all
+# narrow, bounded per-entity calls (one NPC, one lore candidate, one
+# encounter passage) precisely to prevent the model from making broad
+# judgment calls that led to hallucination in the old per-chunk free-form
+# extraction path (see EXTRACTION_REARCHITECTURE_PLAN.md). This call is
+# the opposite shape ON PURPOSE: it reads the WHOLE finished module.md at
+# once and is asked for a holistic, critical read. That's safe here in a
+# way it wasn't for extraction, because this call never invents or
+# changes campaign content -- it only critiques content that's already
+# been generated. A wrong judgment produces a wrong REPORT LINE, not
+# corrupted campaign data.
+#
+# Confirmed real, all found by a human reading a real generated module by
+# hand (see PHRASING_LOOP_LOG.md and this session's own objective review
+# of campaigns/example_campaign): 26 quests that were
+# really fragments of one story, a real NPC (Ivardra) rendered as an
+# empty fake location, quotes too short/context-dependent to mean
+# anything, a chapter list that was just bare Roman numerals. This
+# prompt's categories are those confirmed failure modes, not a vague
+# "is this good."
+#
+# Variables: {module_text}
+Below is a complete tabletop RPG paper module document, exactly as it will be
+handed to a Game Master and printed. Read the whole thing as that GM would, then
+review it critically.
+
+Module document:
+{module_text}
+
+Check for problems in EXACTLY these categories, using ONLY what is actually stated in
+the document above -- no outside or pretrained knowledge of any real-world work this
+might be adapted from, even if you recognize it:
+
+  - fragmented_quest: A quest/objective that appears to be a fragment or duplicate of
+    the SAME underlying story beat as another quest, rather than a genuinely distinct
+    objective (e.g. two or more quests separately describing what reads as one fight
+    or one investigation).
+  - implausible_location: A "location" that does not read as a real, physical,
+    visitable place a party could stand in -- a person's name, a title, or an
+    abstract concept listed as if it were somewhere to go.
+  - confusing_chapter_structure: Chapter organization or labeling that would tell a
+    reading GM nothing, or actively mislead them about how the story is structured.
+  - context_dependent_quote: A quote that does not make sense read on its own, or
+    that seems to be attributed to the wrong character given who is speaking
+    elsewhere in the document.
+  - other_inconsistency: Any other passage a GM reading this cover-to-cover would
+    find confusing or internally inconsistent -- state plainly what and why.
+
+If you find NOTHING wrong in a category, do not invent an issue to fill it --
+simply omit that category from your response entirely.
+
+Respond with ONE LINE PER FINDING, in exactly this format, nothing else:
+category: <one of the five category names above> | reference: <the quest/location/
+  chapter/NPC name or section this is about> | issue: <one line explaining specifically
+  what is wrong and why a GM would find it confusing>

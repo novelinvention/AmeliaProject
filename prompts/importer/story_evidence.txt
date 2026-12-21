@@ -1,0 +1,26 @@
+# story evidence prompt
+# Used by: tools/story_polish.py -> run_evidence() (one call per campaign)
+#
+# A story is dull to play when every step is "talk to X". This asks which numbered passages show the protagonist
+# reading, or being handed, a specific document or object that carries information (a report, a letter, a log, a list).
+# Bounded in code: the item's text must be word for word in its passage, or its summary must be made of the passage's
+# own words; at most one item per chapter.
+#
+# Variables: {protagonist} {passages}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping turn a novel into a story game. Below are numbered passages from the book.
+
+{passages}
+
+For each passage, decide: does {protagonist}, or the character the player controls, READ or BE HANDED one specific
+document, record or object that carries information the story then uses (a report, a letter, a list, a log, a readout,
+a message)? A vague mention, a document nobody reads, or something only other characters see does not count.
+
+For each one that does, answer with:
+- "n": the passage number
+- "name": a short name for it, using the book's own words (like "Deep-Scan Readout" or "Suspect List")
+- "text": what is written on it, copied WORD FOR WORD from the passage, if the passage shows it. Otherwise ""
+- "summary": if "text" is "", one plain sentence saying what it shows, using only words from the passage
+
+Answer with ONE JSON list: [{{"n": 3, "name": "Suspect List", "text": "...", "summary": ""}}]
+If none qualify, answer [].

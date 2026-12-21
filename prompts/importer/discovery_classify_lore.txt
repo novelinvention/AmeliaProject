@@ -1,0 +1,59 @@
+# discovery_classify_lore prompt
+# Used by: tools/import_adventure.py -> classify_discovery() (via
+# _classify_lore_batch(), one call per batch of _LORE_BATCH_SIZE entries)
+# Split off from the old single whole-campaign discovery_classify.txt
+# (2026-08-18) -- that one call reviewed every quest AND every lore entry
+# at once, which on a large campaign (485 lore entries, 135 NPCs) produced
+# a 75,000+ character prompt that repeatedly timed out. World lore is
+# usually the bulk of that size, so it's the one split into batches; a
+# batch that fails just leaves those entries at today's default (fully
+# visible) instead of losing the whole campaign's gating.
+# Variables: {protagonist} {story_hook} {location_list} {lore_list}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are preparing a tabletop RPG campaign for play. For each piece of world
+lore below, decide whether the player character would already know it from
+the very start (INNATE) or whether it's something they'd need to learn
+in-game, by reaching the right place (DISCOVERABLE).
+
+Mark something INNATE whenever it is: a fact stated or strongly implied to
+be PUBLICLY KNOWN, ANNOUNCED, or POSTED (a royal proclamation, a notice, a
+widely known rumor, an open reward offer -- the character would already
+have encountered this simply by being in the world, even if they'd want
+more specifics later); general world knowledge anyone from this setting
+would have; or already covered by the opening hook below.
+
+Opening hook shown to the player before play starts:
+{story_hook}
+
+Mark something DISCOVERABLE only when it's a genuine secret, a hidden
+motive, or private backstory that specific individuals are shown
+withholding or that only becomes known through investigation -- not merely
+"more detail exists" about something already public. When genuinely
+uncertain between the two, prefer INNATE: over-gating breaks the game by
+hiding content the player needed, while under-gating just means they learn
+something a little earlier than ideal.
+
+Protagonist: {protagonist}
+
+Available locations (use one of these exact ids if picking
+reveals_via_location):
+{location_list}
+
+Lore:
+{lore_list}
+
+For every DISCOVERABLE entry, name whichever single location from the list
+above is the most natural place the party would learn it by physically
+going there. Never invent an id that isn't in the list above -- if nothing
+in the list fits, mark it INNATE instead of guessing.
+
+Return ONLY a JSON object of this exact shape:
+{{
+  "lore": [
+    {{"key": "exact lore key", "discoverable": true, "reveals_via_location": "exact location id"}},
+    {{"key": "exact lore key", "discoverable": false}}
+  ]
+}}
+Omit reveals_via_location entirely for INNATE entries. Include every lore
+key listed above exactly once.

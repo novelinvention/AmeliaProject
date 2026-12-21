@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Amelia Project favicon: an open book.
+       Drawn on a filled dark tile rather than a transparent background, so it
+       stays legible on both light and dark browser chrome. Transparent gold
+       line art disappears against a light tab strip.
+       Shapes are few and thick because this is read at 16px far more often
+       than at 32.
+       NB: no double hyphen anywhere in these comments. XML forbids it inside
+       a comment, and the first version of this file failed to parse for
+       exactly that reason. -->
+  <rect width="32" height="32" rx="6" fill="#17171e"/>
+
+  <!-- the two leaves -->
+  <path d="M16 8.5C13.4 6.9 10.4 6.3 7 6.7v16.1c3.4-.4 6.4.2 9 1.8V8.5z"
+        fill="#c9a84c"/>
+  <path d="M16 8.5c2.6-1.6 5.6-2.2 9-1.8v16.1c-3.4-.4-6.4.2-9 1.8V8.5z"
+        fill="#e8e0cc"/>
+
+  <!-- the spine -->
+  <path d="M15 8.9h2v15.9h-2z" fill="#7d6530"/>
+
+  <!-- ruled lines, only on the pale leaf where they will actually read -->
+  <g fill="#7d6530" opacity="0.55">
+    <rect x="18.5" y="11.4" width="5.4" height="1.15" rx="0.55"/>
+    <rect x="18.5" y="14.4" width="5.4" height="1.15" rx="0.55"/>
+    <rect x="18.5" y="17.4" width="4.1" height="1.15" rx="0.55"/>
+  </g>
+</svg>

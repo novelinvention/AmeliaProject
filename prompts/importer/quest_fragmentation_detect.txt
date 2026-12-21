@@ -1,0 +1,55 @@
+# quest_fragmentation_detect prompt
+# Used by: tools/import_adventure.py -> detect_fragmented_quests()
+# One call over the WHOLE quest list (not pairwise, not per-chunk) --
+# same shape as chapter_detect.txt's disambiguation call. Per-chunk
+# extraction reliably names and describes "the quest" independently for
+# each chunk it appears in, so one real story arc often ends up split
+# across several differently-named quest entries that share almost no
+# literal vocabulary (see QUEST_FRAGMENTATION_CONSOLIDATION_PLAN.md for
+# real measured examples) -- word-overlap dedup elsewhere in this
+# pipeline cannot bridge that gap, only genuine reading comprehension can.
+# Variables: {quest_list}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are reviewing a list of quests extracted from a single work of
+fiction, one chunk at a time. Because extraction happened independently
+per chunk, the SAME underlying story arc sometimes got named and
+described more than once, each time from a different angle, with little
+or no shared wording -- for example "Lift the Curse of Wenotor", "The
+Wraith of Harrow", and "Lifting the Curse of the Wraith" can all be one
+quest, not three.
+
+Your job: read every quest's name, description, and stage summaries
+below, and group together any that are genuinely the SAME underlying
+quest -- the same goal, the same throughline -- not merely quests that
+are thematically related or happen in the same place. Two quests that
+are both "about the wraith" but pursue genuinely different goals (e.g.
+one is about curing her, a separate one is about a political rival's
+own agenda) are NOT the same quest and must not be grouped.
+
+Most real campaigns have at least some fragmentation like this, but not
+every quest is a fragment of another -- a quest with no duplicate should
+simply not appear in any group.
+
+Quests (name | description | stage summaries):
+{quest_list}
+
+For each group of 2 or more quests you're confident are fragments of one
+story, provide:
+- canonical_name: a short, clear name for the unified quest
+- canonical_description: one sentence describing what it's really about,
+  covering the full arc, not just one fragment's narrow slice of it
+- member_names: the EXACT names of every quest (as given above) that
+  belongs in this group, spelled exactly as listed
+
+Return ONLY a JSON array, no commentary before or after:
+[
+  {{
+    "canonical_name": "...",
+    "canonical_description": "...",
+    "member_names": ["...", "...", "..."]
+  }}
+]
+
+If nothing here is fragmented -- every quest is already its own distinct
+story -- return an empty array: []

@@ -1,0 +1,43 @@
+# quest_phrase prompt (Phase 5 of EXTRACTION_REARCHITECTURE_PLAN.md)
+# Used by: tools/entity_extract.py -> phrase_quest()
+#
+# A BOUNDED per-cluster call. The events themselves, which of them belong
+# together, and what order they occur in were already determined
+# deterministically (see tools/entity_extract.py's build_significant_events
+# and cluster_events -- shared-entity overlap via union-find, ordered by
+# each event's own position in the source text). This call's only job is
+# to phrase a quest description and per-stage text from an ALREADY-FIXED,
+# ALREADY-ORDERED list of real events. It never decides which events
+# belong together or reorders them -- doing so is exactly the failure
+# mode that produced 21 fragmented quests where a story had about 7 when
+# this was attempted per-chunk (see EXTRACTION_REARCHITECTURE_PLAN.md
+# Phase 5's own "why this exists").
+#
+# `name` was added after a real paper-module render showed every quest's
+# "Objectives" bullet cut off mid-word/mid-sentence -- the code previously
+# built the quest's own short name by slicing the first 60 characters off
+# `description` (a full sentence meant to be read whole, not truncated).
+# Asking for a genuine short title here, instead of relying on the code to
+# invent one by cutting a sentence wherever the 60th character happens to
+# land, is what actually fixes that -- see PHRASING_LOOP_LOG.md.
+#
+# Variables: {events}
+Below is an ordered list of real events from a work of fiction being adapted into a
+tabletop RPG adventure, in the exact order they occur. Do not reorder them, add events, or
+omit any -- your only job is to phrase them, not to restructure them.
+
+Events:
+{events}
+
+Write a short quest TITLE (3-6 words, like a quest log entry -- e.g. "Lift the Princess's
+Curse", not a full sentence), a short quest description (what this quest is about and
+what's at stake, one line, using ONLY the events above -- no outside or pretrained
+knowledge of this work), and, for each event above IN THE SAME ORDER, a one-line stage
+description of the objective or conflict it represents.
+
+Respond with EXACTLY this format, nothing else, with exactly as many numbered stage lines
+as there are events above (no more, no fewer):
+name: <3-6 word title>
+description: <one line>
+stage_1: <one line describing the first event's objective>
+stage_2: <one line for the second event, if there is one>

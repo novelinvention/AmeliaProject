@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectate — Amelia Project</title>
+<style>
+  :root{
+    --bg-dark:#0f0f13; --bg-panel:#17171e; --bg-card:#1e1e28; --border:#2e2e3e;
+    --accent:#c9a84c; --text-primary:#e8e0cc; --text-muted:#7a7a8c;
+    --red:#c94c4c; --green:#4caf6a; --blue:#4c82c9;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg-dark);color:var(--text-primary);
+       font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       display:grid;grid-template-columns:260px minmax(0,1fr);height:100vh}
+  aside{background:var(--bg-panel);border-right:1px solid var(--border);padding:16px;overflow:auto}
+  main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100vh;overflow:hidden}
+  header{padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg-panel);
+         display:flex;align-items:center;gap:12px}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  .badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+         border:1px solid var(--accent);border-radius:99px;padding:1px 9px}
+  #status{margin-left:auto;font-size:12px;color:var(--text-muted)}
+  #status.live{color:var(--green)}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:0 0 8px}
+  .player{padding:8px 10px;background:var(--bg-card);border:1px solid var(--border);
+          border-radius:6px;margin-bottom:8px}
+  .player b{display:block}
+  .player span{font-size:12px;color:var(--text-muted)}
+  #feed{flex:1 1 0;min-height:0;overflow-y:auto;padding:18px 24px 40px}
+  #followbtn{position:fixed;top:12px;right:16px;z-index:6;font:inherit;font-size:12px;color:var(--text-secondary);cursor:pointer;
+    background:var(--bg-panel);border:1px solid var(--border);border-radius:99px;padding:5px 12px}
+  #followbtn.paused{color:var(--accent);border-color:var(--accent)}
+  .row{max-width:860px;margin:0 0 12px}
+  .tag{font-size:12px;color:var(--text-muted);margin-bottom:2px}
+  .tag b{color:var(--accent)}
+  .said{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:8px 12px}
+  .nar{border-left:3px solid var(--accent);padding:2px 0 2px 12px;white-space:pre-wrap}
+  .nar.live::after{content:"▍";color:var(--accent);animation:b 1s steps(2) infinite}
+  @keyframes b{50%{opacity:0}}
+  .note{font-size:13px;color:var(--text-muted);font-style:italic}
+  .roll{font-size:13px;color:var(--blue)}
+  .chat{color:#b9d3b0}
+  #gate{position:fixed;inset:0;background:rgba(15,15,19,.96);display:flex;align-items:center;
+        justify-content:center;z-index:9}
+  #gate form{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;
+             padding:22px;width:320px;display:grid;gap:12px}
+  #gate input,#gate button{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--border);
+        background:var(--bg-card);color:var(--text-primary)}
+  #gate button{background:var(--accent);color:#1a1405;border-color:var(--accent);cursor:pointer;font-weight:600}
+  #err{color:var(--red);font-size:13px;min-height:1em}
+  /* Floats over the viewport so it stays in view wherever the viewer has scrolled or resized to. */
+  /* Turns that made the player's mood worse: tint the whole turn and say why. */
+  .row.mooddrop{background:rgba(214,93,93,.10);border-left:3px solid var(--red);padding-left:10px;border-radius:0 6px 6px 0}
+  .row.mooddrop.severe{background:rgba(214,93,93,.20)}
+  .moodbadge{display:inline-block;margin:4px 0 2px;font-size:12px;color:var(--red);border:1px solid var(--red);
+             border-radius:99px;padding:1px 10px}
+  #mood{display:none;position:fixed;bottom:14px;left:12px;width:196px;z-index:5;cursor:pointer;
+        padding:10px 12px;background:rgba(26,26,34,.94);border:1px solid var(--border);border-radius:8px;
+        box-shadow:0 6px 24px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  #mood.show{display:block}
+  #mood h2{margin:0 0 6px}
+  #mood .card{padding:0;background:none;border:0}
+  #mood.collapsed #moodbar,#mood.collapsed #moodnums,#mood.collapsed #moodspark{display:none}
+  #mood.collapsed{width:auto;max-width:196px}
+  @media (max-width:800px){ #mood{bottom:10px;left:10px;width:180px} }
+  #moodtext{font-weight:600;margin-bottom:6px}
+  #moodbar{position:relative;height:12px;border-radius:99px;background:#26262f;overflow:hidden}
+  #moodfill{height:100%;width:0;border-radius:99px;background:var(--green);transition:width .5s,background .5s}
+  #moodmark{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text-primary);opacity:.7}
+  #moodnums{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:5px}
+  #moodspark{width:100%;height:36px;margin-top:8px}
+  #mood.danger #moodtext{color:var(--red);animation:moodpulse 1s ease-in-out infinite}
+  @keyframes moodpulse{50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){ #mood.danger #moodtext{animation:none} }
+  @media (max-width:800px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{border-right:0;border-bottom:1px solid var(--border)}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="gateform">
+    <h2 style="margin:0">Spectate a game</h2>
+    <div style="font-size:13px;color:var(--text-muted)">Watch the live game without joining. Players won't see you.</div>
+    <input id="pin" type="password" placeholder="Campaigns PIN" autocomplete="off" autofocus>
+    <button type="submit">Watch</button>
+    <div id="err"></div>
+  </form>
+</div>
+
+<aside>
+  <h2>Players</h2>
+  <div id="players"><span class="note">Nobody has joined yet.</span></div>
+</aside>
+<main>
+  <header>
+    <h1 id="title">Spectating</h1><span class="badge">Read-only</span>
+    <span id="status">Not connected</span>
+  </header>
+  <button id="followbtn" type="button" title="Keep the newest dialog in view">↓ Following live</button>
+  <div id="feed"><div id="feedend"></div></div>
+</main>
+
+<div id="mood" title="Click to collapse or expand">
+  <h2 id="moodtitle">Player mood</h2>
+  <div id="moodpersona" style="display:none;font-size:12px;color:var(--text-muted);margin:-2px 0 6px"></div>
+  <div class="card">
+    <div id="moodtext">–</div>
+    <div id="moodbar"><div id="moodfill"></div><div id="moodmark"></div></div>
+    <div id="moodnums"><span id="moodval">0 / 20</span><span id="moodsay"></span></div>
+    <svg id="moodspark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline id="moodline" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const feed = $("feed");
+$("followbtn").addEventListener("click", () => setFollow(!follow));
+const players = new Map();      // id -> {name, class, level, loc}
+const open = new Map();         // character_id -> narration element
+let es = null, campaignId = null, pin = "";
+
+function esc(t) { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; }
+// Follow the live dialog: stay pinned to the bottom as text arrives, even when one new block is taller than the window.
+// Scrolling up yourself pauses following (so you can read back); scrolling back to the bottom, or the button, resumes it.
+let follow = true;
+function setFollow(on) {
+  follow = on;
+  const b = $("followbtn");
+  if (b) { b.textContent = on ? "\u2193 Following live" : "\u2193 Jump to live"; b.classList.toggle("paused", !on); }
+  if (on) toBottom();
+}
+function toBottom() {
+  feed.scrollTop = feed.scrollHeight;
+  const end = $("feedend"); if (end) end.scrollIntoView({ block: "end" });
+}
+function scroll() {
+  if (!follow) return;
+  toBottom();
+  requestAnimationFrame(() => { if (follow) toBottom(); });   // again after the browser lays out the new text
+}
+feed.addEventListener("scroll", () => {
+  const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
+  if (atBottom !== follow) setFollow(atBottom);
+});
+let turnRows = [];            // rows added since the last mood reading (= the turn that reading is about)
+function add(html, cls) {
+  const d = document.createElement("div");
+  d.className = "row " + (cls || "");
+  d.innerHTML = html;
+  feed.insertBefore(d, $("feedend"));
+  turnRows.push(d);
+  scroll();
+  return d;
+}
+function renderPlayers() {
+  const el = $("players");
+  if (!players.size) { el.innerHTML = '<span class="note">Nobody has joined yet.</span>'; return; }
+  el.innerHTML = [...players.values()].map(p =>
+    `<div class="player"><b>${esc(p.name)}</b><span>${esc([p.cls, p.level ? "level " + p.level : ""].filter(Boolean).join(" · "))}</span>` +
+    `<br><span>📍 ${esc(p.loc || "unknown")}</span></div>`).join("");
+}
+function setLoc(id, name, loc) {
+  if (!id) return;
+  const p = players.get(id) || { name: name || "Player" };
+  if (name) p.name = name;
+  if (loc) p.loc = loc;
+  players.set(id, p);
+  renderPlayers();
+}
+
+const moodHistory = [];
+$("mood").addEventListener("click", () => $("mood").classList.toggle("collapsed"));
+function markMoodDrop(m) {
+  const rows = turnRows.filter(r => r.isConnected && !r.classList.contains("note"));
+  turnRows = [];
+  const drop = +m.delta || 0;
+  if (drop < 1.0 || !rows.length) return;
+  rows.forEach(r => r.classList.add("mooddrop"));
+  if (drop >= 3) rows.forEach(r => r.classList.add("severe"));
+  const last = rows[rows.length - 1];
+  const b = document.createElement("div");
+  b.className = "moodbadge";
+  b.textContent = "▼ mood −" + drop.toFixed(1) + (m.reasons && m.reasons.length ? " · " + m.reasons.join(" · ") : "");
+  last.appendChild(b);
+  scroll();
+}
+function showMood(m) {
+  if (!m) return;
+  const v = Math.max(0, Math.min(20, +m.annoyance || 0)), thr = +m.threshold || 12;
+  moodHistory.push(v); if (moodHistory.length > 60) moodHistory.shift();
+  $("mood").classList.add("show");
+  $("mood").classList.toggle("danger", v >= thr * 0.75);
+  const label = v >= thr ? "About to quit" : v >= thr * 0.75 ? "Close to quitting" :
+                v >= thr * 0.4 ? "Getting irritated" : v >= thr * 0.15 ? "A little restless" : "Enjoying it";
+  $("moodtitle").textContent = m.persona ? "Player mood \u00b7 " + m.persona : "Player mood";
+  $("moodpersona").style.display = m.persona_label ? "block" : "none";
+  $("moodpersona").textContent = m.persona_label || "";
+  $("moodtext").textContent = (m.character_name ? m.character_name + ": " : "") + label;
+  const fill = $("moodfill");
+  fill.style.width = (v / 20 * 100) + "%";
+  fill.style.background = v >= thr * 0.75 ? "var(--red)" : v >= thr * 0.4 ? "var(--accent)" : "var(--green)";
+  $("moodmark").style.left = (thr / 20 * 100) + "%";
+  $("moodval").textContent = v.toFixed(1) + " / 20 (quits at " + thr + ")";
+  $("moodsay").textContent = m.rating != null ? "says " + m.rating + "/10" : "";
+  const n = moodHistory.length;
+  $("moodline").setAttribute("points", moodHistory.map((y, i) =>
+    (n < 2 ? 0 : i / (n - 1) * 120).toFixed(1) + "," + (34 - y / 20 * 32).toFixed(1)).join(" "));
+}
+
+function handle(ev) {
+  switch (ev.type) {
+    case "player_mood":
+      markMoodDrop(ev);
+      showMood(ev);
+      break;
+    case "spectator_hello":
+      turnRows = [];
+      showMood(ev.mood);
+      players.clear();
+      (ev.players || []).forEach(p => players.set(p.id, { name: p.name, cls: p.character_class, level: p.level, loc: p.location_name }));
+      renderPlayers();
+      break;
+    case "player_join":
+      add(`${esc(ev.character_name)} joined the adventure.`, "note");
+      setLoc(ev.character_id, ev.character_name, ev.location_name);
+      break;
+    case "party_action_start":
+      setLoc(ev.character_id, ev.character_name, ev.location_name);
+      add(`<div class="tag"><b>${esc(ev.character_name)}</b> · ${esc(ev.location_name || "")}</div><div class="said">${esc(ev.action)}</div>`);
+      open.set(ev.character_id, add(`<div class="nar live"></div>`).firstChild);
+      break;
+    case "party_action_chunk": {
+      let n = open.get(ev.character_id);
+      if (!n) { n = add(`<div class="nar live"></div>`).firstChild; open.set(ev.character_id, n); }
+      n.textContent += ev.text; scroll();
+      break;
+    }
+    case "party_action_done": {
+      const n = open.get(ev.character_id);
+      if (n) { n.classList.remove("live"); if (!n.textContent.trim()) n.parentNode.remove(); }
+      open.delete(ev.character_id);
+      break;
+    }
+    case "party_dice": {
+      const d = ev.dice || {};
+      add(`🎲 ${esc(ev.character_name)}: ${esc(d.text || JSON.stringify(d))}`, "roll");
+      break;
+    }
+    case "party_chat":
+      add(`<span class="chat"><b>${esc(ev.character_name)}</b> (to the room): ${esc(ev.message)}</span>`);
+      break;
+    case "player_move":
+      setLoc(ev.character_id, ev.character_name, ev.to_location_name);
+      add(`${esc(ev.character_name)} moves from ${esc(ev.from_location_name || "?")} to ${esc(ev.to_location_name || "?")}.`, "note");
+      break;
+    case "player_respawned":
+      add(`☠ ${esc(ev.character_name)} was defeated and respawned${ev.location_name ? " at " + esc(ev.location_name) : ""}.`, "note");
+      break;
+    case "player_defeated_awaiting_respawn_choice":
+      add(`☠ ${esc(ev.character_name)} was defeated and is choosing where to wake up.`, "note");
+      break;
+    case "chapter_transition":
+      add(`── The story moves on${ev.chapter_title ? ": " + esc(ev.chapter_title) : ""} ──`, "note");
+      break;
+    case "item_taken": case "item_dropped": case "item_bought": case "item_sold": case "item_given":
+      add(`${esc(ev.character_name || "")} ${esc(ev.type.replace("item_", ""))}: ${esc(ev.item_name || "")}`, "note");
+      break;
+    case "party_mode_changed":
+      add(`Movement mode is now ${esc(ev.mode)}.`, "note");
+      break;
+    case "campaign_restarted": case "campaign_activated":
+      add(`The campaign was ${esc(ev.type.replace("campaign_", ""))}.`, "note");
+      break;
+    default: break;   // other internal events aren't shown
+  }
+}
+
+function connect() {
+  if (es) es.close();
+  es = new EventSource(`/api/campaigns/${campaignId}/spectate?pin=${encodeURIComponent(pin)}`);
+  es.onopen = () => { $("status").textContent = "Live"; $("status").className = "live"; };
+  es.onmessage = (e) => { if (e.data) { try { handle(JSON.parse(e.data)); } catch (_) {} } };
+  es.onerror = () => { $("status").textContent = "Reconnecting…"; $("status").className = ""; };
+}
+
+// Poll for the active campaign: waits for a game to start, follows a switch to
+// a different campaign, and goes back to waiting if the game goes away.
+async function activeCampaign() {
+  try {
+    const r = await fetch("/api/campaigns/active");
+    return r.ok ? await r.json() : null;
+  } catch (_) { return undefined; }     // server unreachable: keep what we have
+}
+async function poll() {
+  const c = await activeCampaign();
+  if (c === undefined) return;
+  if (!c) {
+    if (campaignId !== null) {
+      if (es) { es.close(); es = null; }
+      campaignId = null;
+      add("The game ended or was closed. Waiting for the next one…", "note");
+    }
+    $("title").textContent = "Spectating";
+    $("status").textContent = "Waiting for a game to start…"; $("status").className = "";
+    return;
+  }
+  if (c.id !== campaignId) {
+    campaignId = c.id;
+    players.clear(); open.clear(); renderPlayers();
+    feed.innerHTML = '<div id="feedend"></div>';
+    $("title").textContent = "Spectating — " + c.name;
+    document.title = "Spectate — " + c.name;
+    connect();
+  }
+}
+
+async function start(thePin) {
+  $("err").textContent = "";
+  pin = thePin;
+  try {
+    const ok = await (await fetch("/api/admin/verify-campaigns-pin", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin }) })).json();
+    if (!ok.valid) { $("err").textContent = "Incorrect PIN."; try { sessionStorage.removeItem("spectatePin"); } catch (_) {} return; }
+    try { sessionStorage.setItem("spectatePin", pin); } catch (_) {}
+    if ($("gate")) $("gate").remove();
+    await poll();
+    setInterval(poll, 5000);
+  } catch (err) { $("err").textContent = "Could not connect: " + err.message; }
+}
+
+$("gateform").addEventListener("submit", (e) => { e.preventDefault(); start($("pin").value); });
+try { const saved = sessionStorage.getItem("spectatePin"); if (saved) start(saved); } catch (_) {}
+</script>
+</body>
+</html>

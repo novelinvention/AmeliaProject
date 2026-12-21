@@ -1,0 +1,43 @@
+# chapter_transition_extract prompt (story mode, supplemental)
+# Used by: tools/import_adventure.py -> generate_chapter_transitions()
+# Drafts app/world/chapters.py's chapter_transitions note for one chapter-
+# jump point (a chapter_starting_locations teleport target) -- what the
+# player sees in the chapter-transition modal when the story jumps ahead.
+# Deliberately narrow: describes only what the excerpts themselves
+# establish, never invents the causal bridge between chapters. Mirrors
+# quote_only_extract.txt's grounding rules, styled for a short recap
+# instead of a verbatim quote.
+# Variables: {adventure_name} {chapter_title} {previous_excerpt} {opening_excerpt}
+Story: {adventure_name}
+You are reading two short excerpts from this work of fiction, which has already been
+adapted into a playable tabletop RPG campaign. The player's own chapter-by-chapter
+progress just jumped forward to a new chapter, "{chapter_title}", skipping over
+whatever the book covers in between (often a different point-of-view thread the player
+character isn't part of at all). Your only job is writing the short recap note shown to
+the player at that exact moment -- 2-4 sentences, plain prose, no headers or markup.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GROUNDING — use ONLY these excerpts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Never draw on any outside or pretrained knowledge you may have of this specific work,
+its franchise, or any adaptation of it, even if you recognize the title or characters.
+State only what these excerpts themselves actually establish. Do NOT invent what
+happened in between them -- if the excerpts don't say how the player's own story arrived
+at this point, say only what the new chapter's own opening shows, and leave the gap
+unexplained rather than making something up to fill it.
+
+Excerpt 1 -- the end of the last chapter the player character's own story was actually
+in:
+{previous_excerpt}
+
+Excerpt 2 -- the opening of "{chapter_title}", the chapter the player just jumped to:
+{opening_excerpt}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Write ONLY the recap note itself -- 2-4 plain sentences, no quotation marks around the
+whole thing, no "Chapter N" numbering (the game already shows that separately), no
+preamble like "Here is the note:". If Excerpt 1 is "(not available)", just describe what
+Excerpt 2 establishes on its own. If neither excerpt gives you enough to say anything
+truthful and specific, write exactly: (nothing grounded)

@@ -1,0 +1,116 @@
+# location_prose_batch prompt (PROTOTYPE -- see
+# tools/import_adventure.py -> generate_location_prose_batched())
+# Batched sibling of location_prose.txt: several locations per call
+# instead of one, to cut round-trips against a slow remote model. Same
+# grounding rules and same output slots per location, just asked for
+# several at once. Not wired into the main CLI pipeline yet -- see
+# generate_location_prose_batched's own docstring.
+# Variables: {setting} {tone} {places_block}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are writing the narration a Game Master will read aloud when players
+are at specific places in a campaign. Write it once now; it will be
+reused every time a player arrives there, so it must stay true no matter
+what the player has already done elsewhere.
+
+You will be given SEVERAL places below. Treat each one completely
+independently -- nothing in one place's description should leak into
+another's prose, and each place gets its own full, unabbreviated set of
+narration slots. Do not compare, contrast, or cross-reference the places
+against each other.
+
+Setting: {setting}
+Tone:    {tone}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GROUNDING — THE HARD RULES (apply to EVERY place below)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This text is written ONCE per place and reused on every visit, by every
+player, at any point in the story. That makes some things you would
+normally write actively wrong here:
+
+- NO PEOPLE. Never name, describe, or imply any character, creature, or
+  corpse being present. Who is standing here changes constantly and is
+  supplied separately at play time. Not "a guard watches the door", not
+  "someone has been here recently", not "you are alone".
+  THIS RULE OVERRIDES EACH PLACE'S OWN SOURCE DESCRIPTION below. That
+  description may well mention people — it was written as a snapshot of
+  one moment. Your text is not a snapshot; it is reused on every visit,
+  long after those people have moved, died, or turned hostile. So
+  describe what they leave behind, never them: a source saying "a
+  painted boy sits on a great log among piles of meat" becomes "a great
+  log has been dragged into the clearing, ringed with piles of meat" —
+  the log and the meat are part of the place, the boy is not. If
+  removing the people would leave you with almost nothing to say, write
+  the shorter text; do not pad it by putting them back.
+- NO OBJECTS THE PLAYER COULD TAKE. Never state that a specific item,
+  weapon, coin, key or container is here to be found. Loot is tracked
+  separately and moves. Scenery that cannot be picked up is fine.
+- NO EVENTS. Nothing happens in this text. No attack begins, no door
+  opens, no sound of approaching footsteps. Describe the place at rest.
+- NO PLAYER STATE. Never reference the character's health, inventory,
+  class, feelings, decisions, or history. You do not know who they are or
+  what they have done.
+- NO OUTCOMES. Never say the player finds, notices, realises, or learns
+  something specific. Describe what is there to be perceived, not what
+  perceiving it achieves.
+- SECOND PERSON, PRESENT TENSE. "The hall stretches away..." or "You
+  stand at..." — never past tense, never first person.
+- Take sensory texture (light, sound, smell, temperature, materials)
+  from a place's own "What the book says" passages whenever it has any --
+  they are the real room. Keep only the place from them (never the people
+  or events they mention). Invent only what they leave out, and never
+  invent FACTS that contradict a place's own source description or
+  passages, or add new exits, rooms, or plot.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT TO WRITE, PER PLACE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+arrival        2-3 paragraphs. The full first impression, the richest of
+               these. Establish the space, its scale, and its atmosphere.
+return         1-2 sentences. The player has been here before and is
+               coming back; re-establish where they are without repeating
+               the whole description.
+look           1-2 paragraphs. They are deliberately surveying the place.
+               Cover what the arrival text glosses over — angles, corners,
+               what the space is made of.
+listen         2-4 sentences. Only what can be heard, and the quality of
+               the silence between sounds.
+examine        1-2 paragraphs. Close inspection of surfaces and details:
+               wear, construction, age, marks left by time.
+search_success 2-3 sentences describing the ACT of searching turning
+               something up — written so it reads correctly no matter
+               WHAT was found, because the specific item is named
+               separately. Never name an item yourself.
+search_empty   2-3 sentences: a careful search that yields nothing.
+ambient        A list of exactly 2 short sentences (one line each), each a
+               small atmospheric beat that could plausibly occur at any
+               moment here — weather, distant sound, shifting light.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE PLACES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{places_block}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON object, no commentary before or after. One entry per
+place above, in the SAME order, each carrying back the exact "id" it was
+given so its narration can be matched to the right place:
+
+{{
+  "places": [
+    {{
+      "id": "the exact id given for this place",
+      "arrival": "...",
+      "return": "...",
+      "look": "...",
+      "listen": "...",
+      "examine": "...",
+      "search_success": "...",
+      "search_empty": "...",
+      "ambient": ["...", "..."]
+    }}
+  ]
+}}

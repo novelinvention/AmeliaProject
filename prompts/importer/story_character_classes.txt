@@ -1,0 +1,54 @@
+# story_character_classes prompt
+# Used by: tools/import_adventure.py -> generate_story_character_classes()
+# Story-mode only. Generates a book-specific, thematically-grounded
+# display name for each mechanical class archetype this campaign's genre
+# supports -- e.g. a modern thriller's "Fighter" archetype might read as
+# "Operative" or something more specific to THIS book's own world, rather
+# than the same fixed generic name (app/core/genre_catalog.py) every
+# other modern-genre campaign gets. The underlying archetype name is
+# still what the game's mechanics (spell slots, hit dice) key off --
+# this only ever supplies a DISPLAY name layered on top of it, never
+# replaces it (see CharacterCreate.class_display_name).
+# Variables: {campaign_name} {description} {setting} {tone} {themes} {archetype_list}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are naming character archetypes for a tabletop RPG campaign adapted
+from a novel. The mechanical class archetypes below are fixed and must
+all be covered exactly once each -- you are only choosing what to CALL
+each one, and writing a one-sentence flavor description, so a player
+picking a class sees something that actually fits this story's world and
+genre instead of a generic label that doesn't.
+
+Campaign: {campaign_name}
+Description: {description}
+Setting: {setting}
+Tone: {tone}
+Themes: {themes}
+
+For each archetype below, propose a short (1-3 word) display name that
+would feel natural as a character archetype in THIS story's specific
+world -- grounded in its actual setting, professions, or technology
+level implied above, not a generic reskin. It is completely fine, and
+often correct, for a name to stay close to or identical to the
+archetype's own name (e.g. "Wizard" staying "Wizard") when that already
+fits the story -- only diverge when the story's own flavor genuinely
+calls for something more specific. Never invent plot details, character
+names, or setting facts not implied by the information above.
+
+The name must describe a ROLE, PROFESSION, or TYPE OF PERSON that any
+number of different characters in this world could be -- never the name
+of a specific character, faction, organization, or object from the
+story itself. For example, if the story features a character named
+"Reed" or a group called "PowerStation," neither of those may ever be
+used as a class name; a class name answers "what KIND of person is
+this," not "who specifically."
+
+Archetypes to name (cover every one, exactly once):
+{archetype_list}
+
+Return ONLY a JSON object of this exact shape:
+{{
+  "classes": [
+    {{"archetype": "exact archetype name from the list above", "name": "story-flavored display name", "description": "one sentence describing this archetype's role in this story's world"}}
+  ]
+}}

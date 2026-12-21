@@ -1,0 +1,32 @@
+# module overview prompt
+# Used by: tools/import_adventure.py -> pass_overview() (mode="module")
+# First LLM pass over a new import: identifies the adventure's title,
+# setting, tone, starting location, etc. from a truncated sample of the
+# source text (see pass_overview's own sample-size cap, PHASES.md Phase 49).
+# Variables: {sample}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are an expert game master assistant analyzing a tabletop RPG adventure module.
+Read the text carefully and extract the following information. Return ONLY a single JSON object.
+
+Base every field only on what THIS text states. Do not draw on outside or pretrained
+knowledge of this specific module, even if you recognize its title or setting -- a
+well-known module's plot, NPCs, or locations from outside sources must not leak into
+fields that should reflect only what this excerpt actually says.
+
+Required JSON structure:
+{{
+  "name": "The full official title of the adventure",
+  "description": "A 3-5 sentence summary covering: the premise, the main conflict, what the players must do, and what is at stake. Write for a DM who has never read the module.",
+  "setting": "The world or geographic setting (e.g. 'Forgotten Realms', 'Generic Fantasy Coastline', 'Ravenloft', 'Spelljammer'). If generic, describe the environment type.",
+  "tone": "One word that best captures the mood: serious, gritty, lighthearted, horror, mystery, nautical, dungeon-crawl, or political",
+  "starting_location_name": "The plain-English name of the very first area or location where players begin play (e.g. 'Harbor Town', 'Village Inn', 'The Docks')",
+  "target_level": "Recommended player character level range as a string (e.g. '5th level', '1st–4th level', 'Any level')",
+  "party_size": "Recommended number of players as a string (e.g. '4-5 players', '3-6 players')",
+  "author": "Author name if mentioned, else empty string",
+  "themes": ["A short list of 3-6 thematic keywords, e.g. 'sea monsters', 'ancient artifact', 'rescue mission'"]
+}}
+
+Adventure text to analyze:
+
+{sample}

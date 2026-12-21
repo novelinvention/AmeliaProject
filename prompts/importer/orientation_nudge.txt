@@ -1,0 +1,27 @@
+# orientation nudge prompt
+# Used by: tools/player_orientation.py -> run_nudges() (one call per puzzle / barrier / fight room)
+#
+# A school-aged child who has not read the book gets stuck in a room. The nudge is the plain "what to try here" the
+# narrator and the Hint button give; hint_more is the plain answer, shown from the third Hint. Bounded in code: short,
+# no game mechanics, and every capitalised name in the answer must already be in the room's own material or the book.
+#
+# Variables: {room} {description} {material} {exits}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping a child who is stuck in a room of a story game. The child has not read the book.
+
+ROOM: {room}
+WHAT THE ROOM LOOKS LIKE: {description}
+
+WHAT IS HERE (from the book; the child cannot see this list):
+{material}
+
+EXITS: {exits}
+
+Write two things, using ONLY what is written above. Do not add any person, object or fact that is not above.
+1. "nudge": one or two plain sentences telling the child what to try here, as an action they can type
+   ("Grab the vine, tug it to check it holds, then swing across"). Gentle; do not give away more than the first move.
+2. "hint_more": one or two plain sentences giving the answer outright, for when the nudge did not help.
+No dice, no skill checks, no numbers, no game words (roll, DC, hit points, check). Second person, present tense.
+
+If the material above does not say enough to write an honest answer, write empty strings.
+Answer with ONE JSON object: {{"nudge": "...", "hint_more": "..."}}

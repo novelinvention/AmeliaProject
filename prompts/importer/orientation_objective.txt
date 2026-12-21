@@ -1,0 +1,27 @@
+# orientation objective prompt
+# Used by: tools/player_orientation.py -> run_objectives() (one call per quest step whose text names no place,
+# person or item, or names one ambiguously)
+#
+# The step's text is shown to the player as "(Your objective: ...)". An imported step often reads as a summary of the
+# scene ("Troubled dwarves seek refuge, whispering about the Enemy") instead of telling a child what to do and where.
+# The rewrite must name the step's own target -- the room, the person or the item its trigger resolves to -- and may
+# use nothing that is not written below. Bounded in code: short, no game mechanics, the target named, every
+# capitalised name already in the material given; otherwise a plain deterministic form is used instead.
+#
+# Variables: {quest} {original} {target} {room_description}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are rewriting one objective of a story game for a school-aged child who has not read the book.
+
+QUEST: {quest}
+THE STEP AS WRITTEN: {original}
+WHAT THIS STEP TURNS ON (the only place, person or item you may send the child to):
+{target}
+WHAT THE PLACE LOOKS LIKE: {room_description}
+
+Rewrite the step as ONE plain sentence that tells the child what to do, naming the place, person or item above by its
+exact name ("Talk to Tavizel at the Gilded Stag about the letter", "Go to the Shire and listen to the dwarves").
+Second person, present tense, an instruction. Keep what the step is about; drop anything that only narrates the scene.
+Do not add any person, place, object or fact that is not written above. Do not say how the step is solved.
+No dice, no skill checks, no numbers, no game words (roll, DC, hit points, check, quest, stage, trigger).
+
+Answer with ONE JSON object: {{"objective": "..."}}

@@ -1,0 +1,428 @@
+# SRD 5.1 Spells — common levels 0-3 (CC-BY-4.0, Wizards of the Coast)
+# Looked up by app/core/srd.py so spell mechanics come from data, not 7B recall.
+# Fields: name, level (0 = cantrip), school, casting_time, range, duration,
+#         concentration, save / attack, damage, description (mechanics only).
+
+# ── Cantrips ────────────────────────────────────────────────────────────────
+
+fire_bolt:
+  name: Fire Bolt
+  level: 0
+  school: evocation
+  casting_time: 1 action
+  range: 120 ft
+  duration: instantaneous
+  attack: ranged spell attack
+  damage: 1d10 fire (2d10 at L5, 3d10 at L11)
+  description: Hurl a mote of fire. Flammable objects hit are ignited if not worn or carried.
+
+sacred_flame:
+  name: Sacred Flame
+  level: 0
+  school: evocation
+  casting_time: 1 action
+  range: 60 ft
+  duration: instantaneous
+  save: DEX negates
+  damage: 1d8 radiant (2d8 at L5)
+  description: Flame-like radiance descends; target gains no benefit from cover on the save.
+
+eldritch_blast:
+  name: Eldritch Blast
+  level: 0
+  school: evocation
+  casting_time: 1 action
+  range: 120 ft
+  duration: instantaneous
+  attack: ranged spell attack
+  damage: 1d10 force (extra beam at L5/11/17)
+  description: A beam of crackling energy; multiple beams may target the same or different creatures.
+
+mage_hand:
+  name: Mage Hand
+  level: 0
+  school: conjuration
+  casting_time: 1 action
+  range: 30 ft
+  duration: 1 minute
+  description: >-
+    Spectral hand manipulates objects, opens doors, retrieves items up to
+    10 lb. Cannot attack, activate magic items, or carry more than 10 pounds.
+
+minor_illusion:
+  name: Minor Illusion
+  level: 0
+  school: illusion
+  casting_time: 1 action
+  range: 30 ft
+  duration: 1 minute
+  description: >-
+    A sound or a static image no larger than a 5-ft cube. Physical interaction
+    reveals it; Investigation vs spell save DC discerns it.
+
+guidance:
+  name: Guidance
+  level: 0
+  school: divination
+  casting_time: 1 action
+  range: touch
+  duration: concentration, up to 1 minute
+  concentration: true
+  description: Target adds 1d4 to one ability check of its choice before the spell ends.
+
+light:
+  name: Light
+  level: 0
+  school: evocation
+  casting_time: 1 action
+  range: touch
+  duration: 1 hour
+  description: Object touched sheds bright light 20 ft, dim 20 ft more.
+
+prestidigitation:
+  name: Prestidigitation
+  level: 0
+  school: transmutation
+  casting_time: 1 action
+  range: 10 ft
+  duration: up to 1 hour
+  description: Minor magical trick — spark, clean, soil, chill, warm, flavor, mark.
+
+ray_of_frost:
+  name: Ray of Frost
+  level: 0
+  school: evocation
+  casting_time: 1 action
+  range: 60 ft
+  duration: instantaneous
+  attack: ranged spell attack
+  damage: 1d8 cold (2d8 at L5)
+  description: On hit, target's speed is reduced by 10 ft until the start of your next turn.
+
+vicious_mockery:
+  name: Vicious Mockery
+  level: 0
+  school: enchantment
+  casting_time: 1 action
+  range: 60 ft
+  duration: instantaneous
+  save: WIS negates
+  damage: 1d4 psychic (2d4 at L5)
+  description: On failed save target also has disadvantage on its next attack roll before end of its next turn.
+
+# ── Level 1 ─────────────────────────────────────────────────────────────────
+
+magic_missile:
+  name: Magic Missile
+  level: 1
+  school: evocation
+  casting_time: 1 action
+  range: 120 ft
+  duration: instantaneous
+  damage: 3 darts, 1d4+1 force each (one more dart per slot level above 1st)
+  description: Darts hit automatically — no attack roll, no save. Each dart can target a different creature.
+
+cure_wounds:
+  name: Cure Wounds
+  level: 1
+  school: evocation
+  casting_time: 1 action
+  range: touch
+  duration: instantaneous
+  description: >-
+    Target regains 1d8 + spellcasting modifier HP (+1d8 per slot level above
+    1st). No effect on undead or constructs.
+
+healing_word:
+  name: Healing Word
+  level: 1
+  school: evocation
+  casting_time: 1 bonus action
+  range: 60 ft
+  duration: instantaneous
+  description: >-
+    Target regains 1d4 + spellcasting modifier HP (+1d4 per slot level above
+    1st). No effect on undead or constructs.
+
+burning_hands:
+  name: Burning Hands
+  level: 1
+  school: evocation
+  casting_time: 1 action
+  range: self (15-ft cone)
+  duration: instantaneous
+  save: DEX half
+  damage: 3d6 fire (+1d6 per slot level above 1st)
+  description: Ignites flammable objects not worn or carried.
+
+shield:
+  name: Shield
+  level: 1
+  school: abjuration
+  casting_time: 1 reaction (when hit or targeted by magic missile)
+  range: self
+  duration: 1 round
+  description: +5 AC until start of your next turn, including vs the triggering attack; negates magic missile.
+
+sleep:
+  name: Sleep
+  level: 1
+  school: enchantment
+  casting_time: 1 action
+  range: 90 ft
+  duration: 1 minute
+  description: >-
+    Roll 5d8 (+2d8 per slot level above 1st); creatures within 20 ft of a point
+    fall unconscious in ascending HP order until the total is spent. Undead and
+    creatures immune to charm are unaffected. Sleepers wake on damage or if
+    shaken as an action.
+
+thunderwave:
+  name: Thunderwave
+  level: 1
+  school: evocation
+  casting_time: 1 action
+  range: self (15-ft cube)
+  duration: instantaneous
+  save: CON half
+  damage: 2d8 thunder (+1d8 per slot level above 1st)
+  description: On failed save creatures are also pushed 10 ft away. Audible 300 ft.
+
+detect_magic:
+  name: Detect Magic
+  level: 1
+  school: divination
+  casting_time: 1 action (ritual)
+  range: self
+  duration: concentration, up to 10 minutes
+  concentration: true
+  description: Sense magic within 30 ft; an action reveals auras and school of magic. Blocked by 1 ft stone, 1 in metal, 3 ft wood.
+
+bless:
+  name: Bless
+  level: 1
+  school: enchantment
+  casting_time: 1 action
+  range: 30 ft
+  duration: concentration, up to 1 minute
+  concentration: true
+  description: Up to 3 creatures add 1d4 to attack rolls and saving throws (+1 target per slot level above 1st).
+
+guiding_bolt:
+  name: Guiding Bolt
+  level: 1
+  school: evocation
+  casting_time: 1 action
+  range: 120 ft
+  duration: 1 round
+  attack: ranged spell attack
+  damage: 4d6 radiant (+1d6 per slot level above 1st)
+  description: On hit, the next attack roll against the target before end of your next turn has advantage.
+
+faerie_fire:
+  name: Faerie Fire
+  level: 1
+  school: evocation
+  casting_time: 1 action
+  range: 60 ft
+  duration: concentration, up to 1 minute
+  concentration: true
+  save: DEX negates
+  description: >-
+    Objects and creatures in a 20-ft cube glow; attacks against affected
+    creatures have advantage and they can't benefit from invisibility.
+
+charm_person:
+  name: Charm Person
+  level: 1
+  school: enchantment
+  casting_time: 1 action
+  range: 30 ft
+  duration: 1 hour
+  save: WIS negates (advantage if you or companions are fighting it)
+  description: >-
+    Humanoid regards you as a friendly acquaintance (charmed condition).
+    Knows it was charmed when the spell ends. +1 target per slot level above 1st.
+
+# ── Level 2 ─────────────────────────────────────────────────────────────────
+
+scorching_ray:
+  name: Scorching Ray
+  level: 2
+  school: evocation
+  casting_time: 1 action
+  range: 120 ft
+  duration: instantaneous
+  attack: ranged spell attack per ray
+  damage: 3 rays, 2d6 fire each (+1 ray per slot level above 2nd)
+  description: Rays may target the same or different creatures; separate attack roll per ray.
+
+misty_step:
+  name: Misty Step
+  level: 2
+  school: conjuration
+  casting_time: 1 bonus action
+  range: self
+  duration: instantaneous
+  description: Teleport up to 30 ft to an unoccupied space you can see.
+
+hold_person:
+  name: Hold Person
+  level: 2
+  school: enchantment
+  casting_time: 1 action
+  range: 60 ft
+  duration: concentration, up to 1 minute
+  concentration: true
+  save: WIS negates, repeated at end of each of target's turns
+  description: >-
+    Humanoid is paralyzed (auto-fail STR/DEX saves; melee hits within 5 ft are
+    crits). +1 target per slot level above 2nd.
+
+invisibility:
+  name: Invisibility
+  level: 2
+  school: illusion
+  casting_time: 1 action
+  range: touch
+  duration: concentration, up to 1 hour
+  concentration: true
+  description: >-
+    Target and its carried gear are invisible until it attacks or casts a
+    spell. +1 target per slot level above 2nd.
+
+spiritual_weapon:
+  name: Spiritual Weapon
+  level: 2
+  school: evocation
+  casting_time: 1 bonus action
+  range: 60 ft
+  duration: 1 minute
+  attack: melee spell attack
+  damage: 1d8 + spellcasting modifier force (+1d8 per two slot levels above 2nd)
+  description: Floating weapon attacks as a bonus action; can move 20 ft each turn. No concentration.
+
+lesser_restoration:
+  name: Lesser Restoration
+  level: 2
+  school: abjuration
+  casting_time: 1 action
+  range: touch
+  duration: instantaneous
+  description: End one disease or one condition (blinded, deafened, paralyzed, or poisoned) on the target.
+
+darkness:
+  name: Darkness
+  level: 2
+  school: evocation
+  casting_time: 1 action
+  range: 60 ft
+  duration: concentration, up to 10 minutes
+  concentration: true
+  description: >-
+    Magical darkness fills a 15-ft sphere; darkvision cannot see through it,
+    nonmagical light cannot illuminate it.
+
+web:
+  name: Web
+  level: 2
+  school: conjuration
+  casting_time: 1 action
+  range: 60 ft
+  duration: concentration, up to 1 hour
+  concentration: true
+  save: DEX negates on entry; STR check to escape
+  description: >-
+    20-ft cube of webs, difficult terrain and lightly obscured. Restrained on
+    failed save. Webs are flammable: 2d4 fire per 5-ft cube burned.
+
+# ── Level 3 ─────────────────────────────────────────────────────────────────
+
+fireball:
+  name: Fireball
+  level: 3
+  school: evocation
+  casting_time: 1 action
+  range: 150 ft
+  duration: instantaneous
+  save: DEX half
+  damage: 8d6 fire (+1d6 per slot level above 3rd)
+  description: 20-ft radius sphere; spreads around corners; ignites flammable objects not worn or carried.
+
+lightning_bolt:
+  name: Lightning Bolt
+  level: 3
+  school: evocation
+  casting_time: 1 action
+  range: self (100-ft line, 5 ft wide)
+  duration: instantaneous
+  save: DEX half
+  damage: 8d6 lightning (+1d6 per slot level above 3rd)
+  description: Ignites flammable objects not worn or carried.
+
+counterspell:
+  name: Counterspell
+  level: 3
+  school: abjuration
+  casting_time: 1 reaction (when a creature within 60 ft casts a spell)
+  range: 60 ft
+  duration: instantaneous
+  description: >-
+    Auto-negates spells of 3rd level or lower; higher-level spells require an
+    ability check DC 10 + spell level.
+
+dispel_magic:
+  name: Dispel Magic
+  level: 3
+  school: abjuration
+  casting_time: 1 action
+  range: 120 ft
+  duration: instantaneous
+  description: >-
+    End spells of 3rd level or lower on a target; higher-level spells require
+    an ability check DC 10 + spell level.
+
+spirit_guardians:
+  name: Spirit Guardians
+  level: 3
+  school: conjuration
+  casting_time: 1 action
+  range: self (15-ft radius)
+  duration: concentration, up to 10 minutes
+  concentration: true
+  save: WIS half
+  damage: 3d8 radiant or necrotic (+1d8 per slot level above 3rd)
+  description: Chosen creatures' speed halved in the aura; damage on entering or starting turn there.
+
+revivify:
+  name: Revivify
+  level: 3
+  school: necromancy
+  casting_time: 1 action
+  range: touch
+  duration: instantaneous
+  description: >-
+    Return a creature dead no longer than 1 minute to life with 1 HP.
+    Requires diamonds worth 300 gp (consumed). Cannot restore missing body parts.
+
+fly:
+  name: Fly
+  level: 3
+  school: transmutation
+  casting_time: 1 action
+  range: touch
+  duration: concentration, up to 10 minutes
+  concentration: true
+  description: Target gains flying speed 60 ft. Falls if the spell ends aloft. +1 target per slot level above 3rd.
+
+haste:
+  name: Haste
+  level: 3
+  school: transmutation
+  casting_time: 1 action
+  range: 30 ft
+  duration: concentration, up to 1 minute
+  concentration: true
+  description: >-
+    Target: speed doubled, +2 AC, advantage on DEX saves, one extra limited
+    action per turn. When the spell ends, target loses its next turn (lethargy).

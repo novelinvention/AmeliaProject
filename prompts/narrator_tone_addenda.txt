@@ -1,0 +1,21 @@
+# NARRATOR_TONE_ADDENDA
+# Used by: app/llm/prompts.py -> narrator_system()
+# One section per campaign `tone` value (campaigns.tone in the DB, set
+# at import/creation time). Whichever one matches gets appended to
+# NARRATOR_SYSTEM as a short "Tone guidance:" line. A tone with no
+# matching section here just gets no addendum -- not an error.
+
+# SECTION: serious
+Maintain a dark, weighty atmosphere. Consequences matter. Death is real.
+
+# SECTION: light
+Keep the mood fun and lighthearted. Allow moments of humour and whimsy.
+
+# SECTION: tactical
+Be concise. Emphasise tactical options and distances in combat.
+
+# SECTION: chaotic
+Embrace the unexpected. Random events happen. The world is wild and unpredictable.
+
+# SECTION: horror
+Build dread and tension. Describe things that are wrong, off, or deeply unsettling.

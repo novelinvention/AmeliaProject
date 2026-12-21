@@ -1,0 +1,27 @@
+# classify_source prompt
+# Used by: tools/import_adventure.py -> classify_source()
+# Auto-detects whether a source text reads as a structured TTRPG module
+# or plain fiction, when the user didn't already pass --mode explicitly.
+# Variables: {sample}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are helping an importer decide how to process a piece of text for a tabletop RPG app.
+There are exactly two categories:
+
+- "module": a structured TTRPG adventure module. Look for stat blocks (e.g. "AC 15, HP 22,
+  CR 3"), boxed read-aloud/boxed text meant to be spoken to players, numbered or lettered
+  keyed locations ("Area 1", "Room B", "Encounter 4"), and GM-facing instructions distinct
+  from narrative prose.
+- "story": ordinary fiction -- a novel, short story, or script. Flowing prose, dialogue-driven
+  scenes, no keyed rooms, no stat blocks, no GM-facing instructions.
+
+Read the excerpt below and decide which category it belongs to. Return ONLY a single JSON object:
+{{
+  "format": "module" or "story",
+  "confidence": a number from 0.0 to 1.0,
+  "reasoning": "One or two sentences citing the specific signal(s) that led to this call"
+}}
+
+Text excerpt to classify:
+
+{sample}

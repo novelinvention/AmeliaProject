@@ -1,0 +1,23 @@
+# orientation glossary prompt
+# Used by: tools/player_orientation.py -> run_glossary() (one call per campaign)
+#
+# Story words a child would stop on ("Son of the River", invented titles, a kind of god). The model picks from
+# candidates found in the book and explains each using only the example sentences. Bounded in code: only candidate
+# terms, short meanings, and each meaning must share a content word with that term's own example sentences.
+#
+# Variables: {terms}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping a child read a story game. Below are capitalised words and phrases from the book, each with example
+sentences from the book.
+
+{terms}
+
+Pick ONLY the ones a child who has not read the book would not understand: invented titles, kinds of beings, odd
+foreign or made-up words. Leave out ordinary words, plain names of people and places, and anything the sentences do
+not explain.
+
+For each one you pick, write "means": one or two plain, kid-friendly sentences explaining it using ONLY what the
+example sentences say. Also list "terms": the ways the story writes it, lowercase.
+
+Answer with ONE JSON list: [{{"term": "Son of the River", "terms": ["son of the river"], "means": "..."}}]
+If none need explaining, answer [].

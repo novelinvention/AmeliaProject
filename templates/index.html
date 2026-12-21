@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amelia Project</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/style.css?v={{ asset_v | default('') }}">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Top bar ─────────────────────────────────────────────────────────── -->
+  <div id="topbar">
+    <h1><img src="/static/favicon.svg" alt="" width="20" height="20" style="vertical-align:-5px;margin-right:6px;border-radius:4px">Amelia Project <span id="engine-version" role="button" tabindex="0" style="font-size:10px;font-weight:400;color:var(--text-muted);margin-left:6px;cursor:pointer;text-decoration:underline dotted" title="About Amelia Project (created by Michael Niles). Click to read the welcome message again."></span></h1>
+    <span class="sep"></span>
+    <span id="session-badge">No campaign</span>
+    <span id="chapter-badge" class="hidden" title="How far the story has progressed"></span>
+    <span id="story-progress-badge" class="hidden" title="Story points reached, out of the total for this story"></span>
+    <button id="objective-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openObjectiveModal()" title="Why -- click for the full story context">🎯 Objective</button>
+    <button id="book-info-btn" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openBookInfoModal()" title="About this book">📖 About</button>
+    <button id="host-campaign-btn" class="btn btn-secondary" style="font-size:12px;padding:4px 12px" onclick="openCampaignPicker()" title="Switch, create, restart, or delete a campaign (PIN required)">Campaigns</button>
+    <button id="arch-btn" class="btn btn-arch" style="font-size:12px;padding:4px 12px" onclick="openArchModal()" title="Reshape the running story on the fly (PIN required)">◈ Arch</button>
+  <button class="btn btn-danger" id="combat-start-btn" style="font-size:12px;padding:4px 12px;display:none" onclick="openCombatModal()">⚔ Start Combat</button>
+  <button class="btn btn-danger" id="combat-flee-btn" style="font-size:12px;padding:4px 12px;display:none" onclick="endCombat()">✕ End Combat</button>
+    <button id="model-badge" class="btn btn-secondary" style="font-size:12px;padding:4px 12px" onclick="openModelPicker()" title="Change the inference model (PIN required)">
+      <span id="ollama-dot"></span>
+      <span id="model-badge-text">Model: —</span>
+    </button>
+    <button id="music-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openMusicModal()" title="Background music">🎵 Music</button>
+    <button id="tts-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openTtsModal()" title="Narration voice (Read to me)">🔊 Voice</button>
+  </div>
+
+  <!-- ── Main ────────────────────────────────────────────────────────────── -->
+  <div id="main">
+
+    <!-- Left sidebar: character sheet -->
+    <div id="sidebar-left">
+      <div>
+        <div class="panel-title">Character</div>
+        <div id="char-name" style="font-size:15px;font-weight:700;color:var(--accent)">—</div>
+        <div id="char-class" style="font-size:12px;color:var(--text-muted)">—</div>
+        <div id="char-xp" style="font-size:11px;color:var(--text-dim);margin-top:2px">—</div>
+      </div>
+
+      <div>
+        <div class="panel-title">Health</div>
+        <div class="hp-bar-wrap">
+          <div class="hp-bar-fill" id="hp-bar-fill" style="width:100%"></div>
+          <div class="hp-bar-text" id="hp-bar-text">—</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title">Combat</div>
+        <div class="info-row"><span class="k">AC</span><span class="v" id="char-ac">—</span></div>
+        <div class="info-row"><span class="k">Speed</span><span class="v" id="char-speed">—</span></div>
+        <div class="info-row"><span class="k">Prof</span><span class="v" id="char-prof">—</span></div>
+        <div class="info-row"><span class="k">Location</span><span class="v" id="char-location" style="font-size:11px">—</span></div>
+      </div>
+
+      <div>
+        <div class="panel-title">Ability Scores</div>
+        <div class="stat-grid">
+          <div class="stat-box" id="stat-str">
+            <span class="label">STR</span>
+            <span class="value">—</span>
+            <span class="mod">—</span>
+          </div>
+          <div class="stat-box" id="stat-dex">
+            <span class="label">DEX</span>
+            <span class="value">—</span>
+            <span class="mod">—</span>
+          </div>
+          <div class="stat-box" id="stat-con">
+            <span class="label">CON</span>
+            <span class="value">—</span>
+            <span class="mod">—</span>
+          </div>
+          <div class="stat-box" id="stat-int">
+            <span class="label">INT</span>
+            <span class="value">—</span>
+            <span class="mod">—</span>
+          </div>
+          <div class="stat-box" id="stat-wis">
+            <span class="label">WIS</span>
+            <span class="value">—</span>
+            <span class="mod">—</span>
+          </div>
+          <div class="stat-box" id="stat-cha">
+            <span class="label">CHA</span>
+            <span class="value">—</span>
+            <span class="mod">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-title">Conditions</div>
+        <div id="conditions"><span style="color:var(--text-muted);font-size:11px">None</span></div>
+      </div>
+
+      <div>
+        <div class="panel-title">Exits</div>
+        <div id="location-exits" class="exit-grid"><span style="color:var(--text-muted);font-size:11px">—</span></div>
+      </div>
+
+      <div>
+        <div class="panel-title">Area Map <span id="minimap-range" style="font-size:9px;color:var(--text-dim);font-weight:400">(30 ft)</span></div>
+        <div id="minimap-wrap" style="position:relative">
+          <svg id="minimap-svg" style="display:block;width:100%" aria-label="Area map"></svg>
+          <div id="minimap-tooltip" class="minimap-tooltip"></div>
+        </div>
+      </div>
+
+      <div id="party-room-panel">
+        <div class="panel-title">In This Room</div>
+        <div id="party-in-room"><span style="color:var(--text-muted);font-size:11px">—</span></div>
+        <div id="party-mode-toggle" style="margin-top:8px;font-size:11px;color:var(--text-muted)">
+          Movement:
+          <button id="party-mode-btn" class="exit-btn" onclick="togglePartyMode()" title="Individual: everyone moves independently. Party: the whole group follows whoever moves.">
+            Individual
+          </button>
+        </div>
+      </div>
+
+      <div id="loot-here-panel">
+        <div class="panel-title">Loot Here</div>
+        <div id="loot-here-list"><span style="color:var(--text-muted);font-size:11px">—</span></div>
+      </div>
+    </div>
+
+    <!-- Center: chat -->
+    <div id="center">
+      <!-- Scene art (optional, additive) -- a pre-generated location
+           background plus present NPCs' portraits AND their names (tools/
+           scene_art.py, SCENE_ART.md), composited client-side onto a
+           <canvas> (app.js's renderScenePanel/_composeSceneBackdrop) into
+           ONE flattened image, used as #chat-log's own CSS background --
+           not separate DOM elements or CSS layers. Everything (scenery,
+           NPCs, names) is genuinely the same picture this way; an earlier
+           version drew the name as separate DOM text on top and it
+           visibly read as a detached sticker (staying fully opaque
+           showing "through" a semi-transparent narrator box instead of
+           looking like part of the same image underneath it). A genuine
+           CSS background is, by definition, behind every DOM child and
+           unaffected by the element's own content scrolling
+           (background-attachment: scroll, the default, keeps it fixed to
+           the box itself, not to the scroll position) -- so message text
+           always paints in front of it and can never "go under" the
+           NPCs. Absent whenever a campaign has no art pack -- see
+           renderScenePanel's own early-return in app.js. NPC portraits
+           ALSO appear as small avatars in the "In This Room" sidebar list
+           and the NPC browser tab -- the backdrop is an additional, more
+           prominent placement, not a replacement. -->
+      <div id="chat-log"></div>
+
+      <!-- Collapse tab -- hover to accordion the narration text away to
+           the left and see the scene art unobstructed (static/css/
+           style.css, the #chat-collapse-tab rules next to the "Peek"
+           gesture). A sibling of #chat-log, not a child of it, on purpose:
+           see the comment there. -->
+      <div id="chat-collapse-tab" title="Hover to view the scene">◀</div>
+
+      <!-- Combat tracker — hidden until encounter starts -->
+      <div id="combat-tracker" class="hidden">
+        <div id="combat-header">
+          <span id="combat-round-label">Round 1</span>
+          <span id="combat-turn-label">— —</span>
+          <label style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);cursor:pointer" title="Automatically attack the strongest opponent every turn until the fight ends">
+            <input type="checkbox" id="autobattle-toggle" onchange="toggleAutobattle(this.checked)">
+            Autobattle
+          </label>
+          <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);cursor:pointer" title="Show the attack and damage rolls for every combat turn">
+            <input type="checkbox" id="dice-log-toggle" onchange="toggleDiceLog(this.checked)">
+            Dice log
+          </label>
+        </div>
+        <div id="combat-initiative-list"></div>
+        <div id="combat-dice-log" class="hidden">
+          <div class="dice-log-head">
+            <span>DICE LOG</span>
+            <button type="button" class="dice-log-clear" onclick="clearDiceLog()">clear</button>
+          </div>
+          <div id="combat-dice-log-rows"></div>
+        </div>
+        <div id="combat-actions" class="hidden">
+          <div style="font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px">YOUR TURN</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <select id="combat-target-select" style="background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px">
+              <option value="">Select target…</option>
+            </select>
+            <input id="combat-weapon-dice" placeholder="1d8 (weapon)" title="Override damage dice" style="width:110px;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px">
+            <button class="combat-action-btn btn btn-danger" onclick="sendCombatAction('attack')">Attack</button>
+            <label id="combat-nonlethal-label" style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted);cursor:pointer" title="Standing intent: pull your blows so a target dropped to 0 HP is knocked out, not killed (SRD: Knocking a Creature Out)">
+              <input type="checkbox" id="combat-nonlethal-toggle">
+              Subdue, don't kill
+            </label>
+            <label id="combat-dual-wield-label" style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted);cursor:pointer" title="Standing intent: swing your off-hand weapon too, right after your normal attack(s) -- only does anything if you have a second one-handed weapon equipped">
+              <input type="checkbox" id="combat-dual-wield-toggle">
+              Two-weapon attack
+            </label>
+            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('dodge')">Dodge</button>
+            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('dash')">Dash</button>
+            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('disengage')" title="Break off and leave the fight cleanly — no parting blows, but no XP and the threat remains here if you come back">Disengage</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">
+            <select id="combat-item-select" style="background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px">
+              <option value="">Select item…</option>
+            </select>
+            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('use_item')">Use Item</button>
+          </div>
+          <div id="combat-systems-row" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">
+            <select id="combat-power-select" style="background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px">
+              <option value="">Select system…</option>
+            </select>
+            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('power')" title="Use one of your suit's systems on the selected target">Systems</button>
+          </div>
+        </div>
+        <div id="combat-waiting" class="hidden" style="font-size:12px;color:var(--text-muted);font-style:italic;padding:6px 0">Enemies acting…</div>
+      </div>
+
+      <div id="input-area">
+        <!-- Dice row -->
+        <div class="dice-row">
+          <button class="dice-btn" data-dice="1d4">d4</button>
+          <button class="dice-btn" data-dice="1d6">d6</button>
+          <button class="dice-btn" data-dice="1d8">d8</button>
+          <button class="dice-btn" data-dice="1d10">d10</button>
+          <button class="dice-btn" data-dice="1d12">d12</button>
+          <button class="dice-btn" data-dice="1d20">d20</button>
+          <button class="dice-btn" data-dice="1d100">d100</button>
+          <span style="flex:1"></span>
+          <div class="custom-roll">
+            <input id="custom-roll-input" placeholder="2d6+3" title="Custom dice notation">
+            <button class="dice-btn" id="custom-roll-btn">Roll</button>
+          </div>
+        </div>
+
+        <!-- Action input -->
+        <div class="action-row">
+          <textarea
+            id="action-input"
+            placeholder="Describe your action…  ·  type help for commands and tips"
+            rows="1"
+          ></textarea>
+          <button id="continue-story-btn" class="hidden" title="Finish here and move the story forward" onclick="continueStory()">Continue to the next scene →</button>
+          <button id="look-again-btn" title="Describe the room and who's in it (/look)">🔍 Look Around</button>
+          <button id="hint-btn" title="Ask the Narrator for a hint">💡 Hint</button>
+          <button id="action-rest-btn" class="hidden" title="Take a long rest to recover all HP (out of combat only)" onclick="requestLongRest()">🌙 Rest</button>
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right sidebar: tabbed panels -->
+    <div id="sidebar-right">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('quests')">Quests</button>
+        <button class="tab-btn" id="tab-btn-spells" onclick="switchTab('spells')">Spells</button>
+        <button class="tab-btn hidden" id="tab-btn-suit" onclick="switchTab('suit')">Suit</button>
+        <button class="tab-btn" onclick="switchTab('inventory')">Items</button>
+        <button class="tab-btn" onclick="switchTab('npcs')">NPCs</button>
+        <button class="tab-btn" onclick="switchTab('memories')">Memory</button>
+      </div>
+
+      <div id="tab-quests" class="tab-panel">
+        <div id="quest-list"><p style="color:var(--text-muted);font-size:12px">No campaign loaded</p></div>
+      </div>
+
+      <div id="tab-spells" class="tab-panel hidden">
+        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+          <button id="short-rest-btn" class="btn btn-secondary" style="font-size:11px;padding:3px 10px" onclick="takeRest('short')">Short Rest</button>
+          <button id="long-rest-btn" class="btn btn-secondary" style="font-size:11px;padding:3px 10px" onclick="takeRest('long')">Long Rest</button>
+        </div>
+        <div id="spell-xp" style="font-size:11px;color:var(--text-muted);margin-bottom:6px"></div>
+        <div id="spell-slots" style="margin-bottom:10px"></div>
+        <div id="spell-known"></div>
+      </div>
+
+      <div id="tab-suit" class="tab-panel hidden">
+        <div id="suit-systems" style="margin-bottom:10px"></div>
+        <div id="suit-pools" style="margin-bottom:10px"></div>
+        <div id="suit-slots" style="font-size:11px;color:var(--text-muted);margin-bottom:6px"></div>
+        <div id="suit-abilities"></div>
+      </div>
+
+      <div id="tab-inventory" class="tab-panel hidden">
+        <div id="inv-list"><p style="color:var(--text-muted);font-size:12px">—</p></div>
+      </div>
+
+      <div id="tab-npcs" class="tab-panel hidden">
+        <div id="npc-list"><p style="color:var(--text-muted);font-size:12px">No campaign loaded</p></div>
+      </div>
+
+      <div id="tab-memories" class="tab-panel hidden">
+        <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-secondary" style="font-size:11px;padding:3px 10px" onclick="summarizeSession()">Summarize Session</button>
+          <select id="memory-type-filter" style="font-size:11px;background:var(--bg-medium);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;padding:3px 6px" onchange="loadMemories()">
+            <option value="">All types</option>
+            <option value="event">Events</option>
+            <option value="decision">Decisions</option>
+            <option value="lore">Lore</option>
+            <option value="npc">NPCs</option>
+          </select>
+        </div>
+        <div id="memory-list"><p style="color:var(--text-muted);font-size:12px">No memories yet</p></div>
+      </div>
+    </div>
+
+  </div><!-- /#main -->
+</div><!-- /#app -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════════════════════════ -->
+
+<!-- Campaign select / create -->
+<div class="modal-overlay hidden" id="campaign-modal">
+  <div class="modal-box" style="width:680px">
+    <h2>Campaigns</h2>
+    <p>Select an existing campaign or create a new one.</p>
+
+    <div id="campaign-list" style="min-height:60px;max-height:240px;overflow-y:auto"></div>
+
+    <p style="font-size:12px;margin:8px 0 0">
+      <a href="/importer" style="color:var(--accent)">Import a new adventure →</a>
+      <span style="color:var(--text-muted)"> turn a book or module into a campaign</span>
+    </p>
+    <p id="builder-entry" class="hidden" style="font-size:12px;margin:8px 0 0">
+      <button class="btn btn-import" style="font-size:13px;padding:6px 14px" onclick="openCampaignBuilder()">✨ Create your own campaign</button>
+      <span style="color:var(--text-muted)"> start from an idea or your own story</span>
+    </p>
+
+    <div class="divider"></div>
+
+    <div>
+      <h3 style="color:var(--text-primary);font-size:15px;margin-bottom:4px">Language</h3>
+      <p style="color:var(--text-muted);font-size:11px;margin:0 0 8px">Applies to whichever campaign you create or load below. Cannot be changed after creation.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>You type in</label>
+          <select id="new-campaign-input-language">
+            <option value="en" selected>English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese (Simplified)</option>
+            <option value="ko">Korean</option>
+            <option value="ru">Russian</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Narrator responds in</label>
+          <select id="new-campaign-output-language">
+            <option value="en" selected>English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese (Simplified)</option>
+            <option value="ko">Korean</option>
+            <option value="ru">Russian</option>
+          </select>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-top:2px">
+        <input type="checkbox" id="new-campaign-debug-translation" style="width:auto">
+        Show a link to verify the English the game understood/narrated (for checking translation accuracy)
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <h3 style="color:var(--text-primary);font-size:15px;margin-bottom:4px">Narrator style</h3>
+      <label style="display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--text-secondary)">
+        <input type="checkbox" id="new-campaign-check-ins" style="width:auto;margin-top:2px">
+        <span>Friendly check-ins: the narrator asks how you are feeling, offers sympathy and reassurance when you sound frustrated or unsure, and cheers you on. Made for younger players. Leave off for plain answers only. Cannot be changed after creation.</span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <h3 style="color:var(--text-primary);font-size:15px;margin-bottom:8px">Load Campaign Template</h3>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-bottom:8px">
+        <input type="checkbox" id="new-campaign-eliminate-vehicles" style="width:auto">
+        Eliminate vehicle scenes (collapse "get in the car" scenes into a direct connection between the two real locations)
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-bottom:8px">
+        <input type="checkbox" id="new-campaign-prune-sparse-locations" style="width:auto">
+        Prune sparse locations (skip rooms with no dialogue, combat, or other interaction -- just pass-through connections)
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin-bottom:8px">
+        <input type="checkbox" id="new-campaign-trading-post" style="width:auto" checked>
+        Start in a trading post where you can buy supplies first (turn off to begin in the story's own first scene)
+      </label>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">
+        <label for="new-campaign-improvisation" style="display:block;margin-bottom:4px">
+          How far may the story leave the book? <strong id="new-campaign-improvisation-name">Balanced</strong>
+        </label>
+        <input type="range" id="new-campaign-improvisation" min="0" max="4" step="1" value="2" style="width:100%">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)">
+          <span>Match the book</span><span>Faithful</span><span>Balanced</span><span>Free</span><span>Wild</span>
+        </div>
+        <div id="new-campaign-improvisation-help" style="margin-top:4px">Room to explore: the story bends when you go your own way.</div>
+      </div>
+      <div id="template-list" style="display:flex;gap:8px;flex-wrap:wrap;min-height:32px">
+        <span style="color:var(--text-muted);font-size:12px">Loading templates…</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeCampaignModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Campaign world editor -->
+<div class="modal-overlay hidden" id="world-editor-modal">
+  <div class="modal-box" style="width:760px">
+    <h2 id="editor-campaign-name">Edit Campaign</h2>
+    <p style="color:var(--text-muted);font-size:12px">
+      Changes here write directly to this campaign's live data. Restarting
+      the campaign reloads from its original template and discards anything
+      not also reflected there.
+    </p>
+
+    <div class="editor-tabs">
+      <button class="editor-tab active" data-tab="info" onclick="switchEditorTab('info')">Info</button>
+      <button class="editor-tab" data-tab="locations" onclick="switchEditorTab('locations')">Locations</button>
+      <button class="editor-tab" data-tab="npcs" onclick="switchEditorTab('npcs')">NPCs</button>
+      <button class="editor-tab" data-tab="quests" onclick="switchEditorTab('quests')">Quests</button>
+      <button class="editor-tab" data-tab="items" onclick="switchEditorTab('items')">Items</button>
+      <button class="editor-tab" data-tab="lore" onclick="switchEditorTab('lore')">Lore</button>
+    </div>
+
+    <div id="editor-tab-content" style="min-height:320px;max-height:50vh;overflow-y:auto"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeWorldEditor()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Campaign template raw-YAML editor -->
+<div class="modal-overlay hidden" id="template-editor-modal">
+  <div class="modal-box" style="width:760px">
+    <h2 id="template-editor-title">Edit Template</h2>
+    <p style="color:var(--text-muted);font-size:12px">
+      Raw campaign.yaml, saved as plain text so your comments and formatting
+      are preserved. The previous version is kept as campaign.yaml.bak.
+    </p>
+    <p id="template-editor-meta" style="color:var(--text-muted);font-size:11px;font-family:monospace"></p>
+    <textarea id="template-raw-editor" class="mono-textarea" style="min-height:400px"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeTemplateEditor()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTemplateRaw()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Current-objective popup (GET .../current-objective) -- the "why" behind
+     the objective line automatically woven into narration/arrival text
+     (app/agents/narrator.py's _current_story_objective): the immediate
+     stage action plus the owning quest's own broader context, so a
+     player doesn't have to leave the scene or dig through the Quests tab
+     to understand why they're being sent somewhere. -->
+<div class="modal-overlay hidden" id="objective-modal">
+  <div class="modal-box" style="width:480px">
+    <h2 id="objective-quest-name">Objective</h2>
+    <p id="objective-text" style="font-size:15px;line-height:1.5"></p>
+    <p id="objective-quest-desc" style="color:var(--text-muted);font-size:13px;line-height:1.5"></p>
+
+    <!-- Grounded Q&A (POST .../objective-question) -- the campaign's
+         static top-level description was tried here as a "bigger
+         picture" section and dropped: the same fixed paragraph on every
+         objective wasn't a real answer to "why". This answers whatever
+         the player actually asks, strictly from campaign/quest/
+         objective/recent-event facts already on file; the model is told
+         to say "not established" rather than invent anything beyond
+         that. -->
+    <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px">
+      <p style="color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Ask a question</p>
+      <div id="objective-answer" class="hidden" style="font-size:13px;line-height:1.5;color:var(--text-primary);margin-bottom:8px"></div>
+      <div class="btn-row">
+        <input id="objective-question-input" class="arch-input" placeholder='e.g. "Who is the lone male?"'
+               onkeydown="if(event.key==='Enter'){event.preventDefault();askObjectiveQuestion();}">
+        <button id="objective-question-btn" class="btn btn-secondary" onclick="askObjectiveQuestion()">Ask</button>
+      </div>
+    </div>
+
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeObjectiveModal()">Close</button></div>
+  </div>
+</div>
+
+<!-- NPC info popup -- click an NPC in the NPCs tab (static/js/app.js's
+     loadNPCs) to see them here. The static section populates instantly
+     from data already fetched for that tab (no LLM call); the "Ask a
+     question" box below mirrors the Objective popup's grounded Q&A
+     exactly (POST .../npcs/{id}/question), answered strictly from this
+     NPC's own facts -- never their `secrets`, which stay hidden from the
+     player on purpose. -->
+<div class="modal-overlay hidden" id="npc-info-modal">
+  <div class="modal-box" style="width:480px">
+    <img id="npc-info-portrait" class="npc-info-portrait hidden" alt="">
+    <h2 id="npc-info-name">NPC</h2>
+    <p id="npc-info-subline" style="color:var(--text-muted);font-size:13px;margin-top:-8px"></p>
+    <div id="npc-info-facts" style="font-size:14px;line-height:1.6"></div>
+
+    <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px">
+      <p style="color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Ask a question</p>
+      <div id="npc-info-answer" class="hidden" style="font-size:13px;line-height:1.5;color:var(--text-primary);margin-bottom:8px"></div>
+      <div class="btn-row">
+        <input id="npc-info-question-input" class="arch-input" placeholder='e.g. "What do they want?"'
+               onkeydown="if(event.key==='Enter'){event.preventDefault();askNpcQuestion();}">
+        <button id="npc-info-question-btn" class="btn btn-secondary" onclick="askNpcQuestion()">Ask</button>
+      </div>
+    </div>
+
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeNpcInfoModal()">Close</button></div>
+  </div>
+</div>
+
+<!-- Why an NPC's mood is what it is: opened from the mood dot (openMoodHistory in app.js). -->
+<div class="modal-overlay hidden" id="mood-history-modal" onclick="if(event.target===this)closeMoodHistory()">
+  <div class="modal-box mood-history-box" role="dialog" aria-labelledby="mood-history-title">
+    <h2 id="mood-history-title">Mood</h2>
+    <div id="mood-history-body"></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeMoodHistory()">Close</button></div>
+  </div>
+</div>
+
+<!-- Arch: PIN-gated LLM console that edits the LIVE campaign on request
+     (see app/api/arch.py). Every action -- create, edit, delete -- is
+     proposed and previewed here first; nothing is written to the
+     database until Confirm is clicked. -->
+<div class="modal-overlay hidden" id="arch-modal">
+  <div class="modal-box arch-box" style="width:640px">
+    <div class="arch-header">
+      <h2>◈ ARCH</h2>
+      <p class="arch-subtitle">In-Game Architect — reshape the running story</p>
+    </div>
+    <div id="arch-log" class="arch-log"></div>
+    <div id="arch-pending-actions"></div>
+    <div class="btn-row">
+      <input id="arch-input" class="arch-input" placeholder='e.g. "add a blacksmith named Torvin to the forge"'
+             onkeydown="if(event.key==='Enter'){event.preventDefault();sendArchMessage();}">
+      <button class="btn btn-secondary" onclick="sendArchHelp()" title="What can Arch do?">Help</button>
+      <button class="btn btn-arch" onclick="sendArchMessage()">Send</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="openArchHistory()" title="Persistent log of every action Arch has actually applied">History</button>
+      <button class="btn btn-secondary" onclick="closeArchModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Campaign builder: the story workshop (static/js/builder.js, app/api/campaign_builder.py). -->
+<div class="modal-overlay hidden" id="builder-modal">
+  <div class="modal-box builder-box">
+    <div class="builder-head">
+      <h2>✨ Create your own campaign</h2>
+      <button class="btn btn-secondary" onclick="closeCampaignBuilder()">Close</button>
+    </div>
+    <div id="builder-status" class="builder-status hidden"></div>
+    <div id="builder-body" class="builder-body"></div>
+  </div>
+</div>
+
+<!-- Campaign doctor: the import model reviews a campaign TEMPLATE against
+     problems the user describes and proposes fixes (app/api/template_review.py).
+     Nothing is written to campaign.yaml until Confirm is clicked. -->
+<div class="modal-overlay hidden" id="review-modal">
+  <div class="modal-box arch-box" style="width:720px">
+    <div class="arch-header">
+      <h2>🩺 CAMPAIGN DOCTOR</h2>
+      <p class="arch-subtitle" id="review-subtitle">Describe what is wrong; the import model finds and fixes it in the template</p>
+    </div>
+    <div class="review-model-row">
+      <label for="review-model">Model</label>
+      <select id="review-model" title="Which model reviews and fixes the campaign"></select>
+    </div>
+    <div id="review-problems" class="review-problems"></div>
+    <div id="review-log" class="arch-log" style="max-height:260px"></div>
+    <div id="review-pending-actions"></div>
+    <div class="btn-row">
+      <input id="review-input" class="arch-input" placeholder='e.g. "Kelonis is called Flat Area, and Brasa should be in the Gilded Stag"'
+             onkeydown="if(event.key==='Enter'){event.preventDefault();sendReviewMessage();}">
+      <button class="btn btn-arch" id="review-send-btn" onclick="sendReviewMessage()">Send</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="runReviewChecks()" title="Re-run the automatic checks on the saved template">Run checks</button>
+      <button class="btn btn-secondary" onclick="closeReviewModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Arch history: the PERSISTENT, technical log of applied actions (GET
+     .../arch/log) -- unlike the chat transcript above, this survives a
+     page reload and shows the exact tool + args + result for each one. -->
+<div class="modal-overlay hidden" id="arch-history-modal">
+  <div class="modal-box arch-box" style="width:640px">
+    <div class="arch-header">
+      <h2>◈ ARCH HISTORY</h2>
+      <p class="arch-subtitle">Every action actually applied, exactly as called</p>
+    </div>
+    <div id="arch-history-list" class="arch-log" style="max-height:420px"></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeArchHistory()">Close</button></div>
+  </div>
+</div>
+
+<!-- Vehicle scene review (app/api/campaigns.py's analyze-vehicles) -- shown
+     only when "Eliminate vehicle scenes" is checked and at least one
+     detected vehicle location has real content (an NPC, an encounter, a
+     quest reference) that a silent auto-collapse would otherwise lose. -->
+<div class="modal-overlay hidden" id="vehicle-review-modal">
+  <div class="modal-box" style="width:560px">
+    <h2>Review Vehicle Scenes</h2>
+    <p style="color:var(--text-muted);font-size:12px">
+      These vehicle scenes have real content in them. Choose whether to keep each one as a
+      real location, or remove it entirely (including its NPCs/encounters) and connect the two
+      locations on either side of it directly.
+    </p>
+    <div id="vehicle-review-list" style="display:flex;flex-direction:column;gap:10px;margin:10px 0"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeVehicleReviewModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmVehicleReviewAndLoad()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Character select -->
+<div class="modal-overlay hidden" id="character-modal">
+  <div class="modal-box" style="width:620px">
+    <h2>Select Character</h2>
+    <p>Choose an existing character or create a new one for this campaign.</p>
+
+    <div id="character-list" style="min-height:60px"></div>
+
+    <div id="protagonist-suggestion-slot"></div>
+
+    <div class="btn-row" style="margin-top:4px">
+      <button class="btn btn-secondary" onclick="closeCharacterModal(); openCampaignPicker()" title="Switch, create, restart, or delete a campaign (PIN required)">Switch Campaign</button>
+      <button class="btn btn-secondary" onclick="closeCharacterModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeCharacterModal(); openCreateCharacterModal()">New Character</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shop (buy/sell with a co-located NPC who owns items) -->
+<div class="modal-overlay hidden" id="shop-modal">
+  <div class="modal-box" style="width:640px">
+    <h2 id="shop-modal-title">Trade</h2>
+    <p style="color:var(--text-muted);font-size:12px">Your currency: <span id="shop-your-coin">&#8212;</span></p>
+
+    <h3 style="font-size:13px;margin-top:10px">For Sale</h3>
+    <div id="shop-for-sale-list" style="min-height:40px">Loading…</div>
+
+    <h3 style="font-size:13px;margin-top:14px">Your Inventory</h3>
+    <div id="shop-your-items-list" style="min-height:40px">Loading…</div>
+
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn btn-secondary" onclick="closeShopModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Welcome / about (first launch, and again when the version changes) -->
+<div class="modal-overlay hidden" id="welcome-modal">
+  <div class="modal-box" style="width:720px" role="dialog" aria-labelledby="welcome-title">
+    <h2 id="welcome-title" style="font-size:24px">Welcome to Amelia Project</h2>
+    <div id="welcome-version" style="font-size:14px;color:var(--text-muted);margin-top:-8px"></div>
+    <div id="welcome-body" style="font-size:16px;line-height:1.6;color:var(--text-primary);display:flex;flex-direction:column;gap:12px">
+      <p style="font-size:16px;color:var(--text-primary)"><b>What this is.</b> Amelia Project is a game engine for interactive, AI-narrated stories. It is not a game itself: it runs <i>campaigns</i>, which are the stories you play. A campaign gives you a world, characters and a plot, and the engine handles the rules, remembers what happened, and has an AI narrate the scenes. You choose what your character does, and the story responds.</p>
+      <p style="font-size:16px;color:var(--text-primary)"><b>What it's for.</b> Stories that make learning feel like play, and a way to explore what might happen if the story went differently. The slider "How far may the story leave the book?" sets how closely a campaign follows its source.</p>
+      <p style="font-size:16px;color:var(--text-primary)"><b>How it works.</b> The AI runs on your own computer. Nothing you type leaves it, and it works offline after setup. You can play the campaigns that come with it, build your own from an idea, or import one from a book you own.</p>
+      <p style="font-size:16px;color:var(--text-primary)"><b>Please read: this is not finished.</b> This software is <b>NOT fully functional</b>, and <b>there will be bugs</b>. The narrator is a small AI model, so it can also invent details, forget things or answer oddly. If a reply doesn't make sense, rephrase and try again.</p>
+      <p style="font-size:16px;color:var(--text-primary)">A great deal of time has gone into creating this software, and it is being built by one person who also has to provide for a family by conventional means. It will take time to become a workable, fully functional product. It could also <b>change significantly over time, in both form and function</b>, so please be aware of this.</p>
+      <p style="font-size:16px;color:var(--text-primary)"><b>About campaigns.</b> Campaigns made from published books are for your own private use and can't be shared. Original campaigns you build are yours.</p>
+      <hr style="border:none;border-top:1px solid var(--border);width:100%">
+      <p style="font-size:16px;color:var(--text-primary)"><b>To authors:</b></p>
+      <p style="font-size:16px;color:var(--text-primary)">I made this NOT to replace you. I made this to HELP you. This is an accessory to your great works. It is a tool for imagination. It allows you to do a "what if..." to your works. I encourage you to try it first before you decide to release your stories with this. Yes, you can release your stories with campaigns made to work with this engine.</p>
+      <p style="font-size:16px;color:var(--text-primary)">The completed software will have an importer. Right now the stand-alone importer does not work well. I have a Claude skill that I use to import stories (for testing), and that is not fantastic either. It takes work to iterate through game play and have an AI tweak the play and republish. As AI gets better, this may improve significantly in short order. For now, effort is involved. But again, this is not made to compete with you.</p>
+      <p style="font-size:16px;color:var(--text-primary)">Feel free to contact me at <a href="mailto:novelinvention@gmail.com" style="color:var(--accent)">novelinvention@gmail.com</a> if you are interested in or need help with this engine.</p>
+      <hr style="border:none;border-top:1px solid var(--border);width:100%">
+      <p style="font-size:14px;color:var(--text-muted)"><b>Created by Michael Niles.</b> Use of this code, in whole or in part, requires attribution. See ATTRIBUTION.md.</p>
+    </div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="welcome-ok-btn" style="font-size:16px;padding:10px 24px">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- Character create -->
+<div class="modal-overlay hidden" id="create-char-modal">
+  <div class="modal-box" style="width:620px">
+    <h2>Create Character</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Name *</label>
+        <input id="char-name-input" placeholder="Garomon Ironforge">
+      </div>
+      <div class="form-group">
+        <label>Race</label>
+        <select id="char-race">
+          <option>Human</option>
+          <option>Elf</option>
+          <option>Dwarf</option>
+          <option>Halfling</option>
+          <option>Half-Elf</option>
+          <option>Half-Orc</option>
+          <option>Gnome</option>
+          <option>Tiefling</option>
+          <option>Dragonborn</option>
+          <option>Aasimar</option>
+          <option>Genasi</option>
+          <option>Tabaxi</option>
+          <option>Kenku</option>
+          <option>Firbolg</option>
+          <option>Goliath</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Class</label>
+        <select id="char-class-select">
+          <option>Fighter</option>
+          <option>Rogue</option>
+          <option>Wizard</option>
+          <option>Cleric</option>
+          <option>Ranger</option>
+          <option>Barbarian</option>
+          <option>Bard</option>
+          <option>Druid</option>
+          <option>Monk</option>
+          <option>Paladin</option>
+          <option>Sorcerer</option>
+          <option>Warlock</option>
+          <option>Artificer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Background</label>
+        <select id="char-background">
+          <option value="">— none —</option>
+          <option>Acolyte</option>
+          <option>Charlatan</option>
+          <option>Criminal</option>
+          <option>Entertainer</option>
+          <option>Folk Hero</option>
+          <option>Guild Artisan</option>
+          <option>Hermit</option>
+          <option>Noble</option>
+          <option>Outlander</option>
+          <option>Sage</option>
+          <option>Sailor</option>
+          <option>Soldier</option>
+          <option>Urchin</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Alignment</label>
+      <select id="char-alignment">
+        <option>Lawful Good</option>
+        <option>Neutral Good</option>
+        <option>Chaotic Good</option>
+        <option>Lawful Neutral</option>
+        <option selected>True Neutral</option>
+        <option>Chaotic Neutral</option>
+        <option>Lawful Evil</option>
+        <option>Neutral Evil</option>
+        <option>Chaotic Evil</option>
+      </select>
+    </div>
+
+    <!-- Ability scores -->
+    <div>
+      <label class="panel-title" style="display:block;margin-bottom:8px">Ability Scores</label>
+      <div class="attr-grid">
+        <div class="attr-input"><label>STR</label><input id="attr-str" type="number" min="3" max="20" value="10"></div>
+        <div class="attr-input"><label>DEX</label><input id="attr-dex" type="number" min="3" max="20" value="10"></div>
+        <div class="attr-input"><label>CON</label><input id="attr-con" type="number" min="3" max="20" value="10"></div>
+        <div class="attr-input"><label>INT</label><input id="attr-int" type="number" min="3" max="20" value="10"></div>
+        <div class="attr-input"><label>WIS</label><input id="attr-wis" type="number" min="3" max="20" value="10"></div>
+        <div class="attr-input"><label>CHA</label><input id="attr-cha" type="number" min="3" max="20" value="10"></div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start;margin-top:8px;gap:8px">
+        <button class="btn btn-secondary" style="font-size:12px;padding:5px 12px" onclick="rollStats()">🎲 Roll 4d6 Drop Lowest</button>
+        <button class="btn btn-secondary" style="font-size:12px;padding:5px 12px" onclick="useStandardArray()">Standard Array</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeCreateCharacterModal(); openCharacterSelectModal()">Back</button>
+      <button class="btn btn-primary" onclick="createCharacter()">Create Character</button>
+    </div>
+  </div>
+</div>
+
+<!-- Combat start modal -->
+<div class="modal-overlay hidden" id="combat-modal">
+  <div class="modal-box" style="width:560px">
+    <h2>⚔ Start Combat</h2>
+    <p>Select the enemies to fight. All selected NPCs will roll initiative.</p>
+    <div id="combat-npc-list" style="min-height:60px;margin-bottom:12px"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="$('combat-modal').classList.add('hidden')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmStartCombat()">Begin Encounter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Level-up modal -->
+<div class="modal-overlay hidden" id="levelup-modal">
+  <div class="modal-box" style="width:460px;text-align:center">
+    <h2 style="color:var(--green)">Level Up!</h2>
+    <p id="levelup-detail" style="font-size:14px;color:var(--text-primary);margin:8px 0"></p>
+    <p id="levelup-xp" style="font-size:12px;color:var(--text-muted)"></p>
+    <div class="btn-row" style="justify-content:center;margin-top:8px">
+      <button class="btn btn-secondary" onclick="$('levelup-modal').classList.add('hidden')">Later</button>
+      <button class="btn btn-primary" onclick="confirmLevelUp()">Level Up Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Combat result modal -- blocking: an encounter's win/loss can chain
+     straight into a quest-stage completion and chapter transition/teleport
+     server-side, so this forces an acknowledgment moment for the result
+     itself before any of that relocation happens. See dismissCombatResult()
+     in app.js for how a queued chapter transition is held until this closes. -->
+<div class="modal-overlay hidden" id="combat-result-modal">
+  <div class="modal-box" style="width:400px;text-align:center">
+    <h2 id="combat-result-title" style="margin:8px 0"></h2>
+    <div class="btn-row" style="justify-content:center;margin-top:8px">
+      <button class="btn btn-primary" onclick="dismissCombatResult()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chapter transition modal (story mode only) -- blocking: no "Later"
+     skip option, since a chapter's own opening scene may have already
+     relocated the character and the player needs the acknowledgment
+     moment before continuing. -->
+<div class="modal-overlay hidden" id="chapter-transition-modal">
+  <div class="modal-box" style="width:460px;text-align:center">
+    <h2 id="chapter-transition-title" style="color:var(--accent)"></h2>
+    <p id="chapter-transition-note" style="font-size:13px;color:var(--text-muted);text-align:left;margin:12px 0;line-height:1.5"></p>
+    <p id="chapter-transition-location" style="font-size:14px;color:var(--text-primary);margin:8px 0"></p>
+    <div class="btn-row" style="justify-content:center;margin-top:8px">
+      <button class="btn btn-primary" onclick="dismissChapterTransition()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Respawn choice modal -- blocking: a defeated character stays at 0 HP
+     and cannot act or move (server-enforced) until this resolves, so
+     there is no "Later" option. Two wake-up locations only ever differ
+     when the current chapter's start and the campaign's own starting
+     location (e.g. a shop, to resupply ammunition) are genuinely
+     different places -- see app/world/chapters.py's
+     get_respawn_candidates. -->
+<div class="modal-overlay hidden" id="respawn-choice-modal">
+  <div class="modal-box" style="width:460px;text-align:center">
+    <h2 style="color:var(--accent)">You're Down</h2>
+    <p style="font-size:14px;color:var(--text-primary);margin:8px 0">Where do you want to wake up?</p>
+    <div class="btn-row" style="flex-direction:column;gap:8px;margin-top:12px">
+      <button class="btn btn-primary" id="respawn-choice-chapter-btn" onclick="resolveRespawnChoice('chapter')"></button>
+      <button class="btn btn-secondary" id="respawn-choice-campaign-btn" onclick="resolveRespawnChoice('campaign')"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Ollama model picker -->
+<div class="modal-overlay hidden" id="model-modal">
+  <div class="modal-box" style="width:440px">
+    <h2>Inference Model</h2>
+    <p>Switches the model every player's narration uses on this server,
+      live -- no restart. Reverts to the config.yaml default on restart.</p>
+
+    <div class="form-group">
+      <label>Base URL</label>
+      <div id="model-base-url" style="font-size:12px;color:var(--text-muted)">—</div>
+    </div>
+
+    <div class="form-group">
+      <label>Model</label>
+      <select id="model-select"></select>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="$('model-modal').classList.add('hidden')">Cancel</button>
+      <button class="btn btn-primary" onclick="switchOllamaModel()">Switch</button>
+    </div>
+  </div>
+</div>
+
+<!-- Missing-model startup prompt -->
+<div class="modal-overlay hidden" id="model-pull-modal">
+  <div class="modal-box" style="width:460px">
+    <h2>Model Not Installed</h2>
+
+    <div id="model-pull-prompt">
+      <p>The configured model <strong id="model-pull-name">—</strong> is not installed on
+        this Ollama server. Pull it now? This can take a while for a large model.</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="declineModelPull()">Not Now</button>
+        <button class="btn btn-primary" onclick="startModelPull()">Pull Now</button>
+      </div>
+    </div>
+
+    <div id="model-pull-progress" class="hidden">
+      <p id="model-pull-status" style="font-size:13px;color:var(--text-muted)">Starting…</p>
+      <div style="background:var(--bg-input);border-radius:4px;height:8px;overflow:hidden">
+        <div id="model-pull-bar" style="background:var(--accent);height:100%;width:0%;transition:width 0.3s"></div>
+      </div>
+    </div>
+
+    <div id="model-pull-done" class="hidden">
+      <p style="color:var(--green)">Model installed and ready.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="$('model-pull-modal').classList.add('hidden')">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Book title/info page (story-mode campaigns only) -->
+<div class="modal-overlay hidden" id="book-info-modal">
+  <div class="modal-box" style="width:560px">
+    <div id="book-info-cover" class="book-cover hidden">
+      <img id="book-info-cover-img" alt="Book cover">
+      <div class="book-cover-title" id="book-info-cover-title"></div>
+      <div class="book-cover-author" id="book-info-cover-author"></div>
+    </div>
+    <h2 id="book-info-title">—</h2>
+    <p id="book-info-author" style="color:var(--text-muted);font-size:13px"></p>
+    <p id="book-info-link-wrap" class="hidden" style="font-size:13px"><a id="book-info-link" href="#" target="_blank" rel="noopener noreferrer">Visit the author&rsquo;s website</a></p>
+    <div id="book-info-about-wrap" class="hidden">
+      <div class="divider"></div>
+      <h3 style="color:var(--text-primary);font-size:14px;margin-bottom:6px">About the story</h3>
+      <div id="book-info-about" style="font-size:13px;line-height:1.6;max-height:220px;overflow-y:auto"></div>
+    </div>
+    <div id="book-info-foreword-wrap" class="hidden">
+      <div class="divider"></div>
+      <h3 style="color:var(--text-primary);font-size:14px;margin-bottom:6px">Foreword</h3>
+      <div id="book-info-foreword" style="font-size:13px;line-height:1.6;max-height:340px;overflow-y:auto;white-space:pre-wrap"></div>
+    </div>
+    <div id="book-info-music" class="hidden" style="font-size:11px;color:var(--text-muted);margin-top:10px;max-height:180px;overflow-y:auto"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="$('book-info-modal').classList.add('hidden')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Room music chooser (PIN) -->
+<div class="modal-overlay hidden" id="music-editor-modal">
+  <div class="modal-box" style="width:640px;max-width:96vw;max-height:88vh;overflow:auto">
+    <h2>Choose Room Music</h2>
+    <p>Pick a track for each room and press ▶ to hear it. <b>Save</b> writes your choices into this campaign's campaign.yaml for everyone. A room set to "keep what is playing" carries on with the current track.</p>
+    <div id="music-editor-rows" class="music-editor-rows"></div>
+    <p id="music-editor-status" role="status" style="font-size:12px;min-height:18px"></p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="music-editor-save" onclick="saveMusicEditor()">Save changes</button>
+      <button class="btn btn-secondary" onclick="closeMusicEditor()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Background music -->
+<div class="modal-overlay hidden" id="music-modal">
+  <div class="modal-box" style="width:420px">
+    <h2>Background Music</h2>
+    <p>Quiet music that changes with the place you are in. It gets softer while the narrator speaks and during a fight. This is your own setting, remembered in this browser.</p>
+    <div class="form-group">
+      <label><input type="checkbox" id="music-on"> Play background music</label>
+    </div>
+    <div class="form-group">
+      <label for="music-vol">Volume</label>
+      <input type="range" id="music-vol" min="0" max="1" step="0.05" value="0.5" style="width:100%">
+    </div>
+    <p id="music-now" style="font-size:12px;color:var(--text-muted)"></p>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="openMusicEditor()" title="Choose which track plays in each room (PIN required)">Choose room music…</button>
+      <button class="btn btn-primary" onclick="document.getElementById('music-modal').classList.add('hidden')">Done</button>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px">The music changes with the room. Rooms with no music of their own keep the current track playing.</p>
+    <div id="music-credit" style="font-size:11px;color:var(--text-muted);margin-top:8px;max-height:180px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- Narration voice (Read to me) -->
+<div class="modal-overlay hidden" id="tts-modal">
+  <div class="modal-box" style="width:460px">
+    <h2>Narration Voice</h2>
+    <p>Pick the voice used when you press <strong>🔊 Read to me</strong> on a
+      narration line. This is your own setting -- it's remembered in this
+      browser and doesn't affect other players.</p>
+
+    <div class="form-group">
+      <label><input type="checkbox" id="tts-autoread"> Automatically read each new narration aloud</label>
+    </div>
+
+    <div class="form-group">
+      <label for="tts-voice-select">Voice</label>
+      <select id="tts-voice-select"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="tts-speed">Speed: <span id="tts-speed-label">1.0&times;</span></label>
+      <input type="range" id="tts-speed" min="0.6" max="1.6" step="0.05" value="1.0" style="width:100%">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="tts-sample-btn" onclick="ttsSample()">▶ Sample this voice</button>
+      <button class="btn btn-primary" onclick="$('tts-modal').classList.add('hidden')">Done</button>
+    </div>
+    <p id="tts-modal-note" style="font-size:11px;color:var(--text-muted);margin-top:8px"></p>
+  </div>
+</div>
+
+<script>window.__ASSET_V = "{{ asset_v | default('') }}";</script>
+<script src="/static/js/credits.js?v={{ asset_v | default('') }}"></script>
+<script src="/static/js/app.js?v={{ asset_v | default('') }}"></script>
+<script src="/static/js/builder.js?v={{ asset_v | default('') }}"></script>
+<script src="/static/js/music.js?v={{ asset_v | default('') }}"></script>
+</body>
+</html>

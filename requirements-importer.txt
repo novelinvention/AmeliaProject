@@ -1,0 +1,8 @@
+# Amelia Project - the book importer and campaign tools (optional). Installed by `setup.sh --importer` / `Setup.bat importer`.
+-r requirements.txt
+pdfplumber==0.11.10
+inflect==7.5.0
+spacy==3.8.14
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+pytest==8.3.4
+pytest-asyncio==0.24.0

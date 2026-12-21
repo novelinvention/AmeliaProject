@@ -1,0 +1,64 @@
+# cast_dossier prompt
+# Used by: tools/cast_guide.py -> run_cast_guide() (one call per major NPC)
+#
+# Fills the parts of a character a one-line extraction can't carry: who
+# they were before the story (`history`), how they actually talk
+# (`voice`, from their own attributed lines -- a small narration model
+# voices a character far better from "clipped, drops articles, calls
+# everyone 'kid'" than from a personality adjective), a personality only
+# when extraction left it empty, a physical description (`physical_
+# description`, for the scene-art importer -- see `tools/cast_guide.py`/
+# SCENE_ART.md), and a stated attire/costume change tied to one scene
+# (`attire_description`/`attire_passage`), if the passages actually give
+# one. Bounded like cast_relationship.txt: passages and spoken lines are
+# gathered in code; every capitalized word in the answer must appear in
+# them or in the cast list, or its sentence is dropped. attire_passage is
+# checked in code against the real passage numbers below -- an
+# unsupported or missing citation drops the whole attire claim, since a
+# costume note with no scene to anchor it to is useless to the art
+# pipeline it feeds.
+#
+# Variables: {name} {passages} {spoken_lines}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are helping turn a book into a role-playing game. A game narrator will voice
+{name} and needs to play them as the book does. A separate tool will also generate
+reference art of {name}, and needs a physical description and, if the book ever shows
+one, a specific change of clothing tied to one scene.
+
+Below are numbered passages from the book that involve {name}, then lines {name}
+speaks in the book.
+
+Read ONLY this material. Do not use anything you know about this book, its series, its
+author, or any adaptation, even if you recognize them.
+
+Write:
+- "background": who {name} is when the story begins: their position, their past, and
+  their ties to other people, as the passages state them. 2 to 4 plain sentences. Do not
+  describe what happens to them later in the story.
+- "voice": how {name} talks, judged only from their spoken lines: word choice, sentence
+  length, tone, habits, what they call other people. 1 or 2 sentences. "" if there are
+  fewer than two spoken lines.
+- "personality": how {name} behaves and what drives them, from what they do and say in
+  the passages. 1 or 2 sentences.
+- "physical_description": {name}'s age, build, hair, and any other physical detail the
+  passages actually state (not personality, not clothing worn every day). 1 short
+  sentence. "" if the passages never describe their body or face at all -- do not guess
+  or invent a physical detail that isn't there.
+- "attire_description": ONLY if the passages describe {name} wearing, changing into, or
+  putting on something notably different from their everyday dress for a specific scene
+  (a disguise, armor donned before a fight, a uniform for one occasion) -- describe just
+  that outfit in one short phrase. "" if nothing like this is stated; do not describe
+  their everyday/default clothing here, and do not invent one if the passages don't
+  describe any clothing at all.
+- "attire_passage": the number of the ONE passage below that shows this specific attire,
+  matching "attire_description". 0 if "attire_description" is "".
+
+Passages:
+{passages}
+
+Lines {name} speaks:
+{spoken_lines}
+
+Reply with JSON only, no other text:
+{{"background": "", "voice": "", "personality": "", "physical_description": "", "attire_description": "", "attire_passage": 0}}

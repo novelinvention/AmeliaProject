@@ -1,0 +1,51 @@
+# protagonist_description_rewrite prompt
+# Used by: tools/import_adventure.py -> generate_protagonist_centered_description()
+# Rewrites campaign["description"] to center on the CONFIRMED protagonist
+# when the overview pass's own description doesn't actually mention them --
+# confirmed real: a modern-thriller campaign's overview pass (prompts/importer/
+# story_overview.txt) wrote a description entirely about a cold-open side
+# character (Sonya Elelen) even though protagonist_name correctly
+# resolved to the book's real protagonist (Sam Reed, via the
+# --protagonist override). description and protagonist_name are sibling
+# fields of that SAME LLM call, but description's own instruction never
+# required it to center on whichever character protagonist_name ultimately
+# names -- this is the targeted follow-up correction for when that
+# mismatch is detected (see _description_mentions_protagonist).
+# Variables: {protagonist_name} {protagonist_history} {protagonist_personality}
+#            {protagonist_goals} {setting} {tone} {quest_list} {old_description}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are writing a short back-of-book-style summary for a tabletop RPG
+campaign adapted from a novel. The player character in this campaign is
+{protagonist_name}. The story's setting and quests are already fixed and
+correct below -- only the summary text itself needs rewriting.
+
+An earlier draft of this summary is included for reference, but it may
+center on the wrong character (e.g. a cold-open scene that follows a
+different character before {protagonist_name} is even introduced) --
+do not simply repeat it if so.
+
+Write a NEW 3-5 sentence description centered on {protagonist_name}'s own
+situation, conflict, and what's at stake for THEM specifically -- not a
+supporting character's subplot, even one that opens the book. Ground it
+only in the information given below; never invent plot details not
+implied by it.
+
+Protagonist: {protagonist_name}
+Protagonist background: {protagonist_history}
+Protagonist personality: {protagonist_personality}
+Protagonist goals: {protagonist_goals}
+
+Setting: {setting}
+Tone: {tone}
+
+Quests in this campaign:
+{quest_list}
+
+Earlier draft (may be centered on the wrong character):
+{old_description}
+
+Return ONLY a JSON object of this exact shape:
+{{
+  "description": "3-5 sentence summary centered on {protagonist_name}"
+}}

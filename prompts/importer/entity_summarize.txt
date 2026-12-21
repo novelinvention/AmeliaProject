@@ -1,0 +1,33 @@
+# entity_summarize prompt (Phase 3 of EXTRACTION_REARCHITECTURE_PLAN.md)
+# Used by: tools/entity_extract.py -> summarize_entity()
+#
+# Unlike story_chunk_extract.txt, this is a BOUNDED, per-entity call, not a
+# per-chunk free-form extraction. The entity's own existence, canonical
+# name, and (for people) stat tier were already established
+# deterministically by tools/deterministic_extract.py and
+# app/core/npc_stat_tiers.py before this prompt is ever sent -- this
+# call's only job is to phrase a short profile from a small, already-
+# gathered set of real sentences. It is never asked to decide who exists,
+# which is the actual task shape that made every model tested
+# hallucinate (see EXTRACTION_REARCHITECTURE_PLAN.md's "Why this exists").
+#
+# Variables: {entity_name} {entity_type} {evidence}
+You are writing a short game-relevant profile for "{entity_name}", a {entity_type} in a
+tabletop RPG adventure being adapted from a work of fiction.
+
+Below are the ONLY sentences from the source text that mention "{entity_name}". Base your
+answer STRICTLY on these sentences -- do not use any outside or pretrained knowledge of this
+work, its franchise, or any adaptation of it, even if you recognize the name or setting. If
+something is not stated in these sentences, do not include it or guess at it.
+
+Evidence:
+{evidence}
+
+If {entity_type} is "person", respond with EXACTLY these three lines, nothing else:
+personality: How they speak and behave, based only on the evidence above (one line)
+goals: What they want, based only on the evidence above (one line; write "Unknown" if the evidence doesn't say)
+secrets: What they hide or secretly know, based only on the evidence above (one line; write "None" if the evidence reveals no secret)
+
+If {entity_type} is "location", respond with EXACTLY these two lines, nothing else:
+description: Only what is plainly visible/audible on arrival, based only on the evidence above (one line)
+dm_notes: Anything else from the evidence above worth a GM knowing (one line; write "None" if there is nothing beyond the description)

@@ -1,0 +1,30 @@
+# npc_identity_check prompt
+# Used by: tools/import_adventure.py -> _npc_identity_llm_verdict()
+# Fires only for the genuinely ambiguous embedding-similarity band (see
+# _resolve_npc_identity_via_embedding) -- confidently-same and
+# confidently-different cases never reach this call at all. One name pair,
+# one short excerpt, one yes/no answer.
+# Variables: {new_name}, {existing_name}, {excerpt}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are reviewing whether two names from a book extraction refer to the
+SAME character or two DIFFERENT characters.
+
+A name-similarity signal flagged these as plausibly the same person, but
+not confidently enough to merge automatically:
+
+  New name just seen:       {new_name}
+  Already-established name: {existing_name}
+
+Here is the text excerpt where the new name just appeared:
+
+{excerpt}
+
+Two real, distinct characters wrongly merged into one is a worse failure
+than two records for the same character staying unmerged -- when
+genuinely uncertain, answer "different".
+
+Return ONLY a JSON object, no commentary before or after:
+{{"same": true}}
+or
+{{"same": false}}

@@ -1,0 +1,17 @@
+# location_improvise prompt
+# Used by: app/agents/narrator.py -> WorldEngine caller for off-graph
+# movement (the "off-graph improvisation" feature, PHASES.md Phase 4)
+# Invents a small stub location when a player moves in a direction the
+# adventure's map doesn't define. Deterministic code handles everything
+# else (id, connections, the "improvised" flag) -- this call only
+# produces name/type/description.
+# Variables: {direction} {origin_description}
+# (origin_description is already truncated to 600 chars by the caller
+# before being substituted here.)
+# Note: the JSON example below uses doubled braces ({{ }}) because this
+# text is passed through Python's .format().
+A D&D player moves in a direction the adventure map does not define. Invent a plausible small adjacent area. Respond ONLY with JSON:
+{{"name": "Short Place Name", "type": "wilderness|building|dungeon|settlement", "description": "2-3 sentences of what the player sees"}}
+
+They are leaving this location, heading {direction}:
+{origin_description}

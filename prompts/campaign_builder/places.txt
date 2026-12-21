@@ -1,0 +1,19 @@
+# Used by: tools/campaign_builder/build.py  stage "places"
+# Variables: {brief} {antagonist} {people} {feedback}
+You are choosing the places of the first act of a story-driven role-playing adventure.
+
+THE APPROVED STORY (binding):
+{brief}
+
+THE ANTAGONIST AND ENDINGS:
+{antagonist}
+
+THE CAST:
+{people}
+
+List 8 to 10 distinct places, in the order a traveller would most likely reach them. Each gets a concrete detail
+that makes it unlike any other. "description" is the place at rest, as the player sees it: no people, nothing
+happening, no secrets. Do not write "no people" or any other note about these rules. "lore" is what is true about it that only the game master knows.
+{feedback}
+Answer with JSON only:
+{{"places": [{{"name": "...", "type": "room|city|wilderness|dungeon", "description": "...", "lore": "..."}}]}}

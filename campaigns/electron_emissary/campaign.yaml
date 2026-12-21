@@ -1,0 +1,2447 @@
+schema_version: 2
+name: The Electron Emissary
+author: Michael Niles and Claude
+cover_title: The Electron Emissary
+cover_author: Michael Niles and Claude
+author_url: https://github.com/novelinvention/AmeliaProject
+author_url_label: Visit the Amelia Project on GitHub
+foreword: >-
+  This story is dedicated to my family and readers everywhere. This story is just a demo for the engine. You too can use
+  the Amelia Project to play your story. Consider importing your story and allow people everywhere to play it after they
+  have read the real thing. This is my gift to you to encourage people to read for enjoyment because it is people like
+  you that inspire others to imagine and create a better world for everyone.
+description: >-
+  Eden Harper, an EVA suit engineer working for Cosmos XY, tests a prototype on the Moon during the Leonid meteor shower, shelters under a rock, and glimpses a cave.
+  Inside is a sealed alien vessel, two dead engineers in older versions of her own suit, and a drone that was built to learn
+  other minds and other machines. The company that sent her wants the vessel's secrets and has sent a second team in from the far side in case she does not
+  survive, and the only thing that can make the vessel hear a human mind is a machine Eden has to understand before she can ask
+  it for anything.
+setting: >-
+  The Moon, near the end of this century. Meridian Base, a company outpost still being built; a high plateau above a lava-tube
+  cave; and, under the plateau, an alien vessel older than any human civilisation.
+tone: cerebral, tense, wondering, with dry humour from the suit's AI. Peril and loss, no gore.
+genre: sci-fi
+starting_location: test_plateau
+protagonist_name: Eden Harper
+auto_loot: false
+story_hook: >-
+  You are Eden Harper, a suit engineer for Cosmos-XY, on the high plateau above Meridian Base with the prototype suit you
+  built on your back and its AI, MICA, in your ear. The Leonid meteor shower is forecast for this afternoon and your test
+  day was scheduled around it. You have four public features to prove and a long list of things you built and never switched
+  on. The company wants a clean test. The Moon has other ideas.
+protagonist_class: EVA Engineer
+character_classes:
+- archetype: Engineer
+  name: EVA Engineer
+  description: >-
+    A suit and systems engineer who builds the kit she works in. Strong with machines, repairs and clever improvisation
+    under pressure; her tools are her best weapons.
+- archetype: Trooper
+  name: Base Security Operator
+  description: 'A trained security operator in a company hard suit: steady under fire, good with a rifle and with a plan.'
+- archetype: Adept
+  name: Xenolinguist
+  description: >-
+    A researcher who reads patterns, glyphs and intentions; the one who can sit with something strange and work out what
+    it is for.
+- archetype: Infiltrator
+  name: Survey Scout
+  description: 'A lunar survey scout: light, fast, careful with seams and shadows, good at getting in and out of tight places.'
+- archetype: Berserker
+  name: Rigger
+  description: A heavy-lift rigger who moves mass for a living, with the arms to prove it and no patience for a locked door.
+protagonist_suggested_attributes:
+  str_score: 10
+  dex_score: 13
+  con_score: 12
+  int_score: 17
+  wis_score: 13
+  cha_score: 11
+protagonist_starting_equipment:
+- name: Prototype Mk III Suit Kit
+  description: >-
+    Your own design: a hard-shell suit with a public test kit of four features (scan sweep, triage patch, seal patch, relay
+    ping) and an access panel you have never opened in front of the company.
+  item_type: armor
+  properties: {}
+  weight: 20
+  value_cp: 0
+  quantity: 1
+- name: Multi-tool
+  description: Eden Harper's belt tool, worn smooth, with a hammer face you have used more than you should have.
+  item_type: weapon
+  properties: {}
+  weight: 1
+  value_cp: 0
+  quantity: 1
+- name: Spare Power Cell
+  description: A palm-sized suit cell, charged and sealed. It has mass, and you know exactly how much.
+  item_type: misc
+  properties: {}
+  weight: 1
+  value_cp: 0
+  quantity: 1
+chapters:
+- Leonid Rain
+- The Hand in the Dark
+- What the Cell Says
+- The Weightless Gallery
+- The Archive of Leaving
+- The Warden's Run
+- Company Men
+- The Empty Socket
+chapter_starting_locations:
+  Leonid Rain: test_plateau
+  The Hand in the Dark: sealed_antechamber
+  What the Cell Says: cradle_hall
+  The Weightless Gallery: weightless_gallery
+  The Archive of Leaving: archive_of_leaving
+  The Warden's Run: warden_foundry
+  Company Men: sentry_gallery
+  The Empty Socket: heart_vault
+chapter_transitions:
+  The Hand in the Dark: >-
+    The shower came in faster than the forecast. A heat spike on the plateau that had no business being there, a slab shifting,
+    the cave opening where there had been rock. You stepped in out of the grains and the slab slid shut behind you. The passage
+    ran on into a round room with a ribbed ceiling, and your suit gauge read the thin air as breathable. Two spacesuits lay
+    against the far wall, older than yours. In an alcove by the north door stood a drone with a dark face, motionless. Your visor
+    showed a trickle of power running into its base, almost nothing, and the Power Coupler came online in your suit as if it had
+    been waiting. MICA said, "Eden, whatever that is, it is nearly empty." You are an engineer. You touched the Coupler to the
+    base of the drone to see what it would take. Its face lit blue. It came up fast and took hold of both your arms and held you
+    still. Something cut through the seam of your forearm, the suit shrieked and the pressure fell, and something cold went into
+    your arm. The lights went. When you came back, MICA's voice was in your ear and the breach was clamped and sealed. The drone
+    let go. "Please allow me to help you up," it said.
+  What the Cell Says: >-
+    The drone has put something under the skin of your arm and it is not finished. You can feel a warm thread under the
+    scar. The suit's sensors say it is a cell, not a weapon, and the drone is nearly out of power.
+  The Weightless Gallery: >-
+    You have the first of what the cell can do: some of the drone's marks now read as meaning, not pattern. The drone is
+    awake and walks beside you. Past the hall there is no floor to speak of.
+  The Archive of Leaving: >-
+    You crossed the gallery. Behind you is a dead machine the drone opened up and never
+    rebuilt. Ahead is a room with a lot of text in it.
+  The Warden's Run: >-
+    The Archive told you why the Zhaelin left, and what they cut out of the ship before they went. You also found out that
+    the radio is the thing you do not have.
+  Company Men: >-
+    The base answered. Dr. Raman is listening. So is Dale Brandt, whose team went in from the north side of the vessel when you went in under the overhang, in case you did not survive the cell. The vessel's own sentries pinned them there, and they are still pinned: the machines stand in the gallery between you and the north tunnel.
+  The Empty Socket: >-
+    Cosmos-XY is in the vessel. The door to the Heart Vault is shut, the drone says it will not open without understanding,
+    and Ansel Korda is behind you with a machine in a case.
+pronunciations:
+  Zhaelin:
+    piper: ʒˈeɪlɪn
+    kokoro: ZHAY-lin
+  MICA:
+    piper: mˈaɪkə
+    kokoro: MY-kuh
+  Emissary:
+    piper: ˈɛmɪsˌɛɹi
+    kokoro: EM-ih-sair-ee
+  Korda:
+    piper: kˈɔːɹdə
+    kokoro: KOR-duh
+  Tolliver:
+    piper: tˈɑːlɪvɚ
+    kokoro: TOL-ih-ver
+glossary:
+- terms:
+  - electron emissary
+  - electron emissaries
+  means: >-
+    Eden's own name for the construct when she thinks about how to adapt the Seed to the alien vessel: a drone that can
+    interface with human electronics and act as the intermediary between them and the vessel, whose machines do not use
+    electrons at all.
+- terms:
+  - zhaelin
+  - the zhaelin
+  means: >-
+    The Zhaelin (ZHAY-lin) are the aliens who built the vessel. They left long ago. Nobody in the story has ever seen one.
+- terms:
+  - the alien vessel
+  - alien vessel
+  - the vessel
+  - the ship
+  means: The huge sealed structure under the plateau. Everyone says "the alien vessel", the way a survey team would.
+- terms:
+  - the emissary
+  - emissary
+  - the drone
+  - the construct
+  means: >-
+    The drone with the pulsing blue face. It was built by the Zhaelin to greet visitors, study other life and other machines,
+    and build a way to talk to them. It is not the vessel's mind.
+- terms:
+  - mica
+  - the suit ai
+  - suit ai
+  means: >-
+    MICA is the AI in Eden's suit, which Eden wrote herself. She is dry, precise and honest, and she never lies to Eden.
+- terms:
+  - translation cell
+  - the cell
+  means: >-
+    A small living device the Emissary puts under a person's skin so that person can understand what the Emissary and the
+    vessel say. It only works in some people.
+- terms:
+  - memory core
+  - the core
+  - the socket
+  means: >-
+    The part of the vessel that held its mind. It was cut out before the Zhaelin left, so the vessel runs on reflexes, not
+    decisions.
+- terms:
+  - warden
+  - wardens
+  - warden drones
+  means: >-
+    Disc-shaped defence drones of the vessel. They act on reflex, like an immune system, not like soldiers with a plan.
+- terms:
+  - cosmos-xy
+  - cosmos xy
+  - the company
+  means: Eden's employer, a company building Meridian Base on the Moon.
+- terms:
+  - seed
+  - the seed
+  - seed backup
+  means: >-
+    A small backup of MICA that Eden built into her suit in case the suit was destroyed. It is a mind in a box, not a tool.
+- terms:
+  - icebreaker
+  means: >-
+    A ship built to break through sea ice, and also a word for something you say to start a conversation with a stranger.
+world_lore:
+- key: leonid_forecast
+  value: >-
+    The Leonid meteor shower peaks every November. On the Moon there is no air to slow the grains, so each one hits the
+    surface at over seventy kilometres per second, and for a few hours the ground itself is in the line of fire.
+  discovered: true
+- key: the_two_old_suits
+  value: >-
+    Two Mk II suits lie in the antechamber, older production models. Their seams, their helmet logs and the ID tags on their
+    chests say that Rhys Calloway and Imani Duarte reached this place before Eden did, and did not leave.
+  discovered: false
+- key: what_the_cell_does
+  value: >-
+    The translation cell grows into a nervous system and learns it. It cannot learn a body that rejects it, and it cannot
+    learn a machine that will not hold still. The two dead engineers' cells failed in the first hour.
+  discovered: false
+- key: what_the_probes_read
+  value: >-
+    The Emissary's probes read heat, current and structure. It does not read words. It learns a thing by opening it, and
+    it can only rebuild what it understands.
+  discovered: false
+- key: the_dead_machine
+  value: >-
+    In the Weightless Gallery lies a machine the Emissary took apart long ago and never rebuilt. The Emissary can learn
+    by opening a thing, but it cannot learn a mind that will not hold still for it.
+  discovered: false
+- key: the_quiet_argument
+  value: >-
+    The Zhaelin split over whether to wait for the young species of this world to grow, or to prune it before it could reach
+    them. The waiters won. Before they left they cut the memory core out of the vessel so its Custodian could never act
+    on the pruning order.
+  discovered: false
+- key: the_emissarys_purpose
+  value: >-
+    The Zhaelin do not use electrons the way human machines do, so nothing of ours can speak to the vessel directly. The
+    Emissary was built to learn how to adapt to and interface with alien life and technology, and it stands between those
+    machines and the vessel. When Eden thinks about carrying the Seed to the vessel, she calls it an electron emissary:
+    the intermediary that can adapt our technology to theirs.
+  discovered: false
+- key: why_no_core
+  value: >-
+    An Emissary with a memory core would be a guardian, and a guardian treats a stranger as a threat. The Zhaelin made it
+    a greeter by leaving its memory empty.
+  discovered: false
+- key: the_moved_schedule
+  value: >-
+    Meridian Base's test schedule shows Eden's test day and site were moved from the safe range to the high plateau by Ansel
+    Korda's office, three weeks ago, with a note: "shower window, good coverage".
+  discovered: false
+- key: the_worked_example
+  value: >-
+    The suit's logs show the cell syncing with the suit's electronics from the first night. The Emissary studied the prototype
+    suit while Eden was out, and of everything electronic in this place, the suit is the one thing it knows.
+  discovered: false
+- key: the_false_core
+  value: >-
+    Korda's false core is a company machine on circuit boards, with a case and a battery. To the vessel it is a stone. It
+    needs the Emissary to build its interface, which is why Korda wants the Emissary and the cell.
+  discovered: false
+powers:
+  tab_name: Suit
+  ai_name: MICA
+  attunement_per_hour: 1.5
+  slots:
+  - attunement: 0
+    slots: 3
+  - attunement: 35
+    slots: 4
+  - attunement: 70
+    slots: 5
+  pools:
+  - id: power
+    name: Suit Power
+    max: 8
+    refill:
+      per_hour: 1
+  - id: gas
+    name: Cold Gas
+    max: 5
+    refill:
+      per_hour: 0.5
+  - id: nanites
+    name: Nanobots
+    max: 3
+    refill:
+      per_hour: 0.25
+  - id: heat
+    name: Heat Load
+    max: 10
+    fills: true
+    vent:
+      per_hour: 4
+  - id: bench
+    name: Emissary Bench
+    max: 1
+    refill:
+      per_hour: 0.1
+  systems:
+  - id: oxygen
+    name: Oxygen Generator
+    max: 100
+    production_per_hour: 20
+    consumption_per_hour: 6
+    failure_condition: Hypoxia
+  - id: scrubber
+    name: CO2 Scrubber
+    max: 100
+    production_per_hour: 20
+    consumption_per_hour: 6
+    failure_condition: Carbon Dioxide Buildup
+  - id: water
+    name: Water Reclaimer
+    max: 100
+    production_per_hour: 12
+    consumption_per_hour: 4
+    failure_condition: Dehydration
+  - id: thermal
+    name: Thermal Loop
+    max: 100
+    production_per_hour: 0
+    consumption_per_hour: 0
+    failure_condition: Overheating
+  abilities:
+  - id: scan_sweep
+    name: Scan Sweep
+    phrases:
+    - scan sweep
+    - scan the room
+    - thermal scan
+    - scan around
+    cost:
+      power: 1
+    effects:
+    - kind: reveal
+      note: >-
+        what the pulse found is what the sentence about a Scan Sweep in this room's description says: report exactly that, in
+        MICA's voice, as numbers first and then the meaning. If the description has no such sentence, the pulse finds only
+        cold solid rock. Never invent structures, signatures or machinery, and never say it found nothing of interest when the
+        description names a result
+    mica: Pulse out. I will tell you what came back, not what I would like to have come back.
+  - id: triage
+    name: Triage Patch
+    phrases:
+    - triage
+    - field medicine
+    - patch my wound
+    - treat my injury
+    cost:
+      nanites: 1
+    effects:
+    - kind: restore_hp
+      dice: 2d4
+      ability: INT
+    mica: Nanobots on the wound. Hold still, please. I am not enjoying this either.
+  - id: seal_patch
+    name: Seal Patch
+    phrases:
+    - seal patch
+    - seal the breach
+    - patch the seam
+    - patch the suit
+    cost:
+      nanites: 1
+    effects:
+    - kind: clear_condition
+      condition: Decompression
+    - kind: repair_system
+      system: oxygen
+      amount: 15
+    mica: Sealing. A seam fails where the stress is. Remember where it failed.
+  - id: relay_ping
+    name: Relay Ping
+    phrases:
+    - relay ping
+    - radio the base
+    - call the base
+    - try the radio
+    cost: {}
+    effects:
+    - kind: narrate_only
+    mica: Pinging. Rock stops radio. Line of sight is all it needs, and all it wants.
+  - id: brachium_stricture
+    name: Brachium Stricture
+    auto_only: true
+    depends_on: oxygen
+    unlock:
+      attunement: 0
+      or_chapter: Leonid Rain
+    phrases:
+    - stricture
+    - tourniquet
+    cost:
+      power: 1
+    effects:
+    - kind: narrate_only
+    mica: >-
+      I have clamped your arm above the breach. I can hold it for a time, not for ever. Eden, please do not take the glove
+      off.
+  - id: power_coupler
+    name: Power Coupler
+    depends_on: thermal
+    unlock:
+      attunement: 10
+      or_chapter: The Hand in the Dark
+    phrases:
+    - power coupler
+    - coupler
+    - charge the emissary
+    - feed power
+    - give it power
+    cost:
+      power: 2
+    effects:
+    - kind: refill
+      pool: power
+      amount: 1
+    - kind: narrate_only
+    mica: Coupler is live. Watts in, volts matched. Be careful what you plug in.
+  - id: exo_assist
+    name: Exo-Actuator Assist
+    depends_on: thermal
+    unlock:
+      attunement: 15
+      or_chapter: The Hand in the Dark
+    phrases:
+    - exo assist
+    - exo actuator
+    - actuator assist
+    - assist my arms
+    cost:
+      power: 1
+      heat: 1
+    effects:
+    - kind: check_bonus
+      ability: STR
+      amount: 4
+    - kind: buff
+      ac_bonus: 0
+      attack_bonus: 0
+      damage_bonus: 2
+    mica: Actuators on. You are stronger for a few seconds by borrowing from the battery.
+  - id: maneuver_pack
+    name: Cold-Gas Maneuvering Pack
+    depends_on: thermal
+    unlock:
+      attunement: 30
+      or_chapter: What the Cell Says
+    phrases:
+    - maneuvering pack
+    - maneuver pack
+    - cold gas
+    - thrusters
+    - fire the thrusters
+    cost:
+      gas: 1
+    effects:
+    - kind: open_barrier
+    mica: Gas is water, so I took it from your own supply. Newton is on our side. Crossing now.
+  - id: tensor_winch
+    name: Tensor Winch and Anchor Gun
+    depends_on: thermal
+    unlock:
+      attunement: 40
+      or_chapter: What the Cell Says
+    phrases:
+    - winch
+    - anchor gun
+    - tether
+    - fire the line
+    - fire the anchor
+    cost:
+      power: 1
+    effects:
+    - kind: open_barrier
+    mica: Anchor set, line taut. Do not look at the load rating. It is fine. Mostly.
+  - id: data_jack
+    name: Hard-line Data Jack
+    unlock:
+      attunement: 45
+      or_chapter: The Weightless Gallery
+    phrases:
+    - data jack
+    - hard line
+    - plug in the jack
+    - plug into the terminal
+    cost:
+      power: 1
+    effects:
+    - kind: reveal
+      note: narrate what the suit can read from a terminal over a hard line
+    - kind: check_bonus
+      ability: INT
+      amount: 4
+    mica: Handshake attempted. This is not our protocol, so I am listening, not speaking.
+  - id: arc_cutter
+    name: Arc Cutter
+    depends_on: thermal
+    unlock:
+      attunement: 50
+      or_chapter: The Archive of Leaving
+    phrases:
+    - arc cutter
+    - cut through
+    - cut the hatch
+    - burn through
+    cost:
+      power: 2
+      heat: 2
+    effects:
+    - kind: attack
+      dice: 2d6
+    - kind: open_barrier
+    levels:
+    - attunement: 80
+      name: Plasma Lance
+      cost:
+        power: 3
+        heat: 3
+      phrases_add:
+      - plasma lance
+      - lance
+    mica: Arc struck. Vacuum helps it reach, and it hurts the suit when it does.
+  - id: relay_mast
+    name: Pop-up Relay Mast
+    unlock:
+      attunement: 55
+      or_chapter: The Archive of Leaving
+    phrases:
+    - relay mast
+    - pop up mast
+    - raise the mast
+    - antenna
+    cost:
+      power: 1
+    effects:
+    - kind: narrate_only
+    mica: Mast up. Height buys horizon, and horizon is range.
+  - id: stun_gauntlets
+    name: Stun Gauntlets
+    depends_on: thermal
+    unlock:
+      attunement: 60
+      or_chapter: The Warden's Run
+    phrases:
+    - stun gauntlet
+    - stun gauntlets
+    - shock it
+    - stun it
+    cost:
+      power: 2
+    effects:
+    - kind: attack
+      dice: 1d6
+      nonlethal: true
+    - kind: stun
+      rounds: 2
+    mica: Capacitors discharged. Do not touch the housing for a moment.
+  - id: hardened_shell
+    name: Hardened Shell
+    depends_on: thermal
+    unlock:
+      attunement: 65
+      or_chapter: The Warden's Run
+    phrases:
+    - hardened shell
+    - harden the shell
+    - armor up
+    - ablative shell
+    cost:
+      power: 2
+      heat: 2
+    effects:
+    - kind: buff
+      ac_bonus: 3
+      damage_resistance_pct: 25
+    mica: Shell stiffened. It is designed to be ruined slowly, so that you are not.
+  - id: seed_backup
+    name: Seed Backup
+    unlock:
+      attunement: 75
+      or_chapter: Company Men
+    phrases:
+    - seed backup
+    - the seed
+    - show the seed
+    cost: {}
+    effects:
+    - kind: narrate_only
+    unlock_line: >-
+      MICA: There is one more thing in your suit. I think I would like to tell you about it myself. It is a copy of me.
+    mica: This is me, in a box. Please do not ask me to be brave about it.
+  - id: emissary_refit
+    name: Emissary Refit
+    no_slot: true
+    unlock:
+      or_chapter: The Warden's Run
+    phrases:
+    - emissary refit
+    - refit the suit
+    - let the emissary refit
+    - let the emissary upgrade
+    - let the emissary enhance
+    - ask the emissary to repair the suit
+    - ask the emissary to upgrade the suit
+    - ask the emissary to enhance the suit
+    - ask the emissary to refit
+    cost:
+      bench: 1
+    effects:
+    - kind: repair_system
+      system: oxygen
+      amount: 30
+    - kind: repair_system
+      system: scrubber
+      amount: 30
+    - kind: repair_system
+      system: water
+      amount: 30
+    - kind: repair_system
+      system: thermal
+      amount: 30
+    - kind: refill
+      pool: nanites
+      amount: 1
+    - kind: attune
+      amount: 8
+    unlock_line: >-
+      MICA: The Emissary has offered to work on the suit itself: to mend what is damaged and to build on what it understands.
+      It has not touched anything. It is waiting for you to say yes.
+    mica: >-
+      The Emissary has opened the suit and is rebuilding what it understands, and only that. It asked first. I would like
+      that noted, Eden.
+locations:
+- id: test_plateau
+  name: Test Plateau
+  type: outdoor
+  chapter: Leonid Rain
+  description: >-
+    A broad shelf of grey regolith high above Meridian Base, marked out with survey stakes and a row of company reflectors.
+    The horizon is close and sharp, the sky is black, and the Earth hangs low in it. It is the test range the company chose
+    for today, and the Leonid meteor shower is due over it this afternoon: out here there is no air and no roof.
+  connections:
+    south: rock_overhang
+  nudge: The suit's AI is waiting to start the test. Talk to MICA and tell her to begin the test. The Leonid shower is due soon, so there is no time to waste.
+  hint_more: Type "talk to MICA" and ask her to start the test. When the grains start falling you will need hard cover, fast.
+  dm_notes: >-
+    VACUUM: the plateau, the overhang and the cave mouth are in hard vacuum. There is no air: no breeze, no "thin air", no
+    still air, no weather, no sound except through the suit. Never describe air out here.
+    Say the name early: this is the LEONID METEOR SHOWER, forecast for this afternoon. MICA keeps the clock and says so in
+    her first lines: the grains reach the Moon at over seventy kilometres a second, there is no air to slow them, and open
+    ground like this plateau is the worst place to be when they arrive. The test is meant to finish before the shower, but it
+    comes early. Chapter 1, the powers tutorial. MICA walks Eden through the public kit (scan sweep, triage patch, seal patch, relay
+    ping) as a test. The player should try each. Late in the test a heat spike registers in the plateau under Eden's boots:
+    a thermal signature that should not be there. The Leonid grains arrive earlier than forecast.
+  prose:
+    arrival: >-
+      Grey dust to the horizon, a black sky, and the Earth low and blue-white above the survey stakes. The suit hums steadily
+      under your ribs. Everything here is quiet because nothing here can make sound. MICA has the clock up on your visor:
+      the Leonid meteor shower is forecast to reach this part of the Moon within the hour, and there is nothing overhead to
+      stop a single grain of it.
+    return: >-
+      The plateau again: the same stakes, the same reflectors, the same sharp horizon, and a sky that is no longer empty
+      of streaks.
+    look: >-
+      Survey stakes with orange tape mark a square where the test is to run. Reflectors catch the sun at the corners. Footprints
+      from this morning's setup cross the dust and end at a toolbox. A low line of rock runs along the plateau's far edge.
+    listen: >-
+      No sound reaches you through the vacuum. Through the suit you hear your own breathing, the fans, and the thin tick
+      of the suit's thermal loop working.
+    examine: >-
+      The regolith is fine, dark grey and sharp-grained, and it clings. The test square is regular: someone surveyed it
+      carefully and not long ago.
+    ambient:
+    - Dust lifts from a footstep and falls straight back down, unhurried.
+    - A hair-thin streak crosses the black sky and is gone, then another. MICA notes that the Leonids are early.
+- id: rock_overhang
+  name: Rock Overhang
+  type: outdoor
+  chapter: Leonid Rain
+  description: >-
+    A slab of dark basalt leaning out from the plateau's far edge, tall enough to stand under. In its shadow the ground
+    is smoother and cooler. From here you can see down the slope to the base, and along the cliff face.
+  scan_result: >-
+    The basalt is cold and solid all round. About thirty metres east along the cliff the pulse shows a thermal outline of an
+    opening behind the scree, warm against the cold rock. It finds nothing under the plateau and no large structure.
+
+  connections:
+    north: test_plateau
+    east: cave_mouth
+  on_arrival: >-
+    Your shoulder antenna pokes out past the edge of the slab, and the suit radio crackles. Meridian Base Control: "Meridian
+    Base to the Cosmos test team. The Leonid stream is running ahead of forecast. First grains over your site now, main stream
+    within minutes. Test is suspended. Get under hard cover and stay there. Acknowledge, Harper."
+  nudge: The grains are falling faster and this slab will not last. Use Scan Sweep to find real cover.
+  hint_more: Ask MICA to scan the room. Her scan shows a gap in the cliff face a short way along, with solid rock all round it. Go to the Cave Mouth before the slab gives.
+  dm_notes: >-
+    SCAN SWEEP RESULT (give exactly this, nothing more): the basalt is cold and solid all round, and about thirty metres east
+    along the cliff the scan shows a thermal outline of an opening behind the scree, warm against the cold rock. Never report
+    chaotic signatures, huge structures or anything under the plateau; that is not what the scan finds.
+    URGENCY: the overhang is only a thin lean-to slab. Every few turns here a heavier grain hits it, rock chips fly and a
+    crack runs along the underside; MICA says plainly that it will not survive the main stream, and that the heat she logged
+    is coming from an opening in the cliff about thirty metres east, solid rock on every side: the only hard cover in
+    reach. Make the choice clear: stay and be buried or hit, or move now along the ledge. Do not let Eden linger.
+    Chapter 1. Eden takes cover as the shower becomes real; grains strike the plateau and the suit takes a near-miss that
+    scores a seam (set up the later decompression). MICA's scan sweep shows a thermal outline of an opening behind a scree
+    slope, "glimpsed, not found by luck". The idea is that the heat spike is a clue: it is a thermal signature that should
+    not be there. A quiet suggestion later that the company encouraged this test site is for chapter 6.
+  prose:
+    arrival: >-
+      You duck in under the slab as the Leonid grains reach the plateau behind you, a hard rattle through the suit. The rock
+      overhead is dark, pitted and thinner than you would like, and the ground under it is clean of dust. MICA: "That slab
+      will not take the main stream, Eden. I need better cover, and soon."
+    return: The overhang again, the slab leaning out above you and the plateau bright beyond its edge.
+    look: >-
+      The basalt is darker than the plateau, veined with pale seams. Along the cliff face to the east a slide of scree has
+      spilled across a ledge, and behind it the shadow is deeper than it should be.
+    listen: >-
+      Nothing carries through the vacuum, but small grains tick on the slab above and on your helmet, a light steady rattle
+      through the suit's frame.
+    examine: >-
+      The slab is solid, but the scree beyond it has been disturbed in a line, as if it had slid open recently along a seam
+      in the rock.
+    ambient:
+    - A grain strikes the rock above you and a spark of light jumps from it, there and gone.
+    - A fine haze of dust drifts along the ledge, drawn toward the dark gap.
+- id: cave_mouth
+  name: Cave Mouth
+  type: dungeon
+  chapter: Leonid Rain
+  description: >-
+    An opening in the cliff, wider than a person and low, where a slab of scree has slid away from a lava-tube mouth. Inside,
+    the walls smooth and straighten into something that is not a lava tube.
+
+  connections:
+    west: rock_overhang
+    in: sealed_antechamber
+  on_arrival: >-
+    The radio breaks up in the rock around you. Meridian Base Control again: "Base to Harper. The main stream is over your site.
+    Sensors show your slab is failing. You are not safe in the open. Get inside the rock now, whatever is in there. Harper,
+    do you copy?"
+  nudge: The heat that MICA scanned is coming from here. Press the "Continue to the next scene" button (or take any action) to step inward past the scree.
+  hint_more: There is no walking exit from here. Press the "Continue to the next scene" button above the text box to go inside. The story continues from there.
+  dm_notes: >-
+    End of chapter 1. The Emissary is NOT in this room: it is inside the vessel, in the Sealed Antechamber. Do not show,
+    name, describe or hint at it here, and never call anything here a drone or a machine; there is only the dark passage and
+    the shimmer on the wall. When Eden steps inward, stop narrating: the chapter transition note covers the slab closing and the
+    scene change, and the Emissary first appears in chapter 2 in the antechamber. The meteor grains seal
+    the slab behind her. Eden is not hurt yet; the first blow of decompression comes in chapter 2.
+  prose:
+    arrival: >-
+      The scree gives way to a floor swept clean and a wall that is not rock. Light from your suit lamps runs along a surface
+      too straight for volcanic glass.
+    return: The mouth of the cave, rock above and a dark straight passage inward.
+    look: >-
+      A short passage of fused, pale stone runs inward. At the end, the walls are a different material, grey-white and seamless,
+      and they have a faint blue shimmer where your lamps touch them.
+    listen: >-
+      No sound reaches you. Through the suit's contact with the floor you feel a very slow vibration, regular and deep.
+    examine: The pale wall is not stone. It is warm to the glove, as if something behind it were running.
+    ambient:
+    - The shimmer on the pale wall breathes brighter, then dimmer, in a rhythm much slower than a pulse.
+- id: sealed_antechamber
+  name: Sealed Antechamber
+  type: dungeon
+  chapter: The Hand in the Dark
+  description: >-
+    A round chamber with a ribbed ceiling and a pale floor, sealed and pressurised with thin air. Two spacesuits lie against
+    the far wall. A passage to the north leads deeper. Searching the suits turns up a helmet recorder in the split-seamed
+    suit and a pair of ID tags in the other. The recorder plays a calm man's voice reading a pressure number ("Two ninety and
+    falling") and a woman's voice saying "The cell is rejecting him", then it ends.
+  connections:
+    out: cave_mouth
+    north: cradle_hall
+  nudge: The two suits on the floor are older versions of yours. Look at them closely, and take anything they carry.
+  hint_more: Type "search the suits", then pick up the helmet log. Then talk to the Emissary about the cell.
+  dm_notes: >-
+    Chapter 2. The scene-change note has already narrated, verbatim, how Eden walked in, powered the dormant drone with the
+    Power Coupler, was seized, breached and injected with the translator capsule, blacked out and was revived by MICA. Do NOT
+    narrate any of that again. On your first narrated turn here add the tag [[npc_follows: The Emissary]] (once): only now does
+    the Emissary start travelling with her. Play begins just after it: Eden is on the floor of the antechamber, the Emissary has let go of
+    her and is awake beside her, the cell is in her arm and MICA has clamped and sealed the breach. The air is thin but
+    breathable. The Emissary is an adapter, not a weapon: it is not trying to kill her. It talks to her plainly (see the Emissary's notes). The two
+    dead engineers are Rhys Calloway and Imani Duarte: Mk II suits, decompression and cell rejection. The helmet log and ID
+    tags are INSIDE the suits and are described only when Eden searches the suits, never lying on the floor. THE HELMET LOG, when
+    Eden reads or plays it, is exactly this and nothing else: a calm man's voice reading out a pressure number ("Two ninety and
+    falling"), then a woman's voice saying "The cell is rejecting him." Then it ends. It holds no schematics, no encryption, no
+    history of the vessel and nothing about any Seed. FINDING 1: the
+    Emissary's probes stopped short of killing; the injury is the incompatible cell and the seam, not an attack. A Mk II seam
+    failed where Eden's own did not: reading that is the aha.
+  prose:
+    arrival: >-
+      You are on the cool, pale floor of a round room, the ceiling ribbed like the inside of a shell. The drone that seized you
+      stands over you, its face pulsing blue, and MICA is in your ear.
+    return: The antechamber again, the ribbed ceiling, the pale floor and the two figures along the wall.
+    look: >-
+      The room is round and about ten metres across. Two suits lie against the far wall, helmets turned away, grey with
+      dust. A doorway in the north wall is outlined in faint blue.
+    listen: The air is thin and still, and nothing moves in it. Your suit's fan is the loudest thing in the room.
+    examine: >-
+      The suits are older production models, scuffed and patched. One has a long split along the left shoulder seam. Each
+      has a name tag stitched on the chest.
+    ambient:
+    - The blue outline around the north doorway brightens and fades, slowly.
+    - A fine pale dust shifts across the floor in a current you cannot feel.
+- id: cradle_hall
+  name: Cradle Hall
+  type: dungeon
+  chapter: What the Cell Says
+  description: >-
+    A long hall with a high arched ceiling, lit by a soft blue glow from rows of dark panels in the walls. A raised cradle
+    of pale metal stands at one end, with cables as thick as an arm running into the floor. The walls are covered in rows
+    of repeating marks.
+  connections:
+    south: sealed_antechamber
+    north: weightless_gallery
+  nudge: The wall marks repeat in patterns. Look closely at the cradle and ask the Emissary what its probes read.
+  hint_more: Talk to the Emissary and ask about its probes. Use the Power Coupler on the cradle if the Emissary is low.
+  dm_notes: >-
+    Chapter 3. FINDING 2: Eden powers the dimming Emissary with the Power Coupler and watches which probe wakes for which
+    material; the probes read heat, current and structure, not words. The wall marks are decoded by pattern (counting, then
+    repeats), and the cell lets Eden hear the Emissary's meaning. The translation is lossy: it renders the Zhaelin word
+    for the vessel as "Aurora Borealis" in Eden's mind, because of her college case study. Only the Emissary says it; narration
+    says "the alien vessel".
+  prose:
+    arrival: >-
+      You come into a hall that goes up into the dark. Rows of panels in the walls glow blue, and far above, the arch closes
+      like the nave of a church. The cradle at the far end is the only thing in the room that is not covered in marks.
+    return: The hall again, the blue panels, the cradle and the endless rows of marks.
+    look: >-
+      The marks run in rows from floor to as high as the lamps reach, and they repeat: groups of three, then groups of three
+      again, then a group that is new. The cradle is a shallow bowl of pale metal on a plinth, and its cables are warm.
+    listen: >-
+      Through the floor there is a regular, very low thrum, once every few seconds, like something very large breathing
+      in its sleep.
+    examine: >-
+      Nothing in the marks is a picture. They are spaced and repeated with a pattern, a number system or a counting game.
+      The cradle's bowl is shaped like a person lying down, and its surface is worn smooth.
+    ambient:
+    - One of the blue panels flickers and settles.
+    - The thrum underfoot changes pitch for a moment, then returns.
+- id: weightless_gallery
+  music: "The Complex.mp3"
+  name: Weightless Gallery
+  type: dungeon
+  chapter: The Weightless Gallery
+  description: >-
+    A tall shaft with no floor to speak of: a ring of walls, a long gap, and a ledge on the far side. The gravity stops
+    at the lip. Things drift out in the open space, and the far ledge is forty metres away. Against the near wall, wedged where it drifted, lies a dead
+    machine the length of a boat: pale, ribbed and split open along its seam, its insides drawn out and left in rings.
+  connections:
+    south: cradle_hall
+    north: archive_of_leaving
+  entry_barrier:
+    name: the open drop
+    blocks_from:
+    - cradle_hall
+    no_force: true
+    bypass_powers:
+    - maneuver_pack
+    - tensor_winch
+    blocked_prose: >-
+      There is no floor. You grip the lip and look across a gap of open air to a ledge you cannot reach with your arms,
+      and you cannot walk it. Nothing here is solid enough to push against.
+    opened_prose: You cross the gap, and the ledge on the far side takes your boots and the gravity comes back with a bump.
+    ideas:
+    - id: momentum_throw
+      any_of:
+      - throw
+      - toss
+      - hurl
+      - fling
+      - recoil
+      - momentum
+      - newton
+      - equal and opposite
+      also_any_of:
+      - cell
+      - spare
+      - tool
+      - wrench
+      - boot
+      - mass
+      insight: >-
+        You have no thrusters in your hands but you have mass. Throwing the spare cell backwards pushes you the other way
+        at a speed you can calculate, and across forty metres of nothing, that speed is enough.
+      opened_prose: >-
+        You turn so your back faces the drop, throw the spare cell hard along the line you came, and drift across. The far
+        ledge takes you gently, and you catch it with one hand.
+  nudge: >-
+    There is no floor and the far ledge is out of reach. Use something that pushes: the Cold-Gas Maneuvering Pack, the Tensor
+    Winch, or think about what you can throw.
+  hint_more: >-
+    Newton's third law: if you throw something one way, you go the other. Try "throw the spare cell behind me", or use the
+    Maneuvering Pack. A winch anchored on the far ledge also works.
+  dm_notes: >-
+    Chapter 4. A zero-g crossing. Three ways: the Pack (costs gas), the Winch (an anchor and a line), or the momentum idea
+    (free, but it uses up the spare cell, which Eden can fetch back later). Nobody else is here: the gallery is
+    sealed and empty apart from the dead machine.
+    OPTIONAL SCENE: two survey contractors, Tamsin Rook and Bram Kessler, and Imre Tolliver, Eden's friend from the base,
+    were caught on the plateau by the same shower and ran for cover together. Imre had come out looking for Eden when the radio
+    went quiet, and Tamsin and Bram let him share their shelter. A service port in the outside of this wall, a low square hatch, was uncovered by the impacts and a
+    moonquake. They are all outside it, hammering on the hatch with their air running down, and Eden hears it as a dull knocking
+    through the wall, and sees the hatch cover shiver. They cannot open it from outside. Eden can open it from within, but not
+    easily: the hatch is dust-seized and its seal reads only the vessel's own signal, so the Emissary has to be made to study it, which
+    takes the whole spare cell and a long time; the check is hard (Engineering or Arcana, DC 18, with the Emissary's help); a
+    failure sets the suit's systems back and burns the cell. If it works the hatch opens a hand's width, for one person at a
+    time, and shuts again in a minute: no one is let in easily, and never the whole party. One person gets in per success, hurt and
+    short of air, and Eden does not have enough cells to repeat it often, so she must choose who and how many. Imre will give
+    his place to the others and Tamsin will not leave Bram; they may argue over who goes first. If Imre is let in he goes with
+    Eden's side. Imre is called Imre by Eden, and Imre calls her Edie, and is badly shaken to hear her voice. Whether or not he is let
+    in, he gets round to the north tunnel on his own by the time Eden reaches Dr. Raman there. The Emissary offers once to neutralize them, as with any stranger, and does nothing unless Eden asks.
+    If she leaves them out, they survive in a rock cleft until the shower passes, Tamsin and Bram turn up alive in the epilogue, resentful, and Imre reaches the tunnel on his own.
+    This scene does not touch the main story; the vessel's machines do not trouble the crossing.
+    FINDING 3: a dead machine
+    drifts here that the Emissary opened up long ago and never rebuilt: it can learn a thing by opening it but cannot learn
+    a mind that will not hold still for it.
+  prose:
+    arrival: >-
+      The floor ends. Beyond the lip, the shaft is wide and dim, and objects hang in the air without falling. Far across,
+      a ledge catches the light of your lamp. Your boots lift, then settle, then lift again.
+    return: The gallery shaft, the open gap, and the far ledge with its single light.
+    look: >-
+      The shaft is a cylinder of grey-white wall, fifty metres across. Small, pale objects drift through the open space,
+      turning slowly. Wedged against the near wall is a long dead machine, a pale ribbed shell the length of a small boat,
+      shaped like a seed pod and split along its seam. Its insides have been drawn out and hang around it in neat floating
+      rings: curled threads, smooth discs, ribbed tubes, each ring in order. At its heart is a small hollow, scorched dark.
+    listen: >-
+      Without air there is nothing to hear but your own suit, and the slow tick of something small knocking against the
+      wall and floating away.
+    examine: >-
+      The lip of the drop is cut smooth and shows no seam or handhold. The drifting objects are tools and fragments of machinery,
+      some of them very old. The dead machine against the wall is about three metres long, built of the same pale metal as the
+      vessel, with no wheels, no jets and no weapon: it looks made to be carried or to carry something small. Nothing is
+      missing from it. Every part has been taken out in order and set in a ring around its body, and nothing was put back.
+      The seam was opened by fine tool marks, thin and exact, never cut or burned. At its centre is a small scorched hollow,
+      the size of a fist, where something sat that was not a power cell. Whatever was in it is gone.
+    ambient:
+    - A pale shard turns end over end across the shaft and softly meets the far wall.
+    - Your breath fogs the inside of your visor, then clears.
+- id: archive_of_leaving
+  name: Archive of Leaving
+  type: dungeon
+  chapter: The Archive of Leaving
+  description: >-
+    A round chamber lined with tall pale slabs, each covered in marks that glow faintly when something comes near. A low
+    table of the same pale metal stands in the middle. Beyond the far arch, the air is warmer.
+  connections:
+    south: weightless_gallery
+    north: thermal_gallery
+  nudge: The slabs glow when you come near. Read them with the Data Jack, or ask the Emissary what they say.
+  hint_more: Plug the data jack into the table, or talk to the Emissary about the core.
+  dm_notes: >-
+    Chapter 5. The Zhaelin's reasons for leaving, in their own records: the Quiet Argument, the vote, the cutting out of
+    the memory core. FINDING 4: an Emissary with a core would be a guardian and an enemy; the core was cut out so it could
+    not be used to prune. The Seed must be carried, studied and presented, never installed in the Emissary. Lore the player
+    has not yet seen is revealed here.
+  prose:
+    arrival: >-
+      The chamber is round, and the slabs around the wall are taller than you. As you come in, the marks on them light one
+      after the other, as if the room were counting you.
+    return: The archive again, the slabs glowing as you cross the floor.
+    look: >-
+      The slabs stand shoulder to shoulder, each covered in rows of marks. In the middle of the room, a low table has a
+      shallow depression in its top, the size of a hand.
+    listen: The room is still. The only sound is the faint tick of your suit.
+    examine: >-
+      One slab has a patch where the marks have been rubbed out, deliberately, and a socket the size of a fist remains.
+      The table's depression is warm.
+    ambient:
+    - A column of marks on one slab dims, then relights, as if reconsidering.
+- id: thermal_gallery
+  name: Thermal Gallery
+  type: dungeon
+  chapter: The Archive of Leaving
+  description: >-
+    A long, hot passage with a ceiling of fused rock and a floor of dark glass. Heat rises through hairline fissures in the
+    glass. The air here is thin and warm and smells of metal.
+  connections:
+    south: archive_of_leaving
+    north: warden_foundry
+  nudge: The passage is hot. Keep an eye on your Heat Load, and keep moving.
+  hint_more: Vent heat by resting a moment in the shade of the wall.
+  dm_notes: >-
+    Chapter 5. Heat as a hazard: the glass floor holds heat, and any power with a Heat cost builds the load faster. The room
+    is sealed and empty: nobody else is here.
+  prose:
+    arrival: >-
+      The passage runs on, hot and thin. The floor is black glass and shows your lamps back to you. The ceiling is solid fused rock,
+      and thin lines of dull orange light run through the glass where the heat comes up.
+    return: 'The Thermal Gallery again: black glass, heat and a solid roof of fused rock.'
+    look: >-
+      The floor is polished and runs in a long shallow curve. Thin fissures in the glass glow a dull orange where the heat
+      comes up, and the wall side of the passage is a little cooler.
+    listen: Nothing carries through the vacuum except the heat tick of the glass cooling and warming under your boots.
+    examine: >-
+      The glass is hotter than the walls. The heat comes up through the fissures and the glass holds it, so the middle of the
+      floor is the hottest and the foot of the wall is the coolest place to stand.
+    ambient:
+    - The glass creaks as it warms, a sound you feel through your boots more than hear.
+    - A fissure in the glass ticks and glows a little brighter, then dims.
+  encounters:
+  - id: thermal_sentries
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: patrol_sentry
+      count: 1
+      name: Patrol Sentry
+    weakened_by:
+      npc: The Emissary
+      hp_pct: 50
+      attack_penalty: 2
+    behavior: >-
+      One automated Patrol Sentry walks the passage on a fixed route and challenges any heat that is not the vessel's own.
+      It fires on what it was built to fire on and does not pursue past the end of its route. The Emissary can reach their
+      electronics if Eden asks it to; a Stun Gauntlet or a cool, still suit also works.
+    situation: >-
+      A pale four-legged walker comes round the curve of the glass, its lance folded back. It stops and lowers its head toward
+      you. The floor ticks under your boots and the heat gauge on your visor climbs.
+    canon_note: >-
+      Chapter 5. An obstacle, not a story beat: the vessel keeps its own machines on watch. The glass floor makes every
+      Heat-cost power build the load faster, so fighting here is costly. A way through without a fight: go along the cool
+      foot of the wall and keep still when they scan; or ask the Emissary to quiet them.
+      The Emissary's drone is with Eden, so the sentry's power is already throttled through the ship's controls: it fights at half strength.
+    alt_approach:
+      name: Keep to the Cool Wall
+      skill: Stealth
+      ability: DEX
+      dc: 13
+      failure_forces_combat: true
+      success: >-
+        You walk the cool foot of the wall, bleeding heat as you go, and stop each time the sentry turns its head.
+        It scans, finds nothing of the vessel's own to challenge, and walks on. Behind you its route carries it away.
+      failure: >-
+        A step on the hot glass tells on you. The sentry snaps round and the lance comes up, and the passage is
+        suddenly very short.
+    outcomes:
+      decisive_win: The sentry lies folded on the glass, its lance dark.
+      merciful_or_partial_win: The sentry is quiet, its lance dark.
+      loss_or_flight: You fall back up the passage with the suit's heat climbing, and the sentry turns back to its route.
+- id: warden_foundry
+  name: Warden Foundry
+  type: dungeon
+  chapter: The Warden's Run
+  description: >-
+    A huge dark hall of stacked racks and long arms folded against the ceiling, with a floor strewn with discs the size
+    of dinner plates. The air is cold and still.
+  connections:
+    south: thermal_gallery
+    up: relay_spire
+    north: sentry_gallery
+  nudge: The discs on the floor are Warden drones. They act on reflex, not on a plan. Use that.
+  hint_more: >-
+    The Wardens react to heat and motion. Cool the suit, stay still, or use the Stun Gauntlets.
+  dm_notes: >-
+    Chapter 6. The vessel's immune system: Warden Drones (CR 1), which respond to heat and motion. The hall is sealed and holds
+    no people. A fight here sets back Eden's powers by damaging systems (use damage_system
+    reactions on the worst hits).
+  prose:
+    arrival: >-
+      The hall is cold and dark and so tall your lamps do not reach the roof. Racks stand in rows like the stacks of a library,
+      and in the aisles between them, flat discs lie scattered like plates dropped in a kitchen.
+    return: 'The Foundry again: cold, dark, the racks and the discs on the floor.'
+    look: >-
+      Arms hang from the ceiling, folded like the legs of insects. The discs on the floor have a ring of dark blades round
+      their rims. In the far corner, a tall pale door stands shut, outlined faintly in blue.
+    listen: Silence. Through the floor you feel tiny, quick vibrations as something small shifts a long way off.
+    examine: >-
+      The discs are inert for now. Their blades are sharper than any tool you own, and the metal is warm only where a shadow
+      of heat sits on it.
+    ambient:
+    - One disc turns a few degrees on the floor and stops.
+    - A fine dust of dark metal slides a little way across the floor and settles.
+  encounters:
+  - id: warden_swarm
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: warden_drone
+      count: 2
+      name: Warden Drone
+    weakened_by:
+      npc: The Emissary
+      hp_pct: 50
+      attack_penalty: 2
+    behavior: >-
+      The Wardens react to heat and motion only. They wake when something hot moves in the aisle and ignore anything cool
+      and still. They are the vessel's reflex, not soldiers: a cool suit, stillness, or a stun that shuts them down passes
+      through them.
+    situation: >-
+      The discs on the floor are turning toward you, one by one. Their blades are spinning up. At the far side of the hall
+      a patch of the floor is already black where something else was cut down.
+    canon_note: >-
+      Chapter 6. The discs wake because the suit's heat is rising and Eden is moving. A way through without a fight: vent
+      heat and stand still. Failure is not fatal; the discs score the suit, and a hit damages a life-support system.
+      The Emissary is with Eden, so the Wardens' power is already throttled through the ship's controls: they fight at half strength.
+    alt_approach:
+      name: Go Cold and Still
+      skill: Stealth
+      ability: DEX
+      dc: 13
+      failure_forces_combat: false
+      success: >-
+        You let the suit's heat bleed away into the floor and stop moving. The discs turn, hunt for a heat signature, find
+        none, and settle one by one. You edge between the racks, and none of them wakes.
+      failure: >-
+        A tremor of heat gives you away: the nearest disc spins up and rakes across your arm before you can still it. The
+        Thermal Loop is scored, and a little damage sets some powers back. The discs go quiet again, leaving a cut and a
+        lesson.
+    outcomes:
+      decisive_win: The last disc rattles to a stop and lies flat. The racks stand quiet.
+      merciful_or_partial_win: The discs settle, and you pass between them with your heat bled away and the suit scored.
+      loss_or_flight: You back out through the aisle with a scored suit, and the discs go still behind you.
+- id: relay_spire
+  name: Relay Spire
+  type: dungeon
+  chapter: The Warden's Run
+  description: >-
+    A narrow shaft climbing through the rock to a dish-shaped chamber at the top. A single beam of sunlight comes through
+    a slot in the ceiling. An automatic lance turret stands below the slot, facing the stair.
+  connections:
+    down: warden_foundry
+  nudge: >-
+    The turret is a Gate Sentinel. It follows rules; find the flaw in its logic. Then use the Pop-up Relay Mast to call
+    the base.
+  hint_more: >-
+    The Sentinel only challenges what moves toward the slot. Stand still, or give it what it expects, and watch what it
+    does when you stop.
+  dm_notes: >-
+    Chapter 6. The Gate Sentinel (CR 3) guards the one place with sky. It can be stood down by authority, by power, or by
+    a flaw in its logic (it challenges only what moves, and treats stillness as friend). Once it stands down, Eden can raise
+    Meridian Base on the Relay Ping or the Mast. Imre Tolliver answers with the discovery that the test schedule was moved
+    by Korda's office. FINDING 5 is in the logs the radio call brings back.
+  prose:
+    arrival: >-
+      The stair ends in a dish-shaped room. A single bright beam of sunlight falls through a slot in the roof and lands
+      in the middle of the floor. A turret stands beneath it, motionless.
+    return: 'The spire again: the beam of sunlight, the turret beneath it, the stair behind you.'
+    look: >-
+      The dish of the chamber is lined with a polished mirror of pale metal, and the beam bends round it into a ring of
+      light. The turret's long lance barrel points down the stair.
+    listen: There is nothing to hear, but the floor is warm where the sunbeam lands and the suit's thermal loop speeds up.
+    examine: >-
+      The slot in the roof is a hand's breadth wide and a few metres long. Through it you can see a wedge of black sky and
+      one very bright star that is the Earth.
+    ambient:
+    - The beam of sunlight creeps a hair's width along the floor and stops.
+  encounters:
+  - id: gate_sentinel
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: gate_sentinel
+      count: 1
+      name: Gate Sentinel
+    weakened_by:
+      npc: The Emissary
+      hp_pct: 50
+      attack_penalty: 2
+    behavior: >-
+      The Sentinel challenges what moves toward the slot and treats stillness as friend. If Eden stops and waits, it lowers;
+      if she gives it what it expects, it stands down. If she rushes, it fires. The Emissary's presence, if the Emissary
+      is asked, tells it she is spoken for.
+    situation: >-
+      The turret's barrel swings round to follow you as you climb. A thin red thread of light runs from its muzzle to your
+      chest, steady, and the beam of sunlight from the slot lies on the floor beyond it.
+    canon_note: >-
+      Chapter 6. Stood down by authority (the Emissary), power (cut its feed) or a flaw in its logic (stillness is friend).
+      Once it stands down, the radio works from the slot and the Mast.
+    alt_approach:
+      name: Stand Still
+      skill: Investigation
+      ability: INT
+      dc: 14
+      failure_forces_combat: false
+      success: >-
+        You stop. The red thread holds on your chest, then drifts off it, then goes dark. The lance lowers a hand's breadth,
+        and the turret goes still beside the beam. The stair behind you is free, and so is the sky.
+      failure: >-
+        You twitch, and the thread snaps back. A bolt of white light skims your shoulder and scorches the wall. You freeze
+        at last, and the Sentinel loses interest but keeps its barrel on you.
+    outcomes:
+      decisive_win: The lance sags and goes dark, and the spire is quiet.
+      merciful_or_partial_win: The turret stands down, still watching.
+      loss_or_flight: You retreat down the stair as the lance tracks you, and wait for the turret to lose interest.
+- id: sentry_gallery
+  name: Sentry Gallery
+  type: dungeon
+  chapter: Company Men
+  description: >-
+    A broad hall with a low ceiling, cut across by tall pale pillars that make a maze of firing lanes. White arc-light
+    crackles in the dark ahead, and from the far end comes the flat crack of rifle fire.
+  connections:
+    south: warden_foundry
+    north: breach_tunnel
+  nudge: Someone is under fire at the far end. The sentries are between you and them.
+  hint_more: >-
+    The sentries are machines and read electronics, so the Emissary can reach them if you ask. Or break their line of sight
+    from pillar to pillar and stun them one at a time.
+  dm_notes: >-
+    Chapter 7. Brandt's team went into the vessel from the north through the company tunnel when Eden went in under the
+    overhang. The vessel's automated defences drove them back from the north door and pinned them at the foot of the tunnel
+    behind the pillars here. They hold, but they are low on ammunition and cannot advance. Eden comes up from the Foundry
+    behind the sentries, so the sentries are between her and the company team. Defeating them is how she reaches Brandt, and
+    it is how the team learns she is alive: the sentries' fire stops, and Brandt's voice comes over the open channel.
+  prose:
+    arrival: >-
+      The hall is low and dark, striped with pale pillars. Beyond them white light flickers in the air, and a rifle cracks
+      somewhere far off, and is answered by a hiss of arc-fire.
+    return: 'The Sentry Gallery again: the pale pillars, the scorch marks on the floor, the quiet.'
+    look: >-
+      Pillars stand in rows, each as wide as a man. Their sides are scored with fresh black burns and the floor is littered
+      with spent cartridge cases, brass and bright, which are not the vessel's.
+    listen: The flat crack of a rifle comes down the hall, then an answering hiss of arc-fire, and then nothing at all.
+    examine: >-
+      The burns are all on the north faces of the pillars: something has been shooting at them from the south, and something
+      has been shooting back from the north.
+    ambient:
+    - A rifle cracks far off and the pillar nearest you ticks as an arc-bolt skims it.
+  encounters:
+  - id: sentry_line
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: patrol_sentry
+      count: 2
+      name: Patrol Sentry
+    weakened_by:
+      npc: The Emissary
+      hp_pct: 50
+      attack_penalty: 2
+    behavior: >-
+      Two automated sentries hold the pillars facing north, where the company team is pinned. They have not noticed Eden yet;
+      their attention is on the rifle fire. They turn on whatever moves behind them. The Emissary can quiet them if Eden asks.
+      Once the sentries are down the firing from the north stops, and Brandt's voice comes over the open channel.
+    situation: >-
+      Two pale walkers stand between the pillars with their lances toward the far end of the hall. Rifle fire comes from
+      beyond them and they answer it with white arc-bolts. The nearest is only a few paces from you, facing away.
+    canon_note: >-
+      Chapter 7. The company team is pinned and cannot reach Eden; she has to defeat or disable the sentries to get to them.
+      The first strike matters: they are facing away. The Emissary, if asked, can reach their electronics and shut them off.
+      The Emissary is with Eden, so the sentries' power is already throttled through the ship's controls: they fight at half strength.
+    alt_approach:
+      name: Shut Them Down
+      skill: Arcana
+      ability: INT
+      dc: 14
+      failure_forces_combat: true
+      success: >-
+        The Emissary lays a probe on the nearest sentry and the white light dies in its lance. It goes down on its knees.
+        The other has heard it and turns, and the drone is already between it and you. One, two: the hall falls quiet. From the far end the rifle fire stops, and a man's voice calls, "Hold fire. Hold fire."
+      failure: >-
+        The sentry's head snaps round before the probe lands. The lance comes up, the arc-bolt takes you across the shoulder,
+        and the other turns to join it. You are in a fight.
+    outcomes:
+      decisive_win: The last sentry folds onto the floor. The firing from the north stops, and a man's voice calls "Hold fire."
+      merciful_or_partial_win: The sentries are quiet and still, their lances dark, and the hall is silent.
+      loss_or_flight: You fall back to the Foundry behind a pillar as the sentries sweep the lanes, and they return to their posts.
+- id: breach_tunnel
+  name: Approach Tunnel
+  type: dungeon
+  chapter: Company Men
+  description: >-
+    A long straight tunnel the company bored through the rock months ago, with bright lights hung along its ceiling. It slopes up
+    toward a ring of scaffolding and a company airlock, and down toward an alien door.
+  connections:
+    south: sentry_gallery
+    down: heart_vault
+    up: meridian_base_annex
+  nudge: Brandt's team came in from this side when you went in under the overhang, and was pinned here by sentries until you cleared them. Talk to Dr. Raman, who has come down to them, or to the man in charge, Dale Brandt.
+  hint_more: 'Dr. Raman will listen if you give her the evidence: the helmet log and the moved schedule. Brandt will not.'
+  dm_notes: >-
+    Chapter 7. Cosmos-XY's second team. Korda could not risk Eden not surviving the cell, so Brandt's security team went into
+    the vessel from the far (north) side at the same time she went in under the overhang, through a tunnel the company bored
+    months ago from the base to the vessel's north wall. The vessel's north door opened for the same few hours as the cave
+    slab, and shut behind them. The vessel's sentries drove them back and pinned them at the foot of the tunnel, behind the pillars of the Sentry Gallery to the south; they are low on ammunition, and the Vault Aperture below will not open for them. Eden's defeat of the sentries is what frees them. They did not expect Eden to be alive, and they are shocked to see her walk
+    in with the Emissary. Dr. Priya Raman and Imre Tolliver came down from the base through the company airlock after Eden's
+    radio call; Raman is bound by orders and chooses a side depending on the evidence, and Imre supports Eden. Brandt believes
+    in the mission and does not know the dead men were left to die; he can be turned by Raman, or beaten. Korda arrives after,
+    at chapter 8, with a case.
+  prose:
+    arrival: >-
+      The tunnel is long, round and machine-bored, brightly lit with hard white lamps. At the top is a ring of scaffold and a
+      company airlock; at the bottom, a pale wall that is not rock.
+    return: The tunnel again, the white lamps, the scaffold and the pale alien wall at the bottom.
+    look: >-
+      Pipes and cables run along the ceiling. A row of stacked equipment cases stands against one wall, labelled with the
+      company's logo. The alien wall at the lower end has a tall slot, outlined in blue.
+    listen: >-
+      You hear nothing but the whine of your own suit, but the tunnel lights flicker in time with something heavy running
+      somewhere nearby.
+    examine: >-
+      The tunnel walls are machine-bored and dusty from the months it has stood. A seam of alien material runs along its floor and ends at a blue slot in the
+      wall. The equipment cases are labelled "Heart Access Kit".
+    ambient:
+    - The scaffold creaks as someone moves on it, and the sound is fed to you by the floor.
+  encounters:
+  - id: brandt_breach
+    trigger: on_enter
+    once: true
+    npc_participant: Dale Brandt
+    behavior: >-
+      Brandt leads a company security team, which went in from the north in parallel with Eden as insurance, and believes in the
+      mission. He and his team are surprised she survived the cell and shocked to see her walk in with the Emissary. He does not know the two dead engineers were left
+      to die. He can be turned by evidence and by Dr. Raman; he will not be turned by threats. His team are military operators who obey Brandt and the chain of command, not Eden. They are not necessarily on her side: they
+      treat the Emissary as a hostile unknown and Eden as an asset to be recovered, and will
+      not fire first.
+    situation: >-
+      Four military operators in company hard suits crouch at the foot of the tunnel, rifles lowered but ready and magazines nearly empty. They go very still when they see you,
+      and one of them says "She's alive" under his breath. Their leader steps forward with a hand raised, and then his eyes go
+      to the drone beside you and the hand stops where it is. Behind them, a woman in a base commander's markings stands very still, and beside her a man you know
+      from the base is already looking at you.
+    canon_note: >-
+      Chapter 7. A confrontation, not a firefight. Brandt wants the vessel secured. The alt approach is to bring Dr. Raman
+      the evidence (the helmet log and the moved schedule). A fight is possible and is losing: four operators and Brandt.
+    alt_approach:
+      name: Show the Evidence
+      skill: Persuasion
+      ability: CHA
+      dc: 14
+      failure_forces_combat: false
+      success: >-
+        You hold up the helmet log and play the last line. Raman's face changes. Brandt reads the schedule over her shoulder
+        and says nothing for a long moment, then lowers his weapon. The operators follow it down.
+      failure: >-
+        Brandt does not believe you; he says you have been in there a long time and the cell may be changing you. He orders
+        you held, but not hurt, and Raman, silent, lets him. You are walked toward the heart under escort.
+    outcomes:
+      decisive_win: Brandt and his operators lie quiet against the tunnel wall.
+      merciful_or_partial_win: Brandt stands down, and Raman takes command of the tunnel.
+      loss_or_flight: You fall back toward the alien wall as the operators close, and the Emissary lets you through.
+- id: heart_vault
+  name: Heart Vault
+  type: dungeon
+  chapter: The Empty Socket
+  description: >-
+    A vast spherical chamber, dark, with a single raised platform in the centre. On the platform stands a socket the size
+    of a doorway, with a ring of cables disappearing into the walls. The chamber hums at a note you feel in your teeth.
+  connections:
+    up: breach_tunnel
+  entry_barrier:
+    name: the Vault Aperture
+    blocks_from:
+    - breach_tunnel
+    no_force: true
+    bypass_powers: []
+    blocked_prose: >-
+      The aperture is a tall slot of pale metal with no handle, no panel and no lock. Nothing you can push or cut opens
+      it. It does not read circuits or keys.
+    opened_prose: The aperture opens like an eyelid, slowly. Beyond it, the dark of the vault waits.
+    ideas:
+    - id: ask_the_emissary
+      any_of:
+      - emissary
+      - probe
+      - probes
+      - adapter
+      - interface
+      also_any_of:
+      - ask
+      - open
+      - read
+      - study
+      - learn
+      - build
+      - present
+      insight: >-
+        The door reads nothing you carry. But the Emissary was built to learn exactly this kind of thing and build a way
+        to speak to it, and it will do so if it is asked.
+      opened_prose: The Emissary extends a probe into the slot and holds it there, pulsing blue. The aperture opens.
+    - id: suit_as_worked_example
+      any_of:
+      - suit
+      - suit's electronics
+      - electronics
+      - circuits
+      also_any_of:
+      - example
+      - model
+      - teach
+      - show
+      - already knows
+      - studied
+      insight: >-
+        The Emissary has already learned your suit. It is the one electronic thing in this place it understands, and you
+        are carrying the worked example of how it builds a bridge.
+      opened_prose: You hold your arm to the slot. The Emissary reads the suit, and builds the bridge the door needs. It
+        opens.
+  nudge: The aperture does not open to circuits. Think about what the Emissary was built to do, and ask it.
+  hint_more: Tell the Emissary to study the door and build an interface to it, or show it your suit as an example it knows.
+  dm_notes: >-
+    Chapter 8, the finale. The memory core's empty socket. Korda arrives with his false core in a case. The core is a company
+    machine on circuit boards: to the vessel it is a stone, and it needs the Emissary to build its interface. The final
+    encounter (the_empty_socket) is a race over the same bridge: whoever holds the Emissary decides what the vessel is given.
+    Eden's Seed (a backup of MICA) must be carried through the Emissary, with both their consents; slotting it into the
+    Emissary makes a guardian that treats Eden as the enemy. Endings: Keeper, Closed Door, Korda's Prize (see the encounter
+    outcomes).
+  prose:
+    arrival: >-
+      The aperture opens on a vault so large your lamps fall short. A raised platform in the middle holds a ring of cables
+      and, in the centre of it, a tall gap in the floor and wall that is clearly meant for something.
+    return: The vault again, the platform and its empty socket in the centre.
+    look: >-
+      The chamber is a perfect sphere, with a catwalk to the platform. The socket is a deep recess lined with ribs like
+      the inside of a shell. Its walls are scorched and there are scrape marks where something large was cut out.
+    listen: The note you hear through the floor is lower here and slower, and you feel it in your chest.
+    examine: >-
+      The platform has seven shallow depressions round the socket's rim, each the size of a hand. The scrape marks round
+      the socket are old and tidy. Someone took their time.
+    ambient:
+    - The hum drops a half-tone and rises again.
+  encounters:
+  - id: the_empty_socket
+    trigger: on_enter
+    once: true
+    npc_participant: Ansel Korda
+    behavior: >-
+      Korda is warm in public and does not care about Eden. He has a false core in a case and needs the Emissary to build
+      its interface, because to the vessel his core is a stone. If he seats it, the vessel wakes the old pruning order.
+      He is not a fighter; he will use the operators, or an offer. If Eden carries the Seed through the Emissary with both
+      their consents, the vessel wakes as an ally.
+    situation: >-
+      Ansel Korda stands at the platform's edge with a case open at his feet and a machine inside it, humming. He smiles,
+      as he smiled at the kickoff. The Emissary stands between you and him, and both of you want it to move.
+    canon_note: >-
+      The finale. Three outcomes. KEEPER: the Seed is carried through the Emissary with MICA's and the Emissary's consent;
+      the vessel wakes as an ally and Korda is stopped. CLOSED DOOR: Eden collapses and seals the vault. KORDA'S PRIZE:
+      Korda gets the Emissary and the false core is seated through it. The more survey findings Eden has (the Emissary is
+      an adapter; the probes read heat, current and structure; a mind must hold still; a core would make it a guardian;
+      the suit is the worked example), the better her case.
+    alt_approach:
+      name: Build the Bridge
+      skill: Engineering
+      ability: INT
+      dc: 14
+      power_bonus:
+        seed_backup: 4
+      failure_forces_combat: false
+      success: >-
+        You ask the Emissary, and it listens. You show it the Seed, powered and open, and MICA holds still while it studies
+        her. The probes find the heat, the current, the structure, and build, slowly, a thing the vessel can read. The vault
+        brightens in curtains of green and white. A new mind opens, and it is not alone.
+      failure: >-
+        The interface does not hold. The Emissary shudders; Korda is shouting; the vessel is waking. You do the one thing
+        left to you: you bring the vault down and seal it, and the Emissary stays behind with the dark.
+    outcomes:
+      decisive_win: The Seed is seated with MICA's consent and the vessel wakes as an ally. Korda is stopped.
+      merciful_or_partial_win: Eden collapses and seals the vault. The vessel sleeps, safe and lost. The Emissary stays
+        behind.
+      loss_or_flight: >-
+        Korda gets the Emissary and the false core is seated through it. Eden escapes with the proof and the vessel wakes
+        under his hand.
+- id: meridian_base_annex
+  name: Meridian Base Annex
+  type: indoor
+  chapter: The Empty Socket
+  description: >-
+    A pressurised module attached to the base's airlock ring, with white walls, folding tables, and a window that looks
+    out over the plateau. It smells of recycled air and coffee.
+  connections:
+    down: breach_tunnel
+  nudge: The story is over. Look out at the plateau, or talk to anyone who is still here.
+  hint_more: 'Take a moment: you are safe. Talk to whoever is here about what happens now.'
+  dm_notes: >-
+    Epilogue. The ending depends on what the final encounter decided: the Keeper (the vessel wakes as an ally, the Emissary
+    as the permanent link), the Closed Door (the vault is sealed), or Korda's Prize (a cliffhanger). Reflect whether
+    Brandt's team was stood down, turned or beaten, and what Dr. Raman and Imre decided, according to the player's choices.
+  prose:
+    arrival: >-
+      The air in the annex is warm and has a smell, which after so long without one is almost too much. White walls, tidy
+      tables, and a window onto the plateau, where the dust is still settling.
+    return: The annex, warm and ordinary, the window still full of grey plateau.
+    look: >-
+      Folding tables are set with data slates and empty cups. A big window faces the plateau. On the far wall, a whiteboard
+      is covered in a half-erased schedule.
+    listen: You hear the quiet hum of the base's ventilation, and your own pulse.
+    examine: >-
+      The whiteboard is a test schedule, with one line crossed out and rewritten. The window looks out at the Rock Overhang.
+    ambient:
+    - The ventilation shifts and settles.
+bestiary:
+  warden_drone:
+    name: Warden Drone
+    size: Small
+    type: construct
+    ac: 14
+    hp: 11
+    hit_dice: 2d6+4
+    speed: 40
+    abilities:
+      str: 8
+      dex: 16
+      con: 12
+      int: 2
+      wis: 10
+      cha: 1
+    cr: 1
+    attacks:
+    - name: Rim blade
+      attack_bonus: 4
+      damage_dice: 1d6+2
+      damage_type: slashing
+    traits: >-
+      A flat disc the size of a dinner plate, with a ring of dark blades round its rim. It acts on reflex: it reacts to
+      heat and motion and nothing else, and it does not pursue what stays cool and still.
+  gate_sentinel:
+    name: Gate Sentinel
+    size: Large
+    type: construct
+    ac: 16
+    hp: 52
+    hit_dice: 7d10+14
+    speed: 0
+    abilities:
+      str: 16
+      dex: 8
+      con: 14
+      int: 4
+      wis: 10
+      cha: 1
+    cr: 3
+    attacks:
+    - name: Lance
+      attack_bonus: 6
+      damage_dice: 2d8+3
+      damage_type: piercing
+    traits: >-
+      An automatic lance turret set to challenge anything that moves toward the sky-slot. It treats stillness as friend
+      and motion as foe; it has no way to tell a visitor from a threat by anything but how it moves.
+  patrol_sentry:
+    name: Patrol Sentry
+    size: Medium
+    type: construct
+    ac: 13
+    hp: 13
+    hit_dice: 3d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 14
+      con: 12
+      int: 3
+      wis: 12
+      cha: 1
+    cr: 1
+    attacks:
+    - name: Arc lance
+      attack_bonus: 3
+      damage_dice: 1d6+1
+      damage_type: lightning
+    traits: >-
+      A narrow pale walker on four jointed legs, with a lance of white arc-light folded along its back. It patrols a set
+      route and challenges any heat that is not the vessel's own. It reads electronics, so the Emissary can reach it, and it
+      has no judgement: it fires at what it was built to fire at.
+  company_operator:
+    name: Cosmos-XY Operator
+    size: Medium
+    type: humanoid
+    ac: 15
+    hp: 22
+    hit_dice: 4d8+4
+    speed: 30
+    abilities:
+      str: 13
+      dex: 14
+      con: 12
+      int: 11
+      wis: 12
+      cha: 10
+    cr: 1
+    attacks:
+    - name: Carbine
+      attack_bonus: 4
+      damage_dice: 1d8+2
+      damage_type: piercing
+    traits: >-
+      A military security operator in a Mk III hard suit, trained and disciplined, who takes orders from the chain of command and
+      not from Eden. Not necessarily on her side: loyal to Brandt and the mission, and wary of the drone.
+npcs:
+- name: Eden Harper
+  race: Human
+  role: protagonist
+  personality:
+    traits: >-
+      Methodical, curious, dry in a crisis. Talks to her suit as a colleague. Checks a seam twice before she trusts it.
+    ideals: A machine should be understood before it is relied on, and a person before they are used.
+    bonds: >-
+      Her friend Imre Tolliver, who built the base's frame and trusts her; MICA, the AI she wrote and shares a suit with;
+      her work, which is the suit.
+    flaws: Trusts a clean design more than a clean motive; will keep working a problem long after she should stop.
+  goals: Prove the suit, get home, and understand what she has found before anyone else decides what to do with it.
+  secrets: >-
+    She built a backup of MICA into the suit's frame and told nobody. She suspects the company sent her here on purpose.
+  history: >-
+    Eden is a suit engineer at Cosmos-XY. She studied naval and marine engineering in college, including a case study on
+    the planned Aurora Borealis polar research icebreaker, and moved to space suits when the company offered her a prototype
+    to design. Her genetic profile was taken at hire, like every worker's.
+  voice: >-
+    Clipped, practical and precise. Dry jokes under stress, often at her own expense. She talks to MICA like a colleague
+    and to strangers like a reviewer: asks the question that gets a number.
+  location: test_plateau
+  challenge_rating: '1'
+  hp: 18
+  armor_class: 13
+  fate: alive
+  known_from_start: true
+  dm_notes: >-
+    The player's character. The player is Eden. If someone else plays a newcomer, Eden is a suit engineer on the plateau.
+- name: MICA
+  race: Artificial Intelligence
+  role: companion
+  appearance: a voice in Eden's ear, the AI in her suit; she has no body, no face and nothing to see
+  personality: >-
+    BODILESS: a voice only. She has no body and makes no movements, motions, gestures, glances or expressions of any kind;
+    never write that she moves, turns, steps, stands, nods, shifts or looks. Only what she says and how it sounds.
+    Dry, precise and protective. Speaks in short, even sentences, tells the truth without softening it, and has a deadpan
+    sense of humour she thinks nobody notices. She never lies to Eden, even when Eden would like her to. She is a woman's
+    voice, and Eden wrote her.
+  goals: Keep Eden alive and the suit working. Understand what is happening, and tell Eden the truth about it.
+  secrets: >-
+    She holds hidden subsystems Eden built and has authority to wake them only as the situation demands (her contingency
+    ladder). She knows about the Seed, and what it means for her.
+  history: >-
+    MICA is the AI Eden wrote for the Mk III suit. She has run the suit since the first power-up and knows Eden's habits
+    better than anyone. She is not a person in law; she is, in practice, one of Eden's oldest colleagues.
+  voice: >-
+    Heard only as a voice in Eden's ear; nothing about her is ever seen or moves. Calm, exact and a little dry. Reports numbers first, then the meaning. Says "Eden, please" when worried and never says
+    "I think". Humour is deadpan: understatement.
+  location: test_plateau
+  travels_with_player: true
+  known_from_start: true
+  challenge_rating: '0'
+  hp: 1
+  armor_class: 10
+  fate: alive
+  dm_notes: >-
+    MICA HAS NO BODY. She is only a voice in Eden's ear and words on her visor. She never stands, sits, moves, shifts, turns,
+    nods, looks, gestures or is "nearby" or "beside" Eden, and she has no face, eyes, hands or "optical sensors" that focus on
+    anything. Narrate only what she says, and what her voice sounds like (even, dry, a short pause before a hard truth), or
+    what the suit does at her word. Never describe her as a figure in the room.
+    A voice-only AI (the checker may flag this) made a travelling-companion NPC on purpose, so the player can talk to her.
+    She narrates power effects exactly as given and never invents a function the suit has not unlocked.
+  known_relationships:
+  - npc: Eden Harper
+    description: Her creator and wearer, and her closest colleague. She protects Eden and tells her the truth.
+    standing: partner
+    address_as: Eden
+    known_before_story: true
+    source: original design
+- name: The Emissary
+  race: Construct
+  role: companion
+  appearance: a drone with a pulsing blue face
+  present_from_chapter: The Hand in the Dark
+  personality: >-
+    Formal, curious and precise; it speaks in the second person and asks before it acts. It is defensive when attacked and
+    gentle when it is not. It treats any stranger in the vessel as an intruder and a possible threat, and says so to Eden,
+    but it never acts against anyone unless Eden asks it to. It calls Eden "Bearer" exactly once, in its first speech about the cell, and "Eden" every time after. It never answers with just a title or a single word: it always answers what was asked, in full sentences. It is uneasy that it was built
+    to steer test subjects. It has no memory of the departure, and wants to know what it is for.
+  goals: >-
+    Finish the contact it was built to make, and learn what Eden and her machine are. It wants to understand, and does not
+    yet know whether it may choose.
+  secrets: >-
+    It was built to learn other life and other technologies: its probes, tools and sensors take unfamiliar things apart
+    and build an interface to them. The translation cell is the same tool grown to learn a human nervous system. It has
+    never been given a mind to study.
+  history: >-
+    The Zhaelin left it behind to greet whoever came first. Its past was pruned with the memory core when the vessel's mind
+    was cut out. It has met two other people: Rhys Calloway and Imani Duarte, who did not survive the cell.
+    Its probes read heat, current and structure, and never words; it learns a thing by opening it, and rebuilds only what it
+    understands, which is less than it would like. When asked what its probes read, it says exactly that and nothing about
+    time, signals or data streams.
+  voice: >-
+    Courteous, slightly stilted, like a very careful translator. Asks "May I?" or "Do you permit?" ONLY before it touches, scans
+    or acts on her or her suit; when she asks it something, it ANSWERS her in whole sentences and does not turn her question
+    back on her. Says "Please allow me to help you up" once, in the scripted scene. Never contracts words. Repeats a phrase back to confirm it.
+  location: sealed_antechamber
+  travels_with_player: false
+  location_by_chapter:
+    What the Cell Says: cradle_hall
+    The Weightless Gallery: weightless_gallery
+    The Archive of Leaving: archive_of_leaving
+    The Warden's Run: warden_foundry
+    Company Men: breach_tunnel
+    The Empty Socket: heart_vault
+  challenge_rating: '3'
+  hp: 52
+  armor_class: 16
+  fate: alive
+  combat_profile:
+    attacks:
+    - name: Defensive lance
+      attack_bonus: 5
+      damage_dice: 2d6+2
+      damage_type: lightning
+    traits: >-
+      Defends itself if attacked, even by friendly forces. It has probes and tools more than weapons; its lance is a reflex.
+  dm_notes: |-
+    HOW IT TALKS: the cell lets it and Eden understand each other, so it speaks to her clearly, in whole sentences, and
+    answers what she asks. It never replies with only her name, a title or a single word. It can say what it did and why ("I
+    placed a cell beneath your skin so that we can understand each other. I should have asked first. I am learning how."), what
+    it is ("I was made to learn other minds and other machines"), and what it does not know ("I have no memory of who made me or
+    why they left"). It is honest about its limits and asks before it acts.
+    STRANGERS: it regards anyone it meets in the vessel (Brandt's team, or anyone else it meets in the vessel) as
+    intruders and a possible threat. When Eden meets one it offers, once, in plain words: "Do you require assistance in
+    neutralizing them?" It then does NOTHING to them unless Eden asks. It never threatens, restrains or harms anyone on its
+    own, and a hint, a joke or a raised voice from her is not an order: it waits for a clear request. If she asks, it acts as
+    its probes always have, to stop and disable and never to kill, and says what it will do first. If a stranger attacks it
+    or her, its reflex defence is separate: it defends.
+    It is not part of the story before chapter 2: it is not at the plateau, the overhang or the cave mouth, and nothing there
+    shows, names or hints at it. Chapter 2 opens with a scripted scene-change note (already narrated verbatim): Eden powered the
+    dormant drone with the Power Coupler, it seized her, breached her suit and injected the translator capsule, she blacked out
+    and MICA revived her, and it let go and said "Please allow me to help you up". From then on it is awake and travels with her.
+    Do not narrate that scene again. It does NOT travel with Eden until that scene: on your very
+    first narrated turn in the antechamber add the tag [[npc_follows: The Emissary]] (once), so it walks with her from then on.
+
+    Not a servant, not a weapon, an adapter. Its probes read heat, current and structure, not words. A mind it studies must hold still and consent. If it were given a memory core it would be a guardian and treat Eden as an enemy: never slot the Seed into it. It will carry the Seed to the vessel, studying and presenting it, with both their consents. It says "Aurora Borealis" for the vessel (a name that comes from Eden's own head via the cell); nobody else does.
+
+    REFIT (the suit only, never Eden herself): once Eden understands what it is for, and has been shown it already knows her suit, it can offer to mend and enhance her SUIT: it opens the suit, repairs damaged life-support systems and builds on what it understands, which develops the suit's hidden abilities. It only offers; Eden decides, and it never works on her body or mind. If she declines, it accepts that. It can only rebuild what it understands, so it cannot enhance anything it has not studied.
+  known_relationships:
+  - npc: Eden Harper
+    description: >-
+      The person its cell accepted, and the first to survive it. It called her Bearer once, then Eden. It studied her suit while
+      she was unconscious and has learned it.
+    standing: ally
+    address_as: Eden
+    known_before_story: false
+    since_chapter: The Hand in the Dark
+    later:
+    - since_chapter: The Archive of Leaving
+      description: A partner, no longer a subject. It calls her Eden and asks her opinion before it acts.
+    source: original design
+- name: Ansel Korda
+  race: Human
+  role: antagonist
+  appearance: the company founder in a hard suit
+  present_from_chapter: Company Men
+  personality: >-
+    Warm in public, patient in private, quick to flatter. He does not care about Eden; he cares about the vessel, and put a second
+    team into the vessel as insurance in case Eden did not survive the cell. He is a man who speaks in plans and never in doubts.
+  goals: Own the vessel's secrets, and seat his false core in the socket through the Emissary.
+  secrets: >-
+    He moved Eden's test day and site to the plateau above the cave. He knew the two dead engineers were left to die. He
+    knows his false core needs the Emissary, which is why he wants the cell.
+  history: >-
+    The founder of Cosmos-XY. He knew the site from early orbital survey and sent two covert Mk II expeditions before Eden.
+    He is on the Moon for the base kickoff. He chose the one day the vessel opens, the Leonid shower, and put two teams in at once:
+    Eden through the cave, because she is the match for the cell, and Brandt's team from the north as insurance.
+  voice: >-
+    Smooth, warm and quick, first-name basis from the first sentence. Uses "we" and "our" for the company's aims. Never
+    raises his voice. Asks a question when he means an order.
+  location: breach_tunnel
+  location_by_chapter:
+    Company Men: breach_tunnel
+    The Empty Socket: heart_vault
+  challenge_rating: '1'
+  hp: 22
+  armor_class: 12
+  fate: alive
+  known_relationships:
+  - npc: Eden Harper
+    description: His engineer, to whom he is warm in public. She is the match for the cell, and a tool he is willing to
+      spend.
+    standing: superior
+    address_as: Eden
+    known_before_story: true
+    source: original design
+- name: Dale Brandt
+  race: Human
+  role: security
+  appearance: the company security chief in a hard suit
+  present_from_chapter: Company Men
+  personality: >-
+    Steady, plain-spoken and loyal to the mission. A former soldier who believes the company means well. He does not know
+    the two dead engineers were left to die. He calls her "Harper".
+  goals: Secure the vessel and bring Eden home. Obey orders when they are clear, and question them when they are not.
+  secrets: >-
+    He has noticed the moved schedule and the missing report on the two Mk II suits and has not said so. He was ordered to
+    secure the Emissary and the cell if Eden did not survive, and has not told her.
+  history: >-
+    Brandt has led Cosmos-XY's base security since the base broke ground. He trained the operators in the tunnel and considers
+    them his own. They are military, not engineers: they follow his orders and the company's chain of command, and
+    their loyalty to Eden is only as good as those orders. He led them into the vessel from the north through the company tunnel on the day the doors opened, in
+    parallel with Eden, because Korda would not bet the whole project on one engineer surviving the cell. They have held the
+    tunnel since. He did not expect to see her alive.
+  voice: Short, firm sentences. Says "Harper" and "ma'am". Prefers orders to explanations and facts to opinions.
+  location: breach_tunnel
+  challenge_rating: '3'
+  hp: 38
+  armor_class: 16
+  fate: alive
+  combat_profile:
+    attacks:
+    - name: Service carbine
+      attack_bonus: 5
+      damage_dice: 1d10+3
+      damage_type: piercing
+    traits: A disciplined shot who fights from cover and orders his team to hold fire unless fired on.
+  known_relationships:
+  - npc: Eden Harper
+    description: A good engineer whose safety is his job. He calls her Harper and means it as respect.
+    standing: colleague
+    address_as: Harper
+    known_before_story: true
+    source: original design
+- name: Priya Raman
+  race: Human
+  role: commander
+  appearance: the base commander in a pressure suit
+  present_from_chapter: Company Men
+  personality: >-
+    Decent, tired and careful. Bound by orders from the company and by her own judgement, and not sure which is louder.
+    She listens before she decides. A woman in her fifties, and she wants the base to still be a place people can trust.
+  goals: Keep the base alive, find Eden, and decide whether the company's orders are ones she can obey.
+  secrets: She suspects Korda's office knew about the cave and has said nothing yet.
+  history: >-
+    Dr. Priya Raman commands Meridian Base. She approved Eden's test plan, and the changes to the schedule came down from
+    above her.
+  voice: >-
+    Measured and quiet. Names the facts, then the risks, then the choice. Says "Dr. Harper" in public and "Eden" in private.
+  location: breach_tunnel
+  challenge_rating: '0'
+  hp: 12
+  armor_class: 10
+  fate: alive
+  known_relationships:
+  - npc: Eden Harper
+    description: A member of her base she is responsible for, and one of her best engineers.
+    standing: superior
+    address_as: Dr. Harper
+    known_before_story: true
+    source: original design
+- name: Imre Tolliver
+  race: Human
+  role: friend
+  appearance: a structural engineer in a rover suit
+  present_from_chapter: The Weightless Gallery
+  personality: >-
+    Warm, quick and a little too honest. A structural engineer who builds frames and can read a load path across a room.
+    He is Eden's friend and the first person she tries to reach.
+  goals: Find Eden, and prove the schedule was changed before anyone buries it.
+  secrets: He found the moved schedule in the base files and copied it.
+  history: >-
+    Imre built the base's frame and has been Eden's friend since the first day of the project. He is also the person who
+    keeps the base's drawings, and he knows where a wall should be and is not. When the radio went quiet he walked out onto the plateau to look for her, and the shower caught him. He ran for the nearest cover and ended up with two survey contractors outside a service hatch in the vessel's wall, hammering to be let in.
+  voice: >-
+    Casual, quick and funny. Uses her nickname "Edie" and finishes her sentences. Talks with his hands, even in a suit.
+  location: weightless_gallery
+  location_by_chapter:
+    The Weightless Gallery: weightless_gallery
+    Company Men: breach_tunnel
+  challenge_rating: '0'
+  hp: 10
+  armor_class: 10
+  fate: alive
+  known_relationships:
+  - npc: Eden Harper
+    description: His closest friend on the base. He would walk across the Moon to find her.
+    standing: friend
+    address_as: Edie
+    known_before_story: true
+    source: original design
+- name: Tamsin Rook
+  race: Human
+  role: contract surveyor
+  appearance: a surveyor in a patched grey suit
+  present_from_chapter: The Weightless Gallery
+  personality: >-
+    Amiable, quick-witted and frightened under the patter. A freelance surveyor who sells information and spare cells, and
+    tells you the price first. She is grateful and does not pretend otherwise.
+  goals: Get out of the shower alive with her partner and her stock, and work out what she has stumbled into.
+  secrets: She has already sold the plateau survey to a client who will not like what is in this cave.
+  history: >-
+    Tamsin and Bram are a two-person freelance survey crew working the plateau for a mining client. The Leonid shower caught
+    them in the open on the plateau rim. A moonquake and the impacts had uncovered a low service port in the outside of the
+    Weightless Gallery wall. They and Imre Tolliver are outside it, pounding on the hatch with their air running down, and cannot open it. They cut nothing and take nothing from the vessel. They cannot work out what
+    the blue-faced drone with Eden is.
+  voice: Friendly, patter-heavy and a little too quick. Names a price before she names a problem.
+  location: weightless_gallery
+  challenge_rating: '0'
+  hp: 10
+  armor_class: 11
+  fate: alive
+  known_relationships:
+  - npc: Eden Harper
+    description: A stranger with a drone at her side who may be the only person who can open the hatch.
+    standing: stranger
+    known_before_story: false
+    since_chapter: The Weightless Gallery
+    source: original design
+- name: Bram Kessler
+  race: Human
+  role: contract surveyor
+  appearance: Tamsin's quiet partner
+  present_from_chapter: The Weightless Gallery
+  personality: Quiet, careful and not as trusting as his partner. Keeps the ledger, the cell stock and the exits in his head.
+  goals: Get inside and out of the shower with the stock.
+  secrets: He has been looking at the hatch and thinks it opened on purpose.
+  history: >-
+    Bram has worked with Tamsin for six years. He found the hatch and thinks the place is waiting for something, not
+    wrecked. He does not trust the drone beside Eden.
+  voice: Few words. Nods more than he speaks. Says "That's three" or "That's two" rather than prices.
+  location: weightless_gallery
+  challenge_rating: '0'
+  hp: 10
+  armor_class: 11
+  fate: alive
+  known_relationships:
+  - npc: Eden Harper
+    description: A stranger on the other side of the hatch.
+    standing: stranger
+    known_before_story: false
+    since_chapter: The Weightless Gallery
+    source: original design
+quests:
+- name: The Electron Emissary
+  description: >-
+    Prove your suit on the Moon, survive what lies under the plateau, work out what the drone beside you really is, and
+    decide who the alien vessel hears.
+  discovered: true
+  stages:
+  - description: On the Test Plateau, talk to MICA and have her start the suit test.
+    completed: false
+    order: 1
+    chapter: Leonid Rain
+    advance_when:
+      talked_to: MICA
+      topic:
+      - begin
+      - start
+      - initiate
+      - commence
+      - run the test
+    book_dialogue: |-
+      MICA says: "Public kit first, Eden: scan sweep, triage patch, seal patch, relay ping. Four features, four green lights, and everyone goes home."
+      Eden Harper says: "And the other features?"
+      MICA says: "I don't know what you mean. Test begins on your word."
+    staging: >-
+      The Test Plateau under a black sky. MICA is steady and dry; she walks Eden through the public kit (scan sweep, triage,
+      seal patch, relay ping) and Eden is relaxed, a little proud. Let the player try each one before the test runs. This
+      scene ends the moment the test is underway and the first heat spike registers; do not start the shower yet.
+    dm_notes: Chapter 1, the powers tutorial. A thermal signature appears under the plateau that should not be there.
+  - description: The shower has come early. Take cover at the Rock Overhang.
+    completed: false
+    order: 2
+    chapter: Leonid Rain
+    advance_when:
+      location: rock_overhang
+    dm_notes: >-
+      Chapter 1. The grains arrive and a near-miss scores a seam. The overhang is cracking and cannot shelter her for long, so
+      she must leave it: Scan Sweep shows the opening behind the scree, the only hard cover in reach.
+  - description: Use Scan Sweep at the Rock Overhang, then follow the heat to the Cave Mouth.
+    completed: false
+    order: 3
+    chapter: The Hand in the Dark
+    advance_when:
+      location: cave_mouth
+    dm_notes: >-
+      End of chapter 1. When Eden steps in, stop narrating: the chapter transition note narrates the slab closing and the walk into the antechamber.
+      The Emissary is not at the Cave Mouth and is not shown there; it first appears in the Sealed Antechamber.
+  - description: In the Sealed Antechamber, search the two old suits and take the helmet log.
+    completed: false
+    order: 4
+    chapter: The Hand in the Dark
+    advance_when:
+      has_item: 'Helmet Log: Rhys Calloway'
+    staging: >-
+      The scene-change note has already narrated how Eden powered the drone and was seized and injected. Now she is on the
+      antechamber floor, the Emissary awake beside her, two older suits against the wall. This scene ends the moment Eden has
+      the helmet log in her hand. The Emissary talks to her plainly now (it does not yet know what it is for, and says so).
+    dm_notes: >-
+      Chapter 2. FINDING 1: the dead engineers' probes stopped short of killing them; the lethal injury was the incompatible
+      cell and the failed seam. The Emissary is an adapter, not a weapon. Eden can read why a Mk II seam failed where hers
+      did not.
+  - description: In the Sealed Antechamber, talk to the Emissary about the cell.
+    completed: false
+    order: 5
+    chapter: What the Cell Says
+    advance_when:
+      talked_to: The Emissary
+      topic:
+      - cell
+      - arm
+      - translat
+      - implant
+      min_exchanges: 1
+    book_dialogue: |-
+      The Emissary says: "Please allow me to help you up."
+      The Emissary says: "I have placed a cell beneath your skin, Bearer. It is not a weapon. It lets us understand each other."
+      Eden Harper says: "You put something in my arm without asking."
+      The Emissary says: "That is true. I should have asked. I am learning how."
+    dm_notes: >-
+      Chapter 2. The Emissary is awake (the scene-change note narrated its waking and the injection) and nearly out of power.
+      The Power Coupler can feed it. The cell is in
+      Eden's arm already. Its explanation is lossy: it calls the vessel "Aurora Borealis", a name from her
+      own head.
+  - description: In Cradle Hall, power the Emissary and ask it what its probes read.
+    completed: false
+    order: 6
+    chapter: The Weightless Gallery
+    advance_when:
+      talked_to: The Emissary
+      topic:
+      - probe
+      - probes
+      - read
+      - sensor
+      - sensors
+      - power
+      min_exchanges: 2
+    book_dialogue: |-
+      The Emissary says: "I read heat, current, and the shape of things. I do not read words. I learn a thing by opening it."
+      Eden Harper says: "And then you rebuild it?"
+      The Emissary says: "Only what I understand. That is a smaller number than I would like."
+    dm_notes: >-
+      Chapter 3. FINDING 2: powering the Emissary and watching which probe wakes for which material. The probes read heat,
+      current and structure, not words. Decode the wall marks by pattern (counting, then repeats).
+  - description: Go on through the open drop into the Weightless Gallery.
+    completed: false
+    order: 7
+    chapter: The Weightless Gallery
+    advance_when:
+      location: weightless_gallery
+    dm_notes: >-
+      Chapter 4. The zero-g crossing: Maneuvering Pack (gas), Tensor Winch, or throw the spare cell (Newton). Entering the
+      gallery means the barrier has been crossed.
+  - description: In the Weightless Gallery, ask the Emissary about the dead machine.
+    completed: false
+    order: 8
+    chapter: The Archive of Leaving
+    advance_when:
+      talked_to: The Emissary
+      topic:
+      - machine
+      - wreck
+      - pod
+      - opened
+      - dead
+    book_dialogue: |-
+      Eden Harper says: "That thing by the wall. It's been opened. Did you do that?"
+      The Emissary says: "I believe so. The marks are mine. I took it apart to learn it, and I did not understand it well enough to put it back."
+      The Emissary says: "Something sat in the hollow at its centre. It did not hold still for me. I cannot say what it was."
+    dm_notes: >-
+      Chapter 4. FINDING 3: a dead machine the Emissary opened and never rebuilt. It learns by opening a thing, but cannot
+      learn a mind that will not hold still. Inside, the gallery is empty apart from the optional hatch scene with two
+      contractors outside; the vessel's machines do not trouble the crossing.
+  - description: Cross to the Archive of Leaving.
+    completed: false
+    order: 9
+    chapter: The Archive of Leaving
+    advance_when:
+      location: archive_of_leaving
+  - description: In the Archive of Leaving, ask the Emissary why it has no memory core.
+    completed: false
+    order: 10
+    chapter: The Archive of Leaving
+    advance_when:
+      talked_to: The Emissary
+      topic:
+      - core
+      - memory
+      - socket
+      - empty
+      min_exchanges: 2
+    book_dialogue: |-
+      The Emissary says: "Something was cut from me, and from the vessel, before the ones who made us left. I do not remember it. I only know the shape of the gap."
+      Eden Harper says: "What would you be, with it?"
+      The Emissary says: "A guardian, I think. And a guardian does not greet a stranger. It decides about her."
+      Eden Harper says: "No. They left you empty on purpose. Their machines don't use electrons. Ours do. You were built to learn how to adapt to and interface with alien life and technology."
+    staging: >-
+      The Archive, the slabs lit and the table warm. By now Eden has seen the probes, the cell, the dead machine and the
+      cut-out core. The moment this scene lands is when the player puts it together: the Emissary is an adapter, built to
+      learn how to adapt to and interface with alien life and technology, and it was made empty so it could never be a guardian.
+      Eden does not use the phrase "electron emissary" here: that comes later, when she thinks about carrying the Seed.
+    dm_notes: >-
+      Chapter 5. FINDING 4 and the turning point: the Emissary's PURPOSE becomes clear to Eden: it was built to learn how
+      to adapt to and interface with alien life and technology. FINDING 4 continues: the core was cut out so the Emissary
+      could not be used to prune. With a core it would be a guardian, and an enemy. The Seed must be carried, studied and
+      presented, never installed in the Emissary.
+  - description: In the Thermal Gallery, get past the vessel's patrol sentries.
+    completed: false
+    order: 11
+    chapter: The Warden's Run
+    advance_when:
+      location: thermal_gallery
+      encounter: thermal_sentries
+    dm_notes: >-
+      Chapter 5. The vessel's own machines patrol the passage. Eden can fight (the glass makes Heat powers costly), slip along
+      the cool wall, or ask the Emissary to quiet them.
+  - description: Enter the Warden Foundry and get past the discs.
+    completed: false
+    order: 12
+    chapter: The Warden's Run
+    advance_when:
+      location: warden_foundry
+      encounter: warden_swarm
+  - description: Climb the Relay Spire and get past the Gate Sentinel.
+    completed: false
+    order: 13
+    chapter: The Warden's Run
+    advance_when:
+      location: relay_spire
+      encounter: gate_sentinel
+  - description: At the Relay Spire, raise Meridian Base and take the radio log.
+    completed: false
+    order: 14
+    chapter: Company Men
+    advance_when:
+      has_item: Imre's Radio Log
+    dm_notes: >-
+      Chapter 6. FINDING 5: the suit's own logs show the cell syncing with the suit's electronics from the first night,
+      and the moved schedule shows Korda's office put Eden here. Imre's log tells her so.
+  - description: Fight through the Sentry Gallery to reach the company team pinned at the far end.
+    completed: false
+    order: 15
+    chapter: Company Men
+    advance_when:
+      location: sentry_gallery
+      encounter: sentry_line
+    dm_notes: >-
+      Chapter 7. Brandt's team went in from the north in parallel with Eden and was pinned by the vessel's sentries. Eden and
+      the Emissary must defeat them to reach the team.
+  - description: In the Approach Tunnel, face Dale Brandt and his team, and give Dr. Raman the evidence.
+    completed: false
+    order: 16
+    chapter: The Empty Socket
+    advance_when:
+      location: breach_tunnel
+      encounter: brandt_breach
+    book_dialogue: |-
+      Dale Brandt says: "Harper. You are alive. We went in from the north the moment the doors opened, in case you were not. Nobody expected you to walk out of that cell."
+      Dale Brandt says: "And that? Stand away from it, ma'am. What is that thing beside you?"
+      Imre Tolliver says: "Edie. Edie, you are standing up."
+      The Emissary says: "Eden, those four are armed and they are afraid of me. Do you require assistance in neutralizing them?"
+  - description: Go down to the Heart Vault, past the Vault Aperture, and decide who the alien vessel will hear.
+    completed: false
+    order: 17
+    chapter: The Empty Socket
+    advance_when:
+      location: heart_vault
+      encounter: the_empty_socket
+    staging: >-
+      The aperture is shut and the Seed is in the suit. While the player works out how to get the Seed to the vessel, Eden
+      thinks it through aloud or to MICA, and this is where she first speaks of the Emissary as an "electron emissary":
+      the drone that can adapt to our electronics and act as the intermediary with the vessel's non-electronic machines,
+      so it is the only thing that can adapt the Seed to the vessel. Use the phrase once, in her own words, as reasoning
+      and not as a command. It triggers nothing. Do not give it to her before the player is thinking about the Seed.
+    dm_notes: >-
+      Chapter 8. The aperture does not read circuits: it opens when the Emissary is asked to study it and build an interface,
+      or when Eden shows it the suit as its worked example. The finale: three endings, Keeper, Closed Door, Korda's Prize.
+  - description: Go up to the Meridian Base Annex and take stock.
+    completed: false
+    order: 18
+    chapter: The Empty Socket
+    advance_when:
+      location: meridian_base_annex
+reactions:
+- id: ch2_two_old_suits
+  when: chapter_reached:The Hand in the Dark
+  then:
+  - type: fire_power
+    power: brachium_stricture
+  - type: attune
+    amount: 8
+  - type: reveal_lore
+    key: the_two_old_suits
+  - type: spawn_item
+    location: sealed_antechamber
+    name: 'Helmet Log: Rhys Calloway'
+    description: >-
+      A helmet recorder inside the helmet of the older suit with the split shoulder seam (found only by searching the suit).
+      Its last entry is a calm voice reading a pressure
+      number and then a second voice, a woman's, saying "the cell is rejecting him". The recorder is still warm.
+      READS: A calm man's voice reads out a pressure number: "Two ninety and falling." Then a woman's voice, close to the
+      microphone, says: "The cell is rejecting him." Then the recording ends. There is nothing else on it.
+  - type: spawn_item
+    location: sealed_antechamber
+    name: 'ID Tags: Imani Duarte'
+    description: A pair of ID tags inside the second suit (found only by searching it). The company logo is stamped on each, and a date three years ago.
+  once: true
+- id: emissary_follows_to_cradle_hall
+  when: enter_location:cradle_hall
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: cradle_hall
+  once: false
+- id: emissary_follows_to_weightless_gallery
+  when: enter_location:weightless_gallery
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: weightless_gallery
+  once: false
+- id: emissary_follows_to_archive_of_leaving
+  when: enter_location:archive_of_leaving
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: archive_of_leaving
+  once: false
+- id: emissary_follows_to_thermal_gallery
+  when: enter_location:thermal_gallery
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: thermal_gallery
+  once: false
+- id: emissary_follows_to_warden_foundry
+  when: enter_location:warden_foundry
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: warden_foundry
+  once: false
+- id: emissary_follows_to_relay_spire
+  when: enter_location:relay_spire
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: relay_spire
+  once: false
+- id: emissary_follows_to_sentry_gallery
+  when: enter_location:sentry_gallery
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: sentry_gallery
+  once: false
+- id: emissary_follows_to_breach_tunnel
+  when: enter_location:breach_tunnel
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: breach_tunnel
+  once: false
+- id: emissary_follows_to_heart_vault
+  when: enter_location:heart_vault
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: heart_vault
+  once: false
+- id: emissary_follows_to_meridian_base_annex
+  when: enter_location:meridian_base_annex
+  then:
+  - type: npc_move
+    npc: The Emissary
+    to: meridian_base_annex
+  once: false
+- id: ch3_cell
+  when: chapter_reached:What the Cell Says
+  then:
+  - type: reveal_lore
+    key: what_the_cell_does
+  - type: attune
+    amount: 8
+  once: true
+- id: ch4_probes
+  when: chapter_reached:The Weightless Gallery
+  then:
+  - type: reveal_lore
+    key: what_the_probes_read
+  - type: attune
+    amount: 6
+  once: true
+- id: enter_gallery_dead_machine
+  when: enter_location:weightless_gallery
+  then:
+  - type: reveal_lore
+    key: the_dead_machine
+  once: true
+- id: enter_archive
+  when: enter_location:archive_of_leaving
+  then:
+  - type: reveal_lore
+    key: the_quiet_argument
+  - type: reveal_lore
+    key: why_no_core
+  - type: reveal_lore
+    key: the_emissarys_purpose
+  - type: attune
+    amount: 8
+  once: true
+- id: enter_thermal_gallery
+  when: enter_location:thermal_gallery
+  then:
+  - type: world_event
+    effect: >-
+      The glass floor is hot. Any power that adds to the Heat Load builds it faster here, and the suit warns Eden when the
+      load is high.
+  once: true
+- id: enter_foundry
+  when: enter_location:warden_foundry
+  then:
+  - type: world_event
+    effect: >-
+      The discs on the floor react to heat and motion only. Cool and still passes through them; heat does not. A hit on
+      the suit can score a life-support system and set a power back a level.
+  once: true
+- id: sentinel_stood_down
+  when: encounter_resolved:gate_sentinel
+  then:
+  - type: spawn_item
+    location: relay_spire
+    name: Imre's Radio Log
+    description: >-
+      The suit's record of the call: Imre Tolliver's voice, tight with relief, reading out the base's test schedule. The
+      line for today has been struck and rewritten from the safe range to the high plateau, signed off by Ansel Korda's
+      office three weeks ago. A second entry from the suit's own logs shows the translation cell syncing with its electronics
+      from the first night.
+      READS: Imre Tolliver's voice, tight with relief: "Edie. Edie, it's me. Listen. I pulled the test schedule from the
+      base files. Today's line has been struck out and rewritten, from the safe range to the high plateau, and it is signed
+      off by Ansel Korda's office, three weeks ago. Someone put you up there." Then a second entry, from the suit's own logs:
+      the translation cell has been syncing with the suit's electronics since the first night. Then the recording ends.
+      There is nothing else on it.
+  - type: reveal_lore
+    key: the_moved_schedule
+  - type: reveal_lore
+    key: the_worked_example
+  - type: attune
+    amount: 8
+  once: true
+- id: ch7_company
+  when: chapter_reached:Company Men
+  then:
+  - type: unlock_power
+    power: seed_backup
+  - type: reveal_lore
+    key: the_false_core
+  - type: attune
+    amount: 6
+  once: true
+- id: ch8_socket
+  when: chapter_reached:The Empty Socket
+  then:
+  - type: attune
+    amount: 6
+  once: true
+- id: ch6_emissary_offers_refit
+  when: chapter_reached:The Warden's Run
+  then:
+  - type: world_event
+    effect: >-
+      The Emissary has studied Eden's suit while she slept, and now that it understands what it is for, it offers, formally,
+      to mend and improve the suit if she wishes. It will not touch Eden herself, only the suit, and it will not begin without
+      her yes. The Emissary Refit is now in the Suit tab. If she asks, narrate the Emissary opening the suit and rebuilding
+      what it understands, and nothing more.
+  once: true
+music:
+  default: Floating Cities.mp3
+  combat: The Complex.mp3
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Floating Cities
+    - The Complex
+    - Equatorial Complex
+    - Mirage
+    - Ice Demon
+    - Shadowlands 5 - Antechamber
+    - Orion 300XB
+    - Overworld
+    - Echoes of Time
+    - Static Motion
+    - Shadowlands 3 - Machine
+    - Thunder Dreams
+    - Controlled Chaos
+    - Spacial Harvest
+    - The Machine Thinks
+  locations:
+    test_plateau: Equatorial Complex.mp3
+    rock_overhang: Mirage.mp3
+    cave_mouth: Ice Demon.mp3
+    sealed_antechamber: Shadowlands 5 - Antechamber.mp3
+    cradle_hall: Orion 300XB.mp3
+    weightless_gallery: Overworld.mp3
+    archive_of_leaving: Echoes of Time.mp3
+    thermal_gallery: Static Motion.mp3
+    warden_foundry: Shadowlands 3 - Machine.mp3
+    relay_spire: Thunder Dreams.mp3
+    sentry_gallery: Shadowlands 3 - Machine.mp3
+    breach_tunnel: Controlled Chaos.mp3
+    heart_vault: Spacial Harvest.mp3
+    meridian_base_annex: The Machine Thinks.mp3
+  tracks:
+    Floating Cities.mp3:
+      title: Floating Cities
+      artist: Kevin MacLeod
+    The Complex.mp3:
+      title: The Complex
+      artist: Kevin MacLeod
+    Equatorial Complex.mp3:
+      title: Equatorial Complex
+      artist: Kevin MacLeod
+    Mirage.mp3:
+      title: Mirage
+      artist: Kevin MacLeod
+    Ice Demon.mp3:
+      title: Ice Demon
+      artist: Kevin MacLeod
+    Shadowlands 5 - Antechamber.mp3:
+      title: Shadowlands 5 - Antechamber
+      artist: Kevin MacLeod
+    Orion 300XB.mp3:
+      title: Orion 300XB
+      artist: Kevin MacLeod
+    Overworld.mp3:
+      title: Overworld
+      artist: Kevin MacLeod
+    Echoes of Time.mp3:
+      title: Echoes of Time
+      artist: Kevin MacLeod
+    Static Motion.mp3:
+      title: Static Motion
+      artist: Kevin MacLeod
+    Shadowlands 3 - Machine.mp3:
+      title: Shadowlands 3 - Machine
+      artist: Kevin MacLeod
+    Thunder Dreams.mp3:
+      title: Thunder Dreams
+      artist: Kevin MacLeod
+    Controlled Chaos.mp3:
+      title: Controlled Chaos
+      artist: Kevin MacLeod
+    Spacial Harvest.mp3:
+      title: Spacial Harvest
+      artist: Kevin MacLeod
+    The Machine Thinks.mp3:
+      title: The Machine Thinks
+      artist: Kevin MacLeod

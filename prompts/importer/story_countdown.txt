@@ -1,0 +1,18 @@
+# story countdown prompt
+# Used by: tools/story_polish.py -> run_countdown() (one call per campaign)
+#
+# Some books put the protagonist on a clock ("forty minutes until the last ring fails"). Code finds sentences that
+# state a span of time; this asks which one, if any, is the deadline the whole story is racing against. Bounded in code:
+# only a numbered candidate may be chosen, and the length of time comes from the sentence, never from the model.
+#
+# Variables: {candidates}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping turn a novel into a story game. Below are numbered sentences from the book that state a length of time.
+
+{candidates}
+
+Is ONE of them a deadline that the main character is racing against, that starts a countdown the story then runs
+down to (a bomb, a ship about to be lost, a rescue window)? A casual remark, a length of a journey, an age, or a past
+event is NOT a countdown.
+
+Answer with ONE JSON object: {{"n": 4}} for the single best one, or {{"n": 0}} if none is a real countdown.

@@ -1,0 +1,67 @@
+# noun_classify_chunk prompt
+# Used by: tools/entity_extract.py -> classify_nouns_by_chunk_vote()
+# Deterministic discovery (deterministic_extract.py's NER pass) finds
+# every candidate proper-noun span and defaults it to a type based on
+# spaCy's own tag -- confirmed real and repeatedly wrong for this
+# project's own source book: "Ivardra" tagged ORG, "Crocodile" tagged a
+# location purely because it opens a quoted sentence, "Rivia"/"Mahakam"/
+# "Harrow Gate" all genuinely GPE-tagged but never actually depicted as
+# a place anyone stands in -- each only ever mentioned in passing
+# (an origin, a title, a comparison). This prompt is called ONCE PER
+# TEXT CHUNK (never once for the whole book, which would just repeat the
+# same free-form "read this and decide" task shape that made every model
+# tested hallucinate) -- it only ever votes on candidates a deterministic
+# pass already found AND that a deterministic word-boundary check already
+# confirmed appear literally in THIS chunk's own text. One chunk's vote
+# is a weak, local signal (a name introduced by title in one paragraph
+# might read differently in the very next one); the calling code
+# accumulates votes across every chunk a candidate appears in and takes
+# the majority -- this prompt's only job is to give ONE chunk's honest
+# read, not to resolve the whole book on its own.
+# Variables: {chunk_text} {candidate_list}
+# Note: response is line-based, NOT JSON -- matches every other bounded
+# classification call in this pipeline (lore_classify.txt,
+# encounter_classify.txt), simpler to parse reliably than JSON for a
+# short list of one-word answers.
+You are reading ONE PASSAGE from a larger story, to help classify some
+already-identified proper nouns.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE PASSAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{chunk_text}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE TASK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Below is a list of proper nouns already confirmed to appear somewhere in
+this exact passage. For EACH one, decide what it is BASED ONLY ON HOW
+THIS PASSAGE USES IT -- not on any outside knowledge, not on how the name
+sounds, not on what you'd expect a name like that to be:
+
+- person -- a specific individual character (a name, however it's
+  introduced -- by title, by kinship, by nickname).
+- place -- a physical location this passage actually depicts someone
+  being at, arriving at, standing in, or moving through. NOT a place that
+  is merely named in passing -- someone's stated origin ("of Rivia",
+  "from Harrow Gate"), a distant place only described from afar ("Mahakam,
+  in the mountains, is teeming with..."), or part of a list of territories
+  in someone's title.
+  place ONLY when the passage puts a character bodily there, in the scene
+  happening right now.
+  If unsure whether the passage really depicts presence there, prefer
+  the answer below instead of guessing place.
+- thing -- anything else: a title or territory named only in passing, an
+  origin/demonym, a comparison ("teeth like a crocodile's"), an object,
+  a creature, an abstract concept, or a name you cannot place confidently
+  as a person actually present or a place actually visited in THIS
+  passage.
+
+Candidates:
+{candidate_list}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+One line per candidate, in the exact order given, nothing else:
+<candidate name>: <person|place|thing>

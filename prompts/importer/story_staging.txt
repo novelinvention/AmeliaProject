@@ -1,0 +1,28 @@
+# story staging prompt
+# Used by: tools/story_polish.py -> run_staging() (one call per quest step)
+#
+# The narrator needs to know how a scene feels and, above all, EXACTLY where it stops, or it plays the next scene early.
+# Bounded in code: two to four sentences, the last starting "This scene ends the moment", no game mechanics, every
+# name from the cast or the book, and the ending must be made of the passages' own words.
+#
+# Variables: {step} {place} {people} {before} {after} {passages}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping a narrator run one scene of a story game made from a novel.
+
+THE STEP THE PLAYER IS ON: {step}
+WHERE IT HAPPENS: {place}
+WHO IS THERE: {people}
+THE STEP BEFORE IT: {before}
+THE STEP AFTER IT: {after}
+
+PASSAGES FROM THE BOOK:
+{passages}
+
+Write "staging": two to four plain sentences for the narrator.
+1. What the scene feels like and what each person there wants, using only the passages.
+2. The LAST sentence must begin "This scene ends the moment" and name the one concrete thing in the passages that
+   closes this scene (something said, done or arriving). Do not use anything that belongs to the step after it.
+Use only people and facts in the passages. No dice, numbers or game words. If the passages do not show this scene,
+answer an empty string.
+
+Answer with ONE JSON object: {{"staging": "..."}}

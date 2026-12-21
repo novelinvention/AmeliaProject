@@ -1,0 +1,39 @@
+# book_dialogue prompt
+# Used by: tools/book_dialogue.py -> run_book_dialogue() (one call per quest step that has the player talk to someone)
+#
+# Finds the book's own spoken lines for the exchange that completes a talk step, so the narrator can use them word
+# for word instead of inventing a reply. Bounded like cast_dossier.txt: passages are gathered and numbered in code;
+# every line the model returns carries a passage NUMBER and text that must appear in that passage word for word
+# (checked in code -- a line that doesn't is dropped); speakers must be names from the cast list.
+#
+# Variables: {npc} {protagonist} {step} {where} {topic} {before} {after} {hint} {cast} {passages}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping turn a book into a role-playing game. In one scene the player, playing {protagonist}, must talk to {npc}.
+The game wants the book's own words for that conversation so the narrator can use them exactly.
+
+The step the player is on: {step}
+Where it happens: {where}
+What the player will ask about: {topic}
+The step just before this one: {before}
+The step just after this one: {after}
+{hint}
+
+Cast (use these names for speakers): {cast}
+
+Numbered passages from the book:
+
+{passages}
+
+Find the exchange in these passages where {npc} speaks to {protagonist} (or, if the book never puts them together here,
+where {npc} says what this step is about). Return the spoken lines in the order the book gives them, as ONE JSON object:
+{{"protagonist_present": true or false,
+  "lines": [{{"speaker": "<a name from the cast list>", "passage": <passage number>, "text": "<the line, copied EXACTLY from that passage, quote marks and speech tags included, e.g. \\"Very well,\\" she said.>"}}]}}
+
+Rules:
+- Copy every line word for word from the passage. Never paraphrase, shorten inside a line, merge two lines, or write a line the book does not have.
+- Include {protagonist}'s own spoken lines in the exchange, in order, as speaker {protagonist}.
+- Include only dialogue (and the short speech tags around it). No narration paragraphs.
+- Keep it to the one exchange this step is about, at most 12 lines. Do not use lines from a different scene: not the scene of the step just before (it comes earlier in the book) and not the scene of the step just after (it comes later).
+- Choose the exchange that happens in the place named above, and prefer {npc}'s replies on the subject the player asks about.
+- "protagonist_present" is true only if {protagonist} takes part in or is clearly present for the exchange.
+- If none of the passages holds this exchange, answer {{"protagonist_present": false, "lines": []}}.

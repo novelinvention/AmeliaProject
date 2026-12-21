@@ -1,0 +1,208 @@
+# narrator_user_turn fragments
+# Used by: app/llm/prompts.py -> narrator_user_turn()
+# The narrator's per-turn user-message prompt isn't one static block --
+# it's assembled from whichever of these ~20 pieces actually apply this
+# turn (is there a pending encounter? did the player just search? etc).
+# The Python function still decides WHICH sections to include and in
+# what order, and still formats dynamic lists (NPC names, exits,
+# quests...) itself; only the literal instructional/header text for each
+# piece lives here. See app/llm/prompts.py for the assembly logic itself.
+
+# SECTION: game_state_header
+═══ GAME STATE ═══
+
+# SECTION: current_location_header
+═══ CURRENT LOCATION ═══
+
+# SECTION: prewritten_header
+# The pre-written prose block and its reuse protocol. Only included when the
+# campaign actually has authored prose for this location (every campaign
+# imported before tools/import_adventure.py's --backfill-prose has none, and
+# for those this block is absent entirely and the turn behaves exactly as it
+# always did). See app/agents/prose_decision.py for the parsing side.
+═══ PRE-WRITTEN NARRATION FOR THIS PLACE ═══
+
+# SECTION: prewritten_intro
+This narration was authored for this location in advance. It is already true and already grounded — prefer it whenever it answers what the player just did, instead of writing something new that says the same thing in different words.
+
+# SECTION: prewritten_protocol
+Decide whether one of the pre-written passages above already answers the player's action.
+
+Reply in EXACTLY one of these two forms, starting with the DECISION line:
+
+DECISION: REUSE <slot>
+REASON: <one short sentence>
+
+  — use this when a passage fits. Name the slot exactly as labelled above. Do NOT rewrite, expand, or quote the passage; the game inserts it for you.
+
+DECISION: NEW
+REASON: <one short sentence saying what the pre-written text does not cover>
+PROSE:
+<your narration>
+
+  — use this only when the action asks for something genuinely not covered above (a specific object, a targeted question, a consequence). Prefer REUSE when it is a close fit.
+
+ALWAYS choose NEW when the action involves a person: talking to, asking, answering, greeting, questioning, persuading, threatening or attacking anyone. The passages above describe an empty place and contain no people at all, so they can never answer an action aimed at someone. Reusing scenery to answer "I talk to X" is always wrong.
+
+# SECTION: scene_established_header
+# Kept deliberately terse. The reasoning behind this split (measured: 14 of
+# 15 fired guards were repetition, and seven consecutive different actions
+# each re-opened with the same paragraph about the same room) belongs in
+# app/llm/prompts.py's code comment, NOT in tokens spent every single turn --
+# padding the prompt with justification is what degraded instruction-following
+# in the first place.
+═══ SETTING (background only — already shown to the player) ═══
+
+# SECTION: scene_established_footer
+Answer only what the action asks. Describe the room or who is here ONLY if the player asked to look or what they see; never otherwise. A danger above (fire, smoke) is still happening: work it in. Small action, short answer.
+
+# SECTION: exits_header
+═══ ACTUAL EXITS FROM HERE ═══
+
+# SECTION: exits_intro
+The only places the character can actually travel to from here (via the exit buttons/map — not decided by this narration):
+
+# SECTION: exits_footer
+If asked for directions or which way to go, answer using these exact names. Do NOT invent compass directions, roads, landmarks, or other destinations not on this list — if nothing on it plausibly leads where the character wants to go, say so honestly rather than making up a path. The character only travels by the exit buttons: if the player's words try to go somewhere, do not narrate arriving; say which exit button to press.
+
+# SECTION: route_header
+═══ ROUTE TO A FAR-OFF PLACE THE PLAYER ASKED ABOUT ═══
+
+# SECTION: route_intro
+The player's action named a location that is NOT one of the immediate exits above. The true route through the real map is:
+
+# SECTION: route_footer
+If this is a route (not a 'no known route' message), describe travel there only in terms of these real places, in this order — do not invent compass directions, landmarks, or terrain along the way. If it says no route is known, say so honestly; do not invent one anyway.
+
+# SECTION: stationary_this_turn
+This turn does not move the character. They remain in {location_name} for the entire response — do not narrate them traveling to, entering, or arriving at any other location or building this turn, even one mentioned by name above or in an earlier turn. If the action references somewhere else (asking about it, recalling it), describe that from right here, without relocating the character there.
+
+# SECTION: location_confirmation
+Before writing any narration, output one line by itself, in exactly this format: [LOCATION: {location_name}] — copy the Location value from GAME STATE above character-for-character. This line is a private confirmation the game reads and removes before the player ever sees your response; it must never be part of the narrative voice, and nothing else belongs on that line.
+
+# SECTION: location_reminder
+(Ground everything above in one fact before you respond: the character is physically at {location_name} right now, and nowhere else, for this entire response.)
+
+# SECTION: condition_mechanics_header
+═══ ACTIVE CONDITION MECHANICS (SRD — enforce exactly) ═══
+
+# SECTION: dm_notes_header
+═══ DM NOTES (secret — never reveal directly) ═══
+
+# SECTION: location_mechanics_header
+═══ LOCATION MECHANICS (DM only — enforce exactly) ═══
+
+# SECTION: entry_events_header
+═══ WHAT JUST HAPPENED ON ENTERING (already resolved — narrate these results) ═══
+
+# SECTION: encounter_header
+═══ ENCOUNTER TRIGGERED (narrate the creatures appearing — combat is imminent) ═══
+
+# SECTION: world_events_header
+═══ WORLD EVENTS (background happenings elsewhere in the region, not tied to any specific place — the campaign has no location for these. Weave each in as ambient rumor, distant news, a traveler's report, or something the player senses or hears about. Do NOT stage one as directly witnessed, happening right in front of the player, or as anything they could fight or act on this turn — unless the player's own current action independently makes that plausible) ═══
+
+# SECTION: party_present_header
+═══ OTHER PLAYERS PRESENT ═══
+
+# SECTION: party_present_intro
+The following player characters are also in this location — acknowledge them naturally in your narration:
+
+# SECTION: who_is_here_header
+═══ WHO IS PHYSICALLY HERE ═══
+
+# SECTION: who_is_here_intro
+The complete, real list of NPCs actually present at the character's current location right now. Do not narrate any NPC as physically present, speaking, or acting in this scene unless their name is listed here (or the OTHER PLAYERS PRESENT list above, for other party members) -- not even one mentioned in NPC CONTEXT below or in RECENT EVENTS, unless they also appear here. Some entries may be a description rather than a name ("an old tinker", "a hooded figure") -- the party has not learned that character's name yet, so refer to them by that description and never invent or guess a name for them.
+
+# SECTION: who_is_here_empty
+None — nobody else is here.
+
+# SECTION: active_quests_header
+═══ ACTIVE QUESTS ═══
+
+# SECTION: active_quests_empty
+None
+
+# SECTION: current_objective_header
+═══ CURRENT OBJECTIVE ═══
+
+# SECTION: recent_events_header
+═══ RECENT EVENTS (oldest → newest — HISTORY ONLY) ═══
+
+# SECTION: recent_events_intro
+These already happened and are for background context only. They are NOT what is happening right now. The character's CURRENT location and situation are defined above under GAME STATE / CURRENT LOCATION — do not re-narrate a past event below as if it were still in progress or as if the character is returning to it now. This also applies to specific people, objects, and details an earlier event mentions at a DIFFERENT location: do not carry them into this turn's scene as if they were part of the character's current surroundings (e.g. an object or a person's exact position from an earlier location, described again here as if found in this one). Only LOCATION MECHANICS / ITEMS HERE / WHO IS PHYSICALLY HERE above define what's actually present right now.
+
+# SECTION: recent_events_empty
+None
+
+# SECTION: spell_mechanics_header
+═══ SPELL MECHANICS ═══
+
+# SECTION: dice_results_header
+═══ DICE RESULTS (authoritative — do not contradict) ═══
+
+# SECTION: dice_failure
+This action DID NOT SUCCEED. Narrate a believable failure or setback — the character does not get what they were attempting. Do not describe success in any form, even partial.
+
+# SECTION: dice_success
+This action SUCCEEDED. Narrate the character succeeding at what they attempted.
+
+# SECTION: dice_no_invent
+Do not write your own dice numbers, modifiers, or DC comparisons anywhere in your narration (no "d20=", no "vs DC", no invented roll of your own) — the roll above is the only one that happened. Describe the outcome in prose only.
+
+# SECTION: flee_header
+═══ FLEEING COMBAT (authoritative — narrate exactly, do not contradict) ═══
+
+# SECTION: steal_header
+═══ THEFT ATTEMPT (authoritative — narrate exactly, do not contradict) ═══
+
+# SECTION: break_header
+═══ ITEM BROKEN (authoritative — narrate exactly, do not contradict) ═══
+
+# SECTION: barrier_header
+═══ FORCING A BARRIER (authoritative — narrate exactly, do not contradict) ═══
+The result below is what happened when the party tried to get a portcullis / barred gate / stuck door open. If it opened, the way ahead is now clear and they can go through; if it did not, the barrier still blocks them. Do not invent a different outcome, and do not write your own dice numbers — the roll shown to the player is the only one.
+
+# SECTION: companion_header
+═══ COMPANION REQUEST (authoritative — narrate exactly, do not contradict) ═══
+This is the NPC's real, already-decided answer to being asked to join or leave the party — narrate their reaction consistent with it (their tone can still be warm, reluctant, blunt, whatever fits their personality), but do not reverse the decision or leave it ambiguous. If they agreed to join, they are now traveling with the party from this point on; if they agreed to leave/stay behind, they are no longer accompanying the party; if they declined, nothing about their party status changes.
+
+# SECTION: scene_resolves
+═══ THIS SCENE ENDS NOW ═══
+This action completes the current objective; the story moves on (often to a new place) the moment your narration ends. Bring the exchange to a clean, definitive close — give the other person their full final answer or reaction, land the beat. Do NOT end on a question, a cliffhanger, or "what does X do next?": there is no next moment with these people.
+
+# SECTION: brief_reply
+═══ KEEP THIS REPLY SHORT ═══
+The player said something short to someone here. Reply with that person's reaction only: one to three sentences. Do not describe the room, the view or who else is here, and do not repeat what the player said.
+
+# SECTION: book_dialogue_header
+═══ THE BOOK'S OWN WORDS FOR THIS EXCHANGE ═══
+
+# SECTION: book_dialogue_intro
+These are the lines the source novel itself gives the characters in exactly this moment. Have each character say their lines word for word, in this order, as the reply to what the player just did.
+- The lines below are a script for YOU, not text to print. Never write "Name says:" in your reply; write ordinary narration with each spoken line in quotation marks.
+- Write each speech tag (said, asked, confirmed) only once: if you introduce a line in your own words, leave the book's tag off it.
+- A line marked "(the player's character)" is what the book has the player's character say here. Use it as the player's side of the exchange, and never invent any other speech for the player's character.
+- A "Note:" means the book gave this exchange to other people, with the player's character not in it. Keep the words, but have the characters say them to the player's character.
+- Do not write a different reply, paraphrase, add to their spoken words, repeat a line, or use a line the book gives them at some other moment. You may describe small actions and looks around the lines.
+
+# SECTION: scene_staging_header
+═══ HOW TO PLAY THIS SCENE (stage it in your own words; this is not a script) ═══
+
+# SECTION: player_action_header
+═══ PLAYER ACTION ═══
+
+# SECTION: script_format
+═══ HOW TO WRITE YOUR REPLY (strict) ═══
+Write your reply as a script, one line per beat. Every line starts with a label:
+  > text          narration: what is seen and done. No quotation marks and no speech in a > line.
+  Name: words     a person who is PHYSICALLY HERE speaking: their full name, a colon, then their exact words (no quotation marks)
+  YOU: words      the player's character speaking. Only for lines the book script gives them; never invent their words.
+The shape (fill it from this scene, never copy these placeholders):
+> (what is seen or done)
+(full name of someone here): (what they say)
+Only the people your reply is about speak. Someone with nothing to say is not given a line.
+When the player asks a question or gives an order to several people, each of them answers that, in their own voice, about their own post or part of it: a report gives the status, an order gets acknowledged or done. A greeting is not the answer. Nobody comments on the player, on noise or on anything the player did not raise.
+Put any [[...]] game tags after your last line. Write nothing else.
+
+# SECTION: book_dialogue_intro_script
+These are the lines the source novel itself gives the characters in exactly this moment. Write each of them as its own script line, in this order, word for word: "Name: words" for a character, "YOU: words" for a line marked (the player's character). You may put short "> " narration lines between them (a look, a gesture). Do not change, skip, repeat or add to the book's words. A "Note:" line is for you only.

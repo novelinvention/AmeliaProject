@@ -1,0 +1,23 @@
+# pronunciation prompt
+# Used by: tools/campaign_packaging.py -> run_pronunciations() (one call per campaign)
+#
+# A text-to-speech voice reads every line of narration aloud. Invented or foreign names and terms are the words it
+# gets wrong. This asks which of the candidate words a voice would likely mispronounce and for a respelling it can
+# read. Bounded in code: only candidate words may be answered, and a respelling must be plain letters and hyphens.
+#
+# Variables: {words}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping a text-to-speech voice read a novel aloud. Below are words from the book with a short example of how each is used.
+
+{words}
+
+Pick ONLY the words an English text-to-speech voice would probably say wrongly (invented names, foreign names or
+words, odd spellings, abbreviations said as words). Leave out ordinary English words and names it will say correctly
+(John, Paul, Anna, Boston).
+
+For each word you pick, write a respelling made only of letters and hyphens that an English reader would say the
+way the book's characters do. Put the stressed syllable in capitals, like boh-DAY-guh.
+
+Answer with ONE JSON object mapping the word, exactly as written above, to its respelling:
+{{"Zayna": "ZAY-nuh", "Tomas": "toh-MAHSS"}}
+If none need help, answer {{}}.

@@ -1,0 +1,21 @@
+# Used by: tools/campaign_builder/workshop.py -- reading a long story the user wrote, one piece at a time.
+# Variables: {draft} {part} {total} {text}
+The player wrote their own story for a tabletop campaign. Record what THIS part of it says. Do not invent, improve
+or add anything: only what the text states.
+
+Items, by id: title, premise, protagonist, protagonist_goal, antagonist, antagonist_motive, stakes, setting, tone,
+length, balance, fights, content_limits, learning_theme, character:<slug>, place:<slug>, act:<number>,
+ending:<slug>, detail:<slug> (anything important that fits nowhere else).
+Every person the text names gets an item of their own with their name in "name": the hero as protagonist, the
+enemy as antagonist, anyone else as character:<slug>. One sentence may fill several items (who the enemy is, and
+why they act).
+Reuse the id of an item already recorded when this part says more about it, and give only the new information.
+
+ALREADY RECORDED:
+{draft}
+
+PART {part} OF {total}:
+{text}
+
+Answer with JSON only:
+{{"items": [{{"id": "character:old_tom", "name": "Old Tom", "text": "..."}}]}}

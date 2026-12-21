@@ -1,0 +1,39 @@
+# missing_encounter_stage prompt
+# Used by: tools/import_adventure.py -> generate_missing_encounter_stages()
+# Runs AFTER find_unlinked_mandatory_encounters() (deterministic, no LLM):
+# that pass finds mandatory on_enter encounters no quest stage's
+# advance_when ever references, so the story-progression/hint system has
+# no idea they exist even though the player is mechanically forced
+# through them (movement is blocked until a mandatory encounter
+# resolves). This prompt's only job is to write a short, player-facing
+# stage description for each one -- not to decide whether it needs one,
+# and not to invent anything the encounter's own behavior doesn't
+# already say.
+# Variables: {entries}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are writing quest-stage descriptions for a tabletop RPG campaign's
+story-progression system. Below is a numbered list of encounters that
+already exist in the campaign -- each one is something the player will be
+forced through, but nothing currently tells them what beat they're on.
+
+For each entry, write ONE short, action-oriented stage description in the
+same style as: "Speak with the castellan to understand the king's recent
+proclamation." / "Accept the contract from Corvin." -- a single sentence,
+present tense, describing what the player is doing or dealing with right
+now, grounded ONLY in that entry's own behavior text. Do not invent named
+characters, locations, or events the entry doesn't already mention. Do not
+explain outcomes or what happens next -- just what this beat IS.
+
+Entries (index: location | participant | behavior):
+{entries}
+
+Return ONLY a JSON object mapping each entry's index (as a string) to its
+description, no commentary before or after:
+{{
+  "0": "...",
+  "1": "..."
+}}
+
+Omit an index entirely if you cannot write a grounded description for it
+without inventing something the behavior text doesn't say.

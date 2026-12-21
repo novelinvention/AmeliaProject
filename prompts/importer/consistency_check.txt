@@ -1,0 +1,76 @@
+# consistency_check prompt
+# Used by: tools/import_adventure.py -> review_campaign_consistency()
+#
+# Companion to proofread_module.txt, aimed at a different, complementary
+# problem. proofread_module reads the finished module.md for DM-facing
+# narrative coherence; this reads a compact STRUCTURAL DIGEST of the
+# assembled campaign.yaml -- ids, names, connections, chapter tags, quest
+# stage order/triggers -- and looks specifically for cross-chunk artifacts
+# no single chunk-level extraction call could ever see, since every chunk
+# in this pipeline is still its own isolated LLM call with no memory of
+# any other chunk's own output (see run_chunked_extraction's own docstring
+# for the confirmed real bugs this produces).
+#
+# Deliberately a DIGEST, not the literal campaign.yaml: a book-length
+# import's campaign.yaml can run to ~1MB / ~240K tokens (confirmed against
+# campaigns/total_power/campaign.yaml), far too large for one call, unlike
+# proofread_module's module.md target (a few thousand tokens). The digest
+# strips every prose field (description, dm_notes, personality, history,
+# secrets) and keeps only the cross-reference-relevant skeleton -- small
+# enough for one bounded call even on a long campaign.
+#
+# Two categories only -- the ones that genuinely need judgment rather than
+# a rule. Everything a rule CAN decide with confidence (stage order vs. the
+# map chain, chapter tag monotonicity, present_from gating, a garbled
+# chapter-shaped field) is caught deterministically by
+# find_consistency_candidates() instead, the same split
+# find_proofread_candidates/proofread_module already establishes.
+#
+# Variables: {digest}
+Below is a compact STRUCTURAL DIGEST of an assembled tabletop RPG campaign --
+every location, NPC, and quest stage, with only their ids/names/connections/order/
+chapter/trigger fields. No description, backstory, or other prose is included.
+
+Digest:
+{digest}
+
+Check for problems in EXACTLY these categories, using ONLY what is actually stated in
+the digest above -- no outside or pretrained knowledge of any real-world work this
+might be adapted from, even if a name looks familiar:
+
+  - duplicate_entity: Two NPC names, or two location ids/names, that clearly refer to
+    the SAME real character or place rather than two distinct ones -- most often a
+    short form and a fuller form of the same name (e.g. "Sam" and "Sam Reed"), or
+    two near-identical location names/ids. Only flag this when you are genuinely
+    confident they are the same entity, not merely similar-sounding.
+  - other_inconsistency: Any other cross-reference problem visible ONLY by comparing
+    entries against each other in this digest -- e.g. a quest stage's trigger naming
+    an NPC or location that doesn't otherwise appear consistent with how that same
+    entity is described elsewhere in the digest. Do not repeat a problem a simple rule
+    could already catch on its own (a trigger naming an id that doesn't exist at all is
+    NOT this category -- that is checked separately, deterministically).
+
+    A location's "[chapter: X]" tag marks ONLY the chapter it first becomes reachable
+    in (a movement-lock gate) -- it does NOT mean the location belongs exclusively to
+    that chapter, or that it is only ever visited during that chapter. Real maps
+    constantly revisit earlier locations from later chapters -- a hub room, lobby,
+    elevator, or corridor that multiple chapters connect through -- so a location
+    tagged with an earlier chapter appearing in the `connections` of a location tagged
+    with a later chapter (or vice versa) is completely normal and must NEVER be flagged
+    here, no matter how far apart the two chapters are. Do not invent a "connections
+    must respect chapter order" rule -- no such rule exists. Only flag a location/
+    connection problem when a connection points to an id that doesn't match any real
+    location id in the digest, or when two locations' own connections contradict each
+    other about whether they connect at all (not about which chapter either is tagged with).
+
+If you find NOTHING wrong in a category, do not invent an issue to fill it -- simply
+omit that category from your response entirely. The overwhelming majority of digests,
+even large ones, should have few or zero findings -- do not force one into existence.
+
+For every duplicate_entity finding, `reference` MUST be exactly the two names/ids
+being merged, separated by " == " (e.g. "Sam == Sam Reed"), with the fuller/more
+complete form written SECOND -- this is the canonical form the merge will keep.
+
+Respond with ONE LINE PER FINDING, in exactly this format, nothing else:
+category: <duplicate_entity or other_inconsistency> | reference: <see above> | issue:
+  <one line explaining specifically what is wrong>

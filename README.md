@@ -1,0 +1,98 @@
+# Amelia Project
+
+**A game engine for interactive, LOCAL AI-narrated stories.** It is not a game itself: it runs *campaigns*, which are the
+stories you play.  **It allows you to import PDF stories and play them.** A campaign gives you a world, characters and a plot.
+The engine handles the rules, remembers what happened, and has an AI narrate the scenes. You type what your character does, 
+in your own words, and the story responds.
+
+Everything runs on your own computer. Nothing you type leaves it, and it works offline after setup.
+
+> **Technology preview, version 0.0.1.** This software is **not fully functional** and **there will be bugs**. It is built
+> by one person, so it will take time to become a finished product, and it may change significantly in both form and
+> function. Please read [the note to authors](#to-authors) below.
+
+This repository bundles one campaign, **The Electron Emissary** (original science fiction: a suit engineer on the Moon,
+a meteor shower, and something old under the high plateau). The engine, the campaign builder and the book importer are all
+here.
+
+## What you need
+
+| | |
+|---|---|
+| **System** | Windows 10/11 (64-bit) or Linux (Debian/Ubuntu, Fedora, Arch and friends). macOS should work with `setup.sh` too, but is untested. |
+| **Memory and disk** | 16 GB RAM recommended (8 GB minimum). About 15 GB free disk. |
+| **Graphics card** | An NVIDIA card helps a lot. CPU-only works, but replies are slower. |
+| **Internet** | For the one-time setup only. |
+| **Software** | Python 3.11, 3.12 or 3.13, and [Ollama](https://ollama.com/download) (runs the narrator AI). Setup tells you what is missing. |
+
+## Install and play
+
+**Windows**
+
+1. Install [Python 3.12](https://www.python.org/downloads/windows/) (tick **Add python.exe to PATH**) and [Ollama](https://ollama.com/download).
+2. Download this repository (green **Code** button, then **Download ZIP**) and unzip it somewhere simple such as `C:\AmeliaProject`.
+3. Double-click **`Setup.bat`**. It installs the libraries, the story-memory model (about 520 MB), the narration voices (about 650 MB) and the narrator model (about 7 GB).
+4. Double-click **`Play_AmeliaProject.bat`**. Your browser opens the game at <http://127.0.0.1:8000>. Keep the black window open while you play.
+
+**Linux**
+
+```bash
+git clone https://github.com/novelinvention/AmeliaProject.git
+cd AmeliaProject
+./setup.sh        # libraries, memory model, voices, Ollama (asks first) and the narrator model
+./play.sh         # starts the game and opens your browser at http://127.0.0.1:8000
+```
+
+In the game, choose **The Electron Emissary** in the campaign list (the PIN, if asked, is `0000`), create your character
+(the story's own class is **EVA Engineer**) and play.
+
+Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games and start over.
+`./setup.sh --importer` / `Setup.bat importer` add the libraries for the book importer. `./setup.sh --no-voices` skips the voices.
+
+## Tips
+
+- The first reply after starting is slow while the model loads; later ones are faster.
+- If the page says it cannot reach the narrator, make sure Ollama is running and that Setup finished the model download.
+- To use a different narrator model, edit `ollama.model` in `config.yaml` (and `ollama pull` it first).
+- The slider **"How far may the story leave the book?"** on the new-game screen sets how closely the narrator sticks to the
+  campaign, from *Match the book* to *Wild*.
+- Logs for bug reports are in the `logs` folder (`dnd.log`).
+
+## What is in here
+
+| Folder | What it is |
+|---|---|
+| `app/`, `static/`, `templates/`, `main.py` | The engine and its web page: rules, world state, narration, combat, quests, chapters, speech |
+| `campaigns/` | Campaigns. Ships with **The Electron Emissary**. Add your own here. |
+| `tools/` | The book importer (`import_adventure.py`), the campaign builder (`build_campaign.py`), story checks, playtest harnesses, scene-art tools |
+| `prompts/` | The prompts the narrator and the importer use |
+| `.claude/skills/` | The Claude skill used to hand-author a campaign from a book (`CLAUDE_IMPORT.md`) |
+| `USER_GUIDE.md` | How to play and how the screens work |
+
+Make your own campaign: in the game, **Campaigns, then "Create your own campaign"** opens a story workshop. Import one from a book you own: see `USER_GUIDE.md` and `CLAUDE_IMPORT.md`.
+
+## To authors
+
+I made this NOT to replace you. I made this to HELP you. This is an accessory to your great works. It is a tool for
+imagination. It allows you to do a "what if..." to your stories. I encourage you to try it first before you decide to release
+your stories with this. Yes, you can release your stories with campaigns made to work with this engine.
+
+The completed software will have an importer. Right now the stand-alone importer does not work well. I have a Claude skill
+that I use to import stories (for testing), and that is not fantastic either. It takes work to iterate through game play and
+have an AI tweak the play and republish. As AI gets better, this may improve significantly in short order. For now, effort is
+involved. But again, this is not made to compete with you.
+
+Feel free to contact me at [novelinvention@gmail.com](mailto:novelinvention@gmail.com) if you are interested in or need help
+with this engine.
+
+Special thanks to Mike Coville and his story an example novel as it was my first independent story imported and tested in the system.
+He was a great inspiration in the making of this engine.  Please see his collective works at [https://mikecoville.com]
+
+## Creator and attribution
+
+Created by **Michael Niles**. Use of this code, in whole or in part, requires attribution. See [ATTRIBUTION.md](ATTRIBUTION.md).
+This is a statement of the author's terms, not a formal software licence: all other rights are reserved. Third-party
+material keeps its own licences: see [NOTICE.md](NOTICE.md).
+
+Books and campaigns: campaigns made from published books are for your own private use and can't be shared. This
+repository ships none.

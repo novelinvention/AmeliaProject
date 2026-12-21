@@ -1,0 +1,50 @@
+# genre_classifier prompt
+# Used by: app/agents/genre_classifier.py -> classify_campaign_genre()
+# One-shot classification of a campaign's loot flavor (fantasy/sci-fi/
+# horror/modern) at import time, cached in campaign settings afterward. A
+# wrong guess only affects generated-loot flavor text, never combat math.
+# Variables: {name} {description} {setting} {tone} {locations}
+# Note: the JSON example below uses doubled braces ({{ }}) because this
+# text is passed through Python's .format() -- a literal { or } in the
+# actual prompt sent to the model must be escaped that way.
+Read this campaign's setting and decide which loot flavor best fits it.
+
+Name: {name}
+Description: {description}
+Setting: {setting}
+Tone: {tone}
+Sample locations: {locations}
+
+This choice is ONLY about what ordinary characters would plausibly be
+carrying or find lying around day-to-day -- NOT the deepest layer of the
+setting's lore. A story can have starships, AI, or nanotechnology
+somewhere in its backstory while everyone in it still lives with swords,
+bows, and castles, because the advanced technology is rare, hidden,
+reserved for a few outsiders/elites, or indistinguishable from magic to
+the people actually living there (a "science-fantasy" or "clarketech"
+setting -- think a terraformed world whose inhabitants believe their
+weather is controlled by gods, when it's really nanotechnology they have
+no access to). If that's this setting, choose "fantasy": scattering
+modern firearms as ordinary found loot would be wrong for it even though
+the setting is technically science fiction underneath. Only choose
+"sci-fi" if firearms/energy weapons/tech gear are things ordinary people
+in this story actually carry and use, not just something that exists
+somewhere in the wider universe.
+
+Choose exactly one:
+- "fantasy": swords, bows, armor, coins, gems, medieval/magical trappings -- also the right
+  choice for a hidden-technology-under-a-low-tech-surface setting, per the above
+- "sci-fi": pistols, rifles, energy weapons, credits, tech gear, spacecraft/futuristic trappings --
+  ordinary, everyday equipment for this story's characters, not just something that exists
+  somewhere in its backstory
+- "horror": firearms, improvised melee weapons (knives, axes, crowbars), modern or period-appropriate money, unsettling found-object trappings -- the texture is desperation and found objects, not professional equipment
+- "modern": pistols, rifles, knives, grenades, body armor, cash -- realistic present-day
+  equipment ordinary people in THIS story's world would actually carry or deal in, no
+  fantastical or futuristic trappings. Choose this over "sci-fi" when there's no futuristic
+  tech at all (no energy weapons, no spacecraft) -- just real-world modern gear. Choose this
+  over "horror" when the story's tone is professional or institutional (a thriller, an
+  espionage or crime story, a military or political drama) rather than desperate survival
+  with scavenged, improvised weapons -- a spy or soldier with a pistol and body armor is
+  "modern," a terrified survivor with a kitchen knife and a crowbar is "horror."
+
+Respond ONLY with JSON: {{"genre": "fantasy"|"sci-fi"|"horror"|"modern", "reasoning": "<one sentence>"}}

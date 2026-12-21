@@ -1,0 +1,14 @@
+# Used by: tools/campaign_builder/build.py  stage "antagonist"
+# Variables: {brief} {feedback}
+You are designing the opposition and the endings of a story-driven role-playing adventure.
+
+THE APPROVED STORY (binding: add to it, never contradict it):
+{brief}
+
+Work out what the antagonist wants, why a reasonable person could understand it, the steps of their plan in order,
+what happens if nobody interferes, what the truth is that the player does not know at the start, and at least three
+endings with what the player must do to reach each.
+{feedback}
+Answer with JSON only:
+{{"want": "...", "why": "...", "plan": ["..."], "if_unopposed": "...", "hidden_truth": "...",
+ "endings": [{{"name": "...", "requires": "...", "what_happens": "..."}}]}}

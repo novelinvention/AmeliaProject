@@ -1,0 +1,28 @@
+# chapter_death prompt
+# Used by: tools/chapter_deaths.py -> run_chapter_deaths() (one call per character the extraction marked deceased)
+#
+# The extraction records only that a character dies, not WHEN. A character who is alive and active for part of
+# the book must stay alive in the game until the story reaches their death, so this finds the passage that
+# depicts the death. Bounded like cast_dossier.txt: passages are gathered in code and numbered, the answer is a
+# passage NUMBER (never a page or chapter the model supplies), and the quote is checked in code against that
+# passage's text.
+#
+# Variables: {name} {passages}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes through Python's .format().
+You are helping turn a book into a role-playing game. {name} dies in this book. The game needs to know which
+passage shows or states that death for the first time, so {name} can stay alive in the game until the story gets there.
+
+Below are numbered passages from the book that mention {name}.
+
+{passages}
+
+Answer with ONE JSON object:
+{{"death_passage": <the number of the passage where {name}'s death is shown or first stated, or 0 if none of these passages does>,
+  "quote": "<a short stretch of words copied EXACTLY from that passage that shows or states the death>"}}
+
+Rules:
+- Choose a passage only if it really shows or states {name}'s death (dies, is killed, is found dead, and so on). A
+  character being mourned, remembered or discussed after the death is NOT the death: choose the earliest passage
+  that shows it.
+- If {name} is only said to have died long before the story, or none of the passages shows the death, answer 0.
+- Copy the quote word for word. Do not paraphrase.

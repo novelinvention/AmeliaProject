@@ -1,0 +1,134 @@
+# protagonist_starting_equipment prompt
+# Used by: tools/import_adventure.py -> generate_protagonist_starting_equipment()
+# Real problem this solves: a fresh character created to embody the
+# story's own detected protagonist (app/api/characters.py's
+# protagonist_starting_equipment consumption, PHASES.md Phase 30) starts
+# with nothing equipped at all when the importer never populates this
+# field -- so their very first combat resolves as an unarmed strike
+# (app/core/items.py's "unarmed" entry: 1d1, always exactly 1 damage),
+# no matter how the source material actually portrays them. This prompt
+# writes that starting loadout once, at import time.
+#
+# Grounding policy is deliberately looser than most prompts in this
+# pipeline: below, the model may draw on real-world knowledge of a
+# recognized published protagonist (e.g. Alden of Vale's silver/steel
+# swords), not just this campaign's own extracted `history` text. Added
+# after a real case where `history` came back empty (a pre-existing,
+# separate extraction gap) and the model, confined to only what was
+# extracted, fell back to a generic "Traveler's Shortsword" for a
+# character whose real signature gear is common knowledge. The fallback
+# to plausible ordinary gear still applies for anyone NOT confidently
+# recognized -- this only widens what counts as "established" for a
+# genuinely famous character, it doesn't loosen the no-invented-magic-
+# items rule below.
+#
+# Variables: {protagonist_name} {race} {npc_class} {history} {personality}
+#   {story_title} {story_description}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are outfitting a tabletop RPG protagonist with the gear they actually
+carry, for a fresh level-1 character sheet about to start play as this
+exact character.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE STORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Title: {story_title}
+{story_description}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE CHARACTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: {protagonist_name}
+Race: {race}
+Class/role: {npc_class}
+Personality: {personality}
+
+What's established about them in the source text:
+{history}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TASK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+List the gear this character is actually carrying/wielding at the story's
+start, in this priority order:
+
+1. Whatever the text above already establishes (a named weapon, a
+   described outfit).
+2. Use the story's own title/description above to identify which real,
+   published work this is, if it's one you recognize -- a bare first
+   name in isolation ("Alden") is often not enough to be confident on
+   its own, but combined with the story context (setting, premise) it
+   usually is. If you recognize the specific work and this character's
+   role in it, use their real, canonical signature equipment from that
+   work, even if these notes don't spell it out. Getting this right
+   matters: a famous character's own iconic gear is common knowledge,
+   not invention.
+3. Only if neither above gives you anything -- you don't recognize the
+   name AND nothing here describes their gear -- invent plausible,
+   ORDINARY equipment fitting their race/class/role: not a hallucinated
+   magic item, not a legendary artifact, just what someone in that role
+   would carry.
+
+Do not blend the second and third options: if you recognize the
+character, use their real gear confidently rather than hedging with a
+generic substitute.
+
+REQUIRED: at least one weapon. A protagonist with no weapon at all
+defaults to fighting bare-handed (1 flat damage per hit), which is never
+correct for a character meant to be a real combatant, whatever their
+established fighting style.
+
+If the character's established gear or fighting style involves MORE THAN
+ONE signature weapon -- a monster-hunter's steel sword AND silver sword,
+a duelist's paired blades, a gunslinger's two pistols, a warrior's sword
+AND shield, an archer's bow AND melee sidearm -- list each as its OWN
+separate item in the output. Never combine two weapons into a single
+entry (e.g. "Steel Silver Sword", "Sword and Dagger"): the game engine
+resolves one weapon type per item name, so a jammed-together name gets
+wrong stats and the character effectively carries neither.
+
+For each weapon, name it so it reads naturally AND includes a real weapon
+type as a recognizable word or phrase somewhere in the name -- e.g.
+"Silver Longsword", "Steel Rapier", "Hunter's Dagger", "Hunting Longbow",
+"Suppressed Pistol", "Tactical Combat Knife" -- so the game engine can
+resolve real combat stats for it. Pick whichever type actually matches the
+character's own established gear and setting -- a modern or near-future
+protagonist should get a modern weapon type, not a medieval one, and vice
+versa. Reasonable types to draw from:
+- Melee (any setting): dagger, shortsword, rapier, longsword, greatsword,
+  battleaxe, greataxe, warhammer, mace, spear, quarterstaff, handaxe,
+  combat knife, machete, crowbar, baseball bat, fire axe, chainsaw.
+- Ranged, medieval/fantasy: shortbow, longbow, light crossbow, heavy
+  crossbow.
+- Ranged, modern/near-future: revolver, pistol, submachine gun, rifle,
+  assault rifle, shotgun.
+- Ranged, sci-fi/energy: laser pistol, plasma rifle, blaster.
+Don't default to "longsword" (or any single type) for everyone -- match
+the character's actual world.
+
+Only mark is_magical true if the source text ITSELF establishes the item
+as enchanted/magical -- an ordinary weapon or outfit, however skillfully
+made or narratively significant, is not magical just because it belongs
+to the protagonist.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON list, 1-4 items, no commentary before or after:
+
+[
+  {{
+    "name": "...",
+    "description": "One short sentence, grounded in what's established.",
+    "item_type": "weapon",
+    "weight": 3.0,
+    "value_cp": 1500,
+    "quantity": 1,
+    "is_magical": false
+  }}
+]
+
+item_type is one of: "weapon", "armor", "misc". value_cp is the item's
+value in copper pieces (100 cp = 1 gp) -- a reasonable mundane price, not
+a fortune. weight is in pounds.

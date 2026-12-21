@@ -1,0 +1,247 @@
+# encounter_branches prompt
+# Used by: tools/import_adventure.py -> generate_encounter_branches()
+# One call per encounter, run once at import time -- same shape and same
+# call site as generate_location_secrets_traps (prompts/importer/
+# location_secrets_traps.txt), right alongside it. See
+# NARRATIVE_TO_ENCOUNTER_METHODOLOGY.md (repo root) for the full design
+# reasoning this prompt implements.
+#
+# `behavior` below is the encounter's own already-extracted, already
+# grounding-checked narration of what happened in the source text --
+# treat it as the one authoritative fact you may never contradict.
+# `situation` and `canon_note` are a REPHRASING of that same fact (low
+# risk, not new invention). `alt_approach` and `outcomes` ARE new
+# invention -- the source book never shows its own protagonist losing or
+# taking a different path, so there is no source text for those, and
+# that's expected and fine. What you invent there must stay consistent
+# with the NPCs/location already described below, never contradict an
+# established secret or fate, and never introduce a new named character.
+#
+# confrontation_lead_in is only ever USED by the caller when the
+# encounter is on_enter + mandatory + has an npc_participant (see
+# _encounter_needs_confrontation_lead_in in tools/import_adventure.py)
+# -- the player is about to be mechanically forced into this fight the
+# moment they walk in (see app/api/world.py's _pending_mandatory_
+# encounter guard), so the room description needs to preface it with
+# that NPC actually confronting them out loud, not spring a fight with
+# no lead-up. Still write your best answer for every encounter; the
+# caller discards it when it doesn't apply.
+#
+# Variables: {location_name} {location_description} {location_dm_notes}
+#   {npc_context} {behavior} {source_passages}
+# {source_passages} is the book's own telling of this scene, found by
+# tools/source_grounding.py (or a one-line "none found" note) -- so the
+# situation, canon note and lead-in carry the source's real detail and
+# wording rather than a paraphrase of a one-line summary.
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are converting one combat encounter from a narrated book scene into a
+tabletop RPG encounter a Game Master can actually run, where the players'
+choices matter.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE SCENE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Location: {location_name}
+{location_description}
+GM notes on record for this place, if any:
+{location_dm_notes}
+
+NPCs already established here (the authoritative facts about them --
+never contradict these, and never invent a NEW named character who
+isn't already listed):
+{npc_context}
+
+What actually happens in the source text (the one fact you may never
+contradict):
+{behavior}
+
+The book's own telling of this scene (passages from the source text, with
+page numbers). Use their concrete details and, where it fits, their exact
+wording for situation, canon_note and the confrontation lead-in. They may
+mention people and events outside this encounter; never add those to it,
+and never name anyone who isn't listed above:
+{source_passages}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALREADY RESOLVED -- a real code-level gate, answer honestly FIRST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Read the text above again and ask: does it describe a confrontation that
+has ALREADY CONCLUDED by the time this scene is being reported -- the
+outcome already decided, someone already subdued/defeated/killed/driven
+off -- rather than a fight about to happen live to the party right now?
+This doesn't require an explicit distance marker like "years ago"; a
+book will often narrate its own protagonist's fight in the past tense as
+something that JUST happened, moments before the scene the party
+actually walks into (e.g. "the guards tried to arrest him; he fought
+them off" describes a finished event, even with no time-skip at all).
+When in doubt, check the verb tense and completion: "attempts... and
+succeeds/fails" or "is intimidated into submission" is a finished
+outcome; "moves to attack" or "draws his blade" is not.
+
+already_resolved: yes or no. Answer "yes" whenever the confrontation
+  above is already decided -- there is nothing left for the party to
+  fight, and no meaningful choice for them to make about this specific
+  confrontation's outcome. Answer "no" only when the party is about to
+  walk into a threat that is still live and undecided.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SITUATION AND CANON NOTE -- rephrase, don't invent
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+If already_resolved is "yes", situation/alt_approach/outcomes below will
+all be discarded regardless of what you write -- still fill them in
+plausibly (don't leave them empty), but only canon_note actually matters
+for that case.
+
+situation: One paragraph describing what's true the moment this scene
+  begins, present tense, BEFORE any player action -- who's present, what
+  they want, what's about to happen if nothing changes. This is the same
+  underlying fact as `behavior` above, reframed as a live situation
+  instead of a past-tense report of what already happened. Nothing has
+  been fought yet: no bodies on the floor, no overturned furniture, no
+  broken glass, no wounds. If `behavior` describes how the fight ENDS
+  (someone killed, the room wrecked, the enemy fleeing), that is the
+  aftermath -- the situation is the tense moment just before the first
+  blow, not the wreckage after the last.
+canon_note: What actually happens in the source text, kept as its own
+  short reference note for a GM who wants to hew close to canon -- this
+  should closely track {behavior}, not add new claims beyond it.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONFRONTATION LEAD-IN -- how this NPC opens it, out loud
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+confrontation_lead_in: If the NPC listed under npc_context above is
+  depicted directly confronting, challenging, or threatening the party
+  the moment they arrive, write ONE short beat of them doing so out
+  loud -- a line of dialogue and/or a brief physical challenge (stepping
+  into the party's path, drawing a weapon), grounded in {behavior} and
+  that NPC's established personality, meant to be read aloud as the
+  party walks into {location_name} BEFORE the fight begins. Prefer the
+  source text's own words where {behavior} already quotes or closely
+  paraphrases something said. Leave this an empty string "" if
+  {behavior} doesn't show this NPC actually confronting the party
+  verbally (e.g. it's a silent ambush, a beast with nothing to say, or
+  the NPC's hostility is only reported, never voiced).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALTERNATE APPROACH -- a real code-level gate, answer honestly
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Answer a strict yes/no question FIRST, before writing anything else:
+does a plausible NON-COMBAT way to resolve this specific encounter exist,
+GIVEN WHO/WHAT IS ACTUALLY INVOLVED -- talking a hostile HUMAN or
+HUMANOID down, sneaking past, some other approach that fits who these
+NPCs are and what they want? Most encounters in most stories are answer
+NO -- default to NO. A mindless beast, an animalistic monster, or any
+creature the source material itself never depicts speaking or reasoning
+is ALWAYS no, no matter how sympathetically you can imagine framing it --
+do not invent a reason it might listen, want something specific, or be
+bargained with if nothing already established supports that; a hungry
+predator is scenery to negotiate around, not a negotiating partner. An
+ambush with no warning, or a fight already underway by the time this
+scene starts, is also always no. Only answer yes for a hostile NPC (or
+group of NPCs) who is depicted having their own goals, personality, and
+capacity for reason -- the kind of person a real negotiation could
+actually work on. "No" is not a failure state here, it is the expected,
+correct answer for the large majority of encounters, especially any
+involving a monster rather than a person.
+
+alt_approach_fits: yes or no -- answer honestly BEFORE deciding what the
+  approach would be, not after inventing one and justifying it
+  afterward.
+alt_approach: If alt_approach_fits is "no", this MUST be null. If "yes",
+  an object:
+  - name: a short label for the approach (e.g. "Diplomacy", "Stealth",
+    "Intimidation")
+  - skill: the specific skill it uses -- one of Persuasion, Deception,
+    Intimidation, Insight, Investigation, Stealth, Athletics
+  - dc: a difficulty class matching how willing/able the NPC(s) actually
+    are to be swayed, given their established personality/goals (10-18
+    for most cases)
+  - success: what happens if the check succeeds -- must genuinely avoid
+    the fight, not just delay it
+  - failure: what happens if the check fails -- a complication or
+    escalation (often: it becomes the combat encounter below), NEVER a
+    dead end that stops the story from continuing
+
+Answer a separate strict yes/no question now that "failure" above is
+written: does the source material actually show THIS SPECIFIC kind of
+failure escalating into physical violence -- someone drawing a weapon,
+throwing a punch, giving a kill/attack order -- or does a failed
+social/diplomatic attempt in stories like this one just produce a
+narrative or social setback instead (the NPC refuses to cooperate, ends
+the conversation, throws the party out, calls for guards LATER rather
+than fighting on the spot)? Most failed social attempts in most stories
+genuinely do escalate to a fight -- default to YES (failure forces
+combat) unless the source specifically supports a non-violent failure for
+this exact NPC and situation. Only answer "no" when you have real grounds
+in {behavior} or the NPC's established personality to believe this
+particular person would NOT turn violent even when refused or contradicted.
+
+failure_forces_combat: yes or no. Skip this field (omit it, or leave it
+  "yes") whenever alt_approach_fits is "no" -- it only matters when a
+  non-combat approach exists to fail in the first place.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTCOMES -- what happens after the fight, however it goes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Three possible aftermaths for the combat itself. Ground the "decisive
+win" branch in {behavior} wherever it already describes what happens
+next -- for the other two, invent a plausible continuation consistent
+with the NPCs and situation above, never a dead end that stops the
+adventure from continuing.
+
+outcomes:
+  decisive_win: If the players defeat every hostile creature here, what
+    happens next (guards arriving, a story beat advancing, etc.)
+  loss_or_flight: If the players lose or flee, what happens -- must let
+    the story continue in some form, never "the adventure ends here."
+
+Answer a second strict yes/no question, separately, BEFORE writing
+merciful_or_partial_win below: does a non-lethal resolution (subduing
+rather than killing, driving hostiles off rather than finishing them)
+plausibly read DIFFERENTLY from the decisive_win you just wrote? Most
+fights involving people, not mindless creatures, are answer YES -- guards
+react differently to an arrest than a killing, a spared NPC might
+resurface later, talk, hold a grudge, or owe a debt. Default to YES;
+answer NO only when every combatant is a mindless creature with no one
+left to react differently either way, or decisive_win already IS
+non-lethal by its own nature.
+
+merciful_win_fits: yes or no -- answer honestly BEFORE writing the text
+  below, not after.
+merciful_or_partial_win: If merciful_win_fits is "no", this MUST be an
+  empty string "". If "yes", this is REQUIRED, not optional -- a real,
+  non-empty description of how this specific aftermath differs from
+  decisive_win.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON object, no commentary before or after:
+
+{{
+  "already_resolved": "no",
+  "situation": "...",
+  "canon_note": "...",
+  "confrontation_lead_in": "...",
+  "alt_approach_fits": "yes",
+  "alt_approach": {{
+    "name": "...",
+    "skill": "Persuasion",
+    "dc": 13,
+    "success": "...",
+    "failure": "..."
+  }},
+  "failure_forces_combat": "yes",
+  "outcomes": {{
+    "decisive_win": "...",
+    "merciful_or_partial_win": "",
+    "loss_or_flight": "..."
+  }},
+  "merciful_win_fits": "yes"
+}}
+
+Use "alt_approach_fits": "no" and "alt_approach": null for the common
+case where no non-combat approach genuinely fits. Use
+"merciful_win_fits": "no" and "outcomes.merciful_or_partial_win": "" for
+the less common case where a merciful outcome truly reads no differently.

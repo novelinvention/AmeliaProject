@@ -1,0 +1,26 @@
+# chapter_title_synthesize prompt
+# Used by: tools/import_adventure.py -> synthesize_chapter_titles()
+# Confirmed real via a live full-pipeline run: story-mode chunk extraction
+# is inconsistent about chapter headings -- for some of a book's numbered
+# sections it invents a short, evocative title; for others it faithfully
+# emits the book's own bare marker ("III", "IV", ...), producing a
+# chapter list that mixes real titles with raw numerals. This pass gives
+# the remaining bare-numeral chapters a title matching the style of the
+# ones that already got one, using only that chapter's OWN already-
+# extracted content as grounding -- it never reads the source book text
+# directly, so it can only work with what extraction already captured.
+# Variables: {marker} {content_summary}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+This book's chapter "{marker}" has no title of its own -- just the bare
+marker above. Other chapters in this same campaign already have short,
+evocative titles (e.g. "The Wraith", "A Royal Bastard", "The Banquet").
+Give this chapter one too, in the same style, based ONLY on what actually
+happens in it below -- a short noun phrase (2-5 words) that captures the
+chapter's own content, not a summary or a full sentence.
+
+What happens in this chapter:
+{content_summary}
+
+Return ONLY a JSON object:
+{{"title": "..."}}

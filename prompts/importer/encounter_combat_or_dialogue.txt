@@ -1,0 +1,35 @@
+# encounter_combat_or_dialogue prompt
+# Used by: tools/import_adventure.py -> _llm_classify_encounter()
+# Fires only for the genuine gray zone _soften_non_combat_encounters's own
+# deterministic regex gates can't confidently place either way -- most
+# encounters never reach this call at all. One excerpt, one classification.
+# Distinct from encounter_classify.txt (tools/entity_extract.py's separate
+# "is this passage an encounter at all" bounded check for a different,
+# experimental extraction path) -- this one assumes an encounter already
+# exists and only decides HOW it resolves.
+# Variables: {excerpt}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are classifying how a single encounter from a tabletop RPG campaign
+(extracted from a work of fiction) actually plays out, based on the
+source text below.
+
+Excerpt (behavior / GM notes / situation / book excerpt, as extracted):
+
+{excerpt}
+
+Classify this encounter as exactly one of:
+  - "combat": the player character must physically fight -- real
+    violence, a real risk of harm, weapons drawn or used.
+  - "dialogue": a conversation, negotiation, confrontation, or briefing
+    with no physical violence -- even if tense, urgent, or hostile in tone.
+  - "observed": the player character does not take part at all -- they
+    watch, overhear, or learn about this from a distance or after the fact.
+
+When genuinely uncertain between "combat" and either other option, prefer
+whichever keeps a real fight only where the text actually depicts one --
+a forced fight the source never depicts is a worse failure than a fight
+staying available as optional.
+
+Return ONLY a JSON object, no commentary before or after:
+{{"classification": "combat"}}

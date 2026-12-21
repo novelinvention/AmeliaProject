@@ -1,0 +1,32 @@
+# vehicle_scene_classifier prompt
+# Used by: app/agents/vehicle_scene_classifier.py -> classify_vehicle_locations()
+# Decides which locations represent being INSIDE A MOVING VEHICLE during
+# transit (a car, van, plane cabin, train car, boat, helicopter...) as
+# opposed to a real physical place the story stops at -- judged from
+# id/name alone, deliberately cheap (no descriptions sent), since transit
+# scenes are almost always self-evident from their name ("The Getaway
+# Car", "Cargo Plane Interior") without needing the full text.
+# Variables: {locations}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+Below is a list of location ids and names from a text adventure game.
+Decide which of these represent being INSIDE A MOVING VEHICLE during
+transit -- a car, van, truck, plane cabin, train car, boat, helicopter,
+subway car, etc. -- as opposed to a real physical place the story
+actually stops at (a building, room, street, outdoor area, or any other
+fixed destination).
+
+A parked/stationary vehicle being used AS a real scene location (e.g. "the
+crashed bus" as a fixed place to search, or "the abandoned car" as a
+hideout) is NOT a vehicle-in-transit location -- only mark a location as a
+vehicle scene if it clearly represents travel FROM one place TO another
+while inside it, not a fixed place the story lingers or does something at.
+
+Locations:
+{locations}
+
+Return ONLY a JSON object of this exact shape:
+{{
+  "vehicle_location_ids": ["exact_location_id", "exact_location_id"]
+}}
+Use the exact ids as given above. Return an empty list if none qualify.

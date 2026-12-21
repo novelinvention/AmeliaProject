@@ -1,0 +1,11 @@
+# Used by: tools/campaign_builder/workshop.py contradictions()
+# Variables: {draft}
+Read this campaign draft and report real contradictions only: statements that cannot both be true (a dead person
+acting, two different motives, three acts listed when the length says one, an ending that is impossible).
+Matters of taste and things left unsaid are not contradictions. Usually the list is empty.
+
+THE DRAFT:
+{draft}
+
+Answer with JSON only:
+{{"contradictions": [{{"problem": "one sentence naming both sides", "fix": "one way to settle it"}}]}}

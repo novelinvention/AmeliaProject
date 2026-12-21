@@ -1,0 +1,71 @@
+# discovery_classify_quest prompt
+# Used by: tools/import_adventure.py -> classify_discovery() (via
+# _classify_quest_discovery(), one call per quest)
+# Split off from the old single whole-campaign discovery_classify.txt
+# (2026-08-18) -- that one call reviewed every quest AND every lore entry
+# at once, which on a large campaign (485 lore entries, 135 NPCs) produced
+# a 75,000+ character prompt that repeatedly timed out. Quests are almost
+# always few in number, so one focused call per quest is cheap and keeps
+# a single quest's failure from costing the rest of the campaign's gating.
+# Variables: {protagonist} {story_hook} {npc_list} {quest_name}
+#            {quest_description} {required_npcs_note}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+#
+# Same INNATE/DISCOVERABLE judgment rules and the same required-NPC
+# steering as the original discovery_classify.txt -- see that file's own
+# history note for why the required-NPC rule exists (a real campaign gated
+# its only quest behind an NPC none of its own stages ever sent the player
+# toward, leaving the Quests panel permanently empty).
+You are preparing a tabletop RPG campaign for play. Decide whether the
+player character would already know about the quest below from the very
+start (INNATE) or whether it's something they'd need to learn in-game, by
+talking to the right person (DISCOVERABLE).
+
+Mark it INNATE whenever it is: the character's own profession or an
+obvious ongoing goal; a fact stated or strongly implied to be PUBLICLY
+KNOWN, ANNOUNCED, or POSTED (a royal proclamation, a notice, a widely known
+rumor, an open reward offer -- the character would already have encountered
+this simply by being in the world, even if they'd want more specifics
+later); or general world knowledge anyone from this setting would have.
+Also mark it INNATE whenever the opening hook below already tells the
+player about it (directly or as the clear reason they're at the story's
+starting location) -- the player has, by definition, already learned
+whatever the hook itself tells them, so gating that same thing behind
+in-game discovery would ask them to "discover" something they were just
+told.
+
+Opening hook shown to the player before play starts:
+{story_hook}
+
+Mark it DISCOVERABLE only when it's a genuine secret, a hidden motive, or
+private backstory that specific individuals are shown withholding or that
+only becomes known through investigation -- not merely "more detail
+exists" about something already public. When genuinely uncertain between
+the two, prefer INNATE: over-gating breaks the game by hiding content the
+player needed, while under-gating just means they learn something a
+little earlier than ideal.
+
+Protagonist: {protagonist}
+
+Available NPCs (use one of these exact names if picking reveals_via_npc):
+{npc_list}
+
+Quest: {quest_name}
+Description: {quest_description}
+{required_npcs_note}
+
+If DISCOVERABLE, name whichever single NPC from the list above is the most
+natural source for the party to learn this from. Never invent a name that
+isn't in the list -- if nothing in the list fits, mark it INNATE instead
+of guessing.
+
+Return ONLY a JSON object of this exact shape:
+{{
+  "discoverable": true,
+  "reveals_via_npc": "exact NPC name"
+}}
+or, if INNATE:
+{{
+  "discoverable": false
+}}

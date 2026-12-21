@@ -1,0 +1,21 @@
+# Used by: tools/campaign_builder/build.py  stage "cast"
+# Variables: {brief} {antagonist} {feedback}
+You are choosing the cast of a story-driven role-playing adventure.
+
+THE APPROVED STORY (binding):
+{brief}
+
+THE ANTAGONIST AND ENDINGS:
+{antagonist}
+
+List 6 to 9 people who matter in the first act: every character named in the story, the protagonist (role
+"protagonist"), the antagonist (role "antagonist"), and others with their own reasons. Give each a short, plain
+"appearance" that a stranger could use to point at them. Never use these overused names: Elara, Elias, Thorne,
+Vane, Lyra, Kael, Silas, Seraphina, Kestrel, Vance, Voss, Aldric, Mara. Never rename anyone the story named.
+Also give the protagonist one or two things they carry, named with a plain weapon or armor word where it is one,
+and say which genre this is: fantasy, sci-fi, horror or modern.
+{feedback}
+Answer with JSON only:
+{{"genre": "fantasy",
+ "people": [{{"name": "...", "role": "protagonist|antagonist|ally|other", "appearance": "a ...", "purpose": "..."}}],
+ "equipment": [{{"name": "...", "description": "...", "item_type": "weapon|armor|misc"}}]}}

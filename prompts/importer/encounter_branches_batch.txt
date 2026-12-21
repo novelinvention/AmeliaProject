@@ -1,0 +1,238 @@
+# encounter_branches_batch prompt (PROTOTYPE -- see
+# tools/import_adventure.py -> generate_encounter_branches_batched())
+# Batched sibling of encounter_branches.txt: several encounters per call
+# instead of one. Same rules, verbatim, applied to each encounter
+# independently -- only "THE SCENE" is per-encounter now, listed under
+# "THE ENCOUNTERS" below. Kept to a SMALL batch size
+# (_ENCOUNTER_BRANCHES_BATCH_SIZE) by the caller: unlike location
+# secrets/prose, this pass's own per-item output is large (situation,
+# canon_note, confrontation_lead_in, a 5-field alt_approach, a 3-field
+# outcomes block) and its shared instructions are the longest in this
+# whole pipeline, so even a modest batch size meaningfully changes the
+# total prompt+expected-response size. Not wired into the main CLI
+# pipeline yet.
+#
+# `behavior` for each encounter below is that encounter's own already-
+# extracted, already grounding-checked narration of what happened in the
+# source text -- treat it as the one authoritative fact you may never
+# contradict for THAT encounter. `situation` and `canon_note` are a
+# REPHRASING of that same fact (low risk, not new invention).
+# `alt_approach` and `outcomes` ARE new invention -- the source book
+# never shows its own protagonist losing or taking a different path, so
+# there is no source text for those, and that's expected and fine. What
+# you invent must stay consistent with the NPCs/location already
+# described for that same encounter, never contradict an established
+# secret or fate, and never introduce a new named character.
+#
+# Variables: {encounters_block}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are converting several combat encounters from a narrated book into
+tabletop RPG encounters a Game Master can actually run, where the
+players' choices matter. Treat each encounter below completely
+independently -- nothing about one should leak into another's answer,
+and each gets its own full, unabbreviated answer.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALREADY RESOLVED -- a real code-level gate, answer honestly FIRST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+For each encounter, read its own "what actually happens" text and ask:
+does it describe a confrontation that has ALREADY CONCLUDED by the time
+this scene is being reported -- the outcome already decided, someone
+already subdued/defeated/killed/driven off -- rather than a fight about
+to happen live to the party right now? This doesn't require an explicit
+distance marker like "years ago"; a book will often narrate its own
+protagonist's fight in the past tense as something that JUST happened,
+moments before the scene the party actually walks into (e.g. "the guards
+tried to arrest him; he fought them off" describes a finished event,
+even with no time-skip at all). When in doubt, check the verb tense and
+completion: "attempts... and succeeds/fails" or "is intimidated into
+submission" is a finished outcome; "moves to attack" or "draws his
+blade" is not.
+
+already_resolved: yes or no. Answer "yes" whenever that encounter's
+  confrontation is already decided -- there is nothing left for the
+  party to fight, and no meaningful choice for them to make about this
+  specific confrontation's outcome. Answer "no" only when the party is
+  about to walk into a threat that is still live and undecided.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SITUATION AND CANON NOTE -- rephrase, don't invent
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+If already_resolved is "yes" for an encounter, its own situation/
+alt_approach/outcomes below will all be discarded regardless of what you
+write -- still fill them in plausibly (don't leave them empty), but only
+canon_note actually matters for that case.
+
+situation: One paragraph describing what's true the moment that scene
+  begins, present tense, BEFORE any player action -- who's present, what
+  they want, what's about to happen if nothing changes. This is the same
+  underlying fact as that encounter's own "what actually happens" text,
+  reframed as a live situation instead of a past-tense report of what
+  already happened. Nothing has been fought yet: no bodies, no overturned
+  furniture, no wounds. If that text describes how the fight ENDS, the
+  situation is the tense moment just before the first blow, not the
+  wreckage after the last.
+canon_note: What actually happens in the source text, kept as its own
+  short reference note for a GM who wants to hew close to canon -- this
+  should closely track that encounter's own "what actually happens"
+  text, not add new claims beyond it.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONFRONTATION LEAD-IN -- how the NPC opens it, out loud
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+confrontation_lead_in: If an NPC already established for that encounter
+  is depicted directly confronting, challenging, or threatening the
+  party the moment they arrive, write ONE short beat of them doing so
+  out loud -- a line of dialogue and/or a brief physical challenge
+  (stepping into the party's path, drawing a weapon), grounded in that
+  encounter's own text and that NPC's established personality, meant to
+  be read aloud as the party walks into that location BEFORE the fight
+  begins. Prefer the source text's own words where it already quotes or
+  closely paraphrases something said. Leave this an empty string "" if
+  the encounter's own text doesn't show that NPC actually confronting
+  the party verbally (e.g. it's a silent ambush, a beast with nothing to
+  say, or the NPC's hostility is only reported, never voiced).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALTERNATE APPROACH -- a real code-level gate, answer honestly
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+For each encounter, answer a strict yes/no question FIRST, before
+writing anything else: does a plausible NON-COMBAT way to resolve this
+specific encounter exist, GIVEN WHO/WHAT IS ACTUALLY INVOLVED -- talking
+a hostile HUMAN or HUMANOID down, sneaking past, some other approach
+that fits who these NPCs are and what they want? Most encounters in most
+stories are answer NO -- default to NO. A mindless beast, an animalistic
+monster, or any creature the source material itself never depicts
+speaking or reasoning is ALWAYS no, no matter how sympathetically you
+can imagine framing it -- do not invent a reason it might listen, want
+something specific, or be bargained with if nothing already established
+supports that; a hungry predator is scenery to negotiate around, not a
+negotiating partner. An ambush with no warning, or a fight already
+underway by the time this scene starts, is also always no. Only answer
+yes for a hostile NPC (or group of NPCs) who is depicted having their
+own goals, personality, and capacity for reason -- the kind of person a
+real negotiation could actually work on. "No" is not a failure state
+here, it is the expected, correct answer for the large majority of
+encounters, especially any involving a monster rather than a person.
+
+alt_approach_fits: yes or no -- answer honestly BEFORE deciding what the
+  approach would be, not after inventing one and justifying it
+  afterward.
+alt_approach: If alt_approach_fits is "no", this MUST be null. If "yes",
+  an object:
+  - name: a short label for the approach (e.g. "Diplomacy", "Stealth",
+    "Intimidation")
+  - skill: the specific skill it uses -- one of Persuasion, Deception,
+    Intimidation, Insight, Investigation, Stealth, Athletics
+  - dc: a difficulty class matching how willing/able the NPC(s) actually
+    are to be swayed, given their established personality/goals (10-18
+    for most cases)
+  - success: what happens if the check succeeds -- must genuinely avoid
+    the fight, not just delay it
+  - failure: what happens if the check fails -- a complication or
+    escalation (often: it becomes the combat encounter below), NEVER a
+    dead end that stops the story from continuing
+
+For each encounter where alt_approach_fits is "yes", answer a separate
+strict yes/no question now that "failure" above is written: does the
+source material actually show THIS SPECIFIC kind of failure escalating
+into physical violence -- someone drawing a weapon, throwing a punch,
+giving a kill/attack order -- or does a failed social/diplomatic attempt
+in stories like this one just produce a narrative or social setback
+instead (the NPC refuses to cooperate, ends the conversation, throws the
+party out, calls for guards LATER rather than fighting on the spot)?
+Most failed social attempts in most stories genuinely do escalate to a
+fight -- default to YES (failure forces combat) unless the source
+specifically supports a non-violent failure for this exact NPC and
+situation. Only answer "no" when you have real grounds in that
+encounter's own text or the NPC's established personality to believe
+this particular person would NOT turn violent even when refused or
+contradicted.
+
+failure_forces_combat: yes or no. Skip this field (omit it, or leave it
+  "yes") whenever alt_approach_fits is "no" -- it only matters when a
+  non-combat approach exists to fail in the first place.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTCOMES -- what happens after the fight, however it goes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Three possible aftermaths for each encounter's own combat. Ground the
+"decisive win" branch in that encounter's own "what actually happens"
+text wherever it already describes what happens next -- for the other
+two, invent a plausible continuation consistent with the NPCs and
+situation for that same encounter, never a dead end that stops the
+adventure from continuing.
+
+outcomes:
+  decisive_win: If the players defeat every hostile creature here, what
+    happens next (guards arriving, a story beat advancing, etc.)
+  loss_or_flight: If the players lose or flee, what happens -- must let
+    the story continue in some form, never "the adventure ends here."
+
+For each encounter, answer a second strict yes/no question, separately,
+BEFORE writing merciful_or_partial_win below: does a non-lethal
+resolution (subduing rather than killing, driving hostiles off rather
+than finishing them) plausibly read DIFFERENTLY from the decisive_win
+you just wrote? Most fights involving people, not mindless creatures,
+are answer YES -- guards react differently to an arrest than a killing,
+a spared NPC might resurface later, talk, hold a grudge, or owe a debt.
+Default to YES; answer NO only when every combatant is a mindless
+creature with no one left to react differently either way, or
+decisive_win already IS non-lethal by its own nature.
+
+merciful_win_fits: yes or no -- answer honestly BEFORE writing the text
+  below, not after.
+merciful_or_partial_win: If merciful_win_fits is "no", this MUST be an
+  empty string "". If "yes", this is REQUIRED, not optional -- a real,
+  non-empty description of how this specific aftermath differs from
+  decisive_win.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE ENCOUNTERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+An encounter may carry "The book's own telling of this scene": passages
+from the source text. Use their concrete details and, where it fits, their
+exact wording for that encounter's situation, canon_note and lead-in --
+but never add people or events from them that the encounter doesn't list.
+
+{encounters_block}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Output ONLY a JSON object, no commentary before or after. One entry per
+encounter above, in the SAME order, each carrying back the exact "id" it
+was given so its answer can be matched to the right encounter:
+
+{{
+  "encounters": [
+    {{
+      "id": "the exact id given for this encounter",
+      "already_resolved": "no",
+      "situation": "...",
+      "canon_note": "...",
+      "confrontation_lead_in": "...",
+      "alt_approach_fits": "yes",
+      "alt_approach": {{
+        "name": "...",
+        "skill": "Persuasion",
+        "dc": 13,
+        "success": "...",
+        "failure": "..."
+      }},
+      "failure_forces_combat": "yes",
+      "outcomes": {{
+        "decisive_win": "...",
+        "merciful_or_partial_win": "",
+        "loss_or_flight": "..."
+      }},
+      "merciful_win_fits": "yes"
+    }}
+  ]
+}}
+
+Use "alt_approach_fits": "no" and "alt_approach": null for the common
+case where no non-combat approach genuinely fits. Use
+"merciful_win_fits": "no" and "outcomes.merciful_or_partial_win": "" for
+the less common case where a merciful outcome truly reads no differently.

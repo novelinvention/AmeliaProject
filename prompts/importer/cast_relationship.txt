@@ -1,0 +1,65 @@
+# cast_relationship prompt
+# Used by: tools/cast_guide.py -> run_cast_guide() (one call per character pair)
+#
+# The fix for "the characters were essentially strangers" (Phase 1
+# playtest, a modern-thriller campaign). Bounded on purpose: the model never decides
+# WHO to describe or WHICH text to read -- tools/cast_guide.py picks the
+# pair and assembles the numbered passages deterministically. The model
+# only reads them and answers. Everything it returns is checked in code:
+# any capitalized word found in neither the passages nor the cast list is
+# treated as invented and its sentence dropped; "calls" must appear inside
+# a quoted line in the passages; passage numbers must be real; pages and
+# chapters are computed from the passages, never taken from this answer.
+#
+# Kept short deliberately -- this project has repeatedly measured
+# instruction-following falling off above ~2k tokens of rules.
+#
+# Variables: {a} {b} {note} {passages}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are helping turn a book into a role-playing game in which the characters must
+behave like people who really know each other. Below are numbered passages from the
+book that involve two characters: {a} and {b}. {note}
+
+Read ONLY these passages and describe how {a} and {b} relate to each other.
+
+Rules:
+- Use only what these passages say or clearly show. Do not use anything you know about
+  this book, its series, its author, or any adaptation, even if you recognize them.
+- "related": false if the passages never show the two together or connected in any way.
+- "known_before": did they know each other before these events? true if, the first time
+  the passages show them together, they already act like people who know each other:
+  they use names without being introduced, work side by side in the same team, court,
+  family, household or unit, or talk about things they did together before. false only
+  if a passage shows them meeting or being introduced, or treats them as strangers to
+  each other (a newcomer arriving, a customer and a shopkeeper).
+- "first_met": when known_before is false, the number of the passage where they meet
+  (actually face to face, not just mentioned in the same passage). 0 if known_before is
+  true or no passage shows them together in person.
+- "view": how one sees and treats the other, in one or two plain sentences. Name the
+  concrete tie when the passages give it (his wife, her boss, the man who hired him).
+- "calls": the exact name, nickname or title one uses when speaking to the other, copied
+  from a line of dialogue in the passages (up to three, comma-separated). "" if no line
+  shows it.
+- "standing": one word from this list: family, partner, friend, mentor, protege, ally,
+  colleague, superior, subordinate, rival, enemy, acquaintance, stranger.
+- Describe things as they stand when the two are first together in these passages. If
+  their relationship clearly changes later (trust breaks, they become allies, one learns
+  a secret about the other), add it to "changes" with the number of the passage where it
+  happens.
+- "passages_used": the numbers of the passages your answer rests on.
+
+Passages:
+{passages}
+
+Reply with JSON only, no other text:
+{{
+  "related": true,
+  "known_before": false,
+  "first_met": 0,
+  "history": "What the passages say about their past together, or \"\" if nothing.",
+  "a_to_b": {{"standing": "", "view": "How {a} sees and treats {b}.", "calls": ""}},
+  "b_to_a": {{"standing": "", "view": "How {b} sees and treats {a}.", "calls": ""}},
+  "changes": [{{"passage": 0, "change": "One sentence."}}],
+  "passages_used": [1]
+}}

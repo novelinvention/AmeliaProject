@@ -1,0 +1,2081 @@
+/* Amelia Project — Dark Fantasy Theme */
+
+:root {
+  --bg-dark:      #0f0f13;
+  --bg-panel:     #17171e;
+  --bg-card:      #1e1e28;
+  --bg-input:     #141419;
+  --border:       #2e2e3e;
+  --accent:       #c9a84c;   /* gold */
+  --accent-dim:   #7d6530;
+  --text-primary: #e8e0cc;
+  --text-muted:   #7a7a8c;
+  --text-dim:     #4a4a5a;
+  --red:          #c94c4c;
+  --green:        #4caf6a;
+  --blue:         #4c82c9;
+  --purple:       #9c4cc9;
+  /* Arch (see app/api/arch.py) gets its own color identity, deliberately
+     distinct from both --accent (gold, narration) and --blue (already
+     used elsewhere), so the in-game architect console reads as visually
+     its own mode rather than "another gold thing" or "another blue thing." */
+  --arch-cyan:     #4cd8e0;
+  --arch-cyan-dim: #2f8a90;
+  --arch-glow:     rgba(76, 216, 224, 0.35);
+  --bg-medium:    #1e1e28;
+  --scrollbar-w:  6px;
+  --radius:       6px;
+  --transition:   0.18s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: var(--scrollbar-w); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* Top bar */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+#topbar h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .5px;
+}
+#topbar .sep { flex: 1; }
+#session-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+#chapter-badge {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--bg-card);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--accent-dim);
+}
+#chapter-badge.hidden { display: none; }
+/* The chapter name in the top bar changes the moment a chapter transition
+   fires -- and a transition can silently teleport the party to the new
+   chapter's opening scene. A finite pulse (a few cycles, then still) draws
+   the eye to the changed oval without becoming permanent visual noise. */
+#chapter-badge.just-changed {
+  animation: chapter-badge-pulse 1.1s ease-in-out 4;
+}
+@keyframes chapter-badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.0);
+    border-color: var(--accent-dim);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(201, 168, 76, 0.55);
+    border-color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #chapter-badge.just-changed {
+    animation: none;
+    box-shadow: 0 0 10px 3px rgba(201, 168, 76, 0.5);
+  }
+}
+/* Story-point counter, next to the chapter badge. Deliberately quieter than
+   the chapter name -- it should be glanceable, not a scoreboard. Tabular
+   figures stop the badge jittering as the numbers change width. */
+#story-progress-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+#story-progress-badge.hidden { display: none; }
+/* When a story point is gained the counter number changes -- give it the
+   same finite pulse the chapter badge gets on a chapter change, so a beat
+   advancing is noticed without an interruption. A few cycles, then still. */
+#story-progress-badge.advanced {
+  color: var(--accent);
+  animation: story-badge-pulse 1.1s ease-in-out 3;
+}
+@keyframes story-badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.0);
+    border-color: var(--border);
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(201, 168, 76, 0.55);
+    border-color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #story-progress-badge.advanced {
+    animation: none;
+    box-shadow: 0 0 10px 3px rgba(201, 168, 76, 0.5);
+    border-color: var(--accent);
+  }
+}
+#book-info-btn.hidden { display: none; }
+#model-pull-prompt.hidden,
+#model-pull-progress.hidden,
+#model-pull-done.hidden { display: none; }
+#book-info-foreword-wrap.hidden { display: none; }
+#model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#ollama-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: background var(--transition);
+  flex-shrink: 0;
+}
+#ollama-dot.ok  { background: var(--green); }
+#ollama-dot.err { background: var(--red); }
+
+/* Main content area */
+#main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Left sidebar — character sheet ───────────────────────────────────── */
+#sidebar-left {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 12px;
+  gap: 12px;
+}
+
+.panel-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 6px;
+  text-align: center;
+}
+.stat-box .label { font-size: 9px; color: var(--text-muted); display: block; }
+.stat-box .value { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.stat-box .mod   { font-size: 10px; color: var(--accent); }
+
+/* HP bar */
+.hp-bar-wrap { position: relative; height: 18px; background: var(--bg-card); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.hp-bar-fill { height: 100%; background: var(--green); transition: width 0.4s ease, background 0.4s ease; }
+.hp-bar-fill.low  { background: var(--accent); }
+.hp-bar-fill.crit { background: var(--red); }
+.hp-bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+
+.info-row { display: flex; justify-content: space-between; font-size: 12px; padding: 2px 0; }
+.info-row .k { color: var(--text-muted); }
+.info-row .v { color: var(--text-primary); font-weight: 500; }
+
+.condition-tag {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 20px;
+  margin: 2px 2px 0 0;
+}
+
+.divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* ── Chat area ─────────────────────────────────────────────────────────── */
+#center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+#chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Scene art (optional, additive ambient backdrop) ───────────────────────
+   A pre-generated location background, present NPCs' portraits, AND their
+   names (tools/scene_art.py, SCENE_ART.md) -- composited client-side onto
+   a <canvas> by app.js's renderScenePanel/_composeSceneBackdrop into ONE
+   flattened image, then used as #chat-log's own CSS `background-image`.
+   Not separate CSS layers or DOM elements: everything in the scene is
+   genuinely the same picture, which is what makes the name labels read as
+   part of it rather than a detached sticker (a DOM-text version of this
+   stayed fully opaque "through" a semi-transparent narrator box instead
+   of looking baked into the image underneath).
+
+   This is still a genuine CSS background, not a DOM element -- by
+   definition it paints BEHIND every child of #chat-log, and background-
+   attachment's default `scroll` value keeps it fixed to the element's
+   own box regardless of how far the internal content has scrolled (it
+   does NOT mean "scrolls with content" despite the name -- that's
+   `local`). So message text (normal DOM children, always painted in
+   front of any background) can never "go under" the NPCs, and the NPCs
+   never scroll away with the conversation -- both confirmed real
+   complaints against two earlier DOM-element versions of this feature
+   (one `position: sticky` *inside* #chat-log that pinned to the top of
+   whatever was scrolled into view and overlapped live narration; one
+   *outside* it, in normal flow, that scrolled away with the history
+   entirely, which the user explicitly did not want).
+
+   Message bubbles (.msg-player etc.) already carry their own semi-
+   transparent frosted-glass background, so they stay legible over this
+   backdrop with no changes needed there. #input-area below is untouched,
+   plain, always legible -- freeform dialogue is never obstructed by any
+   of this. No art pack at all -> #chat-log has no background-image set
+   -> looks exactly as it always did. Dead NPCs are filtered out in JS
+   before compositing ever runs -- nothing on disk is ever edited (the
+   location photo is permanently an empty room; the canvas composite is a
+   fresh, disposable client-side image every time, never saved anywhere),
+   but the composite itself must still reflect current game state, not
+   just "who was ever here." */
+#chat-log {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* NPC portrait avatar in the "In This Room" sidebar list
+   (#party-in-room, loadPartyInRoom's avatarFor) -- a small round
+   thumbnail next to the NPC's name. Fixed-layout list, so there's no
+   scroll-overlap risk the way a floating strip over the chat had.
+   Absent entirely (no <img> emitted) for any NPC with no portrait in the
+   manifest -- fails open the same as everywhere else in this feature. */
+.party-member-chip .pm-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Same portrait, two more sizes -- the NPC browser tab (a compact avatar
+   per roster row) and its detail popup (a large, prominent portrait,
+   since that's a dedicated single-NPC view with room for one). Both
+   absent entirely for an NPC with no manifest entry -- fails open the
+   same as .pm-avatar. */
+.npc-item-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  float: left;
+  margin: 0 6px 4px 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.npc-info-portrait {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin: 0 auto 12px;
+  border: 1px solid var(--border);
+}
+.npc-info-portrait.hidden { display: none; }
+
+.msg { max-width: 100%; }
+
+/* Semi-transparent + a light frosted-glass blur, rather than opaque --
+   lets the #chat-log scene-art backdrop show through the message boxes
+   instead of them reading as solid panels dropped on top of it. The blur
+   is what keeps text legible against a busy background image at this
+   alpha; a plain lower-opacity color alone got noticeably harder to read
+   over a detailed part of a render. Falls back gracefully (just the flat
+   translucent color, no blur) in a browser without backdrop-filter
+   support -- still readable, just without the frosted effect. */
+.msg-player {
+  align-self: flex-end;
+  background: rgba(30, 30, 40, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  max-width: 70%;
+  color: var(--text-primary);
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.msg-player::before { content: "You"; display: block; font-size: 10px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+/* ↻ on a line the player sent: send it again (static/js/app.js addRetryIcon). Quiet until hovered. */
+.msg-player-turn { position: relative; padding-right: 30px; }
+.msg-retry {
+  position: absolute; top: 4px; right: 6px;
+  background: transparent; border: none; padding: 0 2px;
+  color: var(--accent); font-size: 14px; line-height: 1; cursor: pointer;
+  opacity: 0.45; transition: opacity var(--transition);
+}
+.msg-retry:hover, .msg-retry:focus-visible { opacity: 1; }
+
+.msg-dm {
+  align-self: flex-start;
+  background: rgba(23, 23, 30, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  max-width: 90%;
+  color: var(--text-primary);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.msg-dm::before { content: "Narrator"; display: block; font-size: 10px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+
+/* "Peek" gesture (user-requested): hovering anywhere over #chat-log fades
+   every message box to near-fully transparent, revealing the scene-art
+   backdrop underneath almost unobscured; moving the mouse off #chat-log
+   (onto the sidebar, the input box, anywhere else) returns them to their
+   normal, easy-to-read opacity above. Pure CSS/:hover, no JS -- smooth
+   via the transition already declared on .msg-player/.msg-dm above. */
+#chat-log:hover .msg-player,
+#chat-log:hover .msg-dm,
+#chat-log:hover .encounter-situation,
+#chat-log:hover .encounter-excerpt,
+#chat-log:hover .msg-roll,
+#chat-log:hover .msg-hint,
+#chat-log:hover .msg-player-shared,
+#chat-log:hover .msg-party,
+#chat-log:hover .msg-help,
+#chat-log:hover .msg-item-offer {
+  background: rgba(20, 20, 26, 0.06);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+
+/* Collapse tab (user-requested): a small arrow tab fixed to the right edge
+   of the chat area. Hovering it slides every message bubble out past the
+   left edge and fades them out, so the scene-art backdrop (#chat-log's own
+   background-image) shows completely unobstructed; moving off the tab
+   brings the text straight back. Pure CSS via :has(), same spirit as the
+   "Peek" gesture above -- no JS.
+
+   The tab lives as a SIBLING of #chat-log (inside #center), not a child of
+   it: #chat-log is repeatedly wiped with `innerHTML = ""` elsewhere
+   (new scene, new campaign, chapter transition, ...), which would silently
+   delete a child element living inside it. Anchoring :has() on #center
+   instead sidesteps that entirely. */
+#chat-collapse-tab {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 23, 30, 0.5);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  z-index: 5;
+  transition: background var(--transition), color var(--transition);
+}
+#chat-collapse-tab:hover {
+  background: rgba(23, 23, 30, 0.88);
+  color: var(--accent);
+}
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-player,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-dm,
+#center:has(#chat-collapse-tab:hover) #chat-log .encounter-situation,
+#center:has(#chat-collapse-tab:hover) #chat-log .encounter-excerpt,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-roll,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-hint,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-player-shared,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-party,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-help,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-item-offer,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-system,
+#center:has(#chat-collapse-tab:hover) #chat-log .msg-presence {
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phase-progress placeholder (sending/waiting/processing) shown before real
+   narration text arrives -- italic and dimmed so it visibly reads as
+   transient status, not as the DM having already said something. */
+.msg-status-pending { color: var(--text-muted); font-style: italic; }
+
+.msg-roll {
+  align-self: center;
+  background: rgba(23, 23, 30, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--accent);
+}
+.msg-roll::before { content: "🎲 "; }
+
+/* Turn-resolution roll callout (Persuasion check, attack, save, ...) --
+   the mechanical result shown to the player verbatim, above the prose it
+   explains. Colour-coded by outcome; never softened or hidden. */
+.msg-roll.roll-outcome {
+  align-self: stretch;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left-width: 3px;
+}
+.msg-roll.roll-outcome::before { content: none; }
+.msg-roll .roll-head { font-weight: 700; letter-spacing: 0.02em; }
+.msg-roll .roll-detail { color: var(--text-muted); font-size: 12px; }
+.msg-roll.roll-pass { border-color: var(--green); color: var(--green); }
+.msg-roll.roll-fail { border-color: var(--red); color: var(--red); }
+.msg-roll.roll-pass .roll-detail,
+.msg-roll.roll-fail .roll-detail { color: inherit; opacity: 0.8; }
+
+.msg-system {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Authored, static pre-encounter context (situation synopsis / verbatim
+   book excerpt) rendered inside a .msg-system bubble above the Begin
+   Encounter buttons. .msg-system is align-self:center for its short
+   one-line notices -- widen it to full width when it's carrying this. */
+.msg-system:has(.encounter-situation),
+.msg-system:has(.encounter-excerpt) {
+  align-self: stretch;
+  font-style: normal;
+}
+
+/* Arrival epigraph -- one or two verbatim source lines shown to a
+   protagonist player the first time they enter a room. Same blockquote as
+   .encounter-excerpt, with a quiet header. */
+.arrival-epigraph-header {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.arrival-epigraph { margin-bottom: 4px; }
+
+/* "The Scene" -- the authored framing of what you're walking into.
+   Deliberately styled as a titled card, not a grey aside. Same
+   translucent-frosted-glass treatment as .msg-player/.msg-dm (not a
+   solid var(--bg-card)) so it reads consistently with the rest of the
+   transcript over the scene-art backdrop, and fades with them on the
+   #chat-log hover "peek" gesture below. */
+.encounter-situation {
+  text-align: left;
+  margin: 2px 0 8px;
+  padding: 9px 13px;
+  border-left: 3px solid var(--accent);
+  background: rgba(23, 23, 30, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.encounter-situation::before {
+  content: "The Scene";
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.encounter-excerpt {
+  text-align: left;
+  border-left: 3px solid var(--accent-dim);
+  background: rgba(23, 23, 30, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin: 0 0 6px;
+  font-style: italic;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.encounter-excerpt-citation {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+}
+.encounter-excerpt-citation::before { content: "— "; }
+
+/* Begin Encounter / Attempt <alt> -- one flex row, equal height, top-aligned
+   (emoji glyphs otherwise give the two buttons different line boxes). */
+.encounter-actions {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+.encounter-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.msg-hint {
+  align-self: flex-start;
+  background: rgba(201, 168, 76, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-left: 3px solid #c9a84c;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  max-width: 90%;
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.msg-hint::before { content: "Hint"; display: block; font-size: 10px; color: #c9a84c; font-weight: 700; font-style: normal; margin-bottom: 4px; }
+
+/* Shared player action — another player's question shown in the same room */
+.msg-player-shared {
+  align-self: flex-end;
+  background: rgba(30, 30, 40, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  max-width: 70%;
+  color: var(--text-primary);
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.shared-player-name {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.msg-party {
+  align-self: flex-start;
+  background: rgba(50, 74, 120, 0.3);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-left: 3px solid var(--blue);
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  max-width: 90%;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.party-name { color: #7ab0e6; font-weight: 600; }
+
+/* Player name highlighted inside DM narration */
+.dm-player-name {
+  color: #4cc9c9;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(76, 201, 201, 0.35);
+}
+
+/* Suggested-action bullet lines in narration -- click to use as your action */
+.action-suggestion {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+.action-suggestion:hover { color: var(--accent); }
+
+.msg-presence {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  align-self: center;
+  color: #5a5a7a;
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  padding: 1px 0;
+  margin-bottom: 2px;
+}
+
+/* ── Party room panel ───────────────────────────────────────────────────── */
+
+#party-in-room {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.party-member-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  background: rgba(50, 74, 120, 0.25);
+  border: 1px solid rgba(76, 130, 201, 0.3);
+  border-radius: 4px;
+  font-size: 11px;
+}
+.party-member-chip .pm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.party-member-chip .pm-name {
+  color: #7ab0e6;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.party-member-chip .pm-class {
+  color: var(--text-muted);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.party-member-chip .pm-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #7ab0e6;
+  border: 1px solid rgba(122, 176, 230, 0.4);
+  border-radius: 3px;
+  padding: 1px 4px;
+  flex-shrink: 0;
+}
+.party-member-chip.npc-in-room {
+  background: rgba(120, 74, 50, 0.2);
+  border-color: rgba(201, 130, 76, 0.3);
+}
+.party-member-chip.npc-in-room .pm-name { color: #d9a066; }
+.party-member-chip.npc-in-room .pm-tag { color: #d9a066; border-color: rgba(217, 160, 102, 0.4); }
+/* A creature from an unresolved on_enter encounter here (pending_combatant)
+   -- shown before the fight so combatants are consistent throughout. */
+.party-member-chip.hostile {
+  background: rgba(201, 76, 76, 0.14);
+  border-color: rgba(201, 76, 76, 0.4);
+}
+.party-member-chip.hostile .pm-dot { background: var(--red); }
+.party-member-chip.hostile .pm-name { color: #e07a7a; }
+.party-member-chip.hostile .pm-tag {
+  color: #e07a7a;
+  border-color: rgba(224, 122, 122, 0.5);
+}
+.party-member-chip.deceased {
+  opacity: 0.5;
+  filter: grayscale(0.6);
+}
+.party-member-chip.deceased .pm-dot { background: var(--text-muted); }
+.party-member-chip.deceased .pm-class { color: var(--red); font-style: italic; }
+
+/* Streaming cursor */
+.cursor-blink::after {
+  content: "▋";
+  animation: blink 0.8s step-start infinite;
+  color: var(--accent);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Input area */
+#input-area {
+  padding: 10px 16px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dice-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dice-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: var(--radius);
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.dice-btn:hover { background: var(--border); border-color: var(--accent-dim); }
+
+.custom-roll { display: flex; gap: 6px; align-items: center; }
+.custom-roll input {
+  width: 90px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.custom-roll input:focus { outline: none; border-color: var(--accent-dim); }
+
+.action-row { display: flex; gap: 8px; align-items: flex-start; }
+/* All the action-row buttons share one box: same height, top-aligned with
+   the textarea and each other, regardless of font size / border / emoji. */
+.action-row button {
+  box-sizing: border-box;
+  height: 44px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+#send-btn { padding: 0 18px; }
+#action-input {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 14px;
+  resize: none;
+  min-height: 44px;
+  max-height: 120px;
+}
+#action-input:focus { outline: none; border-color: var(--accent-dim); }
+#action-input::placeholder { color: var(--text-dim); }
+#send-btn {
+  background: var(--accent);
+  color: var(--bg-dark);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+#send-btn:hover { opacity: 0.85; }
+#send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* The action box is disabled while the player has arrived somewhere and not
+   yet looked around. Without this it stays visually identical to an editable
+   box, so the lock reads as the app ignoring keystrokes. */
+#action-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--bg-panel);
+}
+#hint-btn {
+  background: transparent;
+  color: #c9a84c;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition), background var(--transition);
+}
+#hint-btn:hover { background: rgba(201, 168, 76, 0.12); }
+#hint-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+#look-again-btn,
+#scene-link-btn,
+#action-rest-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition), background var(--transition);
+}
+#look-again-btn:hover,
+#scene-link-btn:hover,
+#action-rest-btn:hover { background: var(--bg-card); }
+#look-again-btn:disabled,
+#scene-link-btn:disabled,
+#action-rest-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Shown only for non-fantasy campaigns (applyGenreChrome); no global
+   `.hidden` rule exists in this stylesheet. */
+#action-rest-btn.hidden { display: none; }
+
+/* "Continue to the next scene" -- an OPTIONAL skip-the-wait control, visible only
+   for the turn or two a chapter-jumping conversation is briefly held
+   (GET current-objective's scene_ready). Same quiet accent styling as
+   the other action-row buttons; a short one-time flash when it appears,
+   not a constant pulse. */
+#continue-story-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition), background var(--transition);
+  animation: continue-story-flash 0.9s ease-out 2;
+}
+#continue-story-btn:hover { background: rgba(201, 168, 76, 0.12); }
+#continue-story-btn:disabled { opacity: 0.4; cursor: not-allowed; animation: none; }
+#continue-story-btn.hidden { display: none; }
+/* When it is the only way forward (a scene held with no other exit), a
+   solid-fill treatment plus one more brief flash -- still not a constant
+   pulse. */
+#continue-story-btn.sole-exit {
+  background: var(--accent);
+  color: var(--bg-dark);          /* dark text on the gold fill (there is no --bg variable: it fell back to pale text) */
+  border-color: var(--accent);
+  animation: continue-story-flash 0.9s ease-out 3;
+}
+#continue-story-btn.sole-exit:hover { background: var(--accent); filter: brightness(1.08); }
+@keyframes continue-story-flash {
+  0%   { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.0); }
+  40%  { box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #continue-story-btn, #continue-story-btn.sole-exit { animation: none; }
+}
+
+/* The 💡 Hint button pulses when the player asks "what am I supposed to do?" */
+#hint-btn.hint-pulse {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: hint-pulse 1.1s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.75); }
+  70%  { box-shadow: 0 0 0 12px rgba(201, 168, 76, 0.0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no motion: a steady glow still makes it stand out */
+  #hint-btn.hint-pulse { animation: none; box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.55); }
+}
+
+/* ── Right sidebar — tabbed panels ───────────────────────────────────── */
+#sidebar-right {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 4px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+  letter-spacing: .3px;
+}
+.tab-btn:hover  { color: var(--text-primary); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+/* This app has no global `.hidden` rule -- each use is scoped. The Spells
+   tab button is hidden for non-fantasy campaigns (see applyGenreChrome). */
+.tab-btn.hidden { display: none; }
+
+.tab-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+.tab-panel.hidden { display: none; }
+
+.npc-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  transition: border-color var(--transition), background var(--transition);
+  /* Contains .npc-item-avatar's float so the card's own border doesn't
+     collapse around it for an NPC whose text lines are shorter than the
+     avatar is tall. */
+  overflow: hidden;
+}
+.npc-item:hover { border-color: var(--accent, #6cf); }
+/* On an NPC card the mood circle sits close to the portrait: a smaller hit area, pulled in by its own padding. */
+.npc-item .attitude-btn { width: 20px; height: 20px; margin: 0 2px 0 -2px; }
+.npc-item .attitude-btn .attitude-dot { width: 13px; height: 13px; }
+/* Room NPCs sort to the top of the tab (static/js/app.js's loadNPCs) --
+   a subtle border tint keeps that grouping visible at a glance, not just
+   implied by position in the list. */
+.npc-item.npc-in-room { border-color: var(--arch-cyan-dim); }
+.npc-item .nname { font-weight: 600; color: var(--text-primary); }
+.npc-item .ninfo { color: var(--text-muted); font-size: 10px; margin-top: 1px; }
+.npc-item .ndead { text-decoration: line-through; color: var(--text-dim); }
+.npc-sentiment {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 10px;
+  margin-top: 2px;
+}
+.npc-sentiment.positive { background: #1e3a2a; color: var(--green); }
+.npc-sentiment.hostile  { background: #3a1e1e; color: var(--red); }
+.npc-sentiment.negative { background: #2a2a1e; color: var(--accent-dim); }
+.npc-sentiment.neutral  { background: var(--bg-panel); color: var(--text-muted); }
+
+.memory-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 8px;
+  font-size: 11px;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.memory-item .mtype {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 10px;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+.mtype-event    { background: #1e2a3a; color: var(--blue); }
+.mtype-decision { background: #2a1e3a; color: var(--purple); }
+.mtype-lore     { background: #2a1e1e; color: var(--accent); }
+.mtype-npc      { background: #1e3a2a; color: var(--green); }
+.mtype-summary  { background: #2a2a1e; color: var(--text-muted); }
+
+.quest-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.quest-item .qname { font-weight: 600; color: var(--text-primary); }
+.quest-item .qdesc { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+.quest-item.failed { border-color: var(--red); opacity: .75; }
+.quest-item.failed .qname { color: var(--text-muted); text-decoration: line-through; }
+.quest-item.failed .qname .quest-badge { text-decoration: none; }
+
+.inv-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+}
+.inv-item:last-child { border-bottom: none; }
+.inv-item .iname { color: var(--text-primary); }
+.inv-item .iqty  { color: var(--text-muted); }
+
+/* Shop modal rows (app.js's loadShopModal) -- name/price/button as real
+   fixed-width columns instead of .inv-item's plain space-between, which
+   only ever pushes the first and last child apart and leaves everything
+   in between wherever a given row's text happens to end, never aligned
+   row to row. Quantity (when >1) folds into the name cell rather than
+   its own column -- blank on nearly every row otherwise, reading as
+   ragged. Price is a single unit (gp, see _formatPriceGp) rather than a
+   mixed denomination breakdown, which never looks like a clean column
+   even right-aligned since each row's combination differs in length. */
+.shop-item {
+  display: grid;
+  grid-template-columns: 1fr 64px 50px;
+  align-items: center;
+  gap: 8px;
+}
+.shop-item .iname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-item .iqty { text-align: right; font-variant-numeric: tabular-nums; }
+.shop-item .item-action-btn { justify-self: end; }
+
+/* ── Modal overlays ────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.modal-overlay.hidden { display: none; }
+
+.modal-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  width: 560px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal-box h2 { color: var(--accent); font-size: 18px; }
+.modal-box p  { color: var(--text-muted); font-size: 13px; }
+
+/* Form elements */
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  font-size: 14px;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--accent-dim);
+}
+.form-group select option { background: var(--bg-panel); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+.attr-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.attr-input { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.attr-input label { font-size: 10px; color: var(--text-muted); font-weight: 700; }
+.attr-input input {
+  width: 100%; text-align: center;
+  background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text-primary); border-radius: var(--radius);
+  padding: 5px 4px; font-size: 14px; font-weight: 700;
+}
+
+.btn-row { display: flex; gap: 10px; justify-content: flex-end; }
+.btn {
+  padding: 8px 18px; border: none; border-radius: var(--radius);
+  font-weight: 700; font-size: 14px; cursor: pointer; transition: opacity var(--transition);
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn-primary { background: var(--accent); color: var(--bg-dark); }
+.btn-secondary { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); }
+.btn-danger { background: var(--red); color: #fff; }
+/* Same color scheme as the in-game #look-again-btn ("Look Around") --
+   used for the template buttons under "Load Campaign Template" so the
+   action that imports/loads a campaign reads visually consistent with
+   its in-game counterpart. */
+.btn-import {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--border); font-weight: 600;
+  transition: opacity var(--transition), background var(--transition);
+}
+.btn-import:hover { background: var(--bg-card); opacity: 1; }
+/* While a template is actually loading (loadTemplate() sets disabled +
+   "Loading…" text), a flat grey/dimmed button reads as frozen, not busy.
+   A gold sweep moving across the button reads as active progress instead
+   -- literal motion, not just a color. */
+.btn-import:disabled {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: linear-gradient(
+    90deg,
+    transparent 0%, rgba(201, 168, 76, 0.35) 50%, transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: import-sweep 1.3s linear infinite;
+  opacity: 1;
+  cursor: wait;
+}
+@keyframes import-sweep {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -150% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-import:disabled {
+    animation: none;
+    background: rgba(201, 168, 76, 0.18);
+  }
+}
+
+/* Arch's own cyan button color -- see the --arch-* tokens above. */
+.btn-arch {
+  background: transparent; color: var(--arch-cyan);
+  border: 1px solid var(--arch-cyan-dim); font-weight: 600;
+  transition: opacity var(--transition), background var(--transition);
+}
+.btn-arch:hover { background: rgba(76, 216, 224, 0.1); opacity: 1; }
+
+/* ── Arch: in-game architect console (app/api/arch.py) ────────────────────
+   Deliberately its own visual mode -- cyan, monospace "computer voice" --
+   distinct from the app's gold/serif narration theme, so a player never
+   confuses an Arch reply with something the story's own narrator said. */
+.arch-box {
+  border: 1px solid var(--arch-cyan-dim);
+  /* Rounded top corners, square bottom -- the cheapest CSS-only
+     approximation of a doorway/arch silhouette without a new SVG asset. */
+  border-radius: 120px 120px 12px 12px;
+  border-top: 3px solid var(--arch-cyan);
+  box-shadow: 0 0 24px var(--arch-glow);
+  padding-top: 36px;
+}
+.arch-header {
+  text-align: center;
+  border-bottom: 1px solid var(--arch-cyan-dim);
+  padding-bottom: 10px;
+  animation: arch-idle-glow 3.2s ease-in-out infinite;
+}
+.arch-header h2 {
+  color: var(--arch-cyan);
+  letter-spacing: 3px;
+  font-size: 20px;
+}
+.arch-subtitle {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+@keyframes arch-idle-glow {
+  /* Glow only, no scale -- a size change reads as flickering/broken
+     rather than a deliberate idle pulse (same reasoning already applied
+     to #look-again-btn.look-required's own pulse). */
+  0%, 100% { text-shadow: 0 0 4px var(--arch-glow); }
+  50%      { text-shadow: 0 0 14px var(--arch-glow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-header { animation: none; }
+  .arch-header h2 { text-shadow: 0 0 8px var(--arch-glow); }
+}
+.arch-log {
+  min-height: 80px; max-height: 260px; overflow-y: auto;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-family: ui-monospace, 'Segoe UI Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12.5px; line-height: 1.6;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.arch-line-you { color: var(--text-primary); }
+.arch-line-you::before { content: "» "; color: var(--text-muted); }
+.arch-line-arch { color: var(--arch-cyan); }
+.arch-line-arch::before { content: "◈ "; }
+.arch-input {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.arch-input:focus { outline: none; border-color: var(--arch-cyan-dim); }
+.arch-action-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--arch-cyan-dim);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.arch-action-create { border-left-color: var(--green); }
+.arch-action-update { border-left-color: var(--arch-cyan); }
+.arch-action-delete { border-left-color: var(--red); }
+.arch-action-summary { color: var(--text-primary); }
+.arch-action-warning {
+  color: var(--accent);
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+/* Arch History (app/api/arch.py's GET .../arch/log) -- the exact raw
+   call, shown deliberately technical rather than paraphrased. */
+.arch-log-call {
+  font-family: ui-monospace, 'Segoe UI Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--arch-cyan-dim);
+  margin-top: 4px;
+  word-break: break-word;
+}
+.arch-log-meta {
+  color: var(--text-dim);
+  font-size: 10.5px;
+  margin-top: 4px;
+}
+
+/* Campaign cards */
+.campaign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.campaign-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.campaign-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+.campaign-card.selected { border-color: var(--accent); }
+.campaign-card h3 { color: var(--accent); font-size: 15px; }
+.campaign-card p  { color: var(--text-muted); font-size: 12px; margin-top: 4px; }
+.campaign-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+  max-height: 2.8em;
+}
+.campaign-delete-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  border-radius: 3px;
+  transition: color var(--transition);
+}
+.campaign-delete-btn:hover { color: var(--red); }
+.campaign-delete-btn:disabled { color: var(--text-dim); opacity: 0.4; cursor: not-allowed; }
+.campaign-restart-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  border-radius: 3px;
+  transition: color var(--transition);
+}
+.campaign-restart-btn:hover { color: var(--accent, #6cf); }
+.campaign-restart-btn:disabled { color: var(--text-dim); opacity: 0.4; cursor: not-allowed; }
+/* Studio's "Loading…" state (openTemplateStudio in static/js/app.js) --
+   plain dimmed-grey text reads as frozen, not busy. A pulsing cyan
+   (matching Studio's own arch-cyan accent) reads as active progress. */
+.campaign-restart-btn.loading {
+  color: var(--arch-cyan);
+  opacity: 1;
+  cursor: wait;
+  animation: studio-loading-pulse 1.1s ease-in-out infinite;
+}
+@keyframes studio-loading-pulse {
+  0%, 100% { color: var(--arch-cyan-dim); }
+  50%      { color: var(--arch-cyan); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-restart-btn.loading { animation: none; color: var(--arch-cyan); }
+}
+.campaign-card.taken { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.6); }
+.campaign-card.taken:hover { border-color: var(--border); transform: none; }
+.campaign-card.taken h3 { color: var(--text-muted); }
+.campaign-card .tag {
+  display: inline-block; margin-top: 6px; font-size: 10px; padding: 1px 7px;
+  border-radius: 20px; background: var(--bg-panel); border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ── Campaign/template editor ──────────────────────────────────────────── */
+.editor-tabs {
+  display: flex; gap: 4px; border-bottom: 1px solid var(--border);
+  margin-bottom: 12px; flex-wrap: wrap;
+}
+.editor-tab {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-muted); padding: 6px 10px; font-size: 12px;
+  font-weight: 600; cursor: pointer; transition: color var(--transition);
+}
+.editor-tab:hover { color: var(--text-primary); }
+.editor-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.editor-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 8px; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--bg-panel); margin-bottom: 6px;
+}
+.editor-row-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.editor-row-actions button {
+  background: none; border: none; color: var(--text-muted); cursor: pointer;
+  font-size: 13px; padding: 2px 4px; border-radius: 3px;
+  transition: color var(--transition);
+}
+.editor-row-actions button:hover { color: var(--accent, #6cf); }
+.editor-row-actions button.editor-delete-btn:hover { color: var(--red); }
+
+.mono-textarea {
+  width: 100%; min-height: 100px; resize: vertical;
+  font-family: ui-monospace, 'Segoe UI Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px; line-height: 1.5;
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--text-primary); padding: 8px 10px;
+}
+.mono-textarea:focus { outline: none; border-color: var(--accent-dim); }
+
+/* ── Combat tracker ────────────────────────────────────────────────────── */
+#combat-tracker {
+  background: var(--bg-panel);
+  border-top: 2px solid var(--red);
+  padding: 8px 16px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#combat-tracker.hidden { display: none; }
+
+#combat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+#combat-round-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+#combat-turn-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#combat-initiative-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.combatant-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  min-width: 60px;
+  font-size: 11px;
+  gap: 2px;
+  transition: border-color var(--transition);
+}
+.combatant-chip.active-turn { border-color: var(--accent); box-shadow: 0 0 6px rgba(201,168,76,0.3); }
+.combatant-chip.dead { opacity: 0.35; }
+.combatant-chip .chip-name { font-weight: 700; color: var(--text-primary); }
+.combatant-chip .chip-hp { color: var(--green); font-size: 10px; }
+.combatant-chip .chip-hp.low { color: var(--accent); }
+.combatant-chip .chip-hp.crit { color: var(--red); }
+.combatant-chip .chip-init { color: var(--text-muted); font-size: 9px; }
+.combatant-chip.npc-chip .chip-name { color: var(--red); }
+
+#combat-actions, #combat-waiting { padding: 4px 0; }
+.combat-action-btn { font-size: 12px; padding: 4px 12px; }
+
+/* ── Spell slot pips ───────────────────────────────────────────────────── */
+.spell-level-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 11px;
+}
+.spell-level-label {
+  width: 42px;
+  color: var(--text-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.pip-group { display: flex; gap: 4px; flex-wrap: wrap; }
+.pip {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-dim);
+  background: var(--accent);
+  transition: background var(--transition);
+  cursor: default;
+}
+.pip.spent { background: var(--bg-card); }
+
+.spell-known-item {
+  font-size: 11px;
+  padding: 2px 0;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+.spell-known-item:last-child { border-bottom: none; }
+.spell-known-item .slvl {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 10px;
+  background: var(--bg-panel);
+  color: var(--accent-dim);
+  border: 1px solid var(--border);
+}
+
+/* ── Item action buttons ────────────────────────────────────────────────── */
+.item-action-btn {
+  font-size: 10px;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.item-action-btn:hover { background: var(--bg-card); color: var(--text-primary); border-color: var(--accent-dim); }
+.item-action-btn.equipped { border-color: var(--green); color: var(--green); }
+.item-action-btn.equipped:hover { background: rgba(74,192,74,0.1); }
+.iname.equipped { color: var(--green); }
+
+/* ── Location exits ────────────────────────────────────────────────────── */
+.exit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.exit-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  text-transform: capitalize;
+}
+.exit-btn:hover { background: var(--border); border-color: var(--accent-dim); }
+/* Exits to rooms the party has not been in yet stand out in the accent colour; rooms already visited are quieter. */
+.exit-btn.exit-new { color: var(--accent); border-color: var(--accent-dim); }
+.exit-btn.exit-visited { color: var(--text-muted); font-weight: 500; }
+.exit-btn-mentioned {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  animation: exit-btn-pulse 1.6s ease-in-out infinite;
+}
+@keyframes exit-btn-pulse {
+  0%, 100% { background: var(--bg-card); }
+  50% { background: var(--accent-dim); }
+}
+
+/* ── Quest stage items ──────────────────────────────────────────────────── */
+.quest-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.quest-stage:last-child { border-bottom: none; }
+.quest-stage input[type=checkbox] { accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+.quest-stage.done { color: var(--text-dim); text-decoration: line-through; }
+.quest-stages { padding: 4px 0 0 4px; }
+
+/* ── Focus / accessibility ──────────────────────────────────────────────────── */
+.btn:focus-visible,
+.dice-btn:focus-visible,
+.exit-btn:focus-visible,
+.item-action-btn:focus-visible,
+.tab-btn:focus-visible {
+  outline: 2px solid var(--accent-dim);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.15);
+}
+
+/* ── Send button loading state ──────────────────────────────────────────────── */
+#send-btn.loading { opacity: 0.5; cursor: wait; }
+
+/* ── Mini-map ────────────────────────────────────────────────────────────────── */
+#minimap-wrap {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 2px 2px;
+  overflow: hidden;
+}
+#minimap-svg text {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  pointer-events: none;
+  user-select: none;
+}
+/* Fixed positioning so this escapes #minimap-wrap's overflow:hidden and
+   never gets clipped by the narrow sidebar. */
+.minimap-tooltip {
+  display: none;
+  position: fixed;
+  z-index: 50;
+  max-width: 220px;
+  padding: 6px 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+.minimap-tooltip.visible { display: block; }
+.minimap-tooltip .mt-name { font-weight: 600; color: var(--accent); display: block; margin-bottom: 2px; }
+.minimap-tooltip .mt-desc { color: var(--text-muted); }
+
+/* ── Spell known item hover ─────────────────────────────────────────────────── */
+.spell-known-item {
+  transition: color var(--transition);
+  cursor: default;
+}
+.spell-known-item:hover { color: var(--text-primary); }
+
+/* ── Pip tooltip ────────────────────────────────────────────────────────────── */
+.pip { transition: transform 0.12s ease, background var(--transition); }
+.pip:not(.spent):hover { transform: scale(1.35); }
+
+/* ── Campaign card active state ─────────────────────────────────────────────── */
+.campaign-card:active { transform: translateY(0); }
+
+/* ── Quest item status badge ────────────────────────────────────────────────── */
+.quest-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.quest-badge.active   { background: #1e3a2a; color: var(--green); }
+.quest-badge.complete { background: #1e2a3a; color: var(--blue); }
+.quest-badge.failed   { background: #3a1e1e; color: var(--red); }
+
+/* ── Inventory item hover ───────────────────────────────────────────────────── */
+.inv-item { transition: background var(--transition); border-radius: 2px; }
+.inv-item:hover { background: var(--bg-card); }
+
+/* ── Combatant chip tooltip-style glow on hover ─────────────────────────────── */
+.combatant-chip:hover { border-color: var(--accent-dim); }
+
+/* No-campaign splash */
+#splash {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100%; gap: 16px; color: var(--text-muted);
+  text-align: center; padding: 40px;
+}
+#splash h2 { color: var(--accent); font-size: 22px; }
+#splash p  { max-width: 400px; line-height: 1.7; }
+
+/* Clickable follow-up subjects inside NPC dialogue. The player's problem in
+   the 2026-07-29 playtest was not knowing what an NPC could actually answer,
+   so these mark the subjects that have authored lines behind them. Styled as
+   a dotted underline rather than a button: it sits inside prose and should
+   read as part of the sentence. */
+.followup-link {
+  border-bottom: 1px dotted var(--accent);
+  cursor: pointer;
+}
+.followup-link:hover {
+  color: var(--accent);
+  border-bottom-style: solid;
+}
+
+/* "(or I can repeat the original description)" — the DM's offer after a
+   suppressed repeat. Clicking runs the deterministic /describe-room path, so
+   the player gets the source passage back verbatim. Styled quieter than a
+   followup link: it's a meta aside from the DM, not part of the fiction. */
+.repeat-offer-link {
+  cursor: pointer;
+  opacity: 0.75;
+  border-bottom: 1px dotted currentColor;
+}
+.repeat-offer-link:hover { opacity: 1; color: var(--accent); }
+.repeat-offer-used { opacity: 0.4; cursor: default; border-bottom: none; }
+
+/* Only shown when a campaign's debug_translation setting is on
+   (app/world/language_settings.py) -- a small, unobtrusive way for the
+   player to verify the English the game understood/narrated behind a
+   translated turn. Same quiet, meta-aside styling as the repeat-offer
+   link above, not part of the fiction. */
+.debug-translation-link {
+  display: inline-block;
+  cursor: pointer;
+  opacity: 0.6;
+  font-size: 11px;
+  margin-top: 4px;
+  border-bottom: 1px dotted currentColor;
+}
+.debug-translation-link:hover { opacity: 1; color: var(--accent); }
+
+/* "Look Around" while the player has arrived somewhere but not yet looked.
+   Arriving no longer auto-describes the room, so the action box is locked
+   until they ask -- and the one control that unlocks it has to be obvious,
+   or the lock reads as the app being broken. */
+#look-again-btn.look-required {
+  /* A dedicated vivid orange, not the theme's gold --accent -- gold is
+     already used all over this UI (borders, headers, other buttons), so
+     a gold glow here read as just another gold thing, not "click me
+     specifically." Orange doesn't appear anywhere else on screen, and
+     reads as "action needed" without the danger/error connotation --red
+     already carries elsewhere (HP-critical, delete buttons). */
+  border-color: #ff8c1a;
+  color: #ff8c1a;
+  background: rgba(255, 140, 26, 0.07);
+  animation: look-pulse 2.4s ease-in-out infinite;
+}
+@keyframes look-pulse {
+  /* Never fully dark between pulses (0%/100% still glows, just dimmer) --
+     a glow that drops to nothing and back reads as flickering/broken
+     rather than a deliberate, steady pulse. Glow only, no scale -- the
+     size change was more motion than wanted; the brightening glow alone
+     is enough to read as "waiting on you" without the button visibly
+     growing/shrinking. */
+  0%, 100% {
+    box-shadow: 0 0 3px 1px rgba(255, 140, 26, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 13px 5px rgba(255, 140, 26, 0.48);
+  }
+}
+/* Respect a reduced-motion preference: keep a static glow as the cue
+   instead of an animated one, rather than dropping back to a plain
+   border-color tweak that's easy to miss entirely. */
+@media (prefers-reduced-motion: reduce) {
+  #look-again-btn.look-required {
+    animation: none;
+    box-shadow: 0 0 10px 3px rgba(255, 140, 26, 0.4);
+  }
+}
+
+/* ── Narration text-to-speech ("Read to me") ──────────────────────────── */
+.tts-controls {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+.tts-btn {
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 9px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.tts-btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+.tts-btn:disabled { opacity: 0.5; cursor: default; }
+.tts-btn.playing {
+  color: var(--accent);
+  border-color: var(--accent-dim);
+  background: rgba(201, 168, 76, 0.08);
+}
+.tts-btn.tts-dl { padding: 3px 7px; }
+#tts-speed { accent-color: var(--accent); }
+
+/* In-game help panel (type "help") -- a proper readable card, not the tiny
+   italic muted .msg-system used for one-line notices. */
+.msg-help {
+  align-self: flex-start;
+  background: rgba(23, 23, 30, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  max-width: 90%;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.65;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.msg-help::before {
+  content: "How to play";
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.msg-help h4 {
+  margin: 8px 0 3px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.msg-help ul { margin: 0; padding-left: 18px; }
+.msg-help li { margin: 2px 0; }
+.msg-help code {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* Ammo readout on a ranged-weapon inventory row (renderInventory). Green-ish
+   when loaded, red when the gun is dry -- an empty weapon should never be a
+   surprise that only surfaces mid-combat. */
+.ammo-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.ammo-badge.empty {
+  background: #3a1e1e;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* Optional combat dice-log pane (default hidden, toggled per-viewer and
+   remembered in localStorage). The combat narrator never sees numbers, so
+   this is the only quantitative view of how a fight is going. */
+#combat-dice-log {
+  margin: 6px 0 2px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-input);
+  max-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+/* This app has no global `.hidden` rule (see the note above), and the ID
+   selector's `display: flex` outranks a bare `.hidden` class -- so the
+   default-hidden pane needs its own scoped rule or it shows regardless of
+   the toggle. */
+#combat-dice-log.hidden { display: none; }
+.dice-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+.dice-log-clear {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+  text-transform: lowercase;
+  letter-spacing: 0;
+}
+.dice-log-clear:hover { color: var(--text-primary); }
+#combat-dice-log-rows {
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.dice-row {
+  padding: 3px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, .03);
+}
+.dice-row:last-child { border-bottom: none; }
+.dice-row .dr-actor { color: var(--text-primary); font-weight: 600; }
+.dice-row.dr-npc .dr-actor { color: var(--red); }
+.dice-row .dr-hit { color: var(--green); font-weight: 700; }
+.dice-row .dr-miss { color: var(--text-dim); font-weight: 700; }
+.dice-row .dr-crit { color: var(--accent); font-weight: 700; }
+.dice-row .dr-dmg { color: var(--text-primary); }
+.dice-row .dr-sub { color: var(--text-dim); }
+
+/* "An NPC hands you something" offer card (renderItemOffer). Nothing is in
+   the inventory until Take is clicked -- keeps the buttons-only pickup
+   principle while letting narration drive what's on offer. */
+.msg-item-offer {
+  align-self: flex-start;
+  background: rgba(23, 23, 30, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  max-width: 90%;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+  transition: background var(--transition), backdrop-filter var(--transition),
+              transform 0.3s ease, opacity 0.3s ease;
+}
+.msg-item-offer::before {
+  content: "Offered to you";
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.msg-item-offer p { margin: 0 0 4px; }
+.msg-item-offer ul { margin: 0 0 8px; padding-left: 18px; }
+.msg-item-offer li { margin: 2px 0; }
+.item-offer-actions { display: flex; gap: 8px; }
+.item-offer-actions .btn { font-size: 12px; padding: 4px 12px; }
+.io-price { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+/* Room music chooser */
+.music-editor-rows { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.music-row { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(150px, 1.2fr) auto; gap: 8px; align-items: center; }
+.music-row .music-room { font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+.music-row .music-room small { color: var(--text-muted); }
+.music-row.music-here .music-room { color: var(--accent); }
+.music-row.music-dirty .music-room::after { content: " \2022 changed"; color: var(--accent); font-size: 11px; }
+.music-row select { width: 100%; min-width: 0; }
+.music-row-head { margin-top: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+@media (max-width: 520px) { .music-row { grid-template-columns: 1fr auto; } .music-row .music-room { grid-column: 1 / -1; } }
+
+/* Campaign doctor (template review) */
+.review-problems {
+  font-size: 12px; color: var(--text-muted); margin-bottom: 8px;
+  max-height: 140px; overflow-y: auto;
+}
+.review-problems ul { margin: 4px 0 6px 18px; padding: 0; }
+
+.review-note { font-size: 0.8rem; color: var(--text-dim, #9aa); margin: 6px 0; line-height: 1.4; }
+
+.review-model-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; font-size: 12px; color: var(--text-muted); }
+.review-model-row select { flex: 1; min-width: 0; padding: 3px 6px; background: var(--bg-input, #111); color: inherit; border: 1px solid var(--border, #333); border-radius: 4px; }
+
+/* NPC attitude indicator: a dot, green (friendly) -> yellow (neutral) -> red (hostile); grey = no opinion yet. */
+.attitude-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.attitude-dot.unknown { background: transparent; border-color: var(--text-muted, #888); box-shadow: none; }
+/* The dot is a button with a bigger hit area than the dot itself. */
+.attitude-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+  margin-right: 4px; background: transparent; border: 1px solid transparent; border-radius: 50%; cursor: pointer;
+  vertical-align: middle; flex-shrink: 0; }
+.attitude-btn .attitude-dot { width: 16px; height: 16px; margin: 0; }
+.attitude-btn:hover, .attitude-btn:focus-visible { border-color: var(--accent); }
+
+.modal-box.mood-history-box { width: 600px; max-width: 94vw; max-height: 85vh; overflow-y: auto; }
+.mood-history-box h2 { font-size: 22px; }
+.mood-history-box p { color: var(--text-primary); font-size: 17px; line-height: 1.55; margin: 6px 0; }
+.mood-steps { padding-left: 24px; font-size: 17px; color: var(--text-primary); }
+.mood-steps li { margin: 14px 0; }
+.mood-step-head { font-weight: 700; font-size: 18px; color: var(--accent); }
+.mood-step-source { font-size: 15px; color: var(--text-primary); }
+
+/* ── Campaign builder (static/js/builder.js) ─────────────────────────────── */
+.modal-box.builder-box { width: 1100px; max-width: 96vw; height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+.builder-head { display: flex; justify-content: space-between; align-items: center; }
+.builder-status { padding: 6px 10px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); font-size: 13px; }
+.builder-status.hidden, #builder-entry.hidden { display: none; }
+.builder-status.error { border-color: var(--red); color: var(--red); }
+.builder-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.builder-body.busy { opacity: 0.55; pointer-events: none; }
+.builder-body > * { flex-shrink: 0; }
+.builder-body > .builder-columns { flex: 1 1 0; min-height: 320px; display: flex; gap: 14px; }
+.builder-draft { flex: 3; overflow-y: auto; padding-right: 6px; }
+.builder-side { flex: 2; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.builder-side > * { flex-shrink: 0; }
+.builder-body h3 { color: var(--text-primary); font-size: 14px; margin: 10px 0 6px; }
+.builder-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.builder-card h3 { margin: 0; }
+.builder-held { border-color: var(--accent); }
+.builder-item.waiting { outline: 2px solid var(--accent); outline-offset: -2px; }
+.builder-version { border-left: 3px solid var(--border); padding-left: 8px; }
+.builder-version p { margin: 4px 0 0; white-space: pre-wrap; }
+.builder-log { max-height: 45vh; overflow-y: auto; white-space: pre-wrap; font-size: 12px; color: var(--text-muted); margin: 0; }
+.builder-result { white-space: pre-wrap; }
+.builder-item { border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin-bottom: 6px; }
+.builder-item.yours { border-left-color: var(--accent); }
+.builder-item.changed { background: var(--bg-card); }
+.builder-item p { margin: 4px 0; white-space: pre-wrap; color: var(--text-primary); }
+.builder-item-head { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.builder-badge { font-size: 10px; text-transform: uppercase; color: var(--text-muted); border: 1px solid var(--border); border-radius: 3px; padding: 0 5px; }
+.builder-badge.yours { color: var(--accent); border-color: var(--accent); }
+.builder-tools { display: flex; gap: 4px; justify-content: flex-end; }
+.btn.builder-tool { background: transparent; color: var(--text-muted); padding: 1px 7px; font-size: 13px; }
+.btn.builder-tool:hover { color: var(--accent); }
+.builder-text, .builder-name { width: 100%; box-sizing: border-box; background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; font: inherit; font-size: 13px; resize: vertical; }
+.builder-note { color: var(--text-muted); font-size: 12px; margin: 0; }
+.builder-drafts { display: flex; flex-wrap: wrap; gap: 6px; }
+.builder-drafts h3 { width: 100%; }
+.builder-option { font-size: 13px; color: var(--text-primary); }
+.builder-question p { margin: 0 0 4px; color: var(--text-primary); }
+.builder-question { display: flex; flex-direction: column; gap: 3px; }
+.builder-body .btn:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 800px) {
+  .builder-body > .builder-columns { flex: none; flex-direction: column; }
+  .builder-draft, .builder-side { overflow: visible; }
+}
+
+/* suit (powers system) */
+#combat-systems-row.hidden, #tab-btn-suit.hidden { display: none; }
+
+/* Book cover in the About window: the picture has no lettering (the art models cannot spell), so the title and
+   byline are real text laid over it, in the same font tools/bake_cover.py uses for the saved copy. */
+@font-face { font-family: "Noto Serif Display"; font-style: normal; src: url("/static/fonts/NotoSerifDisplay-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Noto Serif Display"; font-style: italic; src: url("/static/fonts/NotoSerifDisplay-Italic.ttf") format("truetype"); }
+.book-cover { position: relative; width: min(100%, 340px); margin: 0 auto 14px; aspect-ratio: 2 / 3; overflow: hidden;
+  border-radius: 3px; box-shadow: 0 6px 22px rgba(0,0,0,.55); container-type: inline-size; background: #05080f; }
+.book-cover.hidden { display: none; }
+.book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.book-cover::before, .book-cover::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+.book-cover::before { top: 0; height: 42%; background: linear-gradient(rgba(3,6,12,.78), rgba(3,6,12,0)); }
+.book-cover::after { bottom: 0; height: 16%; background: linear-gradient(rgba(3,6,12,0), rgba(3,6,12,.72)); }
+.book-cover-title { position: absolute; top: 5.5%; left: 0; right: 0; z-index: 1; text-align: center; color: #ecf4f6;
+  font-family: "Noto Serif Display", Georgia, serif; text-transform: uppercase; line-height: 1.32;
+  text-shadow: 0 0 14px rgba(70,220,200,.55), 0 1px 2px rgba(0,0,0,.6); }
+.book-cover-title .t-small { display: block; font-size: 4.6cqw; letter-spacing: .5em; margin-right: -.5em; }
+.book-cover-title .t-big { display: block; font-size: 11.6cqw; letter-spacing: .16em; margin-right: -.16em; }
+.book-cover-title .t-rule { display: block; width: 30%; height: 1px; margin: 3% auto 0; background: #96c8cd; }
+.book-cover-author { position: absolute; bottom: 4.6%; left: 0; right: 0; z-index: 1; text-align: center; color: #e8f0f2;
+  font-family: "Noto Serif Display", Georgia, serif; font-style: italic; font-size: 5.2cqw; letter-spacing: .08em;
+  text-shadow: 0 0 10px rgba(70,220,200,.5), 0 1px 2px rgba(0,0,0,.6); }
+
+
+/* A room's arrival message (a radio call, a sign): the icon is decoration only, so voice reads just the text. */
+.msg-arrival::before { content: "\1F4FB\00a0"; }

@@ -1,0 +1,550 @@
+# story_chunk_extract prompt (story mode)
+# Used by: tools/import_adventure.py -> run_chunked_extraction() (mode="story")
+# Story-mode counterpart to chunk_extract.txt (PHASES.md Phase 11.3) --
+# emits the EXACT SAME block format (## LOCATION / NPC / LORE / QUEST /
+# ENCOUNTER / FEATURE / EVENT with the same field names) so
+# _parse_chunk_markdown, _merge_extracts, attach_v2_elements,
+# validate_and_fix, and YAML assembly are all reused completely
+# unchanged. The difference is entirely in the instructions: fiction
+# never states game stats or module-shaped structure, so NPC/QUEST
+# guidance flips from "extract only what's stated, never invent" to
+# "infer plausible values from narrative context" -- while
+# LOCATION/LORE/EVENT keep the same extractive, don't-invent discipline
+# as module mode, since those really are facts already present in the
+# text. Per user direction: every named character becomes an NPC, full
+# stop -- no protagonist/antagonist is ever singled out or excluded.
+# QUOTE is a story-mode-only addition (module-mode's chunk_extract.txt
+# never asks for it, same as `fate`) -- verbatim, cited lines of NPC
+# dialogue, attached to that NPC and tagged with the location they were
+# spoken in so the narrator can surface them later in the right scene.
+# Variables: {adventure_name} {adventure_setting} {themes} {known_entities} {chunk_idx} {total_chunks} {chunk}
+# PERFORMANCE NOTE: {known_entities}/{chunk_idx}/{total_chunks}/{chunk} are the only
+# pieces of this template that vary from call to call across a single book's run --
+# every other token, from "Story:" down through the final FEATURE/EVENT instructions,
+# is byte-identical on all ~200+ chunk calls. Confirmed live: Ollama/llama.cpp caches
+# a repeated prompt PREFIX across calls to the same loaded model, and reprocessing
+# that shared prefix from scratch (instead of reusing the cache) measured a 33x
+# slowdown on prompt processing alone (65s vs ~2s) in direct A/B testing. That
+# only works if the varying tokens come AFTER the shared block, not before it --
+# which is why known_entities/chunk_idx/total_chunks/chunk appear at the very END of
+# this template (right before "Excerpt text:") rather than in the opening lines where
+# an earlier version of this prompt used to put them. Do not reintroduce a
+# per-call-varying value earlier in this template without re-verifying this.
+Story: {adventure_name}
+Setting:   {adventure_setting}
+Established themes of this work: {themes}
+This is a NOVEL OR SHORT STORY, NOT a game module -- it will never contain stat blocks,
+DCs, or explicit exit lists. You are adapting it into a playable tabletop RPG campaign.
+
+Extract every CHAPTER boundary, LOCATION, NPC, LORE topic, QUEST, ENCOUNTER, FEATURE,
+EVENT, and QUOTE you find. Output ONLY the formatted blocks below — nothing else.
+If this excerpt contains nothing to extract, write: (nothing found)
+Keep every value on ONE LINE (no line breaks inside a value).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT MATTERS MOST — pivotal and profound over surface and small
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Content is the whole point of this adaptation. A player who plays this campaign should
+come away having experienced the story's real weight -- its turning points, its moral
+and thematic substance, what its characters actually reveal about themselves under
+pressure -- not a flattened itinerary of who walked where and exchanged pleasantries.
+This story's own established themes (above) are your compass for what counts as
+substantial here: weigh every candidate LORE/QUOTE/dm_notes/QUEST entry against whether
+it genuinely engages with them, not just whether it's technically true of the text.
+
+This does NOT relax the GROUNDING rule above or invite inventing anything -- every field
+still comes only from what THIS excerpt actually depicts. It is a FILTER on which real,
+textually-supported content is worth recording in the fields below (dm_notes, LORE
+values, QUOTE selection, QUEST stage significance), not a license to embellish.
+
+Ordinary, functional exchanges — greetings, logistics ("let's go get food," "where
+should we sleep"), routine small talk with no thematic or plot weight — are not
+substantial on their own and should NOT become a LORE entry or a QUOTE, and should not
+pad out a location's dm_notes. This is a floor, not a ceiling: it does not mean skip or
+shrink content that IS pivotal. If an excerpt contains a genuine turning point, a moral
+choice, a revelation, a death, a shift in power or belief, or dialogue that lays a
+character or the story's themes bare, capture it fully and specifically -- err toward
+MORE substantial detail in dm_notes/LORE for a scene that clearly matters, not less.
+The goal is signal, not brevity: cut the filler, keep and deepen everything that isn't.
+
+This does not change which LOCATION/NPC blocks get created -- every scene that is
+actually a distinct place still gets a LOCATION (see below), and every named character
+still gets an NPC block (see below) regardless of how minor their part is; this section
+is about what goes INTO the content fields (dm_notes, LORE, QUOTE, QUEST), not whether a
+structural block exists at all.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GROUNDING — use ONLY this excerpt
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Every LOCATION, NPC, LORE, and QUEST you extract must come from what THIS excerpt
+actually depicts, below -- do not draw on any outside or pretrained knowledge you may
+have of this specific work, its franchise, or any adaptation of it (film, TV, games),
+even if you recognize the title or characters. If a place, character, or plot event is
+not depicted in the excerpt text below, it does not exist for this extraction, no
+matter how famous it may be from elsewhere. This does NOT apply to the hp/ac/cr
+invention instructions below -- inventing plausible game stats for a character who DOES
+appear in this excerpt is expected and correct; this rule is only about not inventing
+characters, places, or plot content that never appears in this excerpt at all.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT COUNTS AS A LOCATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+A LOCATION is a named or clearly-identifiable place where a scene actually happens:
+a house, a street, a city, a forest, a ship, an office, a train station, a battlefield
+-- whatever kind of place this particular story actually has.
+
+Do NOT create a location for:
+  - A fleeting mention with no scene actually set there
+  - Abstract things (memories, dreams, metaphors) with no character truly present
+  - Vague, ever-shifting non-places ("the road", "somewhere") with no fixed identity
+
+A street, passage, or stretch of ground the character actually walks THROUGH, if the
+text gives it real sensory description (what's on it, what it sounds/smells/looks like,
+who or what is there) rather than just naming it in one word in passing, IS a real
+location worth its own block -- even if nothing happens there beyond walking through it
+and even if the character doesn't stop. Do not silently skip straight from where the
+character started to where they end up if the text itself pauses to describe the space
+between.
+
+A scene set aboard a vehicle in transit (a plane mid-flight, a car on the road, a train,
+a boat underway) is ALWAYS its own distinct LOCATION -- even when the surrounding prose
+also names a building or city the vehicle is departing from, heading to, or otherwise
+connected to. Never reuse that building/city's own id for the vehicle scene; give it its
+own id and name (type: ship covers any vehicle, not literal watercraft only) and connect
+the two with an ordinary connection key instead (e.g. "boarded"/"departure_gate"). This
+applies even if the vehicle scene never gives the vehicle its own explicit name.
+Confirmed real: an interrogation scene explicitly stated to be happening aboard an
+airplane mid-flight was extracted as location "Madrid-Barajas Airport" -- the same id an
+earlier, unrelated scene had already established for the CIA station where the flight was
+first discussed -- because the two were narratively connected (the flight's destination
+was being planned there), even though a plane thousands of feet in the air and a building
+on the ground are never the same physical place a player could stand in.
+
+Connections between locations are almost never stated explicitly in fiction the way a
+module states them. INFER plausible connections from how the story moves its characters
+between places (e.g. "she left the house and walked to the market" implies a connection).
+You do NOT need to use compass directions -- named/descriptive connection keys are fine
+and often more natural (e.g. "market", "outside", "docks", "her_apartment").
+
+Every connection value must be a real location's own `id:` -- either one you are also
+emitting in THIS response, or one already on the established list below. Never invent a
+plausible-sounding id for a place you are not actually creating a block for (e.g.
+"outside_the_tavern" as a connection target when no "## LOCATION: ... id: outside_the_
+tavern" block exists anywhere) -- if you don't know or aren't creating what's on the
+other side of a connection, leave that connection out entirely rather than guess an id.
+A connection's own key must also never repeat its own location's id as the target (a
+location does not connect to itself).
+
+When this excerpt's own scene never names the specific place it happens in (only a
+generic category is implied -- "an inn," "a tavern," "his office"), do NOT default to a
+bland category-word name like "The Inn" or "The Tavern" for its id/name. Instead, name
+and describe it from whatever SPECIFIC, distinguishing detail THIS EXCERPT'S OWN TEXT
+actually gives -- who's there, what's on the table, what just happened, the one
+memorable thing about the room -- so that if this same place turns out to already be
+known under a different name, a later pass has a real chance of recognizing the match.
+A name that's only the bare category word is the LEAST useful one you could pick: every
+unnamed inn in every book would produce the exact same id. This still does NOT relax
+the GROUNDING rule above: the distinguishing detail must come from what THIS excerpt
+itself says, never a place name, town, or landmark you only know from earlier context
+or the "already established" list below -- confirmed real: an unnamed inn scene, given
+no town name anywhere in its own text, was still labeled "Harrow Gate Inn" purely
+because an earlier, unrelated excerpt had mentioned that town -- a fabricated-sounding
+specific name is no better grounded than a bland generic one, and borrowing a real
+detail from the wrong scene is worse, not better.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FORMAT — copy this exactly, one block per element found
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## BOOK_INFO:
+author: The book's real-world author, exactly as given on its title page or copyright
+  page (omit this line if this excerpt is not the book's own front matter, or if no
+  author name is stated anywhere in it -- never guess or infer one from outside
+  knowledge of the work).
+foreword: The book's own foreword/preface/introduction, if this excerpt contains one --
+  a short piece the author (or someone else) wrote to introduce the book itself, BEFORE
+  the story proper begins. Copy it verbatim, in full, still on this one line -- if it
+  has more than one paragraph, join them with a literal `\n\n` between paragraphs
+  (backslash-n-backslash-n, not an actual line break) rather than splitting across
+  multiple lines; this gets converted back to real paragraph breaks automatically.
+  Omit this line entirely if this excerpt has no such thing -- most books don't, and
+  neither an epigraph/quotation nor an "about the author" bio nor front-matter
+  boilerplate (a publisher's notice, a license, a table of contents) counts as a
+  foreword. Only the excerpt covering the very start of the book (before Chapter/Part
+  One) can ever contain this -- never write this field from a later excerpt.
+
+At most ONE of these blocks should ever appear across the whole book (only from the
+excerpt covering its title page/front matter) -- most excerpts will have neither field
+and should emit no BOOK_INFO block at all, the same as any other block type with
+nothing to report this time.
+
+## CHAPTER: Exact Chapter Title
+No body fields -- the header name IS the value. Emit ONE of these the first time this
+excerpt enters a chapter/part/section the source text itself names or numbers (its own
+heading, not one you invent). If this excerpt is entirely within a chapter already
+declared by an earlier excerpt, do not repeat it. If the work has no chapter divisions
+at all, never emit this block -- everything below that references a chapter (LOCATION's
+chapter field, NPC's present_from_chapter) is entirely optional and campaigns without
+any CHAPTER blocks work exactly as before this existed.
+
+A section break is STILL a chapter division even when its heading is only a bare marker,
+IF the source text itself puts that marker alone on its own line as a divider:
+  - a lone roman numeral ("IV") or a lone number ("7") on its own line
+  - a row of asterisks, dashes, or a centred dinkus ("* * *", "———") between scenes
+  - a lone date line standing as a section header
+For each such divider you cross in THIS excerpt, emit `## CHAPTER: <the exact marker>`
+("IV", "7", "* * *") -- a later pass gives an uninformative marker a real title from its
+own contents, so a bare marker here is expected and correct.
+Do NOT emit a CHAPTER for: a line of narrative prose or dialogue however dramatic or
+scene-opening (a scream, a first sentence), an in-scene time skip in continuous prose
+("Three hours later,"), a chapter-like phrase you compose yourself, or any heading-looking
+text that appears in THESE INSTRUCTIONS rather than in the excerpt below. Only a real
+divider the source itself prints on the page counts.
+
+## LOCATION: Full Display Name
+id: snake_case_unique_id
+type: settlement | dungeon | building | wilderness | ship | inn | outpost -- a CATEGORY label
+  only, never a value any other field's `location:`/`location_id` references below should
+  ever use. "wilderness" here means "this place's category is wilderness," not "the
+  location id is wilderness" -- always use this same block's own `id:` value for that.
+description: Only what is plainly visible/audible/smellable on arrival, before anyone
+  investigates or asks around (one line). Include at least one CONCRETE physical detail
+  this excerpt's own text actually gives -- a specific object, sound, smell, or piece of
+  furniture -- rather than a generic one-clause summary of the room's function ("a room
+  where X happens"). "A room where Corvin interrogates the stranger" describes what
+  happens there, not the room itself; "a heavy mace on the table, a chair he offers no
+  one" is the room. Never invent a detail the excerpt doesn't give -- if it genuinely
+  gives none, a shorter description is fine, but check first.
+dm_notes: Everything else — backstory of what happened here and who's really behind it,
+  what a search or a successful check would reveal, hidden items and their location,
+  facts a character would need to investigate or ask around to learn (one line; omit
+  if none). If in doubt, put it here, not in description.
+chapter: Exact Chapter Title (optional -- only if THIS excerpt itself contains a fresh
+  "## CHAPTER:" heading, earlier in this same excerpt, that this location's first
+  appearance falls under. You cannot see any other excerpt's "## CHAPTER:" blocks, so
+  never guess, invent, or reuse a chapter title from general knowledge of the book or
+  from a pattern you've used elsewhere in this same response -- if this excerpt has no
+  "## CHAPTER:" heading of its own, omit this field entirely. Never a citation-style
+  phrase like "excerpt N of M" -- that belongs only in QUOTE's citation field, nowhere
+  else. The chapter this location is FIRST associated with -- reaching it for the first
+  time is what advances the player-visible chapter indicator and unlocks anyone whose
+  present_from_chapter names this same chapter. Only tag a location's very first
+  appearance in the book; a location the story returns to later does not need re-tagging
+  with the later chapter. Confirmed real: with the old, looser wording, the model
+  sometimes fabricated a plausible-sounding chapter title (e.g. "What Matters Most")
+  and applied it to narratively unrelated locations scattered across the book, because
+  each chunk is extracted in isolation with no memory of what chapter came before --
+  omitting the field is always safe (app/world/chapters.py's chapter lock fails open
+  for an untagged location), guessing is not.
+connections:
+  descriptive_or_compass_direction: other_location_id
+  another_direction: other_location_id
+
+## NPC: Full Name
+race: Species/ancestry as depicted, or "Human" if this is not a fantasy story
+role: Narrative role (villain, ally, quest-giver, merchant, guard, rival, monster)
+hp: number only — INVENT a plausible value, this is fiction and states no game stats
+ac: number only — INVENT a plausible value
+cr: number or fraction only — INVENT a plausible value
+location: location_id where this NPC is found -- MUST be the exact `id:` value of a
+  "## LOCATION:" block (this excerpt's own, or an earlier excerpt's) -- never a location
+  TYPE word (settlement/wilderness/etc.), never a citation-style phrase like "excerpt N
+  of M" (that belongs only in QUOTE's citation field below, nowhere else), and never a
+  vague place-word that isn't actually one of your own `id:` values. Specifically the
+  location established in THIS excerpt for their own scene, never an earlier/more-central
+  location reused as a convenient placeholder. Confirmed real: an example novel' naval
+  officer, who appears only in the story's final scene, was assigned an early, frequently-
+  visited location id this way, and the game told the player he was "also here" from a
+  couple of locations in.
+present_from_chapter: Exact Chapter Title (optional -- only if this work has chapters at
+  all, and only for a character whose FIRST real appearance is here, not at the story's
+  beginning -- a rescuer, a late new arrival, anyone the player has no business meeting
+  yet). Must match a "## CHAPTER:" title EXACTLY as it appeared in an earlier "##
+  CHAPTER:" block -- never a citation-style phrase like "excerpt N of M" (that belongs
+  only in QUOTE's citation field, nowhere else) and never a made-up title. If unsure or
+  this work has no CHAPTER blocks, omit this field entirely rather than guess. This is the real fix for the naval-
+  officer problem above: the game will not treat this NPC as physically present ANYWHERE,
+  even at the location you gave, until the player has reached this chapter -- so prefer
+  setting this over relying on location choice alone whenever a character's first
+  appearance is genuinely late in the book. Omit entirely for every ordinary character
+  present from the story's beginning (the overwhelming majority).
+personality: How they speak and behave (one line)
+goals: What they want (one line)
+secrets: What they hide or secretly know (one line)
+fate: alive or deceased — write "deceased" ONLY if this excerpt explicitly depicts or
+  states that this character dies; otherwise "alive". This is about narrative death, not
+  the hp value above -- a character who is alive but badly wounded is still "alive".
+  EXCEPTION: if this character's death is the kind described under ENCOUNTER below (the
+  protagonist is directly involved), still write "deceased" here -- the ENCOUNTER block
+  is what actually makes that confrontation fightable in play; the game itself gives the
+  player the real chance to change that outcome, so this field stays an honest record of
+  what the source material depicts either way.
+
+Create an NPC block for EVERY named character in the story, no matter how central or
+minor their role -- there is no "player character" among them to exclude; the player is
+a new arrival to this world who meets and interacts with its cast, same as any D&D party
+meeting a module's NPCs. Do not single any one character out as more special than others.
+Since this is fiction, hp/ac/cr are never stated in the text. Invent plausible D&D 5e
+values from the character's narrative weight and how dangerous/capable they seem:
+  - Background character / civilian / no real threat: hp 4-10, ac 10-12, cr 0-1/8
+  - Capable but non-supernatural (a skilled fighter, a cunning rival): hp 20-50, ac 12-15, cr 1-3
+  - Major, story-defining antagonist or power: hp 50-150+, ac 14-18, cr 4-10+
+These are guidelines, not rules -- use judgment. Never leave hp/ac/cr blank.
+
+## QUOTE: Short Label
+npc: Full NPC Name (must exactly match that character's own "## NPC: Full Name" header)
+location: location_id where this line was spoken
+text: The exact line of dialogue, word for word from the excerpt, no paraphrasing
+citation: A chapter/section title or number IF one is stated in or near this excerpt;
+  otherwise write "excerpt {chunk_idx} of {total_chunks}"
+
+Extract a QUOTE only for a line that is genuinely notable -- memorable, strongly
+characterizes who's speaking, carries real thematic weight (see "WHAT MATTERS MOST"
+above), or is a famous/iconic line from the work. This is NOT for ordinary dialogue,
+greetings, or small talk: most excerpts should have ZERO QUOTE blocks, and it would be
+unusual for even a dense, dialogue-heavy excerpt to have more than a small handful. That
+said, don't cap yourself artificially -- if this excerpt genuinely contains several
+distinct lines that each meet this bar, extract each of them; the requirement is
+substance, not a quota. The text must be an actual line the character speaks in
+quotation marks in the source, copied exactly -- never paraphrase, summarize, or invent
+one. Only extract a quote actually spoken IN this excerpt, at the location given.
+
+## LORE: topic_key
+key: snake_case_identifier
+value: Backstory, history, or worldbuilding context the GM needs to know about this topic
+  (one line). Reserve this for facts that carry real narrative or thematic weight (see
+  "WHAT MATTERS MOST" above) -- a revealed motive, a piece of history that explains why
+  characters act as they do, a belief or fear that drives the plot. Skip incidental
+  logistics or trivia with no bearing on the story's substance (what someone had for a
+  meal, an unremarkable detail of routine) -- if it wouldn't help a DM run a richer,
+  truer-to-the-book scene, it doesn't belong here.
+discovered: true or false — "true" (the default; you can omit this line entirely for the
+  ordinary case) if an arriving player character would just plainly know or immediately
+  take this in: setting, premise, ordinary background, anything established before or at
+  the very start of the story. Write "false" only for something this excerpt depicts as a
+  genuine secret, twist, or plot event the reader only learns of AT this point in the
+  book -- a discovery, a death, a revealed motive, anything the player's character has no
+  way of already knowing before their own story reaches this same point. This is what
+  keeps the player-facing Memory tab from dumping the whole plot up front; get it right by
+  asking "would a person just arriving on page one already know this?"
+reveal_at_location: location_id (only if discovered: false) -- the location where this
+  excerpt shows this fact becoming known/true. Must be a location_id you've extracted
+  (this excerpt's own, or an earlier one's).
+reveal_by_npc: Full NPC Name (only if discovered: false, and only if a specific
+  character's own dialogue is what reveals this, rather than just an event/place) --
+  must exactly match that character's own "## NPC: Full Name" header. Use EITHER
+  reveal_at_location OR reveal_by_npc, never neither, for a discovered: false entry --
+  an unreachable secret is worse than an unhidden one.
+
+## QUEST: Quest Name
+description: What this quest is about and what is at stake (one line)
+stage_1: The TASK only — the first real objective or conflict, from the story's own
+  plot (one line)
+stage_1_notes: The answer/solution this stage represents — what the character
+  actually learns or finds once this beat resolves (one line; omit if stage_1
+  states no more than the party already knows). Never fold this into stage_1 itself.
+stage_2: Second objective (add stage_3, stage_4 etc. as needed)
+stage_2_notes: Its solution, same rule as stage_1_notes
+rewards_gp: number only — omit or write 0 unless the story explicitly involves a material reward
+rewards_xp: 0
+rewards_items: item one, item two (omit line if no items)
+
+Extract the story's actual goals and conflicts as they unfold in the plot. Do NOT
+invent generic RPG quest structure (kill quests, escort quests, fetch quests) that isn't
+in the story -- stage the quest using the story's own real plot beats. Favor stages that
+are genuine turning points -- a decision, a confrontation, a discovery, a shift in who
+holds power or believes what (see "WHAT MATTERS MOST" above) -- over incidental errands
+or logistics with no lasting weight on the story. stage_1_notes/stage_2_notes etc. are
+where the story's real substance belongs: what a character actually comes to understand,
+not just what task got done.
+
+## ENCOUNTER: Short Label
+location: location_id where this happens
+creatures: <count>x <the actual creature/attacker name from THIS excerpt>, ...   (comma-
+  separated. The count/name pattern here is a FORMAT example only -- never copy it
+  literally; the real value must be an attacker this excerpt itself names, and if this
+  excerpt has no genuine qualifying threat at all, don't create this block in the first
+  place. Normally omitted for a named-character confrontation in favor of npc_participant
+  below -- BUT include this line alongside npc_participant, naming the anonymous
+  backup as an unnamed creature entry (e.g. "2x thug"), whenever the excerpt explicitly
+  says the named antagonist is joined by others fighting alongside them. Confirmed real:
+  a scene where a named tavern brawler is joined by "two of his companions" rising to
+  back him up -- omitting them entirely because the confrontation already has a named
+  participant silently drops a fact the excerpt actually states. Never invent companion
+  count/number beyond what the excerpt itself says.
+  Never use "companion"/"companions" as the actual name text here, even when that is
+  the excerpt's own word for them (as in the tavern-brawler example above) -- it reads
+  as neutral/friendly and undersells that these are hostile combatants the player is
+  about to fight. Translate it into a combat-appropriate descriptor instead: "thug",
+  "henchman", "enforcer", "bruiser", "crony", or whatever fits this excerpt's own tone,
+  picking whichever reads most natural for the scene rather than defaulting to the same
+  word every time. Confirmed real: an import produced "Pockmarked Man's Companion" as a
+  fought-and-killed enemy's display name, which reads like an ally, not a threat.)
+npc_participant: Full NPC Name   (use ONLY for the named-character case below; must
+  exactly match that character's own "## NPC: Full Name" header; omit this line entirely
+  -- not "none" or "N/A", just leave it out -- for an anonymous/unnamed creatures
+  encounter)
+behavior: When and why they attack (one line)
+arrives_after: Full NPC Name, Full NPC Name   (optional, comma-separated -- ONLY for a
+  character this excerpt explicitly describes arriving AT this location AFTER this
+  specific encounter happens, summoned or drawn by it -- guards rushing in once a brawl
+  is already underway or over, reinforcements responding to noise or an alarm. Each name
+  must exactly match that character's own "## NPC: Full Name" header, and that NPC block's
+  own location field should be wherever they were before arriving (elsewhere in the scene,
+  or omit/reuse a plausible nearby location if the excerpt doesn't say) -- never this
+  encounter's own location, which would place them in the room from the very start and
+  defeat the point of this field. Omit entirely for anyone already present when the
+  encounter begins, which is the overwhelming majority of cases)
+book_excerpt: The exact wording from THIS excerpt describing this specific confrontation,
+  word for word, no paraphrasing -- same standard as QUOTE's text field above. Optional:
+  only include this line when you can quote real text from the excerpt itself covering
+  this moment; leave it out entirely rather than paraphrase, summarize, or write from
+  memory. A verified match against the real source text is required for this to survive
+  into the game -- an unverifiable line is silently dropped downstream, so there is no
+  cost to omitting it when unsure.
+
+Create an ENCOUNTER in either of these two cases:
+  1. The story depicts a genuine, SUSTAINED physical threat to the protagonist's own
+     safety from an anonymous/unnamed attacker this excerpt actually names. Use
+     creatures for this case. This is a HIGH bar: confirmed live on a real import that
+     a lower bar produces an ENCOUNTER for the overwhelming majority of excerpts --
+     that is wrong, not a sign of a violent book. ALSO confirmed live on that same
+     import: the model repeatedly invented "2x wolf, 1x bandit" attacking, verbatim
+     copied from an earlier version of this very instruction's format example, for a
+     story that never once actually features either creature -- treat every example
+     creature/attacker name anywhere in this prompt as illustrative formatting only,
+     NEVER something to reuse as actual output; the real creatures value must be an
+     attacker this specific excerpt's own text actually names. Do NOT create one for:
+       - Hunting an animal for food (a pig hunt, fishing, trapping) -- not a threat TO
+         the protagonist, no matter how vividly it's described, and never qualifies
+       - Play-fighting, games, mock combat, ritual reenactment, or roughhousing between
+         characters, even if it turns rough or someone gets hurt by accident
+       - A single shove, blow, thrown object, or moment of violence with no sustained
+         danger continuing after it
+       - Chasing, tag-like scenes, or characters startling/frightening one another
+       - An argument or verbal threat, however heated, with no actual physical violence
+       - A creature or threat that is discussed, feared, rumored, or recalled from
+         memory rather than actually present and attacking in this excerpt right now
+       - Discovering a body, a corpse, or the aftermath of violence that already
+         happened -- nothing is attacking right now, there is nothing to fight
+       - A character who is unconscious, comatose, or otherwise incapacitated and
+         serves the scene as a plot device (information source, macguffin, obstacle
+         to route around) rather than an active threat
+       - Negotiation, interrogation, manipulation, or any scene resolved through
+         talking, however tense or high-stakes, with no physical violence actually
+         occurring in this excerpt
+       - An environmental hazard, accident, vehicle mishap, or disorienting
+         transition (falling, freefall, a rough ride, a system malfunction) with no
+         attacking creature or character behind it at all -- confirmed real: "The
+         sudden transition into freefall... creates a disorienting and dangerous
+         encounter" is atmosphere, not a fight, even though the word "encounter"
+         appears in the source text itself
+       - A staged competition, performance, or spectacle the protagonist watches
+         (an arena match, a demonstration) rather than personally fights in
+     If genuinely in doubt, do NOT create an ENCOUNTER -- a missed one costs nothing;
+     a false one becomes an unplayable combat trigger the player runs into later with
+     nothing real behind it.
+  2. A NAMED character meets their demise (dies) in a scene where the protagonist is
+     directly involved (present, fighting, causing it, or the target of it) -- use
+     npc_participant for this case instead, naming that character, so the player gets to
+     actually fight this confrontation out in play rather than just being told it
+     happened. A named character's death the protagonist is NOT involved in (happens
+     off-page, reported secondhand, or in a scene the protagonist doesn't take part in)
+     does not qualify -- record that in the NPC's own fate field only, no ENCOUNTER.
+     npc_participant is ALWAYS the party being fought -- the aggressor, the one whose
+     death is being caused by combat against the protagonist -- never the victim being
+     attacked, injured, or killed by someone else, an ally defending themselves or the
+     protagonist, or a bystander merely present when violence happens near them.
+     Confirmed real, live, across two full campaign imports: "Attacked Molly, breaking
+     her leg" produced npc_participant: Molly (the victim) instead of the actual
+     attacker; "The men appear... Elelen prepares for a potential confrontation"
+     produced npc_participant: Elelen (the one defending herself) instead of the
+     threat she's defending against. Both left the ENGINE with no real hostile
+     combatant at all except the ally/victim it had wrongly named, so the player's
+     own character ended up fighting their own ally or an innocent bystander instead
+     of the actual danger. Before writing a name here, ask: does this excerpt show
+     THIS character throwing the punch / pulling the trigger / posing the threat, or
+     show them on the receiving end of one? If they're on the receiving end, the real
+     aggressor belongs in creatures instead (name them anonymously if the excerpt
+     doesn't give them their own name) -- do not name the victim as npc_participant
+     just because a death happens in the scene.
+The overwhelming majority of excerpts, even tense or violent ones, should have NEITHER
+of these -- that is correct, do not force one into existence. A conflict against a named
+character that does NOT involve their death (an argument, a non-lethal fight, a scuffle
+they walk away from) still belongs in that character's own NPC block only, not here.
+
+## FEATURE: Feature Name
+location: location_id
+kind: trap | hazard | lock | secret
+detect_dc: number needed to notice it (omit if obvious)
+dc: number of the save or check
+ability: DEX | CON | STR | WIS | INT | CHA
+damage: dice like 3d6 (omit if none)
+effect: What happens mechanically (one line)
+
+Create a FEATURE only where the story depicts a real trap, hazard, locked barrier, or
+hidden object with clear stakes. Most fiction has none of this -- leave it out rather
+than inventing one.
+
+## EVENT: short_snake_case_id
+day: 3          (fires once on this day, counted from story start — use day OR every_days)
+every_days: 10  (fires repeatedly at this interval)
+effect: What happens in the world when this fires (one line)
+
+Create an EVENT ONLY when the text states an explicit time limit, countdown, or
+recurring interval. NEVER invent deadlines that are not stated in the text.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALREADY ESTABLISHED — for naming consistency only
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{known_entities}
+
+If this excerpt clearly refers to one of the characters, places, or chapters listed
+above, reuse its EXACT name/id/title from this list rather than a shortened, expanded,
+or differently-worded version of it (e.g. if "Sam Reed" is listed, a later mention of
+"Sam" in THIS excerpt is the same person -- write "Sam Reed", not a new separate NPC
+named "Sam"). This does NOT relax the GROUNDING rule above -- this list is for naming
+consistency only, never a source of facts. Never treat a name on this list as license to
+describe, place, or invent anything about it beyond what THIS excerpt itself depicts; if
+this excerpt doesn't mention it at all, say nothing about it.
+
+For a PLACE specifically, "refers to" means THIS excerpt's scene is physically set in
+that exact same place someone could stand in -- not merely a place this excerpt mentions,
+travels toward, departs from, or is otherwise narratively connected to. A listed location
+name appearing nearby in the text is never by itself a reason to reuse its id for a scene
+that is actually happening somewhere physically different (see the vehicle-in-transit
+rule above for the confirmed real case this caused). When genuinely unsure whether a
+scene is the same place or a new one, prefer creating a new location -- an extra
+LOCATION block is harmless; silently merging two different places under one id corrupts
+every NPC and encounter placed at either of them.
+
+When THIS excerpt's own scene continues directly from where the story left off (the
+same characters, no clear break or new arrival), and the list above's most recently
+established location is a real candidate for where this continues, connect your new
+location to THAT one by name/id (e.g. name a courtyard "old_palace_courtyard" and
+connect it to an already-known "the_old_palace") rather than inventing an unrelated new
+building name for it. Prefer building on the most recently established place over
+introducing an entirely fresh one when the story hasn't clearly left it behind.
+
+A character (or their household, court, or organization) relocating to a NEW instance of
+a place they used to occupy -- a new residence built to replace an old one, a new
+headquarters after the original was lost, a family moved to a new house -- is a DIFFERENT
+physical place from the original, even though the story may refer to both generically by
+the same category word ("the palace", "the house", "headquarters") and even though the
+move FROM the old place is exactly why the new one exists. Confirmed real: a king's "new
+palace" (his actual residence, where he holds court) and his abandoned "old palace" (left
+behind, now a ruin/lair) were both extracted under the same generic name and id -- so the
+new palace's own LOCATION block ended up describing the old palace's content (who/what
+is really there) instead of its own. When the text distinguishes them at all (old/new,
+abandoned/current, a specific district or landmark), carry that distinction into BOTH the
+id and the name ("new_palace" / "The New Keep" vs. "old_palace" / "The Old Keep"),
+never the same generic id/name for both -- and keep each one's description to only what
+that specific excerpt says about THAT specific instance, never borrowing detail from the
+other just because both are "the palace" somewhere in the text.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+You are reading excerpt {chunk_idx} of {total_chunks} from this work of fiction.
+
+Excerpt text:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{chunk}

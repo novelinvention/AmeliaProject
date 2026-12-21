@@ -1,0 +1,36 @@
+# proofread_fix_quote prompt
+# Used by: tools/import_adventure.py -> _remediate_npc_quotes()
+# Narrow, bounded per-NPC call -- only ever shown ONE character's own
+# quoted lines plus the ONE issue already flagged about them.
+# Variables: {npc_name}, {quote_list}, {issue}
+# Note: the JSON example uses doubled braces ({{ }}) -- this text goes
+# through Python's .format().
+You are copyediting one character's quoted dialogue lines from a
+tabletop RPG module. A reviewer already flagged that at least one of
+these quotes doesn't stand on its own or is confusing out of context --
+your job is to fix ONLY that problem.
+
+Character: {npc_name}
+
+Quotes (index: current text):
+{quote_list}
+
+Flagged problem: {issue}
+
+Rewrite ONLY the quote(s) actually responsible for this problem, by
+adding brief in-line context so the line makes sense read on its own
+(e.g. "Beer." becoming "\"Beer,\" he grunts, waving off further
+questions." only if that kind of framing is implied by the original --
+do not invent new facts or events, only clarify what's already there).
+Keep it as a short, quotable line, not a paragraph.
+
+Return ONLY a JSON object mapping quote index (as a string) to its
+revised text, for quotes you are actually changing:
+{{
+  "quotes": {{
+    "0": "revised quote text"
+  }}
+}}
+
+If you cannot confidently fix this without inventing content, return:
+{{"quotes": {{}}}}

@@ -1,0 +1,100 @@
+# SRD 5.1 Conditions (CC-BY-4.0, Wizards of the Coast)
+# Looked up by app/core/srd.py so the DM narrator enforces exact mechanics
+# instead of relying on model recall.
+
+blinded:
+  name: Blinded
+  effects: >-
+    Can't see; automatically fails any check requiring sight. Attack rolls
+    against the creature have advantage; the creature's attack rolls have
+    disadvantage.
+
+charmed:
+  name: Charmed
+  effects: >-
+    Can't attack the charmer or target them with harmful abilities or magical
+    effects. The charmer has advantage on ability checks to interact socially
+    with the creature.
+
+deafened:
+  name: Deafened
+  effects: >-
+    Can't hear; automatically fails any check requiring hearing.
+
+exhaustion:
+  name: Exhaustion
+  effects: >-
+    Cumulative levels. 1: disadvantage on ability checks. 2: speed halved.
+    3: disadvantage on attacks and saves. 4: HP maximum halved. 5: speed
+    reduced to 0. 6: death. A long rest with food and drink removes one level.
+
+frightened:
+  name: Frightened
+  effects: >-
+    Disadvantage on ability checks and attack rolls while the source of fear
+    is within line of sight. Can't willingly move closer to the source.
+
+grappled:
+  name: Grappled
+  effects: >-
+    Speed becomes 0 and can't benefit from bonuses to speed. Ends if the
+    grappler is incapacitated, or if the creature escapes (Athletics or
+    Acrobatics check vs the grappler's escape DC).
+
+incapacitated:
+  name: Incapacitated
+  effects: >-
+    Can't take actions or reactions.
+
+invisible:
+  name: Invisible
+  effects: >-
+    Impossible to see without special senses; heavily obscured for hiding.
+    Attack rolls against the creature have disadvantage; the creature's
+    attack rolls have advantage.
+
+paralyzed:
+  name: Paralyzed
+  effects: >-
+    Incapacitated; can't move or speak. Automatically fails STR and DEX saves.
+    Attack rolls against the creature have advantage; any hit from within
+    5 feet is a critical hit.
+
+petrified:
+  name: Petrified
+  effects: >-
+    Transformed into stone; incapacitated, can't move or speak, unaware of
+    surroundings. Weight ×10; ageing stops. Automatically fails STR and DEX
+    saves. Resistance to all damage; immune to poison and disease.
+
+poisoned:
+  name: Poisoned
+  effects: >-
+    Disadvantage on attack rolls and ability checks.
+
+prone:
+  name: Prone
+  effects: >-
+    Can only crawl (each foot costs 1 extra foot) until standing (costs half
+    movement). Disadvantage on attack rolls. Attacks against the creature
+    have advantage within 5 feet, disadvantage beyond.
+
+restrained:
+  name: Restrained
+  effects: >-
+    Speed 0. Attack rolls against the creature have advantage; the creature's
+    attack rolls have disadvantage. Disadvantage on DEX saves.
+
+stunned:
+  name: Stunned
+  effects: >-
+    Incapacitated; can't move; can speak only falteringly. Automatically
+    fails STR and DEX saves. Attack rolls against the creature have advantage.
+
+unconscious:
+  name: Unconscious
+  effects: >-
+    Incapacitated; can't move or speak; unaware of surroundings. Drops what
+    it's holding and falls prone. Automatically fails STR and DEX saves.
+    Attacks against it have advantage; any hit from within 5 feet is a
+    critical hit.

@@ -1,0 +1,55 @@
+# encounter_classify prompt (Phase 4 of EXTRACTION_REARCHITECTURE_PLAN.md)
+# Used by: tools/entity_extract.py -> classify_encounter_candidate()
+#
+# A BOUNDED per-candidate classification. The candidate passage was
+# already flagged deterministically (violence-keyword proximity, see
+# tools/deterministic_extract.py's flag_encounter_candidates) -- this
+# call's only job is to judge whether THIS passage describes a genuine
+# ENCOUNTER by the same strict bar prompts/importer/story_chunk_extract.txt
+# already documents, not to search a whole chunk for one.
+#
+# The last two exclusion bullets (future-consequence threats, sheathing/
+# lowering a weapon) were added in the phrasing-improvement loop's round 4
+# (see PHRASING_LOOP_LOG.md) after ibm/granite4.1:8b confirmed-really said
+# "yes" on two passages that were actually de-escalation ("The stranger...
+# sheathing his sword and dagger" -- putting weapons AWAY) and a discussed
+# future punishment ("before you are thrown into the dungeon... Men are
+# impaled for such things in Harrow" -- a threatened consequence, not
+# combat happening now), despite the existing exclusion list already
+# covering the general shape of both. Making the two most commonly-missed
+# specific cases their own bullets, not just relying on the general
+# principle, is a real, testable adjustment -- verified by re-running the
+# same real passages through the model, not just reasoned about.
+#
+# Variables: {passage}
+Below is a short passage from a work of fiction being adapted into a tabletop RPG
+adventure.
+
+Passage:
+{passage}
+
+Does this passage depict a genuine, SUSTAINED physical threat to the protagonist's own
+safety, actually present and attacking right now? This is a HIGH bar. Answer "no" for any
+of the following, even if the passage sounds violent:
+  - Hunting an animal for food (a hunt, fishing, trapping) -- not a threat TO the protagonist
+  - Play-fighting, games, mock combat, ritual reenactment, or roughhousing
+  - A single shove, blow, thrown object, or moment of violence with no sustained danger
+    continuing after it
+  - Chasing, tag-like scenes, or characters startling/frightening one another
+  - An argument or verbal threat, however heated, with no actual physical violence
+  - A threat that is discussed, feared, rumored, or recalled from memory rather than
+    actually present and attacking right now
+  - A threatened future consequence for past actions -- a trial, judgment, imprisonment,
+    or execution still to come -- rather than combat happening in this passage right now
+  - A character sheathing, lowering, dropping, or putting away a weapon -- this signals
+    the threat is ENDING, not escalating, even if they were violent moments earlier in
+    the same passage
+
+If genuinely in doubt, answer "no" -- a missed encounter costs nothing; a false one becomes
+an unplayable combat trigger with nothing real behind it.
+
+Respond with EXACTLY these two lines, nothing else:
+encounter: yes or no
+behavior: If encounter is "yes", a one-line description of when and why the threat attacks,
+  using ONLY what this passage states -- no outside or pretrained knowledge. If encounter is
+  "no", write "N/A".
