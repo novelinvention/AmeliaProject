@@ -4557,6 +4557,8 @@ async function runSystemCheck() {
     return el;
   };
   const { fail, warn, ok } = report.counts;
+  const app = report.results.find((r) => r.group === "Amelia Project");
+  if (app) line(box, `Amelia Project version ${app.detail}`, "margin-bottom:4px");
   line(box, fail ? `✖ ${fail} problem(s) to fix, ${warn} warning(s)`
     : warn ? `⚠ The game can run. ${warn} warning(s).` : "✔ Everything checked out.", "font-weight:bold;margin-bottom:6px");
   const show = (parent, r) => {

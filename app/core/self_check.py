@@ -69,6 +69,16 @@ def requirement_pins(path: Path) -> list[tuple[str, str]]:
     return pins
 
 
+def check_app_version(root: Path = ROOT) -> list[dict]:
+    try:
+        version = (root / "VERSION").read_text(encoding="utf-8").strip()
+    except OSError:
+        version = ""
+    if not version:
+        return [_item("Amelia Project", "version", "warn", "the VERSION file is missing or empty", "Restore it from the download.")]
+    return [_item("Amelia Project", "version", "ok", version)]
+
+
 def check_python() -> list[dict]:
     ver = ".".join(map(str, sys.version_info[:3]))
     if sys.version_info < MIN_PYTHON:
@@ -311,6 +321,7 @@ def run_checks(root: Path = ROOT, tts_status: dict | None = None) -> dict:
         except Exception as exc:
             results.append(_item("Self-check", check.__name__, "warn", _short(exc)))
 
+    add(check_app_version, root)
     add(check_python)
     add(check_packages, root)
     add(check_newer_versions, root)

@@ -232,7 +232,7 @@ def create_app() -> FastAPI:
 
     @app.get("/api/version")
     async def engine_version():
-        """The engine's own version, e.g. {"version": "0.0.1", "stage": "technology preview", "label": "0.0.1 technology preview"}."""
+        """The engine's own version, e.g. {"version": <the VERSION file>, "stage": ..., "label": ...}."""
         return {"version": VERSION, "stage": VERSION_STAGE, "label": VERSION_LABEL, "author": AUTHOR,
                 "copyright": COPYRIGHT, "attribution": ATTRIBUTION}
 

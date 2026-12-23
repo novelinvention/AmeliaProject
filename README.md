@@ -7,7 +7,7 @@ in your own words, and the story responds.
 
 Everything runs on your own computer. Nothing you type leaves it, and it works offline after setup.
 
-> **Technology preview, version 0.0.1.** This software is **not fully functional** and **there will be bugs**. It is built
+> **Technology preview, version in the [`VERSION`](VERSION) file.** This software is **not fully functional** and **there will be bugs**. It is built
 > by one person, so it will take time to become a finished product, and it may change significantly in both form and
 > function. Please read [the note to authors](#to-authors) below.
 
