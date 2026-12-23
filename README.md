@@ -86,14 +86,14 @@ involved. But again, this is not made to compete with you.
 Feel free to contact me at [novelinvention@gmail.com](mailto:novelinvention@gmail.com) if you are interested in or need help
 with this engine.
 
-Special thanks to Mike Coville and the use of his story Lasso as an example novel as it was my first independent story imported and tested in the system.
+Special thanks to Mike Coville and his story an example novel as it was my first independent story imported and tested in the system.
 He was a great inspiration in the making of this engine.  Please see his collective works at [https://mikecoville.com]
 
 ## Creator and attribution
 
-Created by **Michael Niles**. Use of this code, in whole or in part, requires attribution. See [ATTRIBUTION.md](ATTRIBUTION.md).
-This is a statement of the author's terms, not a formal software licence: all other rights are reserved. Third-party
-material keeps its own licences: see [NOTICE.md](NOTICE.md).
+Created by **Michael Niles**. You may use, change and share this project, including commercially, as long as any use,
+in whole or in part, credits "Michael Niles, Amelia Project". See [LICENSE](LICENSE) (MIT terms plus that credit
+condition) and [ATTRIBUTION.md](ATTRIBUTION.md). Third-party material keeps its own licences: see [NOTICE.md](NOTICE.md).
 
 Books and campaigns: campaigns made from published books are for your own private use and can't be shared. This
 repository ships none.

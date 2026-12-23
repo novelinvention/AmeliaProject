@@ -15,11 +15,10 @@ Significant time and work went into making this code work. Anyone who uses this 
 
 This applies to every use, personal, commercial, or in a product or service built with it.
 
-## What this is not
+## Licence
 
-This file states the author's terms for attribution. It is **not a formal software licence** and it grants no
-other rights: without a separate written licence or permission from the author, all other rights are reserved.
-Third-party material in this project keeps its own licences; see `NOTICE.md`.
+Permission to use, change and share this project is given by `LICENSE`: MIT terms with the attribution requirement
+above as a condition. Third-party material keeps its own licences; see `NOTICE.md`.
 
 ## For people working on this code
 
