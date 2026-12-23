@@ -19,6 +19,7 @@
     <span id="story-progress-badge" class="hidden" title="Story points reached, out of the total for this story"></span>
     <button id="objective-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openObjectiveModal()" title="Why -- click for the full story context">🎯 Objective</button>
     <button id="book-info-btn" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openBookInfoModal()" title="About this book">📖 About</button>
+    <button id="tour-btn" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="startTour()" title="A short demonstration of how to play">▶ Show me how</button>
     <button id="host-campaign-btn" class="btn btn-secondary" style="font-size:12px;padding:4px 12px" onclick="openCampaignPicker()" title="Switch, create, restart, or delete a campaign (PIN required)">Campaigns</button>
     <button id="arch-btn" class="btn btn-arch" style="font-size:12px;padding:4px 12px" onclick="openArchModal()" title="Reshape the running story on the fly (PIN required)">◈ Arch</button>
   <button class="btn btn-danger" id="combat-start-btn" style="font-size:12px;padding:4px 12px;display:none" onclick="openCombatModal()">⚔ Start Combat</button>
@@ -256,11 +257,11 @@
     <!-- Right sidebar: tabbed panels -->
     <div id="sidebar-right">
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('quests')">Quests</button>
+        <button class="tab-btn active" id="tab-btn-quests" onclick="switchTab('quests')">Quests</button>
         <button class="tab-btn" id="tab-btn-spells" onclick="switchTab('spells')">Spells</button>
         <button class="tab-btn hidden" id="tab-btn-suit" onclick="switchTab('suit')">Suit</button>
-        <button class="tab-btn" onclick="switchTab('inventory')">Items</button>
-        <button class="tab-btn" onclick="switchTab('npcs')">NPCs</button>
+        <button class="tab-btn" id="tab-btn-inventory" onclick="switchTab('inventory')">Items</button>
+        <button class="tab-btn" id="tab-btn-npcs" onclick="switchTab('npcs')">NPCs</button>
         <button class="tab-btn" onclick="switchTab('memories')">Memory</button>
       </div>
 
@@ -1041,5 +1042,6 @@
 <script src="/static/js/app.js?v={{ asset_v | default('') }}"></script>
 <script src="/static/js/builder.js?v={{ asset_v | default('') }}"></script>
 <script src="/static/js/music.js?v={{ asset_v | default('') }}"></script>
+<script src="/static/js/tour.js?v={{ asset_v | default('') }}"></script>
 </body>
 </html>

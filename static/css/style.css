@@ -2079,3 +2079,25 @@ textarea:focus-visible {
 
 /* A room's arrival message (a radio call, a sign): the icon is decoration only, so voice reads just the text. */
 .msg-arrival::before { content: "\1F4FB\00a0"; }
+
+/* Guided tour (static/js/tour.js): large, high contrast */
+.tour-block { position: fixed; inset: 0; z-index: 10000; }
+.tour-block.tour-dim { background: rgba(0, 0, 0, .65); }
+.tour-block.tour-open { pointer-events: none; }          /* "your turn": the page takes clicks again */
+.tour-ring { position: fixed; z-index: 10001; border: 4px solid #ffd54a; border-radius: 10px; pointer-events: none;
+             box-shadow: 0 0 0 9999px rgba(0, 0, 0, .65), 0 0 18px 4px #ffd54a; }
+.tour-pointer { position: fixed; left: 0; top: 0; z-index: 10003; pointer-events: none; transition: transform .8s ease; }
+.tour-ripple { position: fixed; z-index: 10002; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 4px solid #fff;
+               border-radius: 50%; pointer-events: none; animation: tour-ripple .7s ease-out forwards; }
+@keyframes tour-ripple { to { transform: scale(5); opacity: 0; } }
+.tour-card { position: fixed; z-index: 10004; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(640px, 94vw);
+             background: #111; color: #fff; border: 3px solid #ffd54a; border-radius: 12px; padding: 16px 20px; }
+.tour-card.tour-card-top { top: 24px; bottom: auto; }
+.tour-count { font-size: 14px; color: #ffd54a; margin-bottom: 4px; }
+.tour-say { font-size: 21px; line-height: 1.45; margin-bottom: 12px; }
+.tour-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.tour-btn { font-size: 17px; padding: 8px 16px; border-radius: 8px; border: 2px solid #fff; background: #222; color: #fff; cursor: pointer; }
+.tour-btn:hover, .tour-btn:focus-visible { background: #ffd54a; color: #000; }
+.tour-btn:disabled { opacity: .4; cursor: default; background: #222; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .tour-pointer { transition: none; } .tour-ripple { animation: none; opacity: 0; } }
+.tour-pointer.hidden, .tour-ring.hidden { display: none; }

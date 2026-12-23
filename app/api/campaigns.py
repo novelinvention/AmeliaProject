@@ -19,6 +19,7 @@ from app.db.repositories.campaign import CampaignRepository, SessionRepository
 from app.db.repositories.character import NPCRepository, CharacterRepository
 from app.db.repositories.memory import MemoryRepository, SessionSummaryRepository
 from app.models.campaign import CampaignCreate, CampaignUpdate, Campaign, Session, SessionCreate
+from app.campaign_loader.tour import create_tour_copy, delete_tour_copies, tour_template
 from app.campaign_loader.loader import (
     list_templates, get_template_path, load_campaign_from_yaml, restart_campaign,
     find_existing_campaign_for_template, analyze_vehicle_scenes, analyze_sparse_locations,
@@ -167,6 +168,29 @@ async def activate_campaign(campaign_id: int, request: Request):
             "campaign_name": campaign.name,
         })
     return campaign
+
+
+@router.get("/tour")
+async def tour_available():
+    """Whether any campaign here ships a guided tour (campaigns/<name>/tour.json); the page shows its button only then."""
+    found = tour_template(get_config().campaigns_path)
+    return {"available": bool(found), "template": found[0] if found else ""}
+
+
+@router.post("/tour")
+async def start_tour_copy():
+    """A fresh practice copy of the campaign that ships the tour, for the tour to play in. It is not made the active
+    campaign, so nobody's own game changes; earlier practice copies are removed first."""
+    cfg = get_config()
+    found = tour_template(cfg.campaigns_path)
+    if not found:
+        raise HTTPException(status_code=404, detail="No campaign here has a tour")
+    name, script = found
+    await delete_tour_copies()
+    campaign = await create_tour_copy(get_template_path(name, cfg.campaigns_path))
+    async with get_db() as db:
+        await _attach_currency_labels(db, campaign)
+    return {"campaign": campaign, "steps": script["steps"]}
 
 
 @router.get("/templates")

@@ -1,0 +1,17 @@
+{
+  "title": "Learn to play with The Electron Emissary",
+  "steps": [
+    {"say": "This tour plays the opening of The Electron Emissary in a practice copy. Your own game is not touched. Press Next to go on, or Skip to leave."},
+    {"say": "You are Eden Harper, testing a new space suit on the Moon. First, I press Look Around to hear about this place.", "target": "#look-again-btn", "do": "click"},
+    {"say": "The story appears here. Read it, or have it read to you with the Voice button at the top.", "target": "#chat-log"},
+    {"say": "You play by writing what you want to do, in plain words. Your suit has a guide called MICA. Watch me ask MICA to start the test.", "target": "#action-input", "do": "type", "text": "Talk to MICA and ask her to start the test"},
+    {"say": "Now I press Send and wait for the answer.", "target": "#send-btn", "do": "click"},
+    {"say": "The NPCs button lists the people you know, and who is here with you.", "target": "#tab-btn-npcs", "do": "click"},
+    {"say": "The Items button shows what you are carrying.", "target": "#tab-btn-inventory", "do": "click"},
+    {"say": "The Quests button shows what you are trying to do.", "target": "#tab-btn-quests", "do": "click"},
+    {"say": "Exits are the ways you can walk from here. Press one when you want to move.", "target": "#location-exits"},
+    {"say": "Not sure what to do next? The Hint button gives you a nudge.", "target": "#hint-btn"},
+    {"say": "Your turn. Write anything you like in the box, then press Send. Or press Next to skip this.", "target": "#send-btn", "do": "try"},
+    {"say": "That is the end of the tour. Press Finish: the practice copy is removed and you go back to your own game."}
+  ]
+}
