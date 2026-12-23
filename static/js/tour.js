@@ -36,7 +36,7 @@
     };
     ui.back = button("◀ Back", () => go(tour.at - 1));
     ui.next = button("Next ▶", () => go(tour.at + 1));
-    ui.auto = button("Play by itself", () => { tour.auto = !tour.auto; labels(); if (tour.auto) go(tour.at); });
+    ui.auto = button("Play by itself", () => { tour.auto = !tour.auto; labels(); });
     ui.speak = button("🔊 Read aloud", () => { tour.speak = !tour.speak; labels(); speak(); });
     button("✕ Skip", end);
     ui.card.append(ui.count, ui.say, row);
@@ -88,11 +88,40 @@
     setTimeout(() => dot.remove(), 700);
   }
 
-  // Wait for a narrated reply to finish: Send stays disabled while one is coming.
-  async function idle(run) {
+  // The narrator is finished only when the reply has arrived, been typed out AND been read aloud. Send is enabled again as
+  // soon as the reply arrives, while the voice may go on reading for a long while after.
+  function busy() {
     const send = document.getElementById("send-btn");
-    await sleep(300);
-    for (let i = 0; i < 600 && tour && tour.run === run && send && send.disabled; i++) await sleep(300);
+    const reading = (r) => !!r && r.started && !r.cancelled && !(r.audioDone && r.revealDone);
+    return !!((send && send.disabled) || state.streaming || reading(state.ttsReader) || reading(_chapterTransitionReader)
+              || tts.audio || (window.speechSynthesis && speechSynthesis.speaking));
+  }
+
+  // Quiet for a few checks in a row: there is a short gap between a reply arriving and its voice starting.
+  async function idle(run) {
+    for (let i = 0, quiet = 0; i < 2000 && quiet < 4 && tour && tour.run === run; i++) {
+      quiet = busy() ? 0 : quiet + 1;
+      await sleep(250);
+    }
+  }
+
+  // "Play by itself": once everything is quiet, leave time to take it in, then go on. Pausing, or switching it on in the
+  // middle of a step, works without doing the step's action again.
+  async function linger(run) {
+    const stale = () => !tour || tour.run !== run;
+    while (!stale()) {
+      if (tour.auto) {
+        await idle(run);
+        if (stale()) return;
+        const voiced = tts.available && tts.autoread;
+        const unread = voiced ? 0 : document.getElementById("chat-log").innerText.length - tour.logLength;
+        const words = Math.max(tour.steps[tour.at].say.length, unread);      // no voice: time to read what appeared
+        await sleep(Math.min(30000, Math.max(AUTO_MS, words * 60)));
+        if (stale()) return;
+        if (tour.auto && !busy()) return go(tour.at + 1);
+      }
+      await sleep(250);
+    }
   }
 
   async function go(index) {
@@ -103,6 +132,7 @@
     const stale = () => !tour || tour.run !== run;
     const step = tour.steps[tour.at];
     const { ui } = tour;
+    tour.logLength = document.getElementById("chat-log").innerText.length;
     ui.count.textContent = `Step ${tour.at + 1} of ${tour.steps.length}`;
     ui.say.textContent = step.say;
     ui.back.disabled = tour.at === 0;
@@ -137,8 +167,6 @@
         if (node.id !== "send-btn" || (input && input.value === tour.typed && tour.typed)) {
           ripple(node);
           node.click();
-          await idle(run);
-          if (stale()) return;
         }
         ui.next.disabled = false;
       } else if (step.do === "try") {
@@ -147,10 +175,7 @@
         return;                                  // never advances by itself: it is the player's turn
       }
     }
-    if (tour.auto) {
-      await sleep(AUTO_MS);
-      if (!stale() && tour.auto) go(tour.at + 1);
-    }
+    linger(run);
   }
 
   function onKey(event) {
