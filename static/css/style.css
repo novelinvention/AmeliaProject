@@ -1299,6 +1299,10 @@ html, body {
 }
 
 /* Campaign cards */
+/* The saved-campaign list must not be squeezed by the rest of the Campaigns window (it is a flex child): one card is
+   always shown whole; with several, the list scrolls. */
+#campaign-list { flex-shrink: 0; min-height: 60px; max-height: max(260px, 40vh); overflow-y: auto; padding-top: 1px; }
+#campaign-list:has(.campaign-card:only-child) { max-height: none; overflow-y: visible; }
 .campaign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .campaign-card {
   background: var(--bg-card);
