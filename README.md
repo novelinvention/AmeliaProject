@@ -1,4 +1,5 @@
 # Amelia Project
+<img width="1960" height="916" alt="image" src="https://github.com/user-attachments/assets/2456d18e-2373-4d7e-b518-7968ad69062f" />
 
 **A game engine for interactive, LOCAL AI-narrated stories.** It is not a game itself: it runs *campaigns*, which are the
 stories you play.  **It allows you to import PDF stories and play them.** A campaign gives you a world, characters and a plot.
