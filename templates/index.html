@@ -322,6 +322,11 @@
     <h2>Campaigns</h2>
     <p>Select an existing campaign or create a new one.</p>
 
+    <p style="font-size:12px;margin:0 0 8px">
+      <button class="btn btn-import" style="font-size:14px;padding:6px 14px" onclick="runSystemCheck()">🔧 Check installation</button>
+      <span style="color:var(--text-muted)"> find anything that did not install or load</span>
+    </p>
+    <div id="system-check-report" class="hidden" style="flex-shrink:0;max-height:300px;overflow-y:auto;font-size:14px;margin-bottom:10px" aria-live="polite"></div>
     <div id="campaign-list" style="min-height:60px;max-height:240px;overflow-y:auto"></div>
 
     <p style="font-size:12px;margin:8px 0 0">

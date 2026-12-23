@@ -27,4 +27,9 @@ echo
 echo "Amelia Project is running at $URL"
 echo "Leave this window open while you play. Press Ctrl+C to quit."
 echo
-exec venv/bin/python main.py
+code=0
+venv/bin/python main.py || code=$?
+if [ "$code" -ne 0 ] && [ "$code" -ne 130 ]; then
+  echo "The game did not start properly. To see what is missing: venv/bin/python tools/system_check.py"
+fi
+exit "$code"

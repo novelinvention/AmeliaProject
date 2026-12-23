@@ -4536,6 +4536,44 @@ async function openCampaignModal() {
   await Promise.all([refreshCampaignList(), loadTemplateList()]);
 }
 
+// Installation self-check (app/core/self_check.py): problems first, what passed folded away.
+async function runSystemCheck() {
+  const box = $("system-check-report");
+  box.classList.remove("hidden");
+  box.textContent = "Checking… this can take a few seconds.";
+  let report;
+  try {
+    report = await get("/api/admin/system-check");
+  } catch (err) {
+    box.textContent = "The check could not run. In a terminal, run: python tools/system_check.py";
+    return;
+  }
+  box.textContent = "";
+  const line = (parent, text, style) => {
+    const el = document.createElement("div");
+    el.textContent = text;                       // error text comes from the system: never as HTML
+    if (style) el.style.cssText = style;
+    parent.appendChild(el);
+    return el;
+  };
+  const { fail, warn, ok } = report.counts;
+  line(box, fail ? `✖ ${fail} problem(s) to fix, ${warn} warning(s)`
+    : warn ? `⚠ The game can run. ${warn} warning(s).` : "✔ Everything checked out.", "font-weight:bold;margin-bottom:6px");
+  const show = (parent, r) => {
+    const mark = { ok: "✔", warn: "⚠", fail: "✖" }[r.status];
+    line(parent, `${mark} ${r.group}: ${r.name}${r.detail ? " — " + r.detail : ""}`, "margin-top:4px;word-break:break-word");
+    if (r.status !== "ok" && r.fix) line(parent, `What to do: ${r.fix}`, "margin-left:20px;color:var(--text-secondary)");
+  };
+  for (const status of ["fail", "warn"]) report.results.filter((r) => r.status === status).forEach((r) => show(box, r));
+  const passed = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = `${ok} checks passed`;
+  summary.style.cssText = "cursor:pointer;margin-top:8px";
+  passed.appendChild(summary);
+  report.results.filter((r) => r.status === "ok").forEach((r) => show(passed, r));
+  box.appendChild(passed);
+}
+
 function closeCampaignModal() { $("campaign-modal").classList.add("hidden"); }
 
 async function refreshCampaignList() {

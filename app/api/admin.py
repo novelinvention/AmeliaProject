@@ -19,6 +19,15 @@ async def health():
     return {"status": "ok", "service": get_app_config().app_name}
 
 
+@router.get("/system-check")
+def system_check(request: Request):
+    """What did not install or load (the campaign screen's "Check installation"). A plain def: the checks block, so
+    FastAPI runs them off the event loop."""
+    from app.core.self_check import run_checks
+    tts = getattr(request.app.state, "tts", None)
+    return run_checks(tts_status=tts.status() if tts else None)
+
+
 @router.get("/ollama/status")
 async def ollama_status(request: Request):
     llm = request.app.state.llm

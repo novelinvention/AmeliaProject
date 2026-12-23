@@ -34,4 +34,5 @@ echo Amelia Project is running at http://127.0.0.1:8000
 echo Leave this window open while you play. Close it to quit.
 echo.
 venv\Scripts\python.exe main.py
+if errorlevel 1 echo The game did not start properly. To see what is missing: venv\Scripts\python.exe tools\system_check.py
 pause
