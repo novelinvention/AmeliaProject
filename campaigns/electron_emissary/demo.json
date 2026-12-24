@@ -1,5 +1,6 @@
 {
-  "explain_voice": "en_US-ryan-high",
+  "explain_voice": "en_GB-cori-medium",
+  "explain_speed": 0.9,
   "steps": [
     {"say": "This is Amelia Project, a story you play by writing what you do. The narrator is an AI running on our own computer.",
      "card": {"title": "Amelia Project: The Electron Emissary", "lines": ["A story you play by writing what you do"], "image": "art/cover_titled.png"}},

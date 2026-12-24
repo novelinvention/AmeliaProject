@@ -11,7 +11,7 @@ tool, which need not be the game's own:
 
     PLAYWRIGHT_BROWSERS_PATH=... /path/to/demo_venv/bin/python tools/record_demo.py electron_emissary
 
-Storyboard: {"explain_voice": "<voice id>", "steps": [...]}. Each step may have
+Storyboard: {"explain_voice": "<voice id>", "explain_speed": 0.9, "steps": [...]}. Each step may have
     say      spoken by the explanation voice (and shown as a caption)
     card     {"title", "lines": [...], "image": "art/x.png"}: a full-screen title or end card
     target   CSS selector (Playwright syntax) the pointer moves to
@@ -39,7 +39,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-WIDTH, HEIGHT, SCALE = 1536, 864, 1.25          # filmed at 1920x1080 with text large enough to read
+WIDTH, HEIGHT, SCALE = 1920, 1080, 1            # any narrower and the game's top bar wraps its button text
 TYPE_MS = 90
 CUT_OVER_S, KEEP_HEAD_S, KEEP_TAIL_S = 6.5, 5.5, 0.6
 CAPTION_AFTER_MS = 4000
@@ -113,6 +113,20 @@ PAGE_SCRIPT = """
 })();
 """
 
+# Buttons, tabs and badges whose label runs onto a second line, which looks broken on film.
+WRAPPED_SCRIPT = """() => [...document.querySelectorAll("#topbar h1, #topbar button, #topbar > span, .tab-btn, #input-area button, .exit-btn")]
+  .filter((node) => {
+    if (!node.getClientRects().length) return false;
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), tops = [];
+    while (walker.nextNode()) {
+      if (!walker.currentNode.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(walker.currentNode);
+      for (const r of range.getClientRects()) if (!tops.some((t) => Math.abs(t - r.top) < r.height * 0.7)) tops.push(r.top);
+    }
+    return tops.length > 1;
+  }).map((node) => node.textContent.trim().replace(/\\s+/g, " "))"""
+
 BUSY_SCRIPT = """() => {
   const send = document.getElementById("send-btn");
   const reading = (r) => !!r && r.started && !r.cancelled && !(r.audioDone && r.revealDone);
@@ -176,12 +190,12 @@ def start_server(box: Path, port: int, log: Path) -> subprocess.Popen:
     raise SystemExit(f"The game did not answer; see {log}")
 
 
-def explain_clips(base: str, steps: list[dict], voice: str, folder: Path) -> dict[int, tuple[Path, float]]:
+def explain_clips(base: str, steps: list[dict], voice: str, speed: float, folder: Path) -> dict[int, tuple[Path, float]]:
     clips = {}
     for i, step in enumerate(steps):
         if not step.get("say"):
             continue
-        body = json.dumps({"text": step["say"], "voice": voice, "lead_ms": 100, "tail_ms": 150}).encode()
+        body = json.dumps({"text": step["say"], "voice": voice, "speed": speed, "lead_ms": 100, "tail_ms": 150}).encode()
         request = urllib.request.Request(f"{base}/api/tts/speak", body, {"Content-Type": "application/json"})
         data = urllib.request.urlopen(request, timeout=120).read()
         path = folder / f"explain_{i:02d}.wav"
@@ -201,6 +215,7 @@ class Film:
         self.typed: list[tuple[float, str]] = []
         self.waits: list[tuple[float, float]] = []
         self.say_until = 0.0
+        self.wrapped: set[str] = set()
         self.cdp = page.context.new_cdp_session(page)
         self.cdp.on("Page.screencastFrame", self._frame)
         page.on("response", self._response)
@@ -255,6 +270,7 @@ class Film:
         self.waits.append((began, heard or time.time() - 2.0))
 
     def step(self, step: dict, clip, box: Path):
+        self.wrapped.update(self.page.evaluate(WRAPPED_SCRIPT))
         if step.get("say") or step.get("card"):
             self.finish_saying()
         card = step.get("card")
@@ -442,7 +458,7 @@ def main() -> None:
     base = f"http://127.0.0.1:{args.port}"
     server = start_server(box, args.port, out / "server.log")
     try:
-        clips = explain_clips(base, steps, board.get("explain_voice", ""), frames)
+        clips = explain_clips(base, steps, board.get("explain_voice", ""), board.get("explain_speed", 1.0), frames)
         with sync_playwright() as p:
             browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
             page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=SCALE)
@@ -474,12 +490,15 @@ def main() -> None:
                 page.screenshot(path=str(out / "failed.png"))
                 raise
             film.finish_saying()
+            film.wrapped.update(page.evaluate(WRAPPED_SCRIPT))
             film.pause(2.0)
             end = time.time()
             demo = page.evaluate("window.__demo")
             film.cdp.send("Page.stopScreencast")
             browser.close()
         missing = render(ffmpeg, film, demo, box, args.campaign, end, out)
+        if film.wrapped:
+            print(f"  WARNING: text wrapped onto a second line: {sorted(film.wrapped)}")
         for problem in errors:
             print(f"  page error: {problem}")
         if missing:
