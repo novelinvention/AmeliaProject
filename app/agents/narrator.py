@@ -755,6 +755,41 @@ BARE_HINT_RE = re.compile(
 
 
 class NarratorAgent:
+    async def _refuse_unheld_item(self, campaign_id: int, session_id: int, character_id: int,
+                                  action: str) -> str | None:
+        """The refusal to show when the action uses something this character does not have, else None. Fails open.
+
+        Only on the slider's two lowest stops (Match the book, Faithful). Higher up the player may try to talk the
+        story into giving them things, and the narrator decides."""
+        from app.db.repositories.character import ItemRepository
+        from app.world.unheld_items import refusal, unheld_item
+        try:
+            if not unheld_item(action, []):             # most turns claim nothing: no database work
+                return None
+            from app.world.improvisation import improvisation_level
+            if await improvisation_level(campaign_id) > 1:
+                return None
+            from app.world import powers
+            async with get_db() as db:
+                character = await CharacterRepository(db).get(character_id)
+                carried = [i.name for i in await ItemRepository(db).list_for_owner("player", character_id)]
+                async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+                    row = await cur.fetchone()
+                here = await ItemRepository(db).list_at_location(campaign_id, character.current_location)
+                npcs = await NPCRepository(db).list_at_location(campaign_id, character.current_location)
+            cfg = powers.get_config(json.loads((row["settings"] if row else None) or "{}")) or {}
+            abilities = [str(a.get("name", "")) for key in ("abilities", "systems") for a in cfg.get(key) or []]
+            spells = [str(x) for x in (getattr(character, "spells_known", None) or [])]
+            description, dm_notes, mechanics = await _get_location_context(campaign_id, character.current_location)
+            known = [description, dm_notes, *mechanics, *(i.name for i in here), *(n.name for n in npcs),
+                     *(m["content"] for m in _session_histories.get((session_id, character_id), [])
+                       if m.get("role") == "assistant")]
+            thing = unheld_item(action, carried + abilities + spells, known)
+            return refusal(thing, carried) if thing else None
+        except Exception as exc:
+            logger.warning("Unheld-item check error: %s", exc)
+            return None
+
     async def _npc_names_here(self, campaign_id: int, character_id: int) -> list[str]:
         """Living NPCs standing where this character is (cheap; used to tell who a message is addressed to)."""
         async with get_db() as db:
@@ -1043,6 +1078,29 @@ class NarratorAgent:
                     improv_notice = await translate_notice(improv_notice, lang.output, self.llm)
                 yield ("notice", improv_notice)
                 return
+
+        # ── Something they don't have ───────────────────────────────────
+        # "I pull out a laser cannon": answered by the engine from the inventory, because the model says yes to it
+        # (app/world/unheld_items.py). Nothing happens in the world.
+        _refused = await self._refuse_unheld_item(campaign_id, session_id, character_id, player_action)
+        if _refused:
+            if lang.translate_output:
+                from app.agents.translation import translate_notice
+                _refused = await translate_notice(_refused, lang.output, self.llm)
+            _h = _session_histories.setdefault((session_id, character_id), [])
+            _h.append({"role": "user", "content": player_action})
+            _h.append({"role": "assistant", "content": _refused})
+            try:
+                async with get_db() as _edb:
+                    _sr = SessionRepository(_edb)
+                    await _sr.log_event(session_id, campaign_id, "action", player_action, character_id)
+                    await _sr.log_event(session_id, campaign_id, "narration", _refused, character_id)
+            except Exception as exc:
+                logger.debug("refusal event log skipped: %s", exc)
+            yield ("narration_full", _refused)
+            for _i, _w in enumerate(_refused.split(" ")):
+                yield ("text", _w if _i == 0 else " " + _w)
+            return
 
         yield ("status", "sending")
 

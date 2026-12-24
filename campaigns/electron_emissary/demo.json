@@ -1,0 +1,26 @@
+{
+  "explain_voice": "en_US-ryan-high",
+  "steps": [
+    {"say": "This is Amelia Project, a story you play by writing what you do. The narrator is an AI running on our own computer.",
+     "card": {"title": "Amelia Project: The Electron Emissary", "lines": ["A story you play by writing what you do"], "image": "art/cover_titled.png"}},
+    {"say": "You pick a story and make a character. This one is original science fiction, set on the Moon.", "target": "#host-campaign-btn", "do": "click"},
+    {"target": "#new-campaign-trading-post", "do": "click"},
+    {"target": "#template-list button:has-text('The Electron Emissary')", "do": "click"},
+    {"target": "#protagonist-suggestion-slot button", "do": "click"},
+    {"target": "button[onclick='createCharacter()']", "do": "click", "wait": "narrator"},
+    {"say": "The story sets the scene, and can read it aloud.", "target": "#chat-log"},
+    {"say": "There are no menus of choices. You say what you want to do, in plain words.", "target": "#action-input", "do": "type", "text": "Talk to MICA and ask her to start the test"},
+    {"target": "#send-btn", "do": "click", "wait": "narrator"},
+    {"say": "Characters answer in their own voices.", "target": "#action-input", "do": "type", "text": "Ask MICA what I should watch out for out here"},
+    {"target": "#send-btn", "do": "click", "wait": "narrator"},
+    {"say": "The game keeps track of who is here, what you carry and what you're trying to do.", "target": "#tab-btn-npcs", "do": "click", "hold": 2.5},
+    {"target": "#tab-btn-inventory", "do": "click", "hold": 2.5},
+    {"target": "#tab-btn-quests", "do": "click", "hold": 2.5},
+    {"say": "Saying it doesn't make it so. The game's rules decide what happens, not the AI.", "target": "#action-input", "do": "type", "text": "I pull out a laser cannon and blast the big rock apart"},
+    {"target": "#send-btn", "do": "click", "wait": "narrator"},
+    {"say": "Your choices move the story on.", "target": "#location-exits button", "do": "click", "wait": "narrator"},
+    {"say": "If you're stuck, ask.", "target": "#hint-btn", "do": "click", "wait": "narrator", "hold": 7},
+    {"say": "It's free. It's a technology preview, so expect rough edges. The link is below.",
+     "card": {"title": "github.com/novelinvention/AmeliaProject", "lines": ["Free. A technology preview, so expect rough edges.", "Created by Michael Niles"]}}
+  ]
+}

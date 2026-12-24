@@ -108,6 +108,8 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
             if who.lower() in ("name", "speaker", "label", "character"):
                 continue                                  # the format's own placeholder copied back
             if who.lower() in _PLAYER_WORDS or who.lower() in pn:
+                if re.fullmatch(r"[(\[][^)\]]*[)\]]\.?", words or ""):
+                    continue                              # "YOU: (What you say)" -- the format's placeholder copied back
                 if words and any(a and (a == _plain(words) or a in _plain(words)) for a in allowed):
                     beats.append(Beat("speech", words, "player"))
                 elif re.search(r"\byou(?:r)?\b", lm.group("words"), re.I) and not lm.group("words").strip().startswith(('"', "“")):
