@@ -1,0 +1,101 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "beast_forest": "locations/beast_forest.png",
+    "boqs_house": "locations/boqs_house.png",
+    "castle_yard": "locations/castle_yard.png",
+    "china_country": "locations/china_country.png",
+    "city_gate": "locations/city_gate.png",
+    "cornfield": "locations/cornfield.png",
+    "dark_forest": "locations/dark_forest.png",
+    "fighting_trees": "locations/fighting_trees.png",
+    "glinda_castle": "locations/glinda_castle.png",
+    "great_ditch": "locations/great_ditch.png",
+    "green_farmhouse": "locations/green_farmhouse.png",
+    "hammerhead_hill": "locations/hammerhead_hill.png",
+    "kalidah_gulf": "locations/kalidah_gulf.png",
+    "kansas_farmhouse": "locations/kansas_farmhouse.png",
+    "kansas_home": "locations/kansas_home.png",
+    "lost_fields": "locations/lost_fields.png",
+    "mouse_meadow": "locations/mouse_meadow.png",
+    "munchkin_clearing": "locations/munchkin_clearing.png",
+    "palace_forecourt": "locations/palace_forecourt.png",
+    "palace_hall": "locations/palace_hall.png",
+    "poppy_field": "locations/poppy_field.png",
+    "quadling_farm": "locations/quadling_farm.png",
+    "river_bank": "locations/river_bank.png",
+    "rocky_plain": "locations/rocky_plain.png",
+    "rusty_clearing": "locations/rusty_clearing.png",
+    "tall_tree": "locations/tall_tree.png",
+    "throne_room": "locations/throne_room.png",
+    "western_fields": "locations/western_fields.png",
+    "witch_castle": "locations/witch_castle.png",
+    "woodman_cottage": "locations/woodman_cottage.png"
+  },
+  "monsters": {
+    "fighting_tree": "monsters/fighting_tree.png",
+    "great_spider": "monsters/great_spider.png",
+    "hammer_head": "monsters/hammer_head.png",
+    "kalidah": "monsters/kalidah.png",
+    "witch_wolf": "monsters/witch_wolf.png"
+  },
+  "npcs": {
+    "Aunt Em": {
+      "default": "npcs/aunt_em.png"
+    },
+    "Boq": {
+      "default": "npcs/boq.png"
+    },
+    "Dorothy": {
+      "default": "npcs/dorothy.png"
+    },
+    "Glinda": {
+      "default": "npcs/glinda.png"
+    },
+    "Oz": {
+      "default": "npcs/oz.png"
+    },
+    "The China Princess": {
+      "default": "npcs/the_china_princess.png"
+    },
+    "The Cowardly Lion": {
+      "default": "npcs/the_cowardly_lion.png"
+    },
+    "The Farmer's Wife in Green": {
+      "default": "npcs/the_farmer_s_wife_in_green.png"
+    },
+    "The Guardian of the Gates": {
+      "default": "npcs/the_guardian_of_the_gates.png"
+    },
+    "The King of the Winged Monkeys": {
+      "default": "npcs/the_king_of_the_winged_monkeys.png"
+    },
+    "The Queen of the Field Mice": {
+      "default": "npcs/the_queen_of_the_field_mice.png"
+    },
+    "The Scarecrow": {
+      "default": "npcs/the_scarecrow.png"
+    },
+    "The Soldier with the Green Whiskers": {
+      "default": "npcs/the_soldier_with_the_green_whiskers.png"
+    },
+    "The Stork": {
+      "default": "npcs/the_stork.png"
+    },
+    "The Tin Woodman": {
+      "default": "npcs/the_tin_woodman.png"
+    },
+    "The Wicked Witch of the West": {
+      "default": "npcs/the_wicked_witch_of_the_west.png"
+    },
+    "The Witch of the North": {
+      "default": "npcs/the_witch_of_the_north.png"
+    },
+    "Toto": {
+      "default": "npcs/toto.png"
+    },
+    "Uncle Henry": {
+      "default": "npcs/uncle_henry.png"
+    }
+  }
+}

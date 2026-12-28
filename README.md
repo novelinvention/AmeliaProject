@@ -14,9 +14,25 @@ Everything runs on your own computer. Nothing you type leaves it, and it works o
 > by one person, so it will take time to become a finished product, and it may change significantly in both form and
 > function. Please read [the note to authors](#to-authors) below.
 
-This repository bundles one campaign, **The Electron Emissary** (original science fiction: a suit engineer on the Moon,
-a meteor shower, and something old under the high plateau). The engine, the campaign builder and the book importer are all
-here.
+## Campaigns available for testing: 6
+
+| Campaign | Story |
+|---|---|
+| **The Electron Emissary** | Original science fiction: a suit engineer on the Moon, a meteor shower, and something old under the high plateau |
+| **The Road of Yellow Brick** | Fantasy, from L. Frank Baum's *The Wonderful Wizard of Oz* (1900) |
+| **The Wind in the Willows** | Fantasy, from Kenneth Grahame's book (1908) |
+| **The Goblins Under the Mountain** | Fantasy, from George MacDonald's *The Princess and the Goblin* (1872) |
+| **Castle Dracula** | Horror, from the first four chapters of Bram Stoker's *Dracula* (1897) |
+| **The Hunt for Black-beard** | Adventure, from Captain Charles Johnson's *A General History of the Pyrates* (1724) |
+
+The five books are in the public domain in the United States. The engine, the campaign builder and the book importer are
+all here. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
+> **Please help test these.** The campaigns have **not been independently screened**. You may meet story steps that are
+> unclear or stuck, odd narration, wrong voices or pictures. Please tell me and I will address it immediately: open an
+> [issue](https://github.com/novelinvention/AmeliaProject/issues), or email
+> [novelinvention@gmail.com](mailto:novelinvention@gmail.com). Say which campaign, what you typed and what happened;
+> the `logs/dnd.log` file helps.
 
 ## What you need
 
@@ -46,8 +62,8 @@ cd AmeliaProject
 ./play.sh         # starts the game and opens your browser at http://127.0.0.1:8000
 ```
 
-In the game, choose **The Electron Emissary** in the campaign list (the PIN, if asked, is `0000`), create your character
-(the story's own class is **EVA Engineer**) and play.
+In the game, choose a campaign in the campaign list (the PIN, if asked, is `0000`), create your character
+(or play as the story's own hero) and play.
 
 Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games and start over.
 `./setup.sh --importer` / `Setup.bat importer` add the libraries for the book importer. `./setup.sh --no-voices` skips the voices.
@@ -66,7 +82,7 @@ Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games an
 | Folder | What it is |
 |---|---|
 | `app/`, `static/`, `templates/`, `main.py` | The engine and its web page: rules, world state, narration, combat, quests, chapters, speech |
-| `campaigns/` | Campaigns. Ships with **The Electron Emissary**. Add your own here. |
+| `campaigns/` | Campaigns. Ships with the six campaigns listed above. Add your own here. |
 | `tools/` | The book importer (`import_adventure.py`), the campaign builder (`build_campaign.py`), story checks, playtest harnesses, scene-art tools |
 | `prompts/` | The prompts the narrator and the importer use |
 | `.claude/skills/` | The Claude skill used to hand-author a campaign from a book (`CLAUDE_IMPORT.md`) |
@@ -97,5 +113,5 @@ Created by **Michael Niles**. You may use, change and share this project, includ
 in whole or in part, credits "Michael Niles, Amelia Project". See [LICENSE](LICENSE) (MIT terms plus that credit
 condition) and [ATTRIBUTION.md](ATTRIBUTION.md). Third-party material keeps its own licences: see [NOTICE.md](NOTICE.md).
 
-Books and campaigns: campaigns made from published books are for your own private use and can't be shared. This
-repository ships none.
+Books and campaigns: campaigns made from books still in copyright are for your own private use and can't be shared. The
+only book adaptations this repository ships are of public-domain works.

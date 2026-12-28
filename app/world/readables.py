@@ -86,7 +86,8 @@ def _put_in_exact_text(reply: str, exact: str, ew: list[str]) -> str:
         if n > score and (n >= 3 or cue.search(m.group(0))):
             best, score = m, n
     if best is not None:
-        return (reply[:best.start()] + exact.strip() + " " + reply[best.end():].lstrip()).strip()
+        head = reply[:best.start()].rstrip()
+        return (head + (" " if head else "") + exact.strip() + " " + reply[best.end():].lstrip()).strip()
     return reply.rstrip() + "\n\n" + exact.strip()
 
 
@@ -122,3 +123,13 @@ async def readable_block(db, campaign_id: int, character, action: str) -> str:
     return ("═══ WHAT IS WRITTEN OR RECORDED ═══\n" + "\n".join(parts) +
             "\nReport these words as they are (a recording is heard word for word, a note is read word for word). Add no other "
             "contents, data, schematics or names. The people present may react afterwards.")
+
+
+def drop_tail(reply: str, exact: str) -> str:
+    """'...nothing else on it. contains operational data, MICA says.': what is left of the model's sentence after the
+    exact words were put in place of its first half."""
+    end = (reply or "").find(exact.strip())
+    if end < 0:
+        return reply
+    end += len(exact.strip())
+    return reply[:end] + re.sub(r"^[ \t]*[a-z][^.!?\n]*[.!?]?[\"\u201d]?", "", reply[end:], count=1)

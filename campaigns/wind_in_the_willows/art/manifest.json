@@ -1,0 +1,59 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "backwater": "locations/backwater.png",
+    "badgers_door": "locations/badgers_door.png",
+    "badgers_kitchen": "locations/badgers_kitchen.png",
+    "badgers_tunnels": "locations/badgers_tunnels.png",
+    "banqueting_hall": "locations/banqueting_hall.png",
+    "butlers_pantry": "locations/butlers_pantry.png",
+    "front_gate": "locations/front_gate.png",
+    "high_road": "locations/high_road.png",
+    "meadow": "locations/meadow.png",
+    "mole_end": "locations/mole_end.png",
+    "old_ford": "locations/old_ford.png",
+    "rats_parlour": "locations/rats_parlour.png",
+    "river_bank": "locations/river_bank.png",
+    "secret_passage": "locations/secret_passage.png",
+    "stable_yard": "locations/stable_yard.png",
+    "toad_hall": "locations/toad_hall.png",
+    "toad_lawn": "locations/toad_lawn.png",
+    "toads_bedroom": "locations/toads_bedroom.png",
+    "village": "locations/village.png",
+    "weir_island": "locations/weir_island.png",
+    "wild_wood": "locations/wild_wood.png"
+  },
+  "monsters": {
+    "stoat_sentry": "monsters/stoat_sentry.png",
+    "weasel": "monsters/weasel.png"
+  },
+  "npcs": {
+    "Mole": {
+      "default": "npcs/mole.png"
+    },
+    "Mr. Badger": {
+      "default": "npcs/mr_badger.png"
+    },
+    "Mr. Toad": {
+      "default": "npcs/mr_toad.png"
+    },
+    "Otter": {
+      "default": "npcs/otter.png"
+    },
+    "Portly": {
+      "default": "npcs/portly.png"
+    },
+    "The Chief Weasel": {
+      "default": "npcs/the_chief_weasel.png"
+    },
+    "The Elderly Rabbit": {
+      "default": "npcs/the_elderly_rabbit.png"
+    },
+    "The Field-mouse": {
+      "default": "npcs/the_field_mouse.png"
+    },
+    "Water Rat": {
+      "default": "npcs/water_rat.png"
+    }
+  }
+}

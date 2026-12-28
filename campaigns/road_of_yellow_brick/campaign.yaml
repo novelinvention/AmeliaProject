@@ -1,0 +1,2438 @@
+schema_version: 2
+name: The Road of Yellow Brick
+author: L. Frank Baum
+cover_title: The Road of Yellow Brick
+cover_author: after the book by L. Frank Baum
+foreword: Adapted for the Amelia Project from L. Frank Baum's 1900 children's book, which is in the public domain
+  in the United States.
+description: A cyclone carries a Kansas girl and her dog to a strange and beautiful land. Follow the road of yellow
+  brick, make three friends who each want something, and find the way home.
+setting: 'The Land of Oz, cut off from the rest of the world by a great desert: the blue country of the Munchkins
+  in the East, the green Emerald City in the middle, the yellow country of the Winkies in the West and the red country
+  of the Quadlings in the South.'
+tone: a gentle, wonder-filled children's fairy tale; danger is brief and nothing is gory
+genre: fantasy
+open_chapter_exits: true
+trading_post: false
+narrator_tools_off:
+- move_npc
+- npc_follows
+- npc_stays
+- create_item
+- create_npc
+- reveal_clue
+- give_item
+- take_item
+- alter_npc
+- kill_npc
+- move_item
+starting_location: kansas_farmhouse
+protagonist_name: Dorothy
+auto_loot: false
+story_hook: A cyclone has carried your house from the Kansas prairie and set it down in the Land of Oz. Home is
+  on the far side of a desert no one can cross, and the only one who might help is the Great Oz, far away in the
+  City of Emeralds.
+protagonist_class: Traveller
+character_classes:
+- archetype: Ranger
+  name: Traveller
+  description: A plucky wayfarer who keeps going, looks after friends and notices things on the road.
+- archetype: Fighter
+  name: Woodcutter
+  description: Strong and steady with an axe, first between friends and danger.
+- archetype: Bard
+  name: Good Talker
+  description: Wins people over with kindness, questions and a brave face.
+- archetype: Rogue
+  name: Little Creeper
+  description: Small, quick and quiet, good at slipping past trouble.
+- archetype: Wizard
+  name: Clever Head
+  description: Thinks things through and finds the plan nobody else saw.
+protagonist_starting_equipment:
+- name: Basket of Bread
+  description: A little basket of bread with a white cloth over the top.
+  properties: {}
+- name: Pink Sunbonnet
+  description: Tied on against the sun.
+  properties: {}
+- name: Stout Stick
+  description: A good strong stick for the road.
+  item_type: weapon
+  properties:
+    damage_dice: 1d6
+    damage_type: bludgeoning
+- name: Gingham Dress
+  description: Your blue and white checked dress, clean and sturdy.
+  item_type: armor
+  properties:
+    armor_class: 15
+    armor_type: medium
+    max_dex_bonus: 2
+    strength_req: 0
+    item_type: armor
+chapters:
+- The Cyclone
+- The Council with the Munchkins
+- How Dorothy Saved the Scarecrow
+- The Road Through the Forest
+- The Rescue of the Tin Woodman
+- The Cowardly Lion
+- The Journey to the Great Oz
+- The Deadly Poppy Field
+- The Queen of the Field Mice
+- The Guardian of the Gate
+- The Wonderful City of Oz
+- The Search for the Wicked Witch
+- The Rescue
+- The Winged Monkeys
+- The Discovery of Oz, the Terrible
+- The Magic Art of the Great Humbug
+- How the Balloon Was Launched
+- Away to the South
+- Attacked by the Fighting Trees
+- The Dainty China Country
+- The Lion Becomes the King of Beasts
+- The Country of the Quadlings
+- Glinda the Good Witch Grants Dorothy's Wish
+- Home Again
+chapter_starting_locations:
+  The Council with the Munchkins: munchkin_clearing
+  The Discovery of Oz, the Terrible: city_gate
+  Home Again: kansas_home
+chapter_transitions:
+  The Council with the Munchkins: 'The cyclone carried the house, with you and Toto inside, for hours and hours.
+    You fell asleep on your bed. A great jolt wakes you: the house has landed, and bright sunshine is coming in
+    at the window.'
+  How Dorothy Saved the Scarecrow: The Munchkins and the Witch of the North have gone their ways. You wash, put
+    on your clean checked dress and your sunbonnet, fill your basket with bread, and set out in the Silver Shoes
+    along the road of yellow brick.
+  The Rescue of the Tin Woodman: You and the Scarecrow walked until the fields grew wild and the road ran into a
+    great forest. In the dark the Scarecrow found a little cottage of logs, and you slept there on a bed of dried
+    leaves.
+  The Queen of the Field Mice: The raft is swept down the river and the Scarecrow is left clinging to his pole until
+    a kind Stork carries him back. All together again, you walk into a meadow of bright flowers.
+  Away to the South: The balloon swells and tugs at its ropes. While you run after Toto among the crowd, the ropes
+    break and Oz floats away without you. He is not coming back, so you must find another way home.
+  Attacked by the Fighting Trees: You ask the way across the desert. The soldier says Glinda, the Witch of the South,
+    may know. Your friends will go with you, and in the morning you set out south from the Emerald City.
+  How the Balloon Was Launched: 'The Lion roars, Toto jumps in alarm and tips over the screen. Behind it stands
+    a little old man with a bald head: the Great and Terrible Oz is a humbug. Still, he gives the Scarecrow brains
+    of bran and pins, the Tin Woodman a silk heart and the Lion a drink of courage. Three days later he sends for
+    you: he means to carry you home himself, in a balloon.'
+  The Discovery of Oz, the Terrible: The Winged Monkeys carry you through the air and set you down before the gate
+    of the Emerald City.
+  Home Again: 'Glinda has told you the secret of the Silver Shoes. Say your goodbyes: when you press Continue, you
+    knock your heels together three times and the shoes carry you home to Kansas.'
+glossary:
+- terms:
+  - munchkins
+  - munchkin
+  means: The small, friendly people of the blue East country.
+- terms:
+  - winkies
+  - winkie
+  means: The yellow people of the West, made to work for the Wicked Witch.
+- terms:
+  - quadlings
+  - quadling
+  means: The round, good-natured people of the red South country.
+- terms:
+  - kalidahs
+  - kalidah
+  means: Fierce beasts with bodies like bears and heads like tigers.
+- terms:
+  - humbug
+  means: 'A pretender: someone who fools people into thinking they are something they are not.'
+- terms:
+  - golden cap
+  means: A jeweled cap whose owner may call the Winged Monkeys three times.
+- terms:
+  - cyclone
+  means: A great whirling windstorm.
+locations:
+- id: kansas_farmhouse
+  name: The Kansas Farmhouse
+  type: indoor
+  chapter: The Cyclone
+  description: 'A one-room farmhouse on the great gray prairie: a rusty cookstove, a cupboard, a table and chairs,
+    a big bed and a little bed, and a trap door in the middle of the floor.'
+  connections: {}
+  dm_notes: 'Chapter I. The cyclone lifts the whole house with Dorothy and Toto inside before she can reach the
+    cellar. Aunt Em gets down the ladder; Uncle Henry runs to the stock. Nobody is hurt. It is frightening, then
+    gentle: the house rocks like a cradle and Dorothy falls asleep.'
+  prose:
+    arrival: 'A one-room farmhouse on the great gray prairie: a rusty cookstove, a cupboard, a table and chairs,
+      a big bed and a little bed, and a trap door in the middle of the floor.'
+    return: You are back at The Kansas Farmhouse. The little room is plain and gray.
+    look: The little room is plain and gray. A trap door in the floor opens on a ladder down to the cyclone cellar.
+      Through the doorway there is nothing but flat prairie to the edge of the sky.
+    listen: A low wail of wind comes from the far north, and a sharp whistling from the south.
+    examine: The paint outside has blistered and washed away. The cellar is only a small dark hole, meant for great
+      whirlwinds.
+    ambient:
+    - The long grass bows in waves before the storm.
+    - The floor shakes with a great shriek of wind.
+  nudge: A cyclone is coming. Talk to Aunt Em about what to do.
+  hint_more: 'Say: "Aunt Em, what about the cyclone?"'
+- id: munchkin_clearing
+  name: The Munchkin Country Clearing
+  type: outdoor
+  chapter: The Council with the Munchkins
+  description: Green grass, fruit trees, bright flowers and a little brook surround the house, which has come down
+    gently in a country of marvelous beauty.
+  connections:
+    west: boqs_house
+  dm_notes: 'Chapter II. The house has killed the Wicked Witch of the East; it was an accident and nothing gory:
+    her feet dry up and vanish, leaving the silver shoes. The Witch of the North gives Dorothy the shoes and a kiss
+    that leaves a round shining mark on her forehead, which no one dare injure. The charm of the shoes is NOT known
+    to anyone here; never reveal that they can carry her home.'
+  prose:
+    arrival: Green grass, fruit trees, bright flowers and a little brook surround the house, which has come down
+      gently in a country of marvelous beauty.
+    return: You are back at The Munchkin Country Clearing. The farmhouse sits on the grass with one corner resting
+      on a great beam.
+    look: The farmhouse sits on the grass with one corner resting on a great beam. A road paved with yellow brick
+      is among several roads that lead away west.
+    listen: Birds sing in the trees and the brook murmurs between its green banks.
+    examine: Inside the house the cupboard holds bread and the pail stands on its shelf. The soil by the corner
+      of the house is bare and dry in the hot sun.
+    ambient:
+    - A bird with rare bright feathers flutters past.
+    - The brook sparkles in the sun.
+  nudge: A little old woman wants to speak with you. Talk to the Witch of the North.
+  hint_more: 'Say: "Where am I?" or "How can I get home?" to the Witch of the North.'
+- id: boqs_house
+  name: Boq's House
+  type: building
+  chapter: How Dorothy Saved the Scarecrow
+  description: A large round blue house with a dome roof, a green lawn before it and a long table loaded with fruit,
+    nuts, pies and cakes.
+  connections:
+    east: munchkin_clearing
+    west: cornfield
+  dm_notes: Chapter III. Boq, one of the richest Munchkins, gives a feast to celebrate freedom and a bed for the
+    night. He does not know how far the Emerald City is.
+  prose:
+    arrival: A large round blue house with a dome roof, a green lawn before it and a long table loaded with fruit,
+      nuts, pies and cakes.
+    return: You are back at Boq's House. Everything here is painted blue, the favorite color of the Munchkins.
+    look: Everything here is painted blue, the favorite color of the Munchkins. Inside is a room with a pretty bed
+      with blue sheets and a blue rug.
+    listen: Fiddles have been playing on the lawn and the trees rustle in the evening air.
+    examine: The fences along the road are a dainty blue, and the fields beyond are full of grain and vegetables.
+    ambient:
+    - The smell of fresh pie drifts from the table.
+    - Blue shutters creak a little in the breeze.
+- id: cornfield
+  name: The Cornfield
+  type: outdoor
+  chapter: How Dorothy Saved the Scarecrow
+  description: A great cornfield lies beyond the fence beside the road of yellow brick, with a tall pole standing
+    up among the ripe corn.
+  connections:
+    east: boqs_house
+    west: woodman_cottage
+  dm_notes: Chapter III. The Scarecrow was made the day before yesterday. He is on a pole and asks to be lifted
+    off. He wants brains. His only fear is a lighted match.
+  prose:
+    arrival: A great cornfield lies beyond the fence beside the road of yellow brick, with a tall pole standing
+      up among the ripe corn.
+    return: You are back at The Cornfield. Rows of ripe corn stretch back from the fence.
+    look: Rows of ripe corn stretch back from the fence. A tall pole stands in the middle of them.
+    listen: Crows call somewhere over the corn.
+    examine: The fence is easy to climb, and the pole is stuck fast in the earth.
+    ambient:
+    - The corn leaves whisper together.
+    - A crow wheels high overhead.
+  nudge: A Scarecrow up on a pole just winked at you. Talk to him, then help him down.
+  hint_more: 'Say: "Do you want to come to the Emerald City with me?" to the Scarecrow.'
+- id: woodman_cottage
+  name: The Woodman's Cottage
+  type: indoor
+  chapter: The Rescue of the Tin Woodman
+  description: A little cottage of logs and branches stands in the great forest, with a bed of dried leaves in one
+    corner and a shelf on the wall.
+  connections:
+    east: cornfield
+    west: rusty_clearing
+  dm_notes: Chapters IV and V. Dorothy, Toto and the Scarecrow sleep here. The oil-can on the shelf belongs to the
+    Tin Woodman, who stands rusted just outside.
+  prose:
+    arrival: A little cottage of logs and branches stands in the great forest, with a bed of dried leaves in one
+      corner and a shelf on the wall.
+    return: You are back at The Woodman's Cottage. The cottage is small and dim.
+    look: The cottage is small and dim. A shelf runs along one wall. Outside, a spring of clear water bubbles up
+      among the trees.
+    listen: Outside, a squirrel chatters, and once, from among the trees, comes a deep groan.
+    examine: The dried leaves make a soft bed. The shelf is just high enough to reach.
+    ambient:
+    - A leaf drifts in at the door.
+    - The spring outside trickles softly.
+  nudge: Someone is groaning outside. Take the oil-can from the shelf, then go west to look.
+  hint_more: Type "take the Oil-Can", then go west to the Rusty Clearing.
+- id: rusty_clearing
+  name: The Rusty Clearing
+  type: outdoor
+  chapter: The Rescue of the Tin Woodman
+  description: A ray of sunshine falls between the trees of a clearing where one big trunk has been chopped partly
+    through.
+  connections:
+    east: woodman_cottage
+    west: dark_forest
+  dm_notes: 'Chapter V. The Tin Woodman rusted here more than a year ago. Oil his neck first, then arms, then legs.
+    He wants a heart. His story of the enchanted axe is told gently: he got tin parts one by one.'
+  prose:
+    arrival: A ray of sunshine falls between the trees of a clearing where one big trunk has been chopped partly
+      through.
+    return: You are back at The Rusty Clearing. A half-chopped tree stands in the sun.
+    look: A half-chopped tree stands in the sun. The road of yellow brick is a little way through the forest to
+      the west.
+    listen: The forest is quiet except for birds and the drip of a spring.
+    examine: The chips at the foot of the tree are old and weathered; the chopping stopped long ago.
+    ambient:
+    - Sunlight flashes on something bright.
+    - A wood chip crunches underfoot.
+  nudge: The man of tin is rusted stiff. Oil his joints and talk to him.
+  hint_more: 'Say to the Tin Woodman: "I will oil your joints. Will you come with us?"'
+  refusals:
+  - match: \boil\b
+    unless_item: Oil-Can
+    say: You have nothing to oil him with. There was an oil-can on the shelf in the cottage.
+- id: dark_forest
+  name: The Dark Forest Road
+  type: outdoor
+  chapter: The Cowardly Lion
+  description: The road of yellow brick runs through thick woods, half buried under dry branches and dead leaves.
+  connections:
+    east: rusty_clearing
+    west: great_ditch
+  dm_notes: Chapter VI. The Lion is all roar. When Dorothy slaps his nose he is ashamed and admits he is a coward.
+    Nobody is hurt. Do not make the fight bloody. Afterwards he asks to come along for courage.
+  prose:
+    arrival: The road of yellow brick runs through thick woods, half buried under dry branches and dead leaves.
+    return: You are back at The Dark Forest Road. Huge trees crowd both sides of the road and their branches meet
+      overhead.
+    look: Huge trees crowd both sides of the road and their branches meet overhead. Few birds come here.
+    listen: Now and then a deep growl comes from some animal hidden among the trees.
+    examine: The bricks are uneven here, with holes where some are missing.
+    ambient:
+    - Something large moves behind the trunks.
+    - Dead leaves skitter across the yellow bricks.
+  nudge: A great Lion has leaped into the road and Toto is in danger. Stand up to him.
+  hint_more: 'Say: "Don''t you dare bite Toto!" and slap the Lion on the nose.'
+  encounters:
+  - id: lion_in_the_road
+    trigger: on_enter
+    once: true
+    npc_participant: The Cowardly Lion
+    behavior: Roars and swipes but is really terrified; backs down the moment anyone stands up to him.
+    situation: A terrible roar, and a great Lion bounds into the road. One blow of his paw sends the Scarecrow spinning,
+      and he turns toward Toto with his mouth open.
+    canon_note: Chapter VI. The book's way through is a slap on the nose and a scolding, not a fight.
+    alt_approach:
+      name: Slap the Lion and scold him
+      skill: Intimidation
+      ability: CHA
+      dc: 8
+      failure_forces_combat: false
+      success: '"Don''t you dare to bite Toto!" you cry, and smack the Lion''s nose. "You ought to be ashamed of
+        yourself, a big beast like you, to bite a poor little dog!"
+
+
+        "I didn''t bite him," the Lion says, rubbing his nose with his paw where you hit it.
+
+
+        "No, but you tried to," you say. "You are nothing but a big coward."
+
+
+        "I know it," the Lion says, hanging his head in shame. "I''ve always known it. But how can I help it?"'
+      failure: The Lion roars again and you have to snatch Toto up. Then he sees your angry face, stops, and hangs
+        his head, more frightened than fierce.
+- id: great_ditch
+  name: The Great Ditch
+  type: outdoor
+  chapter: The Journey to the Great Oz
+  description: A very wide, very deep ditch cuts across the road and the forest, with jagged rocks at the bottom.
+  connections:
+    east: dark_forest
+    west: kalidah_gulf
+  dm_notes: Chapter VII. The Lion, though afraid of falling, jumps the ditch carrying one friend at a time.
+  prose:
+    arrival: A very wide, very deep ditch cuts across the road and the forest, with jagged rocks at the bottom.
+    return: You are back at The Great Ditch. The sides of the ditch are too steep to climb.
+    look: The sides of the ditch are too steep to climb. The road of yellow brick goes on from the far edge.
+    listen: Wind moans faintly up from the bottom of the ditch.
+    examine: The gap is wide, but perhaps not too wide for a great leaper.
+    ambient:
+    - A pebble clicks down the steep side.
+    - The trees creak overhead.
+  nudge: Nobody can climb the ditch. Ask the Lion whether he can jump it.
+  hint_more: 'Say: "Lion, can you jump over and carry us?"'
+  refusals:
+  - match: ^\s*i\s+(?:(?:try to|want to|will|decide to)\s+)?(jump|leap|climb)\b
+    say: The ditch is far too wide for you to jump, and its sides are too steep to climb. One of your friends may
+      be strong enough to carry you.
+- id: kalidah_gulf
+  name: The Kalidah Gulf
+  type: outdoor
+  chapter: The Journey to the Great Oz
+  description: A second gulf, far too broad to leap, crosses the road; a tall tree stands close to its edge.
+  connections:
+    east: great_ditch
+    west: river_bank
+  dm_notes: 'Chapter VII. The Kalidahs have bodies like bears and heads like tigers. The book''s way: cross the
+    tree bridge, then chop its end so it falls with them.'
+  prose:
+    arrival: A second gulf, far too broad to leap, crosses the road; a tall tree stands close to its edge.
+    return: You are back at The Kalidah Gulf. The gulf is broad and deep.
+    look: The gulf is broad and deep. The great tree beside it is tall enough to reach the far side if it fell the
+      right way.
+    listen: A sharp growl sounds from among the thick trees behind.
+    examine: The tree's trunk is thick but an axe could cut it. It would make a bridge.
+    ambient:
+    - A branch snaps back in the forest.
+    - Dust drifts off the edge of the gulf.
+  nudge: The Kalidahs are coming. Cross on the fallen tree, then ask the Tin Woodman to chop it away.
+  hint_more: 'Say: "Woodman, chop the end of the tree!"'
+  encounters:
+  - id: the_kalidahs
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: kalidah
+      count: 2
+      name: Kalidah
+    behavior: Rush across the tree bridge after the travelers.
+    situation: Two great beasts with bodies like bears and heads like tigers run toward you as you start across
+      the fallen tree.
+    canon_note: Chapter VII. The tree is chopped away and the beasts fall.
+    alt_approach:
+      name: Chop away the tree bridge
+      skill: Athletics
+      ability: STR
+      dc: 8
+      failure_forces_combat: true
+      success: The axe bites, the end of the tree breaks away, and it crashes into the gulf, carrying the snarling
+        brutes with it.
+      failure: The axe glances off and the beasts come nearer. There is still time for one more swing.
+  refusals:
+  - match: ^\s*i\s+(?:(?:try to|want to|will|decide to)\s+)?(jump|leap|climb)\b
+    say: The gulf is too broad to jump and too deep to climb. The fallen tree is the way over.
+- id: river_bank
+  name: The Broad River
+  type: outdoor
+  chapter: The Journey to the Great Oz
+  description: A broad river flows swiftly past the edge of the forest, with green meadows and fruit trees shining
+    on the far side.
+  connections:
+    east: kalidah_gulf
+    west: poppy_field
+  dm_notes: Chapters VII and VIII. The raft is swept downstream; the Scarecrow is left clinging to his pole in mid-river
+    until a Stork carries him back. Everyone ends safe on the far bank.
+  prose:
+    arrival: A broad river flows swiftly past the edge of the forest, with green meadows and fruit trees shining
+      on the far side.
+    return: You are back at The Broad River. Small trees grow along the bank, good for a raft, and long poles could
+      be cut from them.
+    look: Small trees grow along the bank, good for a raft, and long poles could be cut from them. Far off on the
+      other side the yellow road runs on.
+    listen: The water rushes steadily by.
+    examine: The current in the middle is strong, and the water there is deep.
+    ambient:
+    - A fish flips in the current.
+    - Ripe fruit drops in the grass.
+  nudge: You need a raft. Ask the Tin Woodman to build one.
+  hint_more: 'Say: "Woodman, can you build us a raft?"'
+  refusals:
+  - match: ^\s*i\s+(?:(?:try to|want to|will|decide to)\s+)?(swim|wade|jump|walk across)\b
+    say: The river is too wide and swift to swim. You will need a raft.
+- id: poppy_field
+  name: The Deadly Poppy Field
+  type: outdoor
+  chapter: The Queen of the Field Mice
+  description: A great meadow of big scarlet poppies spreads beside the river, so bright they almost dazzle the
+    eyes.
+  connections:
+    east: river_bank
+    west: mouse_meadow
+  dm_notes: Chapter VIII. Dorothy and Toto grow sleepy; the Scarecrow and Tin Woodman, not made of flesh, carry
+    them. The Lion runs ahead and falls asleep near the edge. No one dies.
+  prose:
+    arrival: A great meadow of big scarlet poppies spreads beside the river, so bright they almost dazzle the eyes.
+    return: You are back at The Deadly Poppy Field. Scarlet poppies cover the ground as far as you can see, with
+      fewer and fewer other flowers among them.
+    look: Scarlet poppies cover the ground as far as you can see, with fewer and fewer other flowers among them.
+      Sweet green grass lies beyond, to the west.
+    listen: It is very still; even the birds are quiet over the flowers.
+    examine: The spicy scent is heavy and makes your eyelids droop.
+    ambient:
+    - The red blossoms nod all together.
+    - A wave of sweet scent rolls over you.
+  nudge: The smell of the poppies puts people to sleep. Hurry west out of the flowers.
+  hint_more: Go west now, to the Field Mice Meadow.
+- id: mouse_meadow
+  name: The Field Mice Meadow
+  type: outdoor
+  chapter: The Queen of the Field Mice
+  description: Sweet green fields stretch away beside the river, beyond the reach of the poppies.
+  connections:
+    east: poppy_field
+    west: green_farmhouse
+  dm_notes: Chapter IX. The Tin Woodman kills a wildcat that is chasing the Queen (tell it briefly, without gore).
+    Her thousands of mice, each with a string, pull the Lion out on a wooden truck. The Queen leaves Dorothy a little
+    whistle to call her.
+  prose:
+    arrival: Sweet green fields stretch away beside the river, beyond the reach of the poppies.
+    return: You are back at The Field Mice Meadow. Soft grass, a few trees by the riverside, and the edge of the
+      red poppy bed a short way back to the east.
+    look: Soft grass, a few trees by the riverside, and the edge of the red poppy bed a short way back to the east.
+    listen: A fresh breeze rustles the grass, full of tiny squeaks and scurryings.
+    examine: Little paths run everywhere through the grass, the width of a mouse.
+    ambient:
+    - Grass stems tremble as something small runs by.
+    - A butterfly drifts past.
+  nudge: The sleeping Lion is too heavy to lift. The Queen of the Field Mice may help.
+  hint_more: 'Say to the Queen of the Field Mice: "Please help us save the Lion."'
+- id: green_farmhouse
+  name: The Green Farmhouse
+  type: building
+  chapter: The Guardian of the Gate
+  description: A good-sized farmhouse painted green stands beside a smooth, well paved stretch of the yellow road.
+  connections:
+    east: mouse_meadow
+    west: city_gate
+  dm_notes: Chapter X. A woman gives supper and a bed. Her husband, lame from a hurt leg, says nobody has ever seen
+    Oz, who can take any form.
+  prose:
+    arrival: A good-sized farmhouse painted green stands beside a smooth, well paved stretch of the yellow road.
+    return: You are back at The Green Farmhouse. The fences and the house are painted green.
+    look: The fences and the house are painted green. Inside are a supper table, a couch in the corner and beds.
+    listen: A kettle bubbles and a clock ticks inside.
+    examine: Green paint has replaced the Munchkins' blue. The City cannot be far.
+    ambient:
+    - The smell of porridge drifts from the kitchen.
+    - A green glow tints the western sky.
+- id: city_gate
+  name: The Gate of the Emerald City
+  type: building
+  chapter: The Guardian of the Gate
+  description: A high, thick, bright green wall ends the road of yellow brick at a great gate studded with glittering
+    emeralds.
+  connections:
+    east: green_farmhouse
+    west: western_fields
+    north: palace_hall
+    south: fighting_trees
+  dm_notes: Chapter X. Everyone must wear spectacles locked on with a little key before entering. From here a road
+    leads south and the trackless country of the West lies west.
+  prose:
+    arrival: A high, thick, bright green wall ends the road of yellow brick at a great gate studded with glittering
+      emeralds.
+    return: You are back at The Gate of the Emerald City. Beside the gate hangs a bell.
+    look: Beside the gate hangs a bell. Within is a high arched room whose walls glisten with emeralds, with a big
+      green box in it.
+    listen: A silvery tinkle sounds within when the bell is pushed.
+    examine: The green box is full of spectacles of every size, all with green glasses.
+    ambient:
+    - The emeralds throw green sparks in the sun.
+    - The great gate creaks on its hinges.
+  nudge: Ring the bell and ask the Guardian of the Gates to see Oz.
+  hint_more: 'Say: "We came here to see the Great Oz."'
+- id: palace_hall
+  name: The Palace of Oz
+  type: indoor
+  chapter: The Wonderful City of Oz
+  description: A great palace in the very middle of the City, with green carpets, green furniture set with emeralds,
+    and a great hall outside the Throne Room.
+  connections:
+    south: city_gate
+    north: throne_room
+    east: palace_forecourt
+  dm_notes: Chapter XI and after. Oz admits one visitor a day, alone.
+  prose:
+    arrival: A great palace in the very middle of the City, with green carpets, green furniture set with emeralds,
+      and a great hall outside the Throne Room.
+    return: You are back at The Palace of Oz. Passages and stairs lead to sweet little green rooms with silk sheets
+      and perfume fountains.
+    look: Passages and stairs lead to sweet little green rooms with silk sheets and perfume fountains. A little
+      door leads into the Throne Room.
+    listen: A small bell chimes now and then, and court ladies' silks rustle.
+    examine: A green mat lies before the door for wiping your feet.
+    ambient:
+    - A green fountain splashes perfume.
+    - A green whistle sounds down a passage.
+  nudge: Ask the Soldier with the Green Whiskers to let you see Oz.
+  hint_more: 'Say: "Please tell Oz we are here."'
+- id: throne_room
+  name: The Throne Room
+  type: indoor
+  chapter: The Wonderful City of Oz
+  description: A big round room with a high arched roof, its walls, ceiling and floor covered with emeralds, a throne
+    of green marble in the middle and a screen standing in one corner.
+  connections:
+    south: palace_hall
+  dm_notes: 'Chapter XI: Oz appears to Dorothy as an enormous Head and will only send her home if she kills the
+    Wicked Witch of the West. Later chapters: the screen falls and he is a little old man. Do NOT reveal before
+    chapter ''The Discovery of Oz, the Terrible'' that he is a man or that anything is a trick.'
+  prose:
+    arrival: A big round room with a high arched roof, its walls, ceiling and floor covered with emeralds, a throne
+      of green marble in the middle and a screen standing in one corner.
+    return: You are back at The Throne Room. A great light in the roof makes the emeralds sparkle.
+    look: A great light in the roof makes the emeralds sparkle. The green marble throne is shaped like a chair and
+      sparkles with gems.
+    listen: The room is so still that the smallest sound echoes from the dome.
+    examine: A screen stands in one corner, and behind it is a small door to a chamber at the rear.
+    ambient:
+    - The emeralds flash as the light moves.
+    - A faint echo comes down from the dome.
+  nudge: Ask Oz for what you want.
+  hint_more: 'Say: "Please send me back to Kansas."'
+- id: western_fields
+  name: The Fields of the West
+  type: outdoor
+  chapter: The Search for the Wicked Witch
+  description: Rough, hilly, untilled fields dotted with daisies and buttercups stretch toward the setting sun,
+    with no road, no houses and no shade.
+  connections:
+    east: city_gate
+    west: witch_castle
+  dm_notes: Chapter XII. The Witch sends wolves, then crows, then bees, then frightened Winkies, then the Winged
+    Monkeys. The friends beat the first four. Tell it without gore. When the player reaches the castle the Monkeys
+    have carried her there, dropped the Woodman on rocks, pulled out the Scarecrow's straw and tied up the Lion;
+    all three will be mended later.
+  prose:
+    arrival: Rough, hilly, untilled fields dotted with daisies and buttercups stretch toward the setting sun, with
+      no road, no houses and no shade.
+    return: You are back at The Fields of the West. Grass and yellow flowers roll away over the hills.
+    look: Grass and yellow flowers roll away over the hills. A castle shows far off to the west.
+    listen: A shrill whistle sounds once, very far away.
+    examine: There is no path at all; only the sun shows which way is West.
+    ambient:
+    - The hot sun beats down.
+    - A shadow passes over the grass.
+  nudge: 'The Witch''s wolves and crows are coming. Let your friends help: the Woodman and the Scarecrow each know
+    what to do.'
+  hint_more: 'Say: "Woodman, protect us from the wolves!"'
+  encounters:
+  - id: the_witchs_wolves
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: witch_wolf
+      count: 1
+      name: Great Wolf
+    behavior: Charge the travelers because the Witch told them to.
+    situation: A pack of great wolves with long legs and sharp teeth comes running over the hill. The Tin Woodman
+      raises his axe. "This is my fight," he says.
+    canon_note: Chapter XII. The Tin Woodman stops them all while Dorothy sleeps.
+    alt_approach:
+      name: Get behind the Tin Woodman
+      skill: Perception
+      ability: WIS
+      dc: 6
+      failure_forces_combat: true
+      success: You duck behind the Woodman. His sharp axe swings again and again, and not one wolf gets past him.
+      failure: A wolf slips round the side, and you have to scramble back behind the Woodman.
+- id: witch_castle
+  name: The Wicked Witch's Kitchen
+  type: indoor
+  chapter: The Search for the Wicked Witch
+  description: The big kitchen of the yellow castle, with pots and kettles, a broad board floor, a wood fire, a
+    cupboard and a bucket of water.
+  connections:
+    east: western_fields
+    west: rocky_plain
+    south: lost_fields
+    north: castle_yard
+  dm_notes: Chapter XII. Dorothy works as the Witch's kitchen girl and feeds the Lion at night. The Witch trips
+    her with an invisible bar and steals one silver shoe. The water melts her like brown sugar; it is strange, not
+    gruesome, and Dorothy did not know it would happen. The Golden Cap is in the cupboard.
+  prose:
+    arrival: The big kitchen of the yellow castle, with pots and kettles, a broad board floor, a wood fire, a cupboard
+      and a bucket of water.
+    return: You are back at The Wicked Witch's Kitchen. The fire crackles under black kettles.
+    look: The fire crackles under black kettles. A full bucket of water stands near. A cupboard is set in the wall,
+      and a door leads to the courtyard.
+    listen: The fire snaps, and somewhere outside an iron gate rattles.
+    examine: The floor boards are scrubbed clean. The bucket is heavy and full to the brim.
+    ambient:
+    - A kettle lid rattles.
+    - Water drips into the bucket.
+  nudge: The Witch has snatched your silver shoe. There is a full bucket of water beside you.
+  hint_more: 'Say: "I throw the bucket of water over the Witch!"'
+  encounters:
+  - id: the_wicked_witch
+    trigger: on_enter
+    once: true
+    npc_participant: The Wicked Witch of the West
+    behavior: Threatens with her old umbrella but dares not strike the girl who bears the Good Witch's kiss; dreads
+      water.
+    situation: The Wicked Witch of the West has put your silver shoe on her own skinny foot. "I will not," she laughs,
+      when you ask for it back. A full bucket of water stands beside you.
+    canon_note: Chapter XII. A bucket of water melts her.
+    alt_approach:
+      name: Throw the bucket of water
+      skill: Athletics
+      ability: DEX
+      dc: 5
+      failure_forces_combat: true
+      success: The water drenches her from head to foot. "See what you have done!" she screams, and she shrinks
+        and melts away, leaving only the silver shoe.
+      failure: The water splashes wide and the Witch hops back, shrieking. There is another bucket by the door.
+- id: castle_yard
+  name: The Castle Courtyard
+  type: outdoor
+  chapter: The Search for the Wicked Witch
+  description: A small yard of the yellow castle with a high iron fence, a locked gate and a bed of straw.
+  connections:
+    south: witch_castle
+  dm_notes: Chapters XII and XIII. The Lion was shut in here and would not be harnessed; Dorothy brought him food
+    at night. After the Witch melts she unlocks the gate.
+  prose:
+    arrival: A small yard of the yellow castle with a high iron fence, a locked gate and a bed of straw.
+    return: You are back at The Castle Courtyard. The iron bars are tall and close together.
+    look: The iron bars are tall and close together. Straw is heaped in one corner.
+    listen: The gate chain clinks in the wind.
+    examine: The gate opens from the outside only.
+    ambient:
+    - Straw blows across the stones.
+    - The iron fence casts long striped shadows.
+- id: rocky_plain
+  name: The Rocky Plain
+  type: outdoor
+  chapter: The Rescue
+  description: A plain thickly covered with sharp rocks lies under a wide sky.
+  connections:
+    east: witch_castle
+    west: tall_tree
+  dm_notes: Chapter XIII. The Winkies carry the dented Woodman to the castle; their tinsmiths work three days and
+    four nights, and a goldsmith gives his axe a gold handle.
+  prose:
+    arrival: A plain thickly covered with sharp rocks lies under a wide sky.
+    return: You are back at The Rocky Plain. Jagged rocks stretch in every direction.
+    look: Jagged rocks stretch in every direction. An axe with a broken handle and a rusty blade lies among them.
+    listen: The wind whistles between the rocks.
+    examine: The rocks are sharp enough to dent metal badly.
+    ambient:
+    - Grit blows over the stones.
+    - A hawk circles far up.
+  nudge: The Winkies can carry the battered Tin Woodman home to their tinsmiths.
+  hint_more: 'Say to the Tin Woodman: "We will take you to the tinsmiths."'
+- id: tall_tree
+  name: The Tall Smooth Tree
+  type: outdoor
+  chapter: The Rescue
+  description: A very tall tree with a smooth trunk stands alone, a bundle caught in its top branches.
+  connections:
+    east: rocky_plain
+  dm_notes: 'Chapter XIII. The Woodman fells the tree, and the clothes are stuffed with fresh straw: the Scarecrow
+    is as good as ever.'
+  prose:
+    arrival: A very tall tree with a smooth trunk stands alone, a bundle caught in its top branches.
+    return: You are back at The Tall Smooth Tree. No one could climb the trunk.
+    look: No one could climb the trunk. High up, something blue is snagged in the branches.
+    listen: The leaves hiss in the wind far overhead.
+    examine: The bark is as smooth as a plate. An axe would do better than hands.
+    ambient:
+    - A wisp of straw floats down.
+    - The high branches sway.
+  nudge: The Scarecrow's clothes are up in the tree. Ask the Tin Woodman to chop it down.
+  hint_more: 'Say: "Woodman, chop down the tree!"'
+- id: lost_fields
+  name: The Great Buttercup Fields
+  type: outdoor
+  chapter: The Winged Monkeys
+  description: Great fields of buttercups and yellow daisies roll away on every side with no road and no landmark.
+  connections:
+    north: witch_castle
+  dm_notes: 'Chapter XIV. The Queen tells Dorothy to use the Cap. The charm: Ep-pe, pep-pe, kak-ke on the left foot;
+    Hil-lo, hol-lo, hel-lo on the right; Ziz-zy, zuz-zy, zik on both. First of three calls. The King tells the story
+    of the Cap while they fly.'
+  prose:
+    arrival: Great fields of buttercups and yellow daisies roll away on every side with no road and no landmark.
+    return: You are back at The Great Buttercup Fields. Yellow flowers in every direction, and scarlet ones farther
+      on.
+    look: Yellow flowers in every direction, and scarlet ones farther on. The sun hides behind a cloud, so East
+      could be anywhere.
+    listen: Bees hum, and nothing else.
+    examine: Your own trampled track curves round, which shows you have been walking in the wrong direction.
+    ambient:
+    - A butterfly flaps past.
+    - The flowers nod to the horizon.
+  nudge: You are lost. Blow the little whistle to call the Queen of the Field Mice, then use the Golden Cap.
+  hint_more: 'Say to the King of the Winged Monkeys: "Please carry us to the Emerald City." (The charm is written
+    inside the Golden Cap.)'
+- id: palace_forecourt
+  name: The Palace Forecourt
+  type: outdoor
+  chapter: How the Balloon Was Launched
+  description: A broad square of green marble before the Palace, with a great pile of chopped wood and room for
+    a very large crowd.
+  connections:
+    west: palace_hall
+  dm_notes: Chapter XVII. The green silk balloon rises with Oz before Dorothy can climb in, because Toto ran after
+    a kitten. Oz leaves the Scarecrow to rule.
+  prose:
+    arrival: A broad square of green marble before the Palace, with a great pile of chopped wood and room for a
+      very large crowd.
+    return: You are back at The Palace Forecourt. The palace dome rises overhead.
+    look: The palace dome rises overhead. A woodpile and a coil of strong rope lie on the pavement.
+    listen: The City hums with voices beyond the square.
+    examine: The ropes are tied fast to iron rings, but they are stretched thin.
+    ambient:
+    - A green flag snaps in the wind.
+    - A kitten mews somewhere among the doorways.
+- id: fighting_trees
+  name: The Wood of the Fighting Trees
+  type: outdoor
+  chapter: Attacked by the Fighting Trees
+  description: A thick wood stretches right and left as far as you can see, its first row of trees spreading wide
+    low branches.
+  connections:
+    north: city_gate
+    south: china_country
+  dm_notes: Chapter XIX.
+  prose:
+    arrival: A thick wood stretches right and left as far as you can see, its first row of trees spreading wide
+      low branches.
+    return: You are back at The Wood of the Fighting Trees. The branches of the front trees hang like arms.
+    look: The branches of the front trees hang like arms. Beyond them the forest looks ordinary and open.
+    listen: The first branches creak although there is no wind.
+    examine: Only the front row of trees moves; they stand like policemen of the forest.
+    ambient:
+    - A branch twitches.
+    - Leaves rustle angrily.
+  nudge: The front trees throw people back. The Tin Woodman's axe can get you through.
+  hint_more: 'Say: "Woodman, chop the branch and let us through!"'
+  encounters:
+  - id: the_fighting_trees
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: fighting_tree
+      count: 1
+      name: Fighting Tree
+    behavior: Grab and toss anyone who walks under them; they cannot move from their places.
+    situation: As the Scarecrow steps under the first branches, they bend down, twine round him and fling him back
+      head over heels.
+    canon_note: Chapter XIX. The Woodman chops a branch and everyone runs under.
+    alt_approach:
+      name: Let the Woodman chop and run through
+      skill: Athletics
+      ability: DEX
+      dc: 8
+      failure_forces_combat: false
+      success: The axe cuts a great branch in two, the tree shakes as if in pain, and you all dash underneath.
+      failure: A branch catches Toto and shakes him until the Woodman chops it off. He holds the branches back while
+        you all run through.
+- id: china_country
+  name: The Dainty China Country
+  type: outdoor
+  chapter: The Dainty China Country
+  description: Beyond a high white china wall lies a country with a floor as smooth and shining as a platter, dotted
+    with tiny china houses, barns and animals.
+  connections:
+    north: fighting_trees
+    south: beast_forest
+  dm_notes: Chapter XX. A china cow breaks a leg when startled; a china church gets broken on the way out. The Princess
+    would be unhappy if carried away.
+  prose:
+    arrival: Beyond a high white china wall lies a country with a floor as smooth and shining as a platter, dotted
+      with tiny china houses, barns and animals.
+    return: You are back at The Dainty China Country. The houses reach no higher than your waist, painted in the
+      brightest colors.
+    look: The houses reach no higher than your waist, painted in the brightest colors. A second, lower china wall
+      stands on the far side.
+    listen: Tiny voices and the clink of china come from all around.
+    examine: Everything here is very brittle. Walk carefully.
+    ambient:
+    - A little china dog barks and runs away.
+    - A china cow moos in a high, thin voice.
+  nudge: 'Walk carefully and be kind: the china people break. You can talk to the China Princess.'
+  hint_more: 'Say to the China Princess: "I would not hurt you."'
+  refusals:
+  - match: ^\s*i\s+(smash|break|kick|crush|stomp|step on)\b
+    say: 'Please don''t: the china people break, and you would be very sorry.'
+- id: beast_forest
+  name: The Old Forest of the Beasts
+  type: outdoor
+  chapter: The Lion Becomes the King of Beasts
+  description: A very old forest with enormous trees, soft dried leaves underfoot and rich green moss, opening into
+    a clearing among oaks.
+  connections:
+    north: china_country
+    south: hammerhead_hill
+  dm_notes: Chapter XXI. The Lion fights the sleeping spider-monster, leaping on its back; one blow ends it. Keep
+    it short and not gory. The beasts make him King.
+  prose:
+    arrival: A very old forest with enormous trees, soft dried leaves underfoot and rich green moss, opening into
+      a clearing among oaks.
+    return: You are back at The Old Forest of the Beasts. The trees are bigger and older than any you have seen.
+    look: The trees are bigger and older than any you have seen. A well trodden path runs to the clearing.
+    listen: A low rumble, like many animals growling together, comes from ahead.
+    examine: Long scrapes mark the bark of the oaks higher than a man's head.
+    ambient:
+    - Moss drips from a branch.
+    - Leaves crunch somewhere off the path.
+  nudge: The animals are afraid of a monster spider. Talk to the Lion about it.
+  hint_more: 'Say: "Lion, can you help them?"'
+  encounters:
+  - id: the_great_spider
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: great_spider
+      count: 1
+      name: Great Spider Monster
+    behavior: Sleeps; wakes slowly if disturbed noisily.
+    situation: Among the oaks lies a great sleeping monster like a spider, its body as big as an elephant. Its head
+      is joined on by a neck as thin as a wasp's waist.
+    canon_note: Chapter XXI. The Lion strikes while it sleeps.
+    alt_approach:
+      name: Creep up with the Lion while it sleeps
+      skill: Stealth
+      ability: DEX
+      dc: 7
+      failure_forces_combat: true
+      success: The Lion springs on its back and with one blow of his heavy paw it is finished. He comes back and
+        says, "You need fear your enemy no longer."
+      failure: A dry leaf cracks and one hairy leg twitches. You and the Lion freeze until it sleeps again.
+- id: hammerhead_hill
+  name: The Hill of the Hammer-Heads
+  type: outdoor
+  chapter: The Country of the Quadlings
+  description: A steep hill covered from top to bottom with great pieces of rock blocks the way south.
+  connections:
+    north: beast_forest
+    south: quadling_farm
+  dm_notes: Chapter XXII. The Hammer-Heads have no arms; their necks stretch and their flat heads knock people down
+    the hill. Second call of the Golden Cap.
+  prose:
+    arrival: A steep hill covered from top to bottom with great pieces of rock blocks the way south.
+    return: You are back at The Hill of the Hammer-Heads. Rock after rock climbs the slope.
+    look: Rock after rock climbs the slope. Something could be hiding behind every one.
+    listen: Harsh laughter echoes among the rocks.
+    examine: There is no way round, and the slope is too steep to rush.
+    ambient:
+    - A flat head peeps over a rock and ducks back.
+    - Stones click on the slope.
+  nudge: Nobody can fight heads that shoot out. You can still call the Winged Monkeys with the Golden Cap.
+  hint_more: 'Say: "I put on the Golden Cap and call the Winged Monkeys to carry us over."'
+  encounters:
+  - id: the_hammer_heads
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: hammer_head
+      count: 1
+      name: Hammer-Head
+    behavior: Butt anyone who climbs; stay on their hill and cannot reach the air.
+    situation: '"This hill belongs to us," says a rough voice, and a short, stout man with no arms steps out. Behind
+      every rock is another.'
+    canon_note: Chapter XXII. The Winged Monkeys carry everyone over.
+    alt_approach:
+      name: Call the Winged Monkeys
+      skill: Insight
+      ability: WIS
+      dc: 5
+      failure_forces_combat: false
+      success: You speak the words of the Golden Cap. The Winged Monkeys catch you all up and fly you over, while
+        the Hammer-Heads yell with vexation.
+      failure: You stumble over the words of the charm, a head shoots out and you skip back down the slope. On your
+        second try the Winged Monkeys come and carry you all over the hill.
+- id: quadling_farm
+  name: The Quadling Farmhouse
+  type: building
+  chapter: The Country of the Quadlings
+  description: A farmhouse painted bright red stands among ripening grain, rippling brooks and strong red bridges.
+  connections:
+    north: hammerhead_hill
+    south: glinda_castle
+  dm_notes: Chapter XXII. The farmer's wife gives a fine dinner and says the Castle of Glinda is not a great way
+    south.
+  prose:
+    arrival: A farmhouse painted bright red stands among ripening grain, rippling brooks and strong red bridges.
+    return: You are back at The Quadling Farmhouse. Fences, house and bridges are all red.
+    look: Fences, house and bridges are all red. A road runs south toward the Castle of Glinda.
+    listen: Water chatters under the bridges.
+    examine: The country looks rich and happy.
+    ambient:
+    - The smell of fresh cake comes from the window.
+    - Grain sways in the breeze.
+- id: glinda_castle
+  name: Glinda's Castle
+  type: building
+  chapter: Glinda the Good Witch Grants Dorothy's Wish
+  description: A very beautiful castle with red-uniformed guard girls at its gates and, within, a big room with
+    a throne of rubies.
+  connections:
+    north: quadling_farm
+  dm_notes: 'Chapter XXIII. Glinda asks for the Golden Cap, promises each friend a kingdom, and only then says the
+    Silver Shoes can carry Dorothy home: knock the heels together three times and command them. After she says so,
+    the story moves to Home Again.'
+  prose:
+    arrival: A very beautiful castle with red-uniformed guard girls at its gates and, within, a big room with a
+      throne of rubies.
+    return: You are back at Glinda's Castle. The ruby throne glows red.
+    look: The ruby throne glows red. A side room has water and a comb for tidying up before an audience.
+    listen: Soft footsteps echo on polished floors.
+    examine: Gold braid and red silk are everywhere.
+    ambient:
+    - Ruby light flickers across the floor.
+    - A red banner stirs.
+  nudge: Tell Glinda your story and ask how to get home.
+  hint_more: 'Say to Glinda: "How can I get back to Kansas?"'
+- id: kansas_home
+  name: The New Farmhouse in Kansas
+  type: outdoor
+  chapter: Home Again
+  description: The broad Kansas prairie, a new farmhouse, a barnyard and a patch of cabbages.
+  connections: {}
+  dm_notes: Chapter XXIV. The Silver Shoes were lost in the desert; Dorothy is in her stocking feet. Joyful, short
+    ending.
+  prose:
+    arrival: The broad Kansas prairie, a new farmhouse, a barnyard and a patch of cabbages.
+    return: You are back at The New Farmhouse in Kansas. The new house stands where the old one was.
+    look: The new house stands where the old one was. The barn and the cows are close by.
+    listen: Cows low in the barnyard and the wind sweeps the grass.
+    examine: The house is new and freshly built.
+    ambient:
+    - The long grass bows in the wind.
+    - A cow flicks its tail.
+  nudge: Aunt Em is here. Run to her!
+  hint_more: 'Say: "Aunt Em, I''m home!"'
+bestiary:
+  kalidah:
+    name: Kalidah
+    size: Large
+    type: beast
+    ac: 11
+    hp: 8
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 12
+      int: 4
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Claws
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: slashing
+    traits: []
+  witch_wolf:
+    name: Great Wolf
+    size: Medium
+    type: beast
+    ac: 11
+    hp: 8
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 12
+      int: 4
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Bite
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: piercing
+    traits: []
+  fighting_tree:
+    name: Fighting Tree
+    size: Large
+    type: plant
+    ac: 11
+    hp: 10
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 12
+      int: 4
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Toss
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+  great_spider:
+    name: Great Spider Monster
+    size: Huge
+    type: monstrosity
+    ac: 11
+    hp: 12
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 12
+      int: 4
+      wis: 10
+      cha: 6
+    cr: 1/2
+    attacks:
+    - name: Grab
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+  hammer_head:
+    name: Hammer-Head
+    size: Medium
+    type: humanoid
+    ac: 12
+    hp: 8
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 12
+      int: 4
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Head butt
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+npcs:
+- name: Dorothy
+  race: Human
+  role: protagonist
+  personality:
+    traits: Brave, kind and plain-spoken. She stands up to anyone who bullies the small, and says sorry when she
+      does harm.
+    ideals: No matter how gray it is, home is where she belongs.
+    bonds: Toto, her little black dog; her Aunt Em and Uncle Henry in Kansas.
+    flaws: A little girl, easily homesick, who cries when hope seems lost.
+  history: Dorothy is an orphan who lives with her Uncle Henry and Aunt Em on the Kansas prairie.
+  voice: Polite, direct, simple words. "Oh, dear!" when upset; scolds bullies hotly.
+  goals: Get back home to Kansas and Aunt Em.
+  secrets: ''
+  location: kansas_farmhouse
+  hp: 14
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Toto
+    description: Her own little dog, whom she loves dearly and protects.
+    source: p. 4
+    standing: family
+    known_before_story: true
+    address_as: Toto
+  - npc: Aunt Em
+    description: Her aunt, who took her in when she was orphaned.
+    source: p. 3
+    standing: family
+    known_before_story: true
+    address_as: Aunt Em
+  - npc: Uncle Henry
+    description: Her solemn, hard-working uncle.
+    source: p. 3
+    standing: family
+    known_before_story: true
+    address_as: Uncle Henry
+- name: Toto
+  race: Dog
+  role: npc
+  personality: A lively little black dog with long silky hair and twinkling eyes. He barks at anything strange and
+    is brave for his size. He cannot talk.
+  history: Toto is Dorothy's dog from Kansas, and keeps her from growing as gray as the prairie.
+  voice: 'He never speaks: only barks, whines, growls and wags.'
+  goals: Stay with Dorothy.
+  secrets: ''
+  location: kansas_farmhouse
+  hp: 8
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: His little mistress; he will not leave her side.
+    source: p. 4
+    standing: family
+    known_before_story: true
+  notable_quotes: []
+  scene_locations:
+  - kansas_farmhouse
+  - munchkin_clearing
+  - boqs_house
+  - cornfield
+  - woodman_cottage
+  - rusty_clearing
+  - dark_forest
+  - great_ditch
+  - kalidah_gulf
+  - river_bank
+  - poppy_field
+  - mouse_meadow
+  - green_farmhouse
+  - city_gate
+  - palace_hall
+  - throne_room
+  - western_fields
+  - witch_castle
+  - rocky_plain
+  - tall_tree
+  - lost_fields
+  - palace_forecourt
+  - fighting_trees
+  - china_country
+  - beast_forest
+  - hammerhead_hill
+  - quadling_farm
+  - glinda_castle
+  - kansas_home
+- name: Aunt Em
+  race: Human
+  role: npc
+  personality: Aunt Em is a thin, gaunt farmer's wife, worn gray by sun and wind; she rarely smiles, but she loves
+    the girl.
+  history: She came to the prairie as a young, pretty wife. She took Dorothy in when the girl was orphaned.
+  voice: Short and urgent; calls Dorothy 'my darling child' when moved.
+  goals: Keep the family safe.
+  secrets: ''
+  location: kansas_farmhouse
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: Her orphaned niece, whom she raises.
+    source: p. 3
+    standing: family
+    known_before_story: true
+    address_as: Dorothy
+  - npc: Uncle Henry
+    description: Her husband.
+    source: p. 3
+    standing: partner
+    known_before_story: true
+  notable_quotes:
+  - text: “Quick, Dorothy!” she screamed. “Run for the cellar!”
+    citation: p. 4
+    location: kansas_farmhouse
+  - text: “My darling child!” she cried, folding the little girl in her arms and covering her face with kisses.
+    citation: p. 139
+    location: kansas_home
+  scene_locations:
+  - kansas_farmhouse
+  - kansas_home
+  location_by_chapter:
+    Home Again: kansas_home
+- name: Uncle Henry
+  race: Human
+  role: npc
+  personality: Uncle Henry is a stern, solemn farmer with a long gray beard; he works hard and rarely speaks.
+  history: He farms the Kansas prairie with his wife Em and lost his house to the cyclone.
+  voice: Very few words, all about the work.
+  goals: Look after the stock and the farm.
+  secrets: ''
+  location: kansas_farmhouse
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: His niece.
+    source: p. 3
+    standing: family
+    known_before_story: true
+    address_as: Dorothy
+  - npc: Aunt Em
+    description: His wife.
+    source: p. 4
+    standing: partner
+    known_before_story: true
+    address_as: Em
+  notable_quotes:
+  - text: “There’s a cyclone coming, Em,” he called to his wife.
+    citation: p. 4
+    location: kansas_farmhouse
+  scene_locations:
+  - kansas_farmhouse
+  - kansas_home
+  location_by_chapter:
+    Home Again: kansas_home
+- name: The Witch of the North
+  race: Human
+  role: npc
+  personality: A sweet-voiced little old woman, wrinkled and white-haired, in a white gown sprinkled with stars;
+    kindly, calm and ready to laugh.
+  history: She is the Good Witch of the North and friend of the Munchkins, not as powerful as the Witch of the East
+    was.
+  voice: 'Gentle and formal: ''my dear'', low bows, plain explanations.'
+  goals: Help the stranger and send her to Oz.
+  secrets: ''
+  location: munchkin_clearing
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A stranger she welcomes as a sorceress and then as a lost child.
+    source: p. 8
+    standing: stranger
+    known_before_story: false
+    address_as: my dear
+  notable_quotes:
+  - text: “You are welcome, most noble Sorceress, to the land of the Munchkins.
+    citation: p. 8
+    location: munchkin_clearing
+  - text: “The road to the City of Emeralds is paved with yellow brick,” said the Witch, “so you cannot miss it.
+    citation: p. 12
+    location: munchkin_clearing
+- name: Boq
+  race: Munchkin
+  role: npc
+  personality: A rich, hospitable, grave Munchkin man who dresses in blue. He is sure of his own customs.
+  history: One of the richest Munchkins in the land, celebrating freedom from the Wicked Witch.
+  voice: Grave and courteous, sure of his own customs.
+  goals: Honor the girl who set his people free.
+  secrets: ''
+  location: boqs_house
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: An honored guest he takes for a friendly witch.
+    source: p. 16
+    standing: acquaintance
+    known_before_story: false
+  notable_quotes:
+  - text: “It is kind of you to wear that,” said Boq. “Blue is the color of the Munchkins, and white is the witch
+      color.
+    citation: p. 16
+    location: boqs_house
+- name: The Scarecrow
+  race: Scarecrow
+  role: npc
+  personality: He is cheerful, curious and humble, sure he is a fool, though he is the one who thinks of the plans.
+    Clumsy and kind.
+  history: A farmer made him the day before yesterday and set him on a pole in the cornfield, where a crow told
+    him brains are what count.
+  voice: Husky voice, frank and chatty, reasons things out step by step.
+  goals: Get brains from the Great Oz.
+  secrets: ''
+  location: cornfield
+  hp: 16
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: The girl who lifts him off his pole and becomes his first friend.
+    source: p. 18
+    standing: friend
+    known_before_story: false
+    address_as: Dorothy
+    since_chapter: How Dorothy Saved the Scarecrow
+  - npc: The Tin Woodman
+    description: A comrade he likes, though he thinks brains beat hearts.
+    source: p. 31
+    standing: friend
+    known_before_story: false
+    since_chapter: The Rescue of the Tin Woodman
+  - npc: The Cowardly Lion
+    description: A comrade on the road.
+    source: p. 36
+    standing: friend
+    known_before_story: false
+    since_chapter: The Cowardly Lion
+  - npc: Toto
+    description: The little dog who growled at him at first.
+    source: p. 19
+    standing: acquaintance
+    known_before_story: false
+    address_as: Toto
+    since_chapter: How Dorothy Saved the Scarecrow
+  notable_quotes:
+  - text: “I don’t know anything. You see, I am stuffed, so I have no brains at all,” he answered sadly.
+    citation: p. 19
+    location: cornfield
+  - text: “This is my battle, so lie down beside me and you will not be harmed.”
+    citation: p. 77
+    location: western_fields
+  scene_locations:
+  - cornfield
+  - woodman_cottage
+  - rusty_clearing
+  - dark_forest
+  - great_ditch
+  - kalidah_gulf
+  - river_bank
+  - poppy_field
+  - mouse_meadow
+  - green_farmhouse
+  - city_gate
+  - palace_hall
+  - throne_room
+  - western_fields
+  - lost_fields
+  - palace_forecourt
+  - fighting_trees
+  - china_country
+  - beast_forest
+  - hammerhead_hill
+  - quadling_farm
+  - glinda_castle
+- name: The Tin Woodman
+  race: Tin man
+  role: npc
+  personality: He is polite, gentle and careful never to hurt even a beetle, because he believes he has no heart.
+    He weeps easily and rusts.
+  history: He was a Munchkin woodchopper in love with a Munchkin girl; the Wicked Witch of the East enchanted his
+    axe, and a tinsmith replaced him piece by piece. He rusted in the forest more than a year ago.
+  voice: Courteous and earnest, speaks feelingly about hearts.
+  goals: Get a heart from Oz.
+  secrets: ''
+  location: rusty_clearing
+  hp: 30
+  armor_class: 16
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: She oiled his joints and saved him; he is devoted to her.
+    source: p. 28
+    standing: friend
+    known_before_story: false
+    since_chapter: The Rescue of the Tin Woodman
+  - npc: The Scarecrow
+    description: A dear comrade whose head he doubts matters as much as a heart.
+    source: p. 29
+    standing: friend
+    known_before_story: false
+    since_chapter: The Rescue of the Tin Woodman
+  - npc: The Cowardly Lion
+    description: A comrade on the road.
+    source: p. 36
+    standing: friend
+    known_before_story: false
+    since_chapter: The Cowardly Lion
+  - npc: Toto
+    description: The little dog of his friend, whom he holds back from the mice.
+    source: p. 52
+    standing: acquaintance
+    known_before_story: false
+    address_as: Toto
+    since_chapter: The Rescue of the Tin Woodman
+  notable_quotes:
+  - text: I’ve been groaning for more than a year, and no one has ever heard me before or come to help me.
+    citation: p. 27
+    location: rusty_clearing
+  - text: “This is my fight,” said the Woodman, “so get behind me and I will meet them as they come.”
+    citation: p. 76
+    location: western_fields
+  scene_locations:
+  - rusty_clearing
+  - dark_forest
+  - great_ditch
+  - kalidah_gulf
+  - river_bank
+  - poppy_field
+  - mouse_meadow
+  - green_farmhouse
+  - city_gate
+  - palace_hall
+  - throne_room
+  - western_fields
+  - rocky_plain
+  - tall_tree
+  - lost_fields
+  - palace_forecourt
+  - fighting_trees
+  - china_country
+  - beast_forest
+  - hammerhead_hill
+  - quadling_farm
+  - glinda_castle
+- name: The Cowardly Lion
+  race: Lion
+  role: npc
+  personality: He is big as a small horse, roars loudly and is frightened inside; ashamed of it, gentle with friends,
+    and braver than he believes.
+  history: All the animals expect the Lion to be King of Beasts. He learned that a loud roar makes others run.
+  voice: Sorrowful and candid about his fear; gruff roar when danger comes.
+  goals: Get courage from Oz.
+  secrets: ''
+  location: dark_forest
+  hp: 34
+  armor_class: 13
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: She slapped his nose and scolded him; then she welcomed him.
+    source: p. 34
+    standing: friend
+    known_before_story: false
+    since_chapter: The Cowardly Lion
+  - npc: The Scarecrow
+    description: A comrade he first knocked over.
+    source: p. 34
+    standing: friend
+    known_before_story: false
+    since_chapter: The Cowardly Lion
+  - npc: The Tin Woodman
+    description: A comrade whose tin nearly blunted his claws.
+    source: p. 34
+    standing: friend
+    known_before_story: false
+    since_chapter: The Cowardly Lion
+  - npc: Toto
+    description: The little dog he nearly bit, now a good friend.
+    source: p. 37
+    standing: friend
+    known_before_story: false
+    address_as: Toto
+    since_chapter: The Cowardly Lion
+  notable_quotes:
+  - text: “I know it,” said the Lion, hanging his head in shame. “I’ve always known it. But how can I help it?”
+    citation: p. 34
+    location: dark_forest
+  - text: “Take good care of these friends of mine,” said the Lion, “and I will go at once to fight the monster.”
+    citation: p. 129
+    location: beast_forest
+  scene_locations:
+  - dark_forest
+  - great_ditch
+  - kalidah_gulf
+  - river_bank
+  - poppy_field
+  - mouse_meadow
+  - green_farmhouse
+  - city_gate
+  - palace_hall
+  - throne_room
+  - western_fields
+  - castle_yard
+  - witch_castle
+  - rocky_plain
+  - tall_tree
+  - lost_fields
+  - palace_forecourt
+  - fighting_trees
+  - china_country
+  - beast_forest
+  - hammerhead_hill
+  - quadling_farm
+  - glinda_castle
+- name: The Stork
+  race: Stork
+  role: npc
+  personality: A helpful, sharp-eyed bird with babies waiting in her nest.
+  history: She stops to rest at the water's edge.
+  voice: Brisk and practical.
+  goals: Help, then get home to her babies.
+  secrets: ''
+  location: river_bank
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A stranger on the bank whom she helps.
+    source: p. 46
+    standing: stranger
+    known_before_story: false
+  notable_quotes:
+  - text: I always like to help anyone in trouble.
+    citation: p. 47
+    location: river_bank
+- name: The Queen of the Field Mice
+  race: Mouse
+  role: npc
+  personality: A dignified little gray mouse with a squeaky voice; proud of her rank, cautious and grateful.
+  history: She rules thousands of field mice.
+  voice: Small, squeaky, royal.
+  goals: Keep her people safe and repay a kindness.
+  secrets: ''
+  location: mouse_meadow
+  hp: 4
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A friend she promises to come to if called.
+    source: p. 55
+    standing: friend
+    known_before_story: false
+    since_chapter: The Queen of the Field Mice
+  - npc: The Tin Woodman
+    description: The funny tin man who saved her life.
+    source: p. 52
+    standing: ally
+    known_before_story: false
+    since_chapter: The Queen of the Field Mice
+  notable_quotes:
+  - text: “Only a mouse!” cried the little animal, indignantly. “Why, I am a Queen—the Queen of all the Field Mice!”
+    citation: p. 51
+    location: mouse_meadow
+  - text: “If ever you need us again,” she said, “come out into the field and call, and we shall hear you and come
+      to your assistance.
+    citation: p. 55
+    location: mouse_meadow
+  scene_locations:
+  - mouse_meadow
+  - lost_fields
+- name: The Farmer's Wife in Green
+  race: Human
+  role: npc
+  personality: A careful country woman, wary of the Lion but hospitable.
+  history: She keeps a green farmhouse near the City.
+  voice: Plain, cautious.
+  goals: Feed travelers if the Lion is tame.
+  secrets: ''
+  location: green_farmhouse
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A child she takes in for the night.
+    source: p. 57
+    standing: stranger
+    known_before_story: false
+  notable_quotes:
+  - text: “What do you want, child, and why is that great Lion with you?”
+    citation: p. 57
+    location: green_farmhouse
+- name: The Guardian of the Gates
+  race: Human
+  role: npc
+  personality: A little green man, good-natured, dutiful and solemn about rules.
+  history: He keeps the gates and the spectacles of the Emerald City and holds the only key.
+  voice: Formal, warning, then warm.
+  goals: Admit visitors properly.
+  secrets: ''
+  location: city_gate
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A visitor he warns and escorts.
+    source: p. 61
+    standing: acquaintance
+    known_before_story: false
+    address_as: my dear
+  notable_quotes:
+  - text: “But first you must put on the spectacles.”
+    citation: p. 61
+    location: city_gate
+  - text: “It has been many years since anyone asked me to see Oz,” he said, shaking his head in perplexity.
+    citation: p. 61
+    location: city_gate
+- name: The Soldier with the Green Whiskers
+  race: Human
+  role: npc
+  personality: A polite, careful palace soldier with a long green beard.
+  history: He guards the palace door and carries messages to Oz, whom he has never seen.
+  voice: Official and polite.
+  goals: Do his duty to Oz.
+  secrets: ''
+  location: palace_hall
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A visitor whose message he carries.
+    source: p. 64
+    standing: acquaintance
+    known_before_story: false
+  notable_quotes:
+  - text: “Please make yourselves comfortable while I go to the door of the Throne Room and tell Oz you are here.”
+    citation: p. 64
+    location: palace_hall
+  scene_locations:
+  - palace_hall
+  - throne_room
+- name: Oz
+  race: Human
+  role: npc
+  personality: He appears great and terrible. In truth he is a little, bald, wrinkled old man, meek and well meaning,
+    who has fooled everyone.
+  history: The ruler of the Emerald City, called the Great Wizard. No one has seen him.
+  voice: Booming and solemn while pretending; meek and chatty, 'my dear', once found out.
+  goals: Keep up the show and be rid of the Wicked Witch.
+  secrets: 'He is a humbug: a ventriloquist and balloonist from Omaha. The Head, Lady, Beast and Ball of Fire are
+    tricks. Reveal only from chapter ''The Discovery of Oz, the Terrible''.'
+  location: throne_room
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A visitor wearing the silver shoes, whom he sends against the Witch.
+    source: p. 68
+    standing: stranger
+    known_before_story: false
+  - npc: The Scarecrow
+    description: The one he leaves to rule after him.
+    source: p. 112
+    standing: acquaintance
+    known_before_story: false
+    since_chapter: How the Balloon Was Launched
+  notable_quotes:
+  - text: “I am Oz, the Great and Terrible. Who are you, and why do you seek me?”
+    citation: p. 67
+    location: throne_room
+  scene_locations:
+  - throne_room
+  - palace_forecourt
+  location_by_chapter:
+    How the Balloon Was Launched: palace_forecourt
+- name: The Wicked Witch of the West
+  race: Human
+  role: npc
+  personality: A one-eyed, cunning, cruel and cowardly old witch who fears the dark and above all water.
+  history: She rules the Winkies as slaves and owns the Golden Cap.
+  voice: Harsh commands and cackling.
+  goals: Get the Silver Shoes.
+  secrets: ''
+  location: witch_castle
+  hp: 12
+  armor_class: 10
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A child she enslaves and means to rob.
+    source: p. 82
+    standing: enemy
+    known_before_story: false
+  notable_quotes:
+  - text: “Come with me; and see that you mind everything I tell you, for if you do not I will make an end of you
+    citation: p. 82
+    location: witch_castle
+- name: The King of the Winged Monkeys
+  race: Winged Monkey
+  role: npc
+  personality: A big, mischievous, honorable leader of the Winged Monkeys, bound to obey the Golden Cap.
+  history: His people must do three biddings of whoever owns the Golden Cap, because of a prank his grandfather
+    played.
+  voice: Laughing, storytelling, bows low.
+  goals: Fulfill the Cap's commands and be free.
+  secrets: ''
+  location: lost_fields
+  hp: 18
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: The wearer of the Cap, whom he serves and will not harm.
+    source: p. 92
+    standing: ally
+    known_before_story: false
+    since_chapter: The Winged Monkeys
+  notable_quotes:
+  - text: “We dare not harm this little girl,” he said to them, “for she is protected by the Power of Good
+    citation: p. 81
+    location: lost_fields
+  - text: “We belong to this country alone, and cannot leave it.
+    citation: p. 114
+    location: throne_room
+  scene_locations:
+  - lost_fields
+  - hammerhead_hill
+- name: The China Princess
+  race: China doll
+  role: npc
+  personality: A beautiful, timid little princess of china who fears breaking.
+  history: She lives in the China Country.
+  voice: Small, frightened, proper.
+  goals: Stay whole and at home.
+  secrets: ''
+  location: china_country
+  hp: 3
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A clumsy giant stranger she warms to.
+    source: p. 126
+    standing: stranger
+    known_before_story: false
+  notable_quotes:
+  - text: “Because,” answered the Princess, also stopping, a safe distance away, “if I run I may fall down and break
+      myself.”
+    citation: p. 125
+    location: china_country
+- name: Glinda
+  race: Human
+  role: npc
+  personality: A beautiful, wise and kind Good Witch with rich red hair, a white dress and blue eyes.
+  history: The Witch of the South, the most powerful of the Witches, who rules the Quadlings.
+  voice: Gentle, thoughtful, 'my child'.
+  goals: Send each traveler where they belong.
+  secrets: ''
+  location: glinda_castle
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dorothy
+    description: A loving child she helps home.
+    source: p. 134
+    standing: acquaintance
+    known_before_story: false
+    address_as: my child
+  - npc: The Scarecrow
+    description: A wonderful ruler to be carried back to his City.
+    source: p. 135
+    standing: acquaintance
+    known_before_story: false
+    since_chapter: Glinda the Good Witch Grants Dorothy's Wish
+  notable_quotes:
+  - text: “Bless your dear heart,” she said, “I am sure I can tell you of a way to get back to Kansas.”
+    citation: p. 134
+    location: glinda_castle
+  - text: All you have to do is to knock the heels together three times and command the shoes to carry you wherever
+      you wish to go.”
+    citation: p. 137
+    location: glinda_castle
+quests:
+- name: The Cyclone
+  description: A storm is coming across the Kansas prairie.
+  discovered: true
+  stages:
+  - description: In the Kansas Farmhouse, ask Aunt Em about the cyclone.
+    completed: false
+    order: 1
+    chapter: The Council with the Munchkins
+    advance_when:
+      talked_to: Aunt Em
+      topic:
+      - cyclone
+      - storm
+      - wind
+      - cellar
+      at: kansas_farmhouse
+    dm_notes: The cyclone lifts the house; narrate Dorothy falling asleep as it flies.
+    book_dialogue: 'Uncle Henry says: "There’s a cyclone coming, Em,"
+
+      Uncle Henry says: "I’ll go look after the stock."
+
+      Aunt Em says: "Quick, Dorothy!"
+
+      Aunt Em says: "Run for the cellar!"'
+  - description: In the Munchkin Country Clearing, ask the Witch of the North how to get home.
+    completed: false
+    order: 2
+    chapter: The Council with the Munchkins
+    advance_when:
+      talked_to: The Witch of the North
+      topic:
+      - home
+      - kansas
+      - where
+      - oz
+      at: munchkin_clearing
+    dm_notes: ''
+    book_dialogue: 'The Witch of the North says: "Then you must go to the City of Emeralds. Perhaps Oz will help
+      you."'
+  - description: Take the Silver Shoes in the Munchkin Country Clearing.
+    completed: false
+    order: 3
+    chapter: How Dorothy Saved the Scarecrow
+    advance_when:
+      has_item: Silver Shoes
+    dm_notes: ''
+- name: The Road of Yellow Brick
+  description: Follow the road of yellow brick west to the Emerald City and ask the Great Oz for help.
+  discovered: false
+  stages:
+  - description: Follow the road west to Boq's House.
+    completed: false
+    order: 4
+    chapter: How Dorothy Saved the Scarecrow
+    advance_when:
+      location: boqs_house
+    dm_notes: ''
+  - description: At the Cornfield, talk to the Scarecrow and invite him to come.
+    completed: false
+    order: 5
+    chapter: The Rescue of the Tin Woodman
+    advance_when:
+      talked_to: The Scarecrow
+      topic:
+      - journey
+      - come
+      - oz
+      - brain
+      - join
+      - city
+      at: cornfield
+    dm_notes: Lift him off the pole. He joins the party.
+    book_dialogue: 'The Scarecrow says: "if I go to the Emerald City with you, that Oz would give me some brains?"'
+  - description: At the Woodman's Cottage, take the Oil-Can from the shelf.
+    completed: false
+    order: 6
+    chapter: The Rescue of the Tin Woodman
+    advance_when:
+      has_item: Oil-Can
+    dm_notes: ''
+  - description: In the Rusty Clearing, oil the Tin Woodman and talk to him.
+    completed: false
+    order: 7
+    chapter: The Cowardly Lion
+    advance_when:
+      talked_to: The Tin Woodman
+      topic:
+      - oil
+      - heart
+      - join
+      - come
+      at: rusty_clearing
+    dm_notes: He joins the party.
+    book_dialogue: 'The Tin Woodman says: "Do you suppose Oz could give me a heart?"'
+  - description: On the Dark Forest Road, face the Cowardly Lion.
+    completed: false
+    order: 8
+    chapter: The Journey to the Great Oz
+    advance_when:
+      location: dark_forest
+      encounter: lion_in_the_road
+    dm_notes: ''
+  - description: At the Great Ditch, ask the Cowardly Lion to jump across.
+    completed: false
+    order: 9
+    chapter: The Journey to the Great Oz
+    advance_when:
+      talked_to: The Cowardly Lion
+      topic:
+      - ditch
+      - jump
+      - carry
+      - across
+      - over
+      at: great_ditch
+      request: true
+    dm_notes: ''
+    book_dialogue: 'The Cowardly Lion says: "I think I could jump over it."'
+    then_tell: '"Then we are all right," the Scarecrow says, "for you can carry us all over on your back, one at
+      a time."
+
+
+      "Well, I''ll try it," says the Lion. "Who will go first?"
+
+
+      "I will," declares the Scarecrow, and climbs on the Lion''s back. The big beast walks to the edge and crouches
+      down.
+
+
+      "Why don''t you run and jump?" asks the Scarecrow.
+
+
+      "Because that isn''t the way we Lions do these things," the Lion replies. With a great spring he shoots through
+      the air and lands safely on the other side.
+
+
+      He springs back for you. You take Toto in your arms, climb on and hold tightly to his mane. It seems as if
+      you are flying through the air, and before you have time to think about it you are safe on the other side.
+
+
+      The Lion goes back a third time for the Tin Woodman. Then you all sit down to give him a chance to rest, for
+      his great leaps have made him pant like a big dog that has been running too long. The road of yellow brick
+      goes on west.'
+  - description: Cross the Kalidah Gulf and stop the Kalidahs.
+    completed: false
+    order: 10
+    chapter: The Journey to the Great Oz
+    advance_when:
+      location: kalidah_gulf
+      encounter: the_kalidahs
+    dm_notes: ''
+  - description: At the Broad River, ask the Tin Woodman for a raft.
+    completed: false
+    order: 11
+    chapter: The Queen of the Field Mice
+    advance_when:
+      talked_to: The Tin Woodman
+      topic:
+      - raft
+      - cross
+      - river
+      - float
+      at: river_bank
+      request: true
+    dm_notes: ''
+    book_dialogue: 'The Scarecrow says: "The Tin Woodman must build us a raft, so we can float to the other side."'
+  - description: Go west through the Deadly Poppy Field to the Field Mice Meadow.
+    completed: false
+    order: 12
+    chapter: The Queen of the Field Mice
+    advance_when:
+      location: mouse_meadow
+    dm_notes: ''
+  - description: In the Field Mice Meadow, ask the Queen of the Field Mice to save the Lion.
+    completed: false
+    order: 13
+    chapter: The Guardian of the Gate
+    advance_when:
+      talked_to: The Queen of the Field Mice
+      topic:
+      - lion
+      - help
+      - save
+      at: mouse_meadow
+      request: true
+    dm_notes: ''
+    book_dialogue: 'The Queen of the Field Mice says: "Are you sure he will not bite us?"
+
+      The Queen of the Field Mice says: "If ever you need us again,"'
+  - description: Rest at the Green Farmhouse on the way to the City.
+    completed: false
+    order: 14
+    chapter: The Guardian of the Gate
+    advance_when:
+      location: green_farmhouse
+    dm_notes: ''
+  - description: At the Gate of the Emerald City, ask the Guardian of the Gates to see Oz.
+    completed: false
+    order: 15
+    chapter: The Wonderful City of Oz
+    advance_when:
+      talked_to: The Guardian of the Gates
+      topic:
+      - oz
+      - see
+      - enter
+      at: city_gate
+    dm_notes: ''
+    book_dialogue: 'The Guardian of the Gates says: "But first you must put on the spectacles."'
+- name: The Wizard's Price
+  description: Ask the Great Oz to send you home.
+  discovered: false
+  stages:
+  - description: In the Throne Room, ask Oz to send you back to Kansas.
+    completed: false
+    order: 16
+    chapter: The Search for the Wicked Witch
+    advance_when:
+      talked_to: Oz
+      topic:
+      - Kansas
+      - kansas
+      - home
+      - send
+      - help
+      at: throne_room
+    dm_notes: 'Head on the throne. Oz''s price: kill the Wicked Witch of the West.'
+    book_dialogue: 'Oz says: "I am Oz, the Great and Terrible. Who are you, and why do you seek me?"
+
+      Dorothy says: "I am Dorothy, the Small and Meek. I have come to you for help."'
+  - description: Go out by the Gate of the Emerald City and head west into the Fields of the West.
+    completed: false
+    order: 17
+    chapter: The Search for the Wicked Witch
+    advance_when:
+      location: western_fields
+      encounter: the_witchs_wolves
+    dm_notes: ''
+- name: The Wicked Witch of the West
+  description: Oz will only help once the Wicked Witch of the West is gone.
+  discovered: false
+  stages:
+  - description: In the Wicked Witch's Kitchen, get your silver shoe back.
+    completed: false
+    order: 18
+    chapter: The Search for the Wicked Witch
+    advance_when:
+      location: witch_castle
+      encounter: the_wicked_witch
+    dm_notes: ''
+  - description: Take the Golden Cap from the cupboard in the Wicked Witch's Kitchen.
+    completed: false
+    order: 19
+    chapter: The Rescue
+    advance_when:
+      has_item: Golden Cap
+    dm_notes: ''
+  - description: At the Rocky Plain, rescue the Tin Woodman.
+    completed: false
+    order: 20
+    chapter: The Rescue
+    advance_when:
+      talked_to: The Tin Woodman
+      topic:
+      - tinsmith
+      - rescue
+      - mend
+      - fix
+      - carry
+      - home
+      at: rocky_plain
+    dm_notes: ''
+    book_dialogue: 'Dorothy says: "Are any of your people tinsmiths?"'
+  - description: At the Tall Smooth Tree, have the Scarecrow's clothes brought down.
+    completed: false
+    order: 21
+    chapter: The Winged Monkeys
+    advance_when:
+      talked_to: The Tin Woodman
+      topic:
+      - clothes
+      - chop
+      - tree
+      - scarecrow
+      at: tall_tree
+    dm_notes: ''
+    book_dialogue: 'The Tin Woodman says: "I’ll chop it down, and then we can get the Scarecrow’s clothes."'
+  - description: Lost in the Great Buttercup Fields, ask the King of the Winged Monkeys to carry you to the Emerald
+      City.
+    completed: false
+    order: 22
+    chapter: The Winged Monkeys
+    advance_when:
+      talked_to: The King of the Winged Monkeys
+      topic:
+      - emerald
+      - city
+      - carry
+      - fly
+    dm_notes: ''
+    book_dialogue: 'The King of the Winged Monkeys says: "We will carry you."'
+    then_tell: The Winged Monkeys catch you up in their arms, carry you through the air and set you down before
+      the gate of the Emerald City.
+    move_to: city_gate
+- name: The Great and Terrible Humbug
+  description: The Witch is gone. Go and claim what Oz promised.
+  discovered: false
+  stages:
+  - description: In the Throne Room, make Oz keep his promises.
+    completed: false
+    order: 23
+    chapter: How the Balloon Was Launched
+    advance_when:
+      talked_to: Oz
+      topic:
+      - promise
+      - witch
+      - melted
+      - claim
+      - where
+      at: throne_room
+    dm_notes: The screen falls (Toto); Oz is a little old man. He gives the Scarecrow brains of bran and pins, the
+      Woodman a silk heart, the Lion a drink of courage.
+    book_dialogue: 'Oz says: "I have been making believe."'
+  - description: In the Palace Forecourt, help Oz launch the balloon.
+    completed: false
+    order: 24
+    chapter: How the Balloon Was Launched
+    advance_when:
+      talked_to: Oz
+      topic:
+      - balloon
+      - toto
+      - wait
+      - go
+      at: palace_forecourt
+    dm_notes: The ropes break and Oz floats away without Dorothy.
+    book_dialogue: 'Oz says: "Hurry up, or the balloon will fly away."'
+    then_tell: 'You run after Toto, who has dashed into the crowd to bark at a kitten. You pick him up and race
+      back. You are within a few steps of the basket when, crack! go the ropes, and the balloon rises into the air
+      without you.
+
+
+      "Come back!" you scream. "I want to go, too!"'
+    departs:
+    - npc: Oz
+      to: gone_in_the_balloon
+      gone: 'yes'
+  - description: In the Palace of Oz, ask the Soldier with the Green Whiskers how to cross the desert.
+    completed: false
+    order: 25
+    chapter: Attacked by the Fighting Trees
+    advance_when:
+      talked_to: The Soldier with the Green Whiskers
+      topic:
+      - desert
+      - cross
+      - home
+      - kansas
+      - help
+      at: palace_hall
+    dm_notes: ''
+    book_dialogue: 'The Soldier with the Green Whiskers says: "Glinda might,"'
+- name: South to Glinda
+  description: Glinda, the Witch of the South, may know the way across the desert,
+  discovered: false
+  stages:
+  - description: Go south from the City Gate and get past the Wood of the Fighting Trees.
+    completed: false
+    order: 26
+    chapter: The Dainty China Country
+    advance_when:
+      location: fighting_trees
+      encounter: the_fighting_trees
+    dm_notes: ''
+  - description: In the Dainty China Country, talk with the China Princess.
+    completed: false
+    order: 27
+    chapter: The Lion Becomes the King of Beasts
+    advance_when:
+      talked_to: The China Princess
+      topic:
+      - china
+      - hello
+      - kansas
+      - hurt
+      - sorry
+      - princess
+      at: china_country
+    dm_notes: ''
+    book_dialogue: 'The China Princess says: "Don’t chase me! Don’t chase me!"'
+  - description: In the Old Forest of the Beasts, deal with the great spider.
+    completed: false
+    order: 28
+    chapter: The Country of the Quadlings
+    advance_when:
+      location: beast_forest
+      encounter: the_great_spider
+    dm_notes: ''
+  - description: Get over the Hill of the Hammer-Heads.
+    completed: false
+    order: 29
+    chapter: Glinda the Good Witch Grants Dorothy's Wish
+    advance_when:
+      location: hammerhead_hill
+      encounter: the_hammer_heads
+    dm_notes: ''
+  - description: At Glinda's Castle, ask Glinda how to get back to Kansas.
+    completed: false
+    order: 30
+    chapter: Home Again
+    advance_when:
+      talked_to: Glinda
+      topic:
+      - Kansas
+      - kansas
+      - home
+      - way
+      at: glinda_castle
+    dm_notes: ''
+    staging: Glinda's ruby throne room. This scene ends once Glinda explains the shoes and Dorothy knocks her heels
+      together.
+    book_dialogue: 'Glinda says: "Your Silver Shoes will carry you over the desert."'
+  - description: Knock your heels together, and in Kansas run to Aunt Em.
+    completed: false
+    order: 31
+    chapter: Home Again
+    advance_when:
+      talked_to: Aunt Em
+      topic:
+      - home
+      - back
+      - oz
+      - aunt
+    dm_notes: ''
+    book_dialogue: 'Aunt Em says: "My darling child!"
+
+      Dorothy says: "From the Land of Oz,"'
+reactions:
+- id: witch_melts
+  when: encounter_resolved:the_wicked_witch
+  once: true
+  then:
+  - type: npc_death
+    npc: The Wicked Witch of the West
+  - type: npc_move
+    npc: The Wicked Witch of the West
+    to: _melted_away
+- id: silver_shoes_left
+  when: chapter_reached:The Council with the Munchkins
+  once: true
+  then:
+  - type: spawn_item
+    location: munchkin_clearing
+    name: Silver Shoes
+    description: A pair of silver shoes with pointed toes, left where the Wicked Witch of the East lay. There is
+      some charm connected with them.
+- id: oil_can_on_shelf
+  when: enter_location:woodman_cottage
+  once: true
+  then:
+  - type: spawn_item
+    location: woodman_cottage
+    name: Oil-Can
+    description: A small oil-can from the shelf of the cottage.
+- id: golden_cap_cupboard
+  when: encounter_resolved:the_wicked_witch
+  once: true
+  then:
+  - type: spawn_item
+    location: witch_castle
+    name: Golden Cap
+    description: 'A cap with a circle of diamonds and rubies, from the cupboard. READS: "Ep-pe, pep-pe, kak-ke!
+      Hil-lo, hol-lo, hel-lo! Ziz-zy, zuz-zy, zik!"'
+- id: open_road
+  when: enter_location:boqs_house
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Road of Yellow Brick
+- id: open_price
+  when: enter_location:palace_hall
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Wizard's Price
+- id: open_witch
+  when: enter_location:western_fields
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Wicked Witch of the West
+- id: open_humbug
+  when: chapter_reached:The Discovery of Oz, the Terrible
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Great and Terrible Humbug
+- id: open_south
+  when: chapter_reached:Attacked by the Fighting Trees
+  once: true
+  then:
+  - type: reveal_quest
+    quest: South to Glinda
+music:
+  default: Teller of the Tales.mp3
+  combat: Crossing the Chasm.mp3
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Teller of the Tales
+    - Crossing the Chasm
+    - Dreamy Flashback
+    - Fairytale Waltz
+    - Dark Walk
+    - Gymnopedie No 1
+    - Village Consort
+    - Enchanted Valley
+  locations:
+    kansas_farmhouse: Dreamy Flashback.mp3
+    kansas_home: Dreamy Flashback.mp3
+    poppy_field: Dreamy Flashback.mp3
+    munchkin_clearing: Fairytale Waltz.mp3
+    boqs_house: Fairytale Waltz.mp3
+    china_country: Fairytale Waltz.mp3
+    glinda_castle: Fairytale Waltz.mp3
+    quadling_farm: Fairytale Waltz.mp3
+    cornfield: Teller of the Tales.mp3
+    woodman_cottage: Teller of the Tales.mp3
+    rusty_clearing: Teller of the Tales.mp3
+    river_bank: Teller of the Tales.mp3
+    mouse_meadow: Teller of the Tales.mp3
+    dark_forest: Dark Walk.mp3
+    great_ditch: Dark Walk.mp3
+    kalidah_gulf: Dark Walk.mp3
+    fighting_trees: Dark Walk.mp3
+    beast_forest: Dark Walk.mp3
+    hammerhead_hill: Dark Walk.mp3
+    witch_castle: Dark Walk.mp3
+    castle_yard: Dark Walk.mp3
+    western_fields: Gymnopedie No 1.mp3
+    rocky_plain: Gymnopedie No 1.mp3
+    tall_tree: Gymnopedie No 1.mp3
+    lost_fields: Gymnopedie No 1.mp3
+    green_farmhouse: Village Consort.mp3
+    city_gate: Village Consort.mp3
+    palace_forecourt: Village Consort.mp3
+    palace_hall: Enchanted Valley.mp3
+    throne_room: Enchanted Valley.mp3
+  tracks:
+    Teller of the Tales.mp3:
+      title: Teller of the Tales
+      artist: Kevin MacLeod
+    Crossing the Chasm.mp3:
+      title: Crossing the Chasm
+      artist: Kevin MacLeod
+    Dreamy Flashback.mp3:
+      title: Dreamy Flashback
+      artist: Kevin MacLeod
+    Fairytale Waltz.mp3:
+      title: Fairytale Waltz
+      artist: Kevin MacLeod
+    Dark Walk.mp3:
+      title: Dark Walk
+      artist: Kevin MacLeod
+    Gymnopedie No 1.mp3:
+      title: Gymnopedie No 1
+      artist: Kevin MacLeod
+    Village Consort.mp3:
+      title: Village Consort
+      artist: Kevin MacLeod
+    Enchanted Valley.mp3:
+      title: Enchanted Valley
+      artist: Kevin MacLeod
+  credit: 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0'
+theme:
+  base: emerald
+  font: book
+  heading_font: storybook
+refusals:
+- match: \b(eat|drink|swallow|bite)\b.*\boil
+  say: You can't eat or drink that. The oil is for rusty joints.
+- match: ^\s*i\s+(?:(?:try to|want to|will|decide to)\s+)?eat\b.*\b(popp|flower)
+  say: The smell alone is making you sleepy. Eating one would be far worse.
+- match: ^\s*i\s+(wear|put on|use)\b.*\bcap\b
+  unless_item: Golden Cap
+  say: You don't have the Golden Cap.

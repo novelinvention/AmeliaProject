@@ -1,21 +1,30 @@
 """The player speaks to, orders or hands something to someone who is not in the room ("I ask the Emissary for a sandwich" at a
 dock the Emissary has never been to).
 
-Without this a person who IS here (the broker) answers for them. When the action addresses a known character who is elsewhere,
-and no one present is addressed, the narrator is given an action where nobody answers, plus a note. The suit's AI
-(`powers.ai_name`) is always with the player and is never treated as absent. Works for any campaign.
+The engine answers itself ("The Emissary is not here.") -- left to the model, a person who IS here answers for them, or the
+room is described and the absence never said. That covers a character of the story who is elsewhere, and a name the story
+does not know at all. The suit's AI (`powers.ai_name`) is always with the player and is never treated as absent. Works for
+any campaign.
 """
 from __future__ import annotations
 
 import json
 import re
 
-_ADDRESS_VERBS = (r"(?:ask|tell|order|command|demand|beg|request|question|call(?: out)? to|greet|thank|hug|hail|"
-                  r"speak (?:to|with)|talk (?:to|with)|say to|whisper to|shout (?:at|to)|give|hand|show|offer|bow to|salute|kneel to)")
+_ADDRESS_VERBS = (r"(?:ask|tell|order|command|demand|beg|request|question|call (?:out )?(?:to|for)|greet|thank|hug|hail|"
+                  r"(?:speak|talk|chat) (?:to|with)|chat up|say (?:hello |hi |goodbye )?to|reply to|answer|address|"
+                  r"whisper to|shout (?:at|to|for)|wave (?:to|at)|give|hand|show|offer|bow to|salute|kneel to)")
+_GREETING = r"(?:hello|hi|hey|greetings|good ?bye|farewell|thank you|thanks|good (?:morning|evening|day|night))"
 _THROW_VERBS = r"(?:throw|toss|hurl|fire|aim|point|shoot)"
 #: Someone can be reached from afar: a call, a radio, a message. Those are never "nobody answers".
-_FROM_AFAR = re.compile(r"\b(?:radio|relay|transmit\w*|comm\w*|channel|frequency|signal|phone|call(?:ing)?|ring|page|hail\w*|"
-                        r"message|msg|text|video|broadcast|over)\b", re.I)
+_FROM_AFAR = re.compile(r"\b(?:radio|relay|transmit\w*|comm(?:s|link|unicator)?|channel|frequency|signal|phone|"
+                        r"call(?:ing)?(?! (?:out|for)\b)|ring|I page|hail\w*|message|msg|text|video|broadcast)\b|"
+                        r"\bover[.!\"']*\s*$", re.I)
+#: Words after "talk to" that are nobody in particular.
+_NOT_A_NAME = {"I", "God", "Gods", "Everyone", "Everybody", "Someone", "Somebody", "Anyone", "Anybody", "Nobody", "Him",
+               "Her", "Them", "Me", "Myself", "Yourself", "Narrator", "Dm", "Gm", "The", "A", "An", "My", "This", "That"}
+_UNKNOWN = re.compile(r"(?i:\b(?:(?:speak|talk|chat) (?:to|with)|greet|say (?:hello|hi|goodbye) to)\s+)"
+                      r"([A-Z][a-z'\u2019-]+(?:\s+[A-Z][a-z'\u2019-]+)*)")
 
 
 def _alternation(aliases: list[str]) -> str:
@@ -29,9 +38,12 @@ def addresses(action: str, aliases: list[str]) -> bool:
         return False
     a = (action or "").lower()
     name = rf"(?:the\s+)?(?:{alts})\b"
+    # "Come with us and ask Oz for a heart": an invitation to whoever is listening, not words to Oz
+    a = re.sub(rf"\b((?:come|join)\b[^.!?]*?\band\s+)(?:ask|tell)\s+{name}", r"\1", a)
     return bool(
         re.search(rf"(?:^|[.!?\"']\s*){name}\s*[,:]", a)
         or re.search(rf"\b{_ADDRESS_VERBS}\s+{name}", a)
+        or re.search(rf"(?:^|[\"']|\b(?:say|shout|call)\s+)\s*{_GREETING}\b[\s,]*{name}", a)
         or re.search(rf"\b{_THROW_VERBS}\b.{{0,40}}?\b(?:at|to)\s+{name}", a)
     )
 
@@ -42,7 +54,9 @@ def absent_addressed(all_npcs: list, npcs_here: list[str], action: str, skip: st
     if _FROM_AFAR.search(action or "") or npcs_named_in_action(all_npcs, npcs_here, action):
         return ""                       # someone present is named too: leave it to the normal path
     here = set(npcs_here or [])
-    for n in all_npcs:
+    typed = (action or "").lower()
+    # someone called by their whole name first: "The King" is not "The Goblin King"
+    for n in sorted(all_npcs, key=lambda x: -len(x.name) if x.name.lower() in typed else 0):
         name = getattr(n, "name", "")
         if not name or name in here or not getattr(n, "location", "") or name.lower() == (skip or "").strip().lower():
             continue
@@ -63,13 +77,40 @@ async def suit_ai_name(db, campaign_id: int) -> str:
         return ""
 
 
-def nobody_answers(action: str, name: str) -> str:
-    """The action the narrator is given: the player speaks, and the one they spoke to is not there."""
-    return (f"I say or do this toward {name}, but {name} is not here and no one else answers for them: nothing comes back. "
-            f"(I was trying: {action.strip()})")
+def unknown_addressed(all_npcs: list, known_here: list[str], action: str) -> str:
+    """A capitalised name the player talks to that belongs to nobody in the story and nothing here, else ''.
+    `known_here`: every other word that could be meant -- the player's and party's names, the room, its creatures."""
+    from app.agents.narrator import npc_name_aliases
+    m = _UNKNOWN.search(action or "")
+    if not m or _FROM_AFAR.search(action or ""):
+        return ""
+    name = m.group(1)
+    if name.split()[0].title() in _NOT_A_NAME:
+        return ""
+    known = [str(k) for k in known_here]
+    for n in all_npcs:
+        known += [getattr(n, "name", ""), getattr(n, "appearance", "")]
+        known += npc_name_aliases(getattr(n, "name", ""), getattr(n, "appearance", ""))
+    wanted = name.lower()
+    return "" if any(re.search(rf"\b{re.escape(wanted)}\b", k.lower()) for k in known if k) else name
 
 
-def absent_note(name: str, here: list[str]) -> str:
-    who = ", ".join(here) if here else "no one"
-    return (f"═══ THEY ARE NOT HERE ═══\n{name} is not in this place. Do not have anyone answer for {name} or speak as them, and "
-            f"do not bring {name} in. The player gets no reply from {name}. Present here: {who}.")
+def as_typed(action: str, name: str, appearance: str = "") -> str:
+    """The words the player used for them, so a name they have not learned is not given away."""
+    if not appearance:              # nothing to hide: say their name in full
+        return name
+    from app.agents.narrator import npc_name_aliases
+    bare = re.sub(r"^(?:an?|the)\s+", "", appearance, flags=re.I)      # "an old tinker" is typed "the old tinker"
+    for alias in sorted({name, bare, *npc_name_aliases(name, appearance)}, key=len, reverse=True):
+        m = re.search(rf"\b(?:the\s+)?{re.escape(alias)}\b", action or "", re.I)
+        if m:
+            said = m.group(0)
+            return said[0].upper() + said[1:]
+    return name
+
+
+def not_here_reply(who: str, present: list[str]) -> str:
+    if not present:
+        return f"{who} is not here. There is no one here to answer."
+    listed = ", ".join(present[:-1]) + (" and " if len(present) > 1 else "") + present[-1]
+    return f"{who} is not here. Only {listed} {'is' if len(present) == 1 else 'are'} here."

@@ -111,7 +111,12 @@ async def _cast_npcs(campaign_id: int, location_id: str | None = None) -> list[d
             from app.world.chapters import get_campaign_voices
             async with get_db() as db:
                 for v in await get_campaign_voices(db, campaign_id):
-                    rows.append(voice_cast_row(v))
+                    row = voice_cast_row(v)
+                    known = next((r for r in rows if r["name"].lower() == row["name"].lower()), None)
+                    if known is not None:
+                        known["effect"] = row["effect"]     # an NPC given an effect keeps their own profile
+                    else:
+                        rows.append(row)
         except Exception:  # pragma: no cover
             logger.debug("voice-only speakers not loaded", exc_info=True)
         return rows

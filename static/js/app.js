@@ -64,6 +64,103 @@ function setCurrencyLabels(campaign) {
   // Never let a DOM hiccup in the genre-chrome toggle break currency
   // rendering (which the caller does right after this).
   try { applyGenreChrome(); } catch (err) { console.warn("applyGenreChrome:", err); }
+  applyTheme(campaign);
+}
+
+// The campaign's own colours and typeface (app/world/themes.py). Fails open to the standard look.
+let _themeVars = [];
+let _themeFor = null;
+
+async function applyTheme(campaign) {
+  const id = campaign && campaign.id;
+  _themeFor = id || null;
+  let vars = {};
+  if (id) {
+    try { vars = (await get(`/api/world/${id}/theme`)).vars || {}; } catch { /* standard look */ }
+  }
+  if (_themeFor !== (id || null)) return;          // another campaign was chosen meanwhile
+  _setThemeVars(vars);
+}
+
+function _setThemeVars(vars) {
+  const root = document.documentElement.style;
+  _themeVars.forEach(k => root.removeProperty(`--${k}`));
+  _themeVars = Object.keys(vars);
+  _themeVars.forEach(k => root.setProperty(`--${k}`, vars[k]));
+}
+
+// ── Theme picker (PIN) ───────────────────────────────────────────────────────
+const _THEME_LOOKS = { standard: "Standard", gothic: "Gothic", nautical: "Nautical", emerald: "Emerald",
+  riverbank: "Riverbank", cavern: "Cavern", scifi: "Science fiction", modern: "Modern" };
+const _THEME_FONTS = { standard: "Plain", book: "Book", display: "Display", terminal: "Terminal", gothic: "Old English", future: "Futuristic", period: "Old print", storybook: "Storybook" };
+let _themePin = null;                  // verified once per page, never stored
+let _themePreview = 0;
+
+async function openThemePicker() {
+  if (!state.campaign) return;
+  if (!_themePin) {
+    const pin = prompt("Enter PIN to change the theme:");
+    if (!pin) return;
+    try { await post("/api/admin/verify-campaigns-pin", { pin }); } catch (err) { alert(err.message); return; }
+    _themePin = pin;
+  }
+  let options;
+  try { options = await get(`/api/world/${state.campaign.id}/theme/options`); } catch (err) { alert(err.message); return; }
+  const fill = (id, first, keys, names, chosen) => {
+    $(id).replaceChildren(new Option(first, ""), ...keys.map(k => new Option(names[k] || k, k)));
+    $(id).value = chosen;
+  };
+  fill("theme-look", "Automatic (from the genre)", options.looks, _THEME_LOOKS, options.current.base);
+  fill("theme-font", "The look's own", options.fonts, _THEME_FONTS, options.current.font);
+  $("theme-own-accent").checked = !!options.current.accent;
+  if (options.current.accent) $("theme-accent").value = options.current.accent;
+  $("theme-status").textContent = "";
+  $("theme-modal").classList.remove("hidden");
+}
+
+function _themeChoice() {
+  return { base: $("theme-look").value, font: $("theme-font").value,
+           accent: $("theme-own-accent").checked ? $("theme-accent").value : "" };
+}
+
+// Contrast of two "#rrggbb" colours (WCAG), to warn about a highlight that would be hard to read.
+function _contrast(a, b) {
+  const lum = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+async function previewTheme() {
+  const turn = ++_themePreview;
+  const choice = _themeChoice();
+  let theme;
+  try {
+    theme = await get(`/api/world/${state.campaign.id}/theme/preview?${new URLSearchParams(choice)}`);
+  } catch (err) { $("theme-status").textContent = err.message; return; }
+  if (turn !== _themePreview) return;              // a later choice is on its way
+  _setThemeVars(theme.vars);
+  const panel = getComputedStyle(document.documentElement).getPropertyValue("--bg-panel").trim();
+  $("theme-status").textContent = choice.accent && _contrast(choice.accent, panel) < 4.5
+    ? "That highlight colour may be hard to read on this background." : "";
+}
+
+async function saveThemePicker() {
+  try {
+    await post(`/api/world/${state.campaign.id}/theme/set`, { pin: _themePin, ..._themeChoice() });
+    $("theme-status").textContent = "Saved.";
+  } catch (err) {
+    if (/PIN/i.test(err.message)) _themePin = null;
+    $("theme-status").textContent = err.message;
+  }
+}
+
+// Closing puts back whatever is saved.
+function closeThemePicker() {
+  $("theme-modal").classList.add("hidden");
+  _themePreview++;
+  applyTheme(state.campaign);
 }
 
 // Non-fantasy is either an explicit non-fantasy genre, or -- as a fallback
@@ -1452,6 +1549,7 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
       // arrives with no narration in flight (a lockdown aside) renders
       // right away.
       const pendingNotices = [];
+      const afterNarration = [];     // shown as their own blocks once the reply has finished (someone walks out)
       // Auto-read. On the guards-on path the server skips its typewriter and
       // sends only `tts_text` (the whole validated text); the reader owns
       // the on-screen reveal, pacing it to the synthesised audio. On
@@ -1474,6 +1572,12 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
         else attachTtsControls(div, fullText, autoRead);
         // Flush post-narration notices now that the bubble is painted, so
         // "── Chapter ──" / "the story moves forward" land in scene order.
+        while (afterNarration.length) {
+          const line = afterNarration.shift();
+          const block = addMessage("dm", line);
+          attachTtsControls(block, line, null);
+          if (autoRead) replayNarration(block, line, block.querySelector(".tts-btn"));
+        }
         while (pendingNotices.length) addSystem(pendingNotices.shift());
         log.scrollTop = log.scrollHeight;
       }
@@ -1572,6 +1676,10 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
               playerMsgDiv.textContent = data.display_action;
               continue;
             }
+            if (data.after_narration) {
+              afterNarration.push(data.after_narration);
+              continue;
+            }
             if (data.tts_text) {
               // The complete validated narration. When auto-read is on the
               // server also skipped its typewriter, so the reader now owns
@@ -1654,7 +1762,7 @@ function offerBeginEncounter(pending) {
   div.appendChild(actions);
 
   const btn = document.createElement("button");
-  btn.className = "btn btn-danger";
+  btn.className = "btn btn-danger encounter-begin";
   btn.textContent = "⚔ Begin Encounter";
   btn.onclick = async () => {
     btn.disabled = true;
@@ -1690,21 +1798,27 @@ function offerBeginEncounter(pending) {
   const altName = pending && typeof pending === "object" ? pending.alt_approach_name : null;
   if (altName) {
     altBtn = document.createElement("button");
-    altBtn.className = "btn btn-secondary";
+    altBtn.className = "btn btn-secondary encounter-other";
     altBtn.textContent = `🗣 Attempt ${altName}`;
     altBtn.onclick = async () => {
       btn.disabled = true;
       altBtn.disabled = true;
       altBtn.textContent = "Attempting…";
+      // Made before the request: the chapter pop-up can arrive first, and it waits for a reading in progress.
+      const reader = startAutoRead();
       try {
         const result = await post("/api/combat/attempt-alt-approach", {
           session_id: state.session.id,
           campaign_id: state.campaign.id,
           character_id: state.character.id,
         });
-        if (result.success) {
-          // Resolved without combat -- remove both options entirely.
-          div.remove();
+        if (result.settled) {
+          // Settled without a fight: every offer of this one stays on screen, switched off.
+          log.querySelectorAll(".encounter-begin, .encounter-other").forEach(b => {
+            b.disabled = true;
+            b.title = "Settled without a fight";
+          });
+          altBtn.textContent = `🗣 ${altName}`;
           // Unlike an ordinary turn (sendAction/autoAction), a successful
           // alt-approach never goes through streamDmResponse -- it's a
           // plain REST call -- so none of the panel refreshes an ordinary
@@ -1723,8 +1837,21 @@ function offerBeginEncounter(pending) {
           altBtn.remove();
           btn.disabled = false;
         }
-        if (result.narration) addSystem(result.narration);
+        // What happened is told (and read) as narration, not as a small system note.
+        if (result.narration) {
+          const told = addMessage("dm", result.narration);
+          if (reader) {
+            reader.setTarget(told, log);
+            attachTtsControls(told, result.narration, reader);
+            reader.speak(result.narration);
+          } else {
+            attachTtsControls(told, result.narration, null);
+          }
+        } else if (reader) {
+          reader.cancel();
+        }
       } catch (err) {
+        if (reader) reader.cancel();
         btn.disabled = false;
         altBtn.disabled = false;
         altBtn.textContent = `🗣 Attempt ${altName}`;
@@ -2181,19 +2308,17 @@ function renderCharacter(char) {
     }
   });
 
-  // Conditions
+  // Conditions: the whole section, title and all, only when the character has one
   const condDiv = $("conditions");
   condDiv.innerHTML = "";
-  if (char.conditions && char.conditions.length > 0) {
-    char.conditions.forEach(c => {
-      const span = document.createElement("span");
-      span.className = "condition-tag";
-      span.textContent = c;
-      condDiv.appendChild(span);
-    });
-  } else {
-    condDiv.innerHTML = "<span style='color:var(--text-muted);font-size:11px'>None</span>";
-  }
+  const conditions = (char.conditions || []).filter(c => c && String(c).toLowerCase() !== "none");
+  conditions.forEach(c => {
+    const span = document.createElement("span");
+    span.className = "condition-tag";
+    span.textContent = c;
+    condDiv.appendChild(span);
+  });
+  $("conditions-section").classList.toggle("hidden", !conditions.length);
 
   // Refresh location exits whenever character is rendered
   renderLocationPanel();
@@ -2966,7 +3091,7 @@ async function loadPartyInRoom() {
     if (here.length === 0 && locNpcs.length === 0) {
       el.innerHTML = "<span style='color:var(--text-muted);font-size:11px'>None</span>";
     } else {
-      // Fetched once per campaign, cached -- see _ensureSceneArtManifest.
+      // Asked again on each redraw, so a swapped portrait shows -- see _ensureSceneArtManifest.
       // A small round avatar next to an NPC's name here (not a floating
       // strip over the chat log -- see renderScenePanel's own docs for
       // why that was dropped: `position: sticky` pins to the top of
@@ -2974,7 +3099,7 @@ async function loadPartyInRoom() {
       // chat feed, so it ended up overlapping the newest narration
       // instead of sitting harmlessly above old messages). This sidebar
       // list has a fixed layout, so there's no equivalent risk.
-      const artManifest = await _ensureSceneArtManifest();
+      const artManifest = await _ensureSceneArtManifest(true);
       const avatarFor = name => {
         const entry = _artEntryFor(artManifest, name);
         return entry && entry.default
@@ -3068,13 +3193,15 @@ function _artEntryFor(manifest, name) {
 let _sceneArtManifest = null;
 let _sceneArtManifestFor = null;
 
-async function _ensureSceneArtManifest() {
+// `fresh` asks the server again: a campaign may swap a portrait as the story goes (app/world/portraits.py).
+async function _ensureSceneArtManifest(fresh = false) {
   if (!state.campaign) return null;
-  if (_sceneArtManifest && _sceneArtManifestFor === state.campaign.id) return _sceneArtManifest;
+  const same = _sceneArtManifestFor === state.campaign.id;
+  if (!fresh && _sceneArtManifest && same) return _sceneArtManifest;
   try {
     _sceneArtManifest = await get(`/api/world/${state.campaign.id}/scene-art/manifest`);
   } catch {
-    _sceneArtManifest = null;
+    if (!same) _sceneArtManifest = null;
   }
   _sceneArtManifestFor = state.campaign.id;
   return _sceneArtManifest;
@@ -3095,19 +3222,6 @@ function _sceneArtUrl(relativePath) {
 // image, exactly like the location photo and the NPCs already are.
 const _SCENE_NPC_MAX = 5;
 
-// Evenly-spaced horizontal placements (fraction across the canvas) for
-// exactly `n` NPCs -- NOT a fixed 3-slot array. Confirmed real: a hard
-// cap of 3 dropped a 4th present NPC even on a wide window with visible
-// room left over. `(i+1)/(n+1)` spaces n points symmetrically with even
-// margin on both sides, e.g. n=3 -> [0.25, 0.5, 0.75], n=4 -> [0.2, 0.4,
-// 0.6, 0.8]. No width-collision check against each portrait's own
-// (variable, aspect-ratio-dependent) drawn width -- fine up to
-// _SCENE_NPC_MAX, gets tighter beyond that; a real fitting algorithm is
-// a fast-follow if crowding becomes a real complaint, not built blind
-// ahead of one.
-function _npcSlotFractions(n) {
-  return Array.from({ length: n }, (_, i) => (i + 1) / (n + 1));
-}
 // An NPC's height as a FRACTION of the canvas, not a fixed pixel count --
 // confirmed real: a fixed 1600x900 canvas under CSS `background-size:
 // cover` on #chat-log's own, much wider/shorter box (a real browser
@@ -3117,15 +3231,22 @@ function _npcSlotFractions(n) {
 // below), so `cover` never has to crop/zoom at all -- sizing NPCs as a
 // fraction of that matched canvas keeps them the same relative size on
 // screen regardless of the window's actual shape.
-const _SCENE_NPC_HEIGHT_FRAC = 0.275; // 50% smaller than the original 0.55, per user request
+const _SCENE_NPC_HEIGHT_FRAC = 0.2; // the strip is reserved above the transcript, so it is kept short
 
+// Kept once loaded: redrawing the panel (an arrow step, a resize) reuses the same few large pictures.
+const _sceneImages = new Map();
 function _loadImageEl(src) {
-  return new Promise((resolve, reject) => {
+  let p = _sceneImages.get(src);
+  if (p) return p;
+  p = new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`image failed to load: ${src}`));
+    img.onerror = () => { _sceneImages.delete(src); reject(new Error(`image failed to load: ${src}`)); };
     img.src = src;
   });
+  _sceneImages.set(src, p);
+  if (_sceneImages.size > 40) _sceneImages.delete(_sceneImages.keys().next().value);
+  return p;
 }
 
 // Keyed by "bgUrl::sorted,npc,names::WxH" (canvas dimensions included, so
@@ -3289,7 +3410,7 @@ function _drawPortraitBackdrop(ctx, x, y, w, h, genre) {
   ctx.fillRect(x, y, w, h);
 }
 
-async function _composeSceneBackdrop(bgUrl, npcPortraits, canvasW, canvasH, genre) {
+async function _composeSceneBackdrop(bgUrl, canvasW, canvasH) {
   const canvas = document.createElement("canvas");
   canvas.width = canvasW;
   canvas.height = canvasH;
@@ -3322,78 +3443,11 @@ async function _composeSceneBackdrop(bgUrl, npcPortraits, canvasW, canvasH, genr
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvasW, canvasH);
 
-  // Real headroom above each portrait, not zero -- confirmed real: even
-  // with the canvas matched to #chat-log's measured aspect ratio, a
-  // rembg cutout's subject sits right at the top of its own source image
-  // with no margin, so ANY small residual mismatch between the measured
-  // size and the actual painted box (a scrollbar appearing/disappearing
-  // between measurement and paint, sub-pixel layout rounding) crops
-  // straight into the head first, since there's nothing above it to
-  // absorb the loss. A real margin means a small mismatch just eats into
-  // empty space instead.
-  const topMargin = canvasH * 0.05;
-  const npcSlots = _npcSlotFractions(npcPortraits.length);
-
-  const npcImgs = await Promise.all(npcPortraits.map(p => _loadImageEl(p.path)));
-
-  // Collision-aware sizing -- confirmed real: portrait height was a flat
-  // fraction of canvas height with no check against how much horizontal
-  // room a slot actually had, so a narrower browser window (canvasW
-  // shrinking independently of canvasH) let portraits grow wider than the
-  // gap between slots and visibly overlap. Shrink ALL portraits together
-  // (never per-portrait -- that would make them different sizes) by
-  // whatever factor the single tightest one needs to fit its own slot,
-  // so they always end up evenly spaced with a real gap, at any window
-  // size or NPC count.
-  const desiredH = canvasH * _SCENE_NPC_HEIGHT_FRAC;
-  const slotWidth = canvasW / (npcSlots.length + 1);
-  const maxPortraitWidth = slotWidth * 0.82;
-  let sizeScale = 1;
-  npcImgs.forEach(img => {
-    const widthAtDesiredH = img.width * (desiredH / img.height);
-    if (widthAtDesiredH > maxPortraitWidth) {
-      sizeScale = Math.min(sizeScale, maxPortraitWidth / widthAtDesiredH);
-    }
-  });
-  const portraitH = desiredH * sizeScale;
-
-  npcImgs.forEach((img, i) => {
-    const h = portraitH;
-    const w = img.width * (h / img.height);
-    const frac = npcSlots[i];
-    const anchorX = canvasW * frac;
-    const x = anchorX - w * frac; // matches CSS background-position % semantics: point `frac` of the image aligns with point `frac` of the box
-    _drawPortraitBackdrop(ctx, x, topMargin, w, h, genre);
-    ctx.drawImage(img, x, topMargin, w, h);
-    _drawGenreFrame(ctx, x, topMargin, w, h, genre);
-
-    // The portrait's own visual center -- x + w/2 -- NOT `anchorX` above.
-    // Confirmed real bug: anchorX only equals the portrait's true center
-    // when frac is 0.5 (the middle slot); for the left/right slots
-    // (0.2/0.8) they differ by w*(0.5-frac) BY DESIGN (that's what makes
-    // background-position-style anchoring work at all), so text placed
-    // at anchorX drifted visibly off the portrait it was meant to label.
-    const portraitCenterX = x + w / 2;
-
-    // Scaled off the portrait's own height `h`, not canvasH directly --
-    // keeps the name proportional to the (now smaller) portrait instead
-    // of staying a fixed size and looking oversized next to it.
-    const fontPx = Math.max(13, Math.round(h * 0.06));
-    ctx.font = `bold ${fontPx}px 'Segoe UI', sans-serif`;
-    ctx.textAlign = "center";
-    ctx.lineWidth = Math.max(3, Math.round(fontPx / 6));
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.9)";
-    ctx.fillStyle = "#e8e0cc";
-    const ty = topMargin + h - fontPx * 0.9;
-    ctx.strokeText(npcPortraits[i].name, portraitCenterX, ty);
-    ctx.fillText(npcPortraits[i].name, portraitCenterX, ty);
-  });
-
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
       if (blob) resolve(URL.createObjectURL(blob));
       else reject(new Error("canvas.toBlob returned null"));
-    }, "image/png");
+    }, "image/jpeg", 0.92);
   });
 }
 
@@ -3423,6 +3477,152 @@ const _handleSceneResize = _debounce(() => {
 }, 250);
 window.addEventListener("resize", _handleSceneResize);
 
+// The portraits are separate cards in a strip above the transcript (beside #chat-log, not in it: the log is emptied
+// with innerHTML elsewhere). The transcript starts below the strip, so text never covers a face. When there are more
+// characters than the line holds, faint arrows at its ends slide the cards along; there is no scroll bar.
+const _SCENE_TOP = 0.05;            // headroom above the cards, as a fraction of the panel height
+let _sceneNpcOffset = 0;
+let _sceneNpcRoom = null;
+let _sceneStripKey = null;
+let _sceneCards = [];               // [{el, width}] in line order
+let _sceneStripGeom = null;         // {width, shown, cardH}
+
+function _sceneStrip() {
+  let strip = $("scene-strip");
+  if (strip) return strip;
+  strip = document.createElement("div");
+  strip.id = "scene-strip";
+  $("chat-log").parentElement.appendChild(strip);
+  return strip;
+}
+
+function _sceneArrow(side) {
+  let b = $(`scene-arrow-${side}`);
+  if (b) return b;
+  b = document.createElement("button");
+  b.id = `scene-arrow-${side}`;
+  b.type = "button";
+  b.className = "scene-arrow";
+  b.textContent = side === "left" ? "\u2039" : "\u203a";
+  b.title = side === "left" ? "Show the characters to the left" : "Show the characters to the right";
+  b.setAttribute("aria-label", b.title);
+  b.addEventListener("click", () => {
+    _sceneNpcOffset += side === "left" ? -1 : 1;
+    _positionSceneCards();
+  });
+  $("chat-log").parentElement.appendChild(b);
+  return b;
+}
+
+// One card: backdrop, portrait, frame and name, drawn once and then only moved.
+function _drawNpcCard(img, name, w, h, genre) {
+  const pad = Math.ceil(w * 0.06);          // room for the frame's corner ornaments
+  const ratio = window.devicePixelRatio || 1;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round((w + pad * 2) * ratio);
+  canvas.height = Math.round((h + pad * 2) * ratio);
+  canvas.style.width = `${w + pad * 2}px`;
+  canvas.style.height = `${h + pad * 2}px`;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  _drawPortraitBackdrop(ctx, pad, pad, w, h, genre);
+  ctx.drawImage(img, pad, pad, w, h);
+  _drawGenreFrame(ctx, pad, pad, w, h, genre);
+  // a long name on a small card: smaller letters first, then narrowed to fit (the last argument of strokeText/fillText)
+  let fontPx = Math.max(13, Math.round(h * 0.06));
+  ctx.font = `bold ${fontPx}px 'Segoe UI', sans-serif`;
+  while (fontPx > 10 && ctx.measureText(name).width > w - 6) ctx.font = `bold ${--fontPx}px 'Segoe UI', sans-serif`;
+  ctx.textAlign = "center";
+  ctx.lineWidth = Math.max(3, Math.round(fontPx / 6));
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.9)";
+  ctx.fillStyle = "#e8e0cc";
+  ctx.strokeText(name, pad + w / 2, pad + h - fontPx * 0.9, w - 6);
+  ctx.fillText(name, pad + w / 2, pad + h - fontPx * 0.9, w - 6);
+  return { canvas, pad };
+}
+
+async function _openSceneNpc(id) {
+  if (!_npcListCache[id]) await loadNPCs();
+  openNpcInfoModal(id);
+}
+
+function _positionSceneCards() {
+  const total = _sceneCards.length;
+  const shown = _sceneStripGeom ? _sceneStripGeom.shown : 0;
+  _sceneNpcOffset = Math.max(0, Math.min(_sceneNpcOffset, total - shown));
+  _sceneCards.forEach((card, i) => {
+    const slot = i - _sceneNpcOffset;
+    // the same even spacing for any count: card `slot` of `shown` sits at (slot + 1) / (shown + 1) of the free width
+    const x = (_sceneStripGeom.width - card.width) * (slot + 1) / (shown + 1);
+    card.el.style.transform = `translateX(${x - card.pad}px)`;
+    card.el.classList.toggle("offstage", slot < 0 || slot >= shown);
+  });
+  // an arrow only where someone is hidden on that side; none at all when everyone fits
+  const chatLog = $("chat-log");
+  for (const side of ["left", "right"]) {
+    const b = _sceneArrow(side);
+    b.hidden = !(side === "left" ? _sceneNpcOffset > 0 : _sceneNpcOffset < total - shown);
+    if (b.hidden) continue;
+    b.style.top = `${chatLog.offsetTop + chatLog.offsetHeight * _SCENE_TOP + _sceneStripGeom.cardH / 2}px`;
+    b.style.left = `${side === "left" ? chatLog.offsetLeft + 6 : chatLog.offsetLeft + chatLog.offsetWidth - 42}px`;
+  }
+}
+
+function _reservePortraitBand(chatLog, band) {
+  const atBottom = chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 40;
+  chatLog.style.borderTop = band ? `${band}px solid transparent` : "";
+  chatLog.style.backgroundOrigin = band ? "border-box" : "";
+  if (atBottom) chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function _clearSceneStrip() {
+  _sceneStripKey = null;
+  _sceneCards = [];
+  _sceneStrip().innerHTML = "";
+  _reservePortraitBand($("chat-log"), 0);
+  for (const side of ["left", "right"]) _sceneArrow(side).hidden = true;
+}
+
+async function _showSceneStrip(portraits, genre) {
+  if (!portraits.length) { _clearSceneStrip(); return; }
+  const chatLog = $("chat-log");
+  const W = chatLog.offsetWidth, H = chatLog.offsetHeight;
+  const key = `${portraits.map(p => `${p.id}=${p.name}=${p.path}`).join(",")}::${W}x${H}::${genre}`;
+  if (key === _sceneStripKey) { _positionSceneCards(); return; }
+  _sceneStripKey = key;
+  const imgs = await Promise.all(portraits.map(p => _loadImageEl(p.path).catch(() => null)));
+  if (_sceneStripKey !== key) return;      // a newer call started while these loaded
+  const shown = Math.min(portraits.length, _SCENE_NPC_MAX);
+  // one size for all, shrunk together until the widest fits its place in the line
+  const desiredH = H * _SCENE_NPC_HEIGHT_FRAC;
+  const maxW = W / (shown + 1) * 0.82;
+  const cardH = imgs.reduce((h, img) => img ? Math.min(h, maxW * img.height / img.width) : h, desiredH);
+  const strip = _sceneStrip();
+  strip.innerHTML = "";
+  _sceneCards = [];
+  portraits.forEach((p, i) => {
+    if (!imgs[i]) return;
+    const w = imgs[i].width * (cardH / imgs[i].height);
+    const { canvas, pad } = _drawNpcCard(imgs[i], p.name, w, cardH, genre);
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "scene-card";
+    el.title = `About ${p.name}`;
+    el.setAttribute("aria-label", el.title);
+    el.style.top = `${-pad}px`;
+    el.appendChild(canvas);
+    el.addEventListener("click", () => _openSceneNpc(p.id));
+    strip.appendChild(el);
+    _sceneCards.push({ el, width: w, pad });
+  });
+  strip.style.left = `${chatLog.offsetLeft}px`;
+  strip.style.width = `${W}px`;
+  strip.style.top = `${chatLog.offsetTop + H * _SCENE_TOP}px`;
+  _sceneStripGeom = { width: W, shown: Math.min(_sceneCards.length, _SCENE_NPC_MAX), cardH };
+  _reservePortraitBand(chatLog, Math.round(H * _SCENE_TOP + cardH));
+  _positionSceneCards();
+}
+
 async function renderScenePanel(locationId, locNpcs) {
   _lastSceneLocationId = locationId;
   _lastSceneNpcs = locNpcs;
@@ -3438,6 +3638,7 @@ async function renderScenePanel(locationId, locNpcs) {
     chatLog.style.backgroundSize = "";
     chatLog.style.backgroundPosition = "";
     chatLog.style.backgroundColor = "";
+    _clearSceneStrip();
     return;
   }
 
@@ -3453,14 +3654,16 @@ async function renderScenePanel(locationId, locNpcs) {
   // client-side canvas every time, never saved anywhere), but the
   // composite itself still needs to reflect current game state, not just
   // "who was ever here."
-  const npcPortraits = (locNpcs || [])
+  const allPortraits = (locNpcs || [])
     .filter(n => n.is_alive !== false)
     .map(n => {
       const entry = _artEntryFor(manifest, n.name);
-      return entry && entry.default ? { name: n.name, path: _sceneArtUrl(entry.default) } : null;
+      return entry && entry.default ? { id: n.id, name: n.name, path: _sceneArtUrl(entry.default) } : null;
     })
-    .filter(Boolean)
-    .slice(0, _SCENE_NPC_MAX);
+    .filter(Boolean);
+  if (_sceneNpcRoom !== locationId) { _sceneNpcRoom = locationId; _sceneNpcOffset = 0; _clearSceneStrip(); }
+  const genre = state.genre || "fantasy";
+  _showSceneStrip(allPortraits, genre);
 
   // Match #chat-log's own real box so CSS `background-size: cover` below
   // never has to crop/zoom to fit a mismatched aspect ratio -- see
@@ -3468,14 +3671,14 @@ async function renderScenePanel(locationId, locNpcs) {
   // (NPC faces cropped off entirely under a fixed 16:9 canvas). Capped so
   // a very tall/narrow window doesn't force an oversized canvas.
   const canvasW = Math.max(200, Math.min(chatLog.clientWidth, 2400));
-  const canvasH = Math.max(200, Math.min(chatLog.clientHeight, 1600));
+  // offsetHeight, not clientHeight: the picture also covers the band reserved above the transcript
+  const canvasH = Math.max(200, Math.min(chatLog.offsetHeight, 1600));
 
   const fullBgUrl = _sceneArtUrl(bgPath);
-  const genre = state.genre || "fantasy";
-  const cacheKey = `${fullBgUrl}::${npcPortraits.map(p => p.name).sort().join(",")}::${canvasW}x${canvasH}::${genre}`;
+  const cacheKey = `${fullBgUrl}::${canvasW}x${canvasH}`;
   if (_sceneBackdropCacheKey !== cacheKey) {
     _sceneBackdropCacheKey = cacheKey;
-    _sceneBackdropPromise = _composeSceneBackdrop(fullBgUrl, npcPortraits, canvasW, canvasH, genre).catch(() => null);
+    _sceneBackdropPromise = _composeSceneBackdrop(fullBgUrl, canvasW, canvasH).catch(() => null);
   }
   const objectUrl = await _sceneBackdropPromise;
   if (_sceneBackdropCacheKey !== cacheKey) return; // a newer render started while this one awaited
@@ -3505,7 +3708,7 @@ async function renderScenePanel(locationId, locNpcs) {
   // visible seam.
   chatLog.style.backgroundSize = "contain";
   chatLog.style.backgroundPosition = "center";
-  chatLog.style.backgroundColor = "#0f0f13";
+  chatLog.style.backgroundColor = "var(--bg-dark)";
 }
 
 async function loadLocationLoot() {
@@ -3535,8 +3738,12 @@ async function loadLocationLoot() {
 async function takeLocationItem(itemId) {
   if (!state.character) return;
   try {
-    await post(`/api/items/${itemId}/take`, { character_id: state.character.id });
+    const res = await post(`/api/items/${itemId}/take`, { character_id: state.character.id });
     await Promise.all([loadLocationLoot(), _reloadInventory()]);
+    if (res?.notices?.length) {   // taking it completed a story step
+      res.notices.forEach(n => addSystem(n));
+      refreshStoryProgress(); refreshChapterBadge(); refreshObjectiveBadge(); loadLocations();
+    }
   } catch (err) {
     addSystem(`Take error: ${err.message}`);
   }
@@ -4425,19 +4632,32 @@ let _bookInfo = null;
 
 async function refreshBookInfoBadge() {
   const btn = $("book-info-btn");
-  if (!state.campaign) { btn.classList.add("hidden"); _bookInfo = null; return; }
+  if (!state.campaign) { btn.classList.add("hidden"); _bookInfo = null; _linkStoryName(); return; }
   try {
     const info = await get(`/api/campaigns/${state.campaign.id}/book-info`);
     // Music credits count too: a campaign with free (CC BY) music but no author or foreword still needs a place
     // where the player can see who made the music.
     const hasCredits = (info.music_credits && info.music_credits.length) || info.music_credit;
-    if (!info.author && !info.foreword && !hasCredits) { btn.classList.add("hidden"); _bookInfo = null; return; }
+    if (!info.author && !info.foreword && !hasCredits) { btn.classList.add("hidden"); _bookInfo = null; _linkStoryName(); return; }
     _bookInfo = info;
     btn.classList.remove("hidden");
   } catch {
     btn.classList.add("hidden");
     _bookInfo = null;
   }
+  _linkStoryName();
+}
+
+// The story's name at the top opens the same page as 📖 About; only a link when there is a page to open.
+function _linkStoryName() {
+  const badge = $("session-badge");
+  const on = !!_bookInfo;
+  badge.classList.toggle("is-link", on);
+  for (const [attr, value] of [["role", "button"], ["tabindex", "0"], ["title", "About this story"]]) {
+    if (on) badge.setAttribute(attr, value); else badge.removeAttribute(attr);
+  }
+  badge.onclick = on ? openBookInfoModal : null;
+  badge.onkeydown = on ? e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBookInfoModal(); } } : null;
 }
 
 // The cover: art/cover.png from the campaign's art pack with the title and byline laid over it as real text. The
@@ -4921,8 +5141,8 @@ async function playAsProtagonist() {
     $("char-class-select").value = s.character_class;
   }
   const raceSelect = $("char-race");
-  const hasRaceOption = [...raceSelect.options].some(o => o.value === s.race);
-  raceSelect.value = hasRaceOption ? s.race : "Human";
+  const own = [...raceSelect.options].find(o => o.value.toLowerCase() === String(s.race || "").toLowerCase());
+  if (own) raceSelect.value = own.value;     // no match: the form stays on its default
 
   // Ability scores reflecting the source material's own depiction of this
   // character's competence (tools/import_adventure.py's
@@ -5122,7 +5342,9 @@ async function populateCharacterOptions() {
   const raceSelect = $("char-race");
   const prevRace = raceSelect.value;
   raceSelect.innerHTML = opts.races.map(r => `<option>${esc(r)}</option>`).join("");
-  if (opts.races.includes(prevRace)) raceSelect.value = prevRace;
+  // a story starts on its protagonist's race; otherwise what was chosen before stays
+  if (opts.default_race && opts.races.includes(opts.default_race)) raceSelect.value = opts.default_race;
+  else if (opts.races.includes(prevRace)) raceSelect.value = prevRace;
 
   // Each class entry is {value, label} (app/api/campaigns.py's
   // get_character_options) -- value is the real mechanical archetype
@@ -5426,119 +5648,224 @@ function renderLocationPanel() {
   renderMiniMap();
 }
 
+// The area map: rooms as pictures on a compass grid around you, north at the top. Rooms you have been in are solid, rooms you have only
+// seen a way into are dashed; a star marks the way to the current objective; click a room to walk there.
+const _MAP_CELL = { w: 42, h: 42, bw: 32, bh: 32 };
+
+// The same exits the Exits panel offers: a held scene's room and the far side of a chapter seam are not ways to walk.
+function _mapExits(room) {
+  const usesChapters = state.locations.some(l => l.state && l.state.chapter);
+  const here = room.state && room.state.chapter;
+  return Object.entries(room.connections || {}).filter(([, id]) => {
+    if (_sceneHeldTo && id === _sceneHeldTo) return false;
+    const t = state.locations.find(l => l.location_id === id);
+    return t && !(usesChapters && here && t.state && t.state.chapter && t.state.chapter !== here);
+  });
+}
+
+// The first room to step into on the shortest way from `from` to `to`, or null.
+function _mapFirstStep(from, to) {
+  if (!to || from === to) return null;
+  const seen = new Set([from]);
+  let queue = [[from, null]];
+  while (queue.length) {
+    const next = [];
+    for (const [id, first] of queue) {
+      const room = state.locations.find(l => l.location_id === id);
+      for (const [, n] of room ? _mapExits(room) : []) {
+        if (seen.has(n)) continue;
+        seen.add(n);
+        if (n === to) return first || n;
+        next.push([n, first || n]);
+      }
+    }
+    queue = next;
+  }
+  return null;
+}
+
+// The exits to take, in order, to get from `from` to `to`, going only through rooms already visited.
+function _mapRoute(from, to) {
+  const seen = new Set([from]);
+  let queue = [[from, []]];
+  while (queue.length) {
+    const next = [];
+    for (const [id, steps] of queue) {
+      const room = state.locations.find(l => l.location_id === id);
+      for (const [dir, n] of room ? _mapExits(room) : []) {
+        if (seen.has(n)) continue;
+        seen.add(n);
+        const route = [...steps, [dir, n]];
+        if (n === to) return route;
+        const t = state.locations.find(l => l.location_id === n);
+        if (t && t.is_visited) next.push([n, route]);
+      }
+    }
+    queue = next;
+  }
+  return null;
+}
+
+// Walk there one room at a time. A refused move, a fight or anything that puts you somewhere else ends the walk.
+let _mapWalking = false;
+let _mapStopWalk = false;
+async function _walkTo(roomId) {
+  if (_mapWalking || _moveInFlight) return;
+  const route = _mapRoute(state.character.current_location, roomId);
+  if (!route) return;
+  _mapWalking = true;
+  try {
+    for (const [dir, expected] of route) {
+      clearStickyExit();
+      _mapStopWalk = false;
+      await moveCharacter(dir);
+      if (_mapStopWalk || state.character.current_location !== expected) break;
+    }
+  } finally {
+    _mapWalking = false;
+  }
+}
+
+// Where a room may be drawn relative to the one that leads to it, best first. Every choice for a compass exit stays on
+// that side, so the map never shows north as south; a room that fits nowhere on its side is left off.
+const _MAP_SPOTS = {
+  north: [[0, -1], [0, -2], [-1, -2], [1, -2]], south: [[0, 1], [0, 2], [-1, 2], [1, 2]],
+  east: [[1, 0], [2, 0], [2, -1], [2, 1]], west: [[-1, 0], [-2, 0], [-2, -1], [-2, 1]],
+  northeast: [[1, -1], [2, -2], [1, -2], [2, -1]], northwest: [[-1, -1], [-2, -2], [-1, -2], [-2, -1]],
+  southeast: [[1, 1], [2, 2], [1, 2], [2, 1]], southwest: [[-1, 1], [-2, 2], [-1, 2], [-2, 1]],
+  up: [[1, -1], [-1, -1], [2, -2], [-2, -2]], down: [[-1, 1], [1, 1], [-2, 2], [2, 2]],
+};
+// exits that are not compass words but still have a side
+const _MAP_SAME_AS = { onward: "north", forward: "north", in: "north", inside: "north",
+                       previous: "south", back: "south", out: "south", outside: "south", aft: "south", fore: "north" };
+const _MAP_ANYWHERE = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1], [2, 0], [-2, 0]];
+
+// Put rooms on the grid, walking outwards from the current one: visited rooms lead further, unexplored ones do not.
+function _mapLayout(current) {
+  const cells = new Map([[current.location_id, [0, 0]]]);
+  const taken = new Set(["0,0"]);
+  const fits = (x, y) => Math.abs(x) <= 2 && Math.abs(y) <= 2 && !taken.has(`${x},${y}`);
+  let queue = [current];
+  while (queue.length) {
+    const next = [];
+    for (const room of queue) {
+      const [x, y] = cells.get(room.location_id);
+      for (const [dir, id] of _mapExits(room)) {
+        if (cells.has(id)) continue;
+        const key = dir.toLowerCase();
+        const spot = (_MAP_SPOTS[_MAP_SAME_AS[key] || key] || _MAP_ANYWHERE)
+          .map(([a, b]) => [x + a, y + b]).find(([a, b]) => fits(a, b));
+        if (!spot) continue;
+        cells.set(id, spot);
+        taken.add(`${spot[0]},${spot[1]}`);
+        const t = state.locations.find(l => l.location_id === id);
+        if (t && t.is_visited) next.push(t);
+      }
+    }
+    queue = next;
+  }
+  return cells;
+}
+
+// A picture for each kind of place, chosen by words in its name: line drawings on a 24 x 24 grid. The first match
+// wins, so the more telling words come first; anything unrecognised is a doorway.
+const _MAP_ICONS = [
+  [/stair|ladder|steps\b/, "M3 20h5v-4h4v-4h4V8h5"],
+  [/bed|sleeping|nursery/, "M3 19V6M3 15h18v4M3 11h5v4M10 15v-4h8a3 3 0 0 1 3 3v1"],
+  [/kitchen/, "M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 10h18M9 6c0-2 2-1 2-3M14 6c0-2 2-1 2-3"],
+  [/pantry|storeroom|storehouse|\bstore\b|hold\b|powder|cellar/, "M7 3h10c2 5 2 13 0 18H7C5 16 5 8 7 3zM6 8h12M6 16h12"],
+  [/library|archive|study/, "M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"],
+  [/banquet|supper|dining/, "M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-3 2-3 7-3 10h3"],
+  [/throne/, "M3 18h18M4 15L3 6l5 4 4-6 4 6 5-4-1 9z"],
+  [/vault|tomb|crypt|grave/, "M6 21V9a6 6 0 0 1 12 0v12M4 21h16M12 7v6M9 9h6"],
+  [/chapel|church|temple|shrine/, "M12 2v5M10 4h4M5 21V12l7-5 7 5v9zM10 21v-4a2 2 0 0 1 4 0v4"],
+  [/tavern|\binn\b|hotel|\bbar\b/, "M5 8h11v12H5zM16 11h3v5h-3M8 11v6M12 11v6M5 8c0-4 4-4 5-2 2-3 6-1 6 2"],
+  [/\bdoors?\b/, "M7 21V4h10v17M4 21h16M14 12v2"],
+  [/cave|tunnel|\bmine\b|passage|burrow|under the mountain/, "M2 20C3 10 7 5 12 5s9 5 10 15zM8 20c0-5 2-8 4-8s4 3 4 8"],
+  [/sloop|\bship\b|\bdeck\b|bows|boat|service port/, "M3 15h18l-3 5H6zM12 15V3M12 4l7 9h-7M12 6l-6 7h6"],
+  [/\btent\b|camp/, "M12 4L3 20h18zM12 11l-4 9M12 11l4 9"],
+  [/\bgate\b/, "M4 21V7M20 21V7M4 9c5-6 11-6 16 0M8 21v-10M12 21v-12M16 21v-10"],
+  [/castle|palace|fortress/, "M4 21V7h3v3h3V7h4v3h3V7h3v14zM10 21v-4a2 2 0 0 1 4 0v4"],
+  [/tower|spire/, "M8 21V8h8v13M7 8V4h3v2h4V4h3v4zM12 12v3"],
+  [/river|water|stream|inlet|anchorage|shoal|\bford\b|gulf|ditch|lake|\bsea\b|\bisland\b|weir/, "M2 8c3-3 5 3 8 0s5 3 8 0l4 0M2 13c3-3 5 3 8 0s5 3 8 0l4 0M2 18c3-3 5 3 8 0s5 3 8 0l4 0"],
+  [/\bwoods?\b|forest|\btrees?\b/, "M8 3l-5 8h3l-4 6h12l-4-6h3zM8 17v4M18 8l-4 6h2l-3 4h9l-3-4h2zM18 18v3"],
+  [/\broad\b|\blane\b|\bpath\b|highway/, "M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"],
+  [/garden|field|meadow|lawn|clearing|\byard\b|plain|country|picnic/, "M12 21v-9M12 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM12 17c-3 0-5-1-6-4 3 0 5 1 6 4zM12 18c3 0 5-1 6-4-3 0-5 1-6 4z"],
+  [/mountain|rock|\bhill\b|plateau|\bpass\b|overhang|precipice|rising ground/, "M2 20L9 6l4 8 3-5 6 11zM7 10l2 2 2-2"],
+  [/courtyard|\bcourt\b|forecourt/, "M3 21V9h4v12M17 21V9h4v12M7 21h10M12 6v15"],
+  [/house|cottage|cabin|\bhome\b|\bend\b|village|parlour|annex|farm|\bloft\b/, "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"],
+  [/\bhall\b|chamber|gallery|cradle/, "M3 8l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"],
+];
+const _MAP_DOORWAY = "M7 21V4h10v17M4 21h16M14 12v2";
+
+function _mapIcon(name) {
+  const n = String(name).toLowerCase();
+  const hit = _MAP_ICONS.find(([words]) => words.test(n));
+  return hit ? hit[1] : _MAP_DOORWAY;
+}
+
 function renderMiniMap() {
   const svg = $("minimap-svg");
   if (!svg) return;
-
-  if (!state.character || !state.locations.length) {
+  const current = state.character && state.locations.find(l => l.location_id === state.character.current_location);
+  if (!current) {
     svg.innerHTML = "";
     svg.setAttribute("height", "0");
     return;
   }
+  const esc_ = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const { w, h, bw, bh } = _MAP_CELL;
+  const cells = _mapLayout(current);
+  const pos = id => [cells.get(id)[0] * w, cells.get(id)[1] * h];
+  const goal = _currentObjective && _currentObjective.map_target;
+  const towards = _mapFirstStep(current.location_id, goal);
+  const exitTo = new Map(_mapExits(current).map(([dir, id]) => [id, dir]));
 
-  const currLoc = state.locations.find(l => l.location_id === state.character.current_location);
-  if (!currLoc) {
-    svg.innerHTML = "";
-    svg.setAttribute("height", "0");
-    return;
-  }
-
-  const W = 200, H = 145;
-  const cx = W / 2, cy = 68;
-  const curR = 9, adjR = 6, spread = 48;
-
-  const DIR_VEC = {
-    north:     [0,     -1   ],
-    south:     [0,      1   ],
-    east:      [1,      0   ],
-    west:      [-1,     0   ],
-    northeast: [0.71,  -0.71],
-    northwest: [-0.71, -0.71],
-    southeast: [0.71,   0.71],
-    southwest: [-0.71,  0.71],
-    up:        [0.45,  -0.89],
-    down:      [-0.45,  0.89],
-  };
-
-  const TYPE_COLOR = {
-    city:       "#4c82c9",
-    town:       "#4c82c9",
-    village:    "#4c8e74",
-    dungeon:    "#c94c4c",
-    wilderness: "#4caf6a",
-    forest:     "#4caf6a",
-    road:       "#9a8c6e",
-    room:       "#7a7a8c",
-  };
-
-  function nodeColor(t) { return TYPE_COLOR[t] || "#7a7a8c"; }
-  function svgEsc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function f(n) { return n.toFixed(1); }
-
-  let edges = "";
-  let adjNodes = "";
-  const connections = currLoc.connections || {};
-
-  // Some campaigns name exits descriptively ("urgons_cabin", "shop", "inn")
-  // instead of using compass directions -- those have no entry in DIR_VEC
-  // and were previously skipped entirely, silently vanishing from the map
-  // even though they still work as clickable exits in the panel above.
-  // Give each one a synthetic position, spaced evenly around the circle,
-  // instead of dropping it.
-  const entries = Object.entries(connections);
-  const unknownDirs = entries.filter(([dir]) => !DIR_VEC[dir.toLowerCase()]);
-  const unknownAngleStep = unknownDirs.length ? (2 * Math.PI) / unknownDirs.length : 0;
-  let unknownIndex = 0;
-
-  for (const [dir, destId] of entries) {
-    let vec = DIR_VEC[dir.toLowerCase()];
-    if (!vec) {
-      const angle = unknownIndex * unknownAngleStep;
-      vec = [Math.sin(angle), -Math.cos(angle)];
-      unknownIndex++;
+  let lines = "", boxes = "";
+  const drawn = new Set();
+  for (const id of cells.keys()) {
+    const room = state.locations.find(l => l.location_id === id);
+    for (const [, other] of room.is_visited ? _mapExits(room) : []) {
+      const key = [id, other].sort().join("|");
+      if (!cells.has(other) || drawn.has(key)) continue;
+      drawn.add(key);
+      const [x1, y1] = pos(id), [x2, y2] = pos(other);
+      const onPath = towards && ((id === current.location_id && other === towards) || (other === current.location_id && id === towards));
+      lines += `<line class="map-path${onPath ? " map-path-goal" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
     }
-
-    const tx = cx + vec[0] * spread;
-    const ty = cy + vec[1] * spread;
-    const destLoc = state.locations.find(l => l.location_id === destId);
-    const color = nodeColor(destLoc?.location_type);
-    const name = destLoc ? destLoc.name : destId;
-    const short = name.length > 11 ? name.slice(0, 10) + "…" : name;
-    const visited = destLoc?.is_visited;
-    const nodeOpacity = visited ? "0.75" : "0.35";
-    const textFill = visited ? "#9a9aaa" : "#555568";
-    const desc = destLoc?.description || "";
-
-    edges += `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(tx)}" y2="${f(ty)}" stroke="#2e2e3e" stroke-width="1.5"/>`;
-
-    const labelAbove = vec[1] <= -0.3;
-    const lx = f(tx);
-    const ly = f(labelAbove ? ty - adjR - 3 : ty + adjR + 9);
-    const anchor = vec[0] < -0.3 ? "end" : vec[0] > 0.3 ? "start" : "middle";
-
-    adjNodes += `<g class="minimap-dest" style="cursor:pointer" data-name="${svgEsc(name)}" data-desc="${svgEsc(desc)}">` +
-      `<circle cx="${f(tx)}" cy="${f(ty)}" r="${adjR}" fill="${color}" opacity="${nodeOpacity}" stroke="#1e1e28" stroke-width="1"/>` +
-      `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="7" fill="${textFill}">${svgEsc(short)}</text>` +
+  }
+  for (const id of cells.keys()) {
+    const room = state.locations.find(l => l.location_id === id);
+    const [x, y] = pos(id);
+    const here = id === current.location_id;
+    const dir = exitTo.get(id);
+    const route = here || dir ? null : _mapRoute(current.location_id, id);
+    const cls = ["minimap-dest", here ? "map-here" : room.is_visited ? "map-seen" : "map-new",
+                 dir || route ? "map-walk" : "", id === goal ? "map-goal" : ""].join(" ");
+    const tip = here ? "You are here." : dir ? "Click to go there."
+      : route ? `Click to walk there (${route.length} rooms).` : "";
+    // the name is the picture's text alternative: in the tooltip on hover, and read by a screen reader
+    boxes += `<g class="${cls}" data-name="${esc_(room.name)}" data-desc="${esc_(tip)}" aria-label="${esc_(room.name + ". " + tip)}"` +
+      (dir || route ? ` data-room="${esc_(id)}" role="button" tabindex="0">` : ` role="img">`) +
+      (here ? `<rect class="map-pulse" x="${x - bw / 2 - 3}" y="${y - bh / 2 - 3}" width="${bw + 6}" height="${bh + 6}" rx="11"/>` : "") +
+      `<rect class="map-room" x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8"/>` +
+      `<path class="map-icon" transform="translate(${x - 11} ${y - 11}) scale(0.92)" d="${_mapIcon(room.name)}"/>` +
+      (id === goal || id === towards ? `<text class="map-star" x="${x + bw / 2 - 2}" y="${y - bh / 2 + 4}" text-anchor="middle">★</text>` : "") +
+      (dir === "up" || dir === "down" ? `<text class="map-floor" x="${x - bw / 2 + 5}" y="${y - bh / 2 + 3}">${dir === "up" ? "▲" : "▼"}</text>` : "") +
       `</g>`;
   }
 
-  const currColor = nodeColor(currLoc.location_type);
-  const currShort = currLoc.name.length > 14 ? currLoc.name.slice(0, 13) + "…" : currLoc.name;
-
-  const currNode =
-    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${curR + 3}" fill="none" stroke="#c9a84c" stroke-width="0.75" opacity="0.35"/>` +
-    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${curR}" fill="${currColor}" stroke="#c9a84c" stroke-width="1.5"/>` +
-    `<circle cx="${f(cx)}" cy="${f(cy)}" r="2.5" fill="#c9a84c"/>` +
-    `<text x="${f(cx)}" y="${f(cy + curR + 10)}" text-anchor="middle" font-size="8" fill="#c9a84c" font-weight="bold">${svgEsc(currShort)}</text>`;
-
-  // Tiny compass indicator
-  const compass =
-    `<text x="${W - 5}" y="10" text-anchor="end" font-size="7" fill="#3a3a4a">N▲</text>`;
-
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const xs = [...cells.values()].map(c => c[0] * w), ys = [...cells.values()].map(c => c[1] * h);
+  // at least four cells wide, so the pictures stay large; wider only when the area needs it
+  const width = Math.max(4 * w, Math.max(...xs) - Math.min(...xs) + bw + 12);
+  const midX = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const top = Math.min(...ys) - bh / 2 - 16, height = Math.max(...ys) + bh / 2 + 8 - top;
+  const north = `<text class="map-north" x="${midX + width / 2 - 4}" y="${top + 10}" text-anchor="end">N ▲</text>`;
+  svg.setAttribute("viewBox", `${midX - width / 2} ${top} ${width} ${height}`);
   svg.setAttribute("width", "100%");
-  svg.setAttribute("height", H);
-  svg.innerHTML = edges + adjNodes + currNode + compass;
+  svg.removeAttribute("height");
+  svg.style.aspectRatio = `${width} / ${height}`;
+  svg.innerHTML = lines + boxes + north;
   initMiniMapTooltip(svg);
 }
 
@@ -5571,6 +5898,17 @@ function initMiniMapTooltip(svg) {
     tip.style.top = `${Math.max(4, y)}px`;
   }
 
+  svg.addEventListener("click", (evt) => {
+    const g = evt.target.closest(".minimap-dest");
+    if (g && g.dataset.room) {
+      tip.classList.remove("visible");
+      _walkTo(g.dataset.room);
+    }
+  });
+  svg.addEventListener("keydown", (evt) => {
+    const g = evt.target.closest(".minimap-dest");
+    if (g && g.dataset.room && (evt.key === "Enter" || evt.key === " ")) { evt.preventDefault(); _walkTo(g.dataset.room); }
+  });
   svg.addEventListener("mouseover", (evt) => {
     const g = evt.target.closest(".minimap-dest");
     if (g) showTip(g, evt);
@@ -5634,6 +5972,7 @@ async function moveCharacter(direction) {
     if (_currentTab === "npcs") loadNPCs();
     if (_currentTab === "memories") loadMemories();
     if (newLoc.pending_encounter) {
+      _mapStopWalk = true;
       // A staged on-enter encounter is mandatory -- the player cannot
       // safely stay ignorant of it the way they can an ordinary room (the
       // very next move attempt would already refuse to let them leave), so
@@ -7220,8 +7559,8 @@ async function openCombatModal() {
     living.forEach(npc => {
       const label = document.createElement("label");
       label.style.cssText = "display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;border-bottom:1px solid var(--border)";
-      label.innerHTML = `<input type="checkbox" data-npc-id="${npc.id}" style="accent-color:var(--red)">
-        <span><b>${esc(npc.name)}</b> &nbsp;<span style="color:var(--text-muted);font-size:11px">CR ${esc(npc.challenge_rating || '0')} · ${esc(npc.race)}</span></span>
+      label.innerHTML = `<input type="checkbox" data-npc-id="${npc.id}" style="accent-color:var(--red)"${npc.fight_settled ? " disabled" : ""}>
+        <span><b>${esc(npc.name)}</b>${npc.fight_settled ? " <i>(settled without a fight)</i>" : ""} &nbsp;<span style="color:var(--text-muted);font-size:11px">CR ${esc(npc.challenge_rating || '0')} · ${esc(npc.race)}</span></span>
         <span style="margin-left:auto;font-size:11px;color:var(--green)">HP ${npc.hp}/${npc.max_hp}</span>`;
       list.appendChild(label);
     });
@@ -7264,7 +7603,13 @@ async function confirmStartCombat() {
   }
 }
 
+let _trackerShowedFight = false;
+
 function renderCombatTracker(encounter) {
+  if (!!encounter !== _trackerShowedFight) {       // a fight began or ended: portraits may change with it
+    _trackerShowedFight = !!encounter;
+    loadPartyInRoom();
+  }
   if (!encounter) {
     $("combat-tracker").classList.add("hidden");
     $("combat-start-btn").style.display = "";
@@ -7759,6 +8104,14 @@ function showChapterTransition(ev, mine) {
   // acknowledged instead of stacking it on top or racing it.
   if (combatResultPending) {
     combatResultPending.then(() => showChapterTransition(ev, mine));
+    return;
+  }
+  // The reply that finished the step may still be on its way or being read aloud. The pop-up covers it and reads its own
+  // note, which silenced the character's line, so wait for the reading to end (Stop ends the wait; 2 minutes at most).
+  const reading = state.ttsReader;
+  if (mine && reading && !reading.audioDone && !reading.cancelled
+      && Date.now() - (ev._heldSince ??= Date.now()) < _NPC_HOLD_MAX_MS) {
+    setTimeout(() => showChapterTransition(ev, mine), 400);
     return;
   }
   const dupKey = `${ev.character_id}:${ev.chapter}`;
@@ -8265,7 +8618,7 @@ function showWaitingSplash() {
   const splash = document.createElement("div");
   splash.id = "splash";
   splash.innerHTML = `
-    <h2>Amelia Project</h2>
+    ${$("logo-large").innerHTML}
     <p id="splash-status">Waiting for the host to start a campaign…</p>
     <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="becomeHost()">I am the Host</button>
@@ -8667,3 +9020,15 @@ document.addEventListener("keydown", (e) => {
   if (m && !m.classList.contains("hidden") && e.key === "Escape") closeWelcome();
   if (e.target && e.target.id === "engine-version" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showWelcome(); }
 });
+
+// ── Top-bar menu ─────────────────────────────────────────────────────────────
+{
+  const button = $("menu-btn"), menu = $("topbar-menu");
+  const show = open => {
+    menu.classList.toggle("hidden", !open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  // capture phase, so choosing an item (which opens its own window) or clicking anywhere else closes the menu
+  document.addEventListener("click", evt => show(button.contains(evt.target) && menu.classList.contains("hidden")), true);
+  document.addEventListener("keydown", evt => { if (evt.key === "Escape") show(false); });
+}

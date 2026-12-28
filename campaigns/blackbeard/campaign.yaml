@@ -1,0 +1,1147 @@
+schema_version: 2
+name: The Hunt for Black-beard
+author: Captain Charles Johnson
+author_url: https://www.gutenberg.org/ebooks/40580
+cover_title: The Hunt for Black-beard
+cover_author: from A General History of the Pyrates, 1724
+foreword: Adapted for the Amelia Project from the chapter on Captain Teach in A General History of the Pyrates (1724),
+  which is in the public domain. The hunt and the battle follow that book. The fights in the tavern, on the trader's
+  deck and at the lookout's landing were invented for this adventure, and the grimmest details are left out.
+description: 1718. Black-beard is robbing the rivers of Carolina and his own Governor will not stop him. Sail with
+  Lieutenant Maynard to hunt him down.
+setting: 'The coasts and rivers of Virginia and North Carolina in November 1718, in the age of sail. Lieutenant
+  Maynard''s two sloops carry small arms and cutlasses only: they have no cannon or guns of any kind mounted.'
+tone: 'brisk sea adventure: secrecy, danger and courage; fighting is exciting but never gory'
+genre: fantasy
+open_chapter_exits: true
+trading_post: false
+narrator_tools_off:
+- move_npc
+- npc_follows
+- npc_stays
+- create_item
+- create_npc
+- reveal_clue
+- give_item
+- take_item
+- alter_npc
+- kill_npc
+- move_item
+starting_location: council_chamber
+protagonist_name: Will Carter
+protagonist_class: Fighter
+auto_loot: false
+story_hook: You are a young sailor in Virginia, and word has gone quietly round that a Lieutenant needs brave hands
+  for a secret voyage.
+character_classes:
+- archetype: Fighter
+  name: Sailor of the Pearl
+  description: A man-of-war's hand, trained with cutlass and pistol.
+- archetype: Rogue
+  name: River Scout
+  description: Knows the creeks, and can move without being seen.
+- archetype: Ranger
+  name: Sharpshooter
+  description: A steady hand with a musket.
+- archetype: Bard
+  name: Ship's Fiddler
+  description: Quick of tongue, good at talking people round.
+- archetype: Cleric
+  name: Surgeon's Mate
+  description: Patches up the wounded.
+protagonist_starting_equipment:
+- name: Cutlass
+  description: A short, heavy sailor's sword.
+  item_type: weapon
+  properties:
+    damage_dice: 1d6
+    damage_type: slashing
+- name: Flintlock Pistol
+  description: A sailor's pistol, with a bag of powder and shot to load it again.
+  item_type: weapon
+  properties:
+    damage_dice: 1d8
+    damage_type: piercing
+- name: Thick Sailor's Jerkin
+  description: A tough leather jerkin, stiff with tar and salt.
+  item_type: armor
+  properties:
+    armor_class: 20
+    armor_type: heavy
+    max_dex_bonus: 0
+    strength_req: 0
+    item_type: armor
+chapters:
+- The Planters' Plea
+- Up the River
+- Okerecock Inlet
+- The Pyrate's Sloop
+- Bath-Town
+chapter_starting_locations:
+  Up the River: sloop_deck
+  Okerecock Inlet: inlet_anchorage
+  Bath-Town: storehouse
+chapter_transitions:
+  Up the River: On 17 November the two sloops slip out of the James River, telling nobody where they are bound.
+  Okerecock Inlet: By the evening of the 21st the sloops reach the mouth of Okerecock Inlet, and there lies the
+    pirate.
+  The Pyrate's Sloop: The pirate captain is dead, and those who boarded with him have fallen or jumped into the
+    water.
+  Bath-Town: Maynard sails to Bath-Town to get help for his wounded men, and to look into certain storehouses.
+glossary:
+- terms:
+  - sloop
+  means: A small sailing ship with one mast.
+- terms:
+  - cutlass
+  - cutlash
+  means: A short, broad sword used by sailors.
+- terms:
+  - quarter
+  - quarters
+  means: 'Mercy: letting an enemy surrender and live.'
+- terms:
+  - ballast
+  means: Heavy weight carried low in a ship to keep her steady.
+- terms:
+  - broadside
+  means: All the guns on one side of a ship firing together.
+- terms:
+  - grenadoes
+  - grenado
+  means: Bottles packed with gunpowder and thrown like bombs.
+- terms:
+  - hogshead
+  - hogsheads
+  means: A very large barrel.
+- terms:
+  - pyrate
+  - pyrates
+  means: The old spelling of pirate.
+locations:
+- id: council_chamber
+  name: The Council Chamber at Williamsburg
+  type: indoor
+  chapter: The Planters' Plea
+  description: 'The Governor''s council chamber in Virginia: a long table heaped with papers, tall windows, and
+    a proclamation freshly printed.'
+  connections:
+    east: waterfront
+  dm_notes: November 1718. Traders and planters of North Carolina have secretly asked Virginia for armed help, because
+    their own Governor will do nothing.
+  prose:
+    arrival: 'The Governor''s council chamber in Virginia: a long table heaped with papers, tall windows, and a
+      proclamation freshly printed.'
+    return: You are back at The Council Chamber at Williamsburg. A long table holds maps and papers.
+    look: A long table holds maps and papers. A printed proclamation lies on top, ending GOD SAVE THE KING. The
+      door east leads to the waterfront road.
+    listen: Quills scratch somewhere near, and carts rumble past outside.
+    examine: The proclamation offers one hundred pounds for Edward Teach, called Black-Beard, and smaller sums for
+      his officers and men.
+    ambient:
+    - Papers stir in the draught.
+    - A clock ticks slowly.
+  nudge: The Governor wants help against a pirate. Talk to him.
+  hint_more: 'Say: "Tell me about Black-beard and the reward."'
+- id: waterfront
+  name: The Kicquetan Waterfront
+  type: outdoor
+  chapter: The Planters' Plea
+  description: A muddy waterfront on the James River, with two small sloops alongside and the tall masts of two
+    men of war lying farther out.
+  connections:
+    west: council_chamber
+    north: anchor_tavern
+    east: sloop_deck
+  dm_notes: The expedition is being fitted out in secret. Do not let anyone speak of it loudly.
+  prose:
+    arrival: A muddy waterfront on the James River, with two small sloops alongside and the tall masts of two men
+      of war lying farther out.
+    return: You are back at The Kicquetan Waterfront. Two small sloops are being loaded with powder and shot.
+    look: Two small sloops are being loaded with powder and shot. A lantern sign to the north marks the Anchor Tavern.
+      The council chamber is west.
+    listen: Water slaps the pilings. Ropes creak and gulls quarrel.
+    examine: The sloops carry plenty of small arms but not one great gun. They are small so they can creep up shallow
+      rivers.
+    ambient:
+    - A gull screams overhead.
+    - A rope groans against a post.
+  nudge: Lieutenant Maynard is gathering his crew here. Check the Anchor Tavern first, then talk to the Lieutenant.
+  hint_more: 'Go north to the tavern and deal with the listeners, then say to Maynard: "I want to sail with you."'
+- id: anchor_tavern
+  name: The Anchor Tavern
+  type: indoor
+  chapter: The Planters' Plea
+  description: A low, smoky tavern by the river, with sticky tables, pewter mugs and a back door to the alley.
+  connections:
+    south: waterfront
+  dm_notes: Invented for this adventure to add a fight; it is not in the book.
+  prose:
+    arrival: A low, smoky tavern by the river, with sticky tables, pewter mugs and a back door to the alley.
+    return: You are back at The Anchor Tavern. Overturned stools lie near the back door.
+    look: Overturned stools lie near the back door. A table in the corner is covered in spilled drink. South is
+      the waterfront.
+    listen: The fire spits, and the shutters bang in the wind.
+    examine: Scratched into the corner table is a rough drawing of two sloops and an arrow pointing south.
+    ambient:
+    - A shutter bangs.
+    - The fire hisses.
+  nudge: Two men here are listening for news of the expedition. Stop them before they carry it away.
+  hint_more: To avoid a fight, trick them with a false story about where the sloops are bound.
+  encounters:
+  - id: tavern_spies
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: pirate_spy
+      count: 2
+      name: Pirate's Spy
+    behavior: Spies for the pirate. They try to fight their way to the back door.
+    situation: Two sailors in the corner fall silent as you come in. One has a knife stuck in the table beside a
+      drawing of the sloops.
+    canon_note: Invented for this adventure to add a fight; it is not in the book.
+    alt_approach:
+      name: Feed them a false story
+      skill: Deception
+      ability: cha
+      dc: 11
+      success: You complain loudly that the sloops are bound north for Maryland. The two men swallow it and drink
+        on.
+      failure: 'They do not believe a word. But they will not risk a fight by daylight: they spit, snatch up their
+        knife and slink out by the back door.'
+      failure_forces_combat: false
+- id: sloop_deck
+  name: The Deck of Maynard's Sloop
+  type: outdoor
+  chapter: Up the River
+  description: The open deck of a small sloop with a very low side, long oars stacked along it, and no great guns.
+  connections:
+    west: waterfront
+    east: trading_vessel
+  dm_notes: The sloops sailed on 17 November. Maynard stops every boat going up, so that no warning can travel ahead.
+  prose:
+    arrival: The open deck of a small sloop with a very low side, long oars stacked along it, and no great guns.
+    return: You are back at The Deck of Maynard's Sloop. Muskets and cutlasses are lashed near the mast.
+    look: Muskets and cutlasses are lashed near the mast. The side is hardly a foot above the water. A trading vessel
+      lies ahead to the east.
+    listen: Oars knock, canvas flaps, and the water whispers along the hull.
+    examine: With so low a side, anyone on this deck would be wide open to enemy shot.
+    ambient:
+    - The deck lifts gently.
+    - An oar knocks on wood.
+  nudge: Stop the boats on the river and find out where the pirate is lurking. Then report to the Lieutenant.
+  hint_more: 'Go east to the trading vessel and on to the landing, then tell Maynard: "The pirate is lurking at
+    Okerecock."'
+- id: trading_vessel
+  name: The Trader's Deck
+  type: outdoor
+  chapter: Up the River
+  description: The cluttered deck of a river trading vessel, packed with casks and bales under a patched sail.
+  connections:
+    west: sloop_deck
+    east: lookout_landing
+  dm_notes: Invented for this adventure to add a fight; it is not in the book. The book says Maynard stopped all
+    boats to keep word from reaching Black-beard.
+  prose:
+    arrival: The cluttered deck of a river trading vessel, packed with casks and bales under a patched sail.
+    return: You are back at The Trader's Deck. Casks and bales crowd the deck.
+    look: Casks and bales crowd the deck. One hatch stands open. East is a wooded river landing; west is Maynard's
+      sloop.
+    listen: Casks creak against their ropes.
+    examine: Some casks of rum and bags of cocoa carry French marks, though this trader claims never to have met
+      a pirate.
+    ambient:
+    - A cask shifts.
+    - The patched sail slaps.
+  nudge: These traders do business with the pirate. Stop them warning him.
+  hint_more: To avoid a fight, warn them that helping a pirate is a hanging matter.
+  encounters:
+  - id: smugglers
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: smuggler
+      count: 2
+      name: Smuggler
+    behavior: They fight to get their skiff away.
+    situation: Two tough deckhands snatch up boat hooks and start to lower a skiff, to row ahead with a warning.
+    canon_note: Invented for this adventure to add a fight; it is not in the book.
+    alt_approach:
+      name: Warn them of the law
+      skill: Intimidation
+      ability: cha
+      dc: 11
+      success: You tell them that helping a pirate is a hanging matter. They drop their boat hooks and sit down.
+      failure: They laugh at you, until the Lieutenant's sloop draws alongside with muskets showing. Grumbling,
+        they haul the skiff back aboard.
+      failure_forces_combat: false
+- id: lookout_landing
+  name: The Lookout's Landing
+  type: outdoor
+  chapter: Up the River
+  description: A rotting plank landing among reeds and dark trees, with a heap of dry brush ready to be lit as a
+    signal.
+  connections:
+    west: trading_vessel
+    east: inlet_anchorage
+  dm_notes: Invented for this adventure to add a fight; it is not in the book.
+  prose:
+    arrival: A rotting plank landing among reeds and dark trees, with a heap of dry brush ready to be lit as a signal.
+    return: You are back at The Lookout's Landing. A signal fire is laid but not lit.
+    look: A signal fire is laid but not lit. A path ends at the planks. The trading vessel is west.
+    listen: Reeds hiss. A heron croaks somewhere out of sight.
+    examine: From here a watcher would see any sail coming long before it reached the inlet.
+    ambient:
+    - Reeds rustle.
+    - A heron flaps away.
+  nudge: A pirate keeps watch here and means to light a signal. Stop him.
+  hint_more: To avoid a fight, creep up and soak the signal fire.
+  encounters:
+  - id: lookout
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: lookout
+      count: 1
+      name: Pirate Lookout
+    behavior: He fights to get the fire lit.
+    situation: A lean man with a pistol in his belt crouches by the signal fire, striking a flint.
+    canon_note: Invented for this adventure to add a fight; it is not in the book.
+    alt_approach:
+      name: Creep up and soak the fire
+      skill: Stealth
+      ability: dex
+      dc: 11
+      success: You slip through the reeds and drench the brush. He curses and runs off into the swamp with no way
+        to signal.
+      failure: A plank cracks under you. He takes fright, drops his flint in the wet and flees into the swamp, soaked
+        to the knees. The fire is never lit.
+      failure_forces_combat: false
+- id: inlet_anchorage
+  name: The Anchorage at Okerecock Inlet
+  type: outdoor
+  chapter: Okerecock Inlet
+  description: A sloop's deck at anchor on a still evening, at the mouth of a shallow, crooked inlet.
+  connections:
+    west: lookout_landing
+    east: shoals
+  dm_notes: 21 November, evening. Black-beard has been warned by letter but only half believes it. He sits up all
+    night drinking with the master of a trading sloop.
+  prose:
+    arrival: A sloop's deck at anchor on a still evening, at the mouth of a shallow, crooked inlet.
+    return: You are back at The Anchorage at Okerecock Inlet. Shoals show pale under the water.
+    look: Shoals show pale under the water. Far up the inlet a single light burns on another sloop. East lies the
+      channel.
+    listen: Across the water, faint and far, comes the noise of late drinking.
+    examine: The channel twists so badly that no pilot would try it in the dark.
+    ambient:
+    - A far light flickers.
+    - The anchor cable creaks.
+  nudge: It is too dark to go in. In the morning, go east into the shoals.
+  hint_more: Go east.
+- id: shoals
+  name: The Shoals of the Inlet
+  type: outdoor
+  chapter: Okerecock Inlet
+  description: A narrow channel of brown shallows in grey morning light, with sand banks close on either hand and
+    no wind at all.
+  connections:
+    west: inlet_anchorage
+    down: hold
+  dm_notes: Black-beard cut his cable and then ran aground. Maynard threw out ballast and water and rowed straight
+    at him.
+  prose:
+    arrival: A narrow channel of brown shallows in grey morning light, with sand banks close on either hand and
+      no wind at all.
+    return: You are back at The Shoals of the Inlet. Sand banks crowd the channel.
+    look: Sand banks crowd the channel. Heavy ballast stones lie stacked where they can be heaved over. East, the
+      pirate sloop is very near.
+    listen: Keels scrape sand. Water pours from the oar blades.
+    examine: Lighten the vessel and it may float over the bank that holds it back.
+    ambient:
+    - Sand grinds under the hull.
+    - Gun smoke drifts low.
+  nudge: The sloop is too heavy for the shallows. Help throw weight overboard, then go on.
+  hint_more: Go down into the hold.
+- id: bows
+  name: The Bows of Maynard's Sloop
+  type: outdoor
+  chapter: Okerecock Inlet
+  description: The front of the sloop, scarred by shot and wreathed in thick smoke, hard against the side of the
+    pirate vessel.
+  connections:
+    down: hold
+    east: pirate_deck
+  dm_notes: 22 November 1718. Black-beard boards with fourteen men under the smoke, thinking the crew dead.
+  prose:
+    arrival: The front of the sloop, scarred by shot and wreathed in thick smoke, hard against the side of the pirate
+      vessel.
+    return: You are back at The Bows of Maynard's Sloop. Smoke hangs thick.
+    look: Smoke hangs thick. The broken necks of powder bottles lie about. A hatch with two ladders leads down;
+      the pirate deck is east.
+    listen: Water sucks between the two hulls, and loose tackle swings and bangs.
+    examine: The grenadoes were bottles filled with powder, shot and scraps of iron.
+    ambient:
+    - Smoke rolls over the deck.
+    - A splinter drops.
+  nudge: Black-beard is coming over the bows. Fight beside the Lieutenant.
+  hint_more: Attack Black-beard. Watch your health and use what you carry.
+  encounters:
+  - id: black_beard
+    trigger: on_enter
+    once: true
+    npc_participant: Black-beard
+    behavior: He fights with great fury and never asks for quarter.
+    situation: Out of the smoke comes a huge man with a black beard twisted with ribbons, pistols slung across his
+      chest and lighted matches smoking under his hat.
+    canon_note: 'The book''s climax: Maynard and Black-beard fire, then fight with swords; Black-beard falls after
+      many wounds.'
+    book_excerpt:
+      text: Black-beard enters with fourteen Men, over the Bows of Maynard's Sloop
+      citation: p. 8
+- id: hold
+  name: The Hold of Maynard's Sloop
+  type: indoor
+  chapter: Okerecock Inlet
+  description: A dark, cramped hold with two ladders set ready in the hatchway.
+  connections:
+    up: bows
+    aft: shoals
+  dm_notes: Maynard sends every man below to escape another broadside and waits on deck to give the signal.
+  prose:
+    arrival: A dark, cramped hold with two ladders set ready in the hatchway.
+    return: You are back at The Hold of Maynard's Sloop. Two ladders lead up to the light.
+    look: Two ladders lead up to the light. Racks for pistols and swords line the sides. The bows are above.
+    listen: Water gurgles against the planks, very close.
+    examine: The ladders are set side by side so that many can climb out at once.
+    ambient:
+    - A plank creaks.
+    - Light shifts in the hatch.
+  nudge: The Lieutenant wants the crew hidden and ready. Come down here, then climb back up to fight.
+  hint_more: Go down, then up.
+- id: pirate_deck
+  name: The Deck of Black-beard's Sloop
+  type: outdoor
+  chapter: The Pyrate's Sloop
+  description: A pirate sloop lying crooked near the shore, her deck littered with bottles, spent pistols and torn
+    cordage.
+  connections:
+    west: bows
+    down: powder_room
+    north: pirate_tent
+  dm_notes: The other sloop, the Ranger, attacks the men left aboard until they cry for quarter.
+  prose:
+    arrival: A pirate sloop lying crooked near the shore, her deck littered with bottles, spent pistols and torn
+      cordage.
+    return: You are back at The Deck of Black-beard's Sloop. Bottles roll in the scuppers.
+    look: Bottles roll in the scuppers. A hatch leads down toward the powder. A path of sand north leads to a tent
+      ashore.
+    listen: The hull groans on the sand. Rigging taps the mast.
+    examine: Small guns stand along the side, still foul from firing.
+    ambient:
+    - A bottle rolls.
+    - The black flag stirs.
+  nudge: Some pirates have not given up. Make them surrender.
+  hint_more: Fight them, or call on them to take quarter.
+  encounters:
+  - id: last_pirates
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: boarder
+      count: 2
+      name: Black-beard's Pirate
+    behavior: They fight, but would rather live.
+    situation: Two pirates crouch behind the mast with cutlasses, looking wildly from you to the water.
+    canon_note: The book says those left aboard cried for quarter.
+    alt_approach:
+      name: Offer them quarter
+      skill: Persuasion
+      ability: cha
+      dc: 11
+      success: You shout that their captain is dead and quarter will be given. The cutlasses clatter to the deck.
+      failure: They think it is a trick and rush you.
+- id: powder_room
+  name: The Powder Room of the Pirate Sloop
+  type: indoor
+  chapter: The Pyrate's Sloop
+  description: A tiny, black, airless room packed with kegs, smelling sharply of gunpowder.
+  connections:
+    up: pirate_deck
+  dm_notes: Black-beard ordered him to blow up the ship. Two prisoners in the hold helped to talk him out of it.
+  prose:
+    arrival: A tiny, black, airless room packed with kegs, smelling sharply of gunpowder.
+    return: You are back at The Powder Room of the Pirate Sloop. Kegs are stacked to the beams.
+    look: Kegs are stacked to the beams. Scorch marks and a trail of spilled powder cross the floor. The deck is
+      above.
+    listen: Your own breathing sounds very loud.
+    examine: One spark here would blow the sloop and everyone near her to pieces.
+    ambient:
+    - Powder grits underfoot.
+    - The hull creaks.
+  nudge: A man has a lighted match beside the powder. Talking is safer than fighting.
+  hint_more: 'Persuade him: his captain is gone and nobody need die.'
+  encounters:
+  - id: powder_match
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: powder_guard
+      count: 1
+      name: Young Pirate with a Match
+    behavior: Loyal and frightened. He does not yet know his captain is dead.
+    situation: A young pirate stands among the kegs holding a lighted match, shaking. He was told to fire the powder
+      when his captain gave the word.
+    canon_note: In the book he can hardly be persuaded from blowing up the sloop.
+    alt_approach:
+      name: Talk him into putting out the match
+      skill: Persuasion
+      ability: cha
+      dc: 10
+      success: You tell him gently that no word is ever coming. He looks at the match for a long moment and pinches
+        it out.
+      failure: He will not listen, until two prisoners in the hold add their pleading to yours. At last, weeping,
+        he puts out the match.
+      failure_forces_combat: false
+- id: pirate_tent
+  name: The Pirates' Tent Ashore
+  type: outdoor
+  chapter: The Pyrate's Sloop
+  description: A sailcloth tent on the sand, stacked with hogsheads of sugar and bags of cocoa.
+  connections:
+    south: pirate_deck
+    east: storehouse
+  dm_notes: The letters show dealings between Black-beard, Governor Eden, the secretary Knight and traders at New
+    York.
+  prose:
+    arrival: A sailcloth tent on the sand, stacked with hogsheads of sugar and bags of cocoa.
+    return: You are back at The Pirates' Tent Ashore. Sugar and cocoa are piled high, with a barrel of indigo and
+      a bale of cotton.
+    look: Sugar and cocoa are piled high, with a barrel of indigo and a bale of cotton. A sea chest stands open.
+      The sloop is south.
+    listen: Sailcloth cracks in the breeze.
+    examine: 'Some of the casks bear French marks: cargo from a ship that was not found empty at all.'
+    ambient:
+    - The canvas flaps.
+    - Sand hisses against a cask.
+  nudge: The pirate's papers may show who helped him. Press the Take button beside the letters.
+  hint_more: Press Take beside Black-beard's Letters.
+- id: storehouse
+  name: The Governor's Storehouse at Bath-Town
+  type: indoor
+  chapter: Bath-Town
+  description: A long timber storehouse crammed to the rafters with hogsheads of sugar.
+  connections:
+    west: pirate_tent
+  dm_notes: Maynard seizes the sixty hogsheads here, and twenty more from Mr. Knight.
+  prose:
+    arrival: A long timber storehouse crammed to the rafters with hogsheads of sugar.
+    return: You are back at The Governor's Storehouse at Bath-Town. Rows of hogsheads fill the floor.
+    look: Rows of hogsheads fill the floor. A clerk's desk stands by the door with a ledger open on it.
+    listen: Mice scurry, and the old timbers tick.
+    examine: Sixty hogsheads are set apart as the Governor's share of a prize that was never lawful.
+    ambient:
+    - Dust turns in the light.
+    - A mouse scrabbles.
+  nudge: Talk to Israel Hands about his old captain, then show the Lieutenant what you found.
+  hint_more: 'Ask Hands about the pistols. Then say to Maynard: "Here are the letters and the sugar."'
+bestiary:
+  pirate_spy:
+    name: Pirate's Spy
+    size: Medium
+    type: humanoid
+    ac: 11
+    hp: 7
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 11
+      int: 10
+      wis: 10
+      cha: 10
+    cr: 1/8
+    attacks:
+    - name: Knife
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: piercing
+    traits: []
+  smuggler:
+    name: Smuggler
+    size: Medium
+    type: humanoid
+    ac: 11
+    hp: 8
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 11
+      int: 10
+      wis: 10
+      cha: 10
+    cr: 1/8
+    attacks:
+    - name: Boat hook
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+  lookout:
+    name: Pirate Lookout
+    size: Medium
+    type: humanoid
+    ac: 12
+    hp: 11
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 11
+      int: 10
+      wis: 10
+      cha: 10
+    cr: 1/8
+    attacks:
+    - name: Cutlass
+      attack_bonus: 3
+      damage_dice: 1d6
+      damage_type: slashing
+    traits: []
+  boarder:
+    name: Black-beard's Pirate
+    size: Medium
+    type: humanoid
+    ac: 12
+    hp: 9
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 11
+      int: 10
+      wis: 10
+      cha: 10
+    cr: 1/8
+    attacks:
+    - name: Cutlass
+      attack_bonus: 2
+      damage_dice: 1d6
+      damage_type: slashing
+    traits: []
+  powder_guard:
+    name: Young Pirate with a Match
+    size: Medium
+    type: humanoid
+    ac: 10
+    hp: 6
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 12
+      dex: 12
+      con: 11
+      int: 10
+      wis: 10
+      cha: 10
+    cr: 1/8
+    attacks:
+    - name: Fists
+      attack_bonus: 1
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+npcs:
+- name: Will Carter
+  race: Human
+  role: protagonist
+  personality:
+    traits: A quick, willing young sailor who keeps his eyes open and his mouth shut when secrets matter.
+    ideals: Courage, and fair dealing even with an enemy.
+    bonds: His shipmates under Lieutenant Maynard.
+    flaws: He is eager to prove himself and can rush in.
+  history: A young sailor in Virginia who has signed on for a secret voyage. He is invented for this adventure.
+  voice: Plain, eager sailor's talk.
+  goals: Sail with the Lieutenant and see the hunt through.
+  secrets: ''
+  location: council_chamber
+  hp: 12
+  armor_class: 12
+  challenge_rating: '0'
+  fate: alive
+  known_from_start: true
+  known_relationships: []
+  notable_quotes: []
+- name: Governor Spotswood
+  race: Human
+  role: npc
+  personality: A firm, formal Governor who speaks in the language of laws and proclamations; he means to act when
+    others will not.
+  history: Lieutenant Governor of Virginia. A deputation from North Carolina has asked him secretly for help against
+    the pirate.
+  voice: Long, formal, official sentences, as in a proclamation.
+  goals: Take or destroy Black-beard.
+  secrets: ''
+  location: council_chamber
+  hp: 12
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Lieutenant Maynard
+    description: The experienced officer he has chosen to command the two sloops.
+    source: p. 5
+    standing: superior
+    known_before_story: true
+  - npc: Black-beard
+    description: The pirate he has set a price of one hundred pounds upon.
+    source: p. 5
+    standing: enemy
+    known_before_story: true
+  - npc: Will Carter
+    description: A young sailor who has volunteered for the voyage; he speaks to him formally.
+    source: p. 5
+    standing: stranger
+    known_before_story: false
+  notable_quotes: []
+- name: Lieutenant Maynard
+  race: Human
+  role: npc
+  personality: 'An experienced officer of great bravery and resolution: calm, careful and very hard to turn back.'
+  history: First Lieutenant of the man of war Pearl, given command of two small sloops to take the pirate. The sloops
+    have small arms but no guns mounted.
+  voice: Short, cool and exact, even under fire.
+  goals: Find Black-beard and take him, though he has no great guns.
+  secrets: ''
+  location: waterfront
+  hp: 30
+  armor_class: 15
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Governor Spotswood
+    description: The Governor who hired the sloops and gave him this command.
+    source: p. 5
+    standing: subordinate
+    known_before_story: true
+  - npc: Black-beard
+    description: The pirate he has come to take, and will not let slip away.
+    source: p. 7
+    standing: enemy
+    known_before_story: false
+  - npc: Will Carter
+    description: A young hand in his crew, whom he expects to obey and keep quiet.
+    source: p. 5
+    standing: subordinate
+    known_before_story: true
+  notable_quotes:
+  - text: You may see by our Colours we are no Pyrates.
+    citation: p. 7
+    location: shoals
+  - text: I cannot spare my Boat, but I will come aboard of you as soon as I can, with my Sloop.
+    citation: p. 7
+    location: shoals
+  location_by_chapter:
+    Up the River: sloop_deck
+    Okerecock Inlet: inlet_anchorage
+    The Pyrate's Sloop: pirate_deck
+    Bath-Town: storehouse
+  scene_locations:
+  - shoals
+  - bows
+- name: Black-beard
+  race: Human
+  role: npc
+  personality: A fierce, fearless and savage pirate captain who likes to make even his own men afraid of him.
+  history: Edward Teach, a Bristol man who sailed in privateers and then turned pirate. His great black beard has
+    made him feared all along the coast.
+  voice: Loud, rough and mocking, full of oaths.
+  goals: Never be taken alive.
+  secrets: ''
+  location: bows
+  hp: 22
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Lieutenant Maynard
+    description: The officer who has hunted him into his own inlet.
+    source: p. 7
+    standing: enemy
+    known_before_story: false
+  - npc: Israel Hands
+    description: Master of his sloop, whom he once shot through the knee for no reason.
+    source: p. 10
+    standing: superior
+    known_before_story: true
+  - npc: Mr. Knight
+    description: The Governor's secretary, who warns him by letter.
+    source: p. 6
+    standing: ally
+    known_before_story: true
+  - npc: Will Carter
+    description: One of the sailors come to take him; a stranger.
+    source: p. 5
+    standing: enemy
+    known_before_story: false
+  notable_quotes:
+  - text: Damnation seize my Soul if I give you Quarters, or take any from you.
+    citation: p. 7
+    location: bows
+  - text: if he did not now and then kill one of them, they would forget who he was.
+    citation: p. 10
+    location: bows
+  - text: That no Body but himself and the Devil, knew where it was, and the longest Liver should take all.
+    citation: p. 11
+    location: bows
+  present_from_order: 9
+  present_from_chapter: Okerecock Inlet
+  combat_profile:
+    attacks:
+    - name: Cutlass
+      attack_bonus: 3
+      damage_dice: 1d6+1
+      damage_type: slashing
+    traits: Fights on after many wounds.
+- name: Israel Hands
+  race: Human
+  role: npc
+  personality: A weary, lame old pirate who speaks bitterly of his captain and is anxious to save his own neck.
+  history: Once master of Black-beard's sloop. His captain shot him through the knee under the table, for no reason,
+    while they sat drinking; he says so openly and bitterly. So he was not in the fight, and was taken ashore.
+  voice: Grumbling, plain sailor's talk.
+  goals: Claim the King's pardon and escape the rope.
+  secrets: He will plead a proclamation of pardon and be allowed it.
+  location: storehouse
+  hp: 12
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Black-beard
+    description: His old captain, who shot him through the knee at table and laughed it off.
+    source: p. 10
+    standing: subordinate
+    known_before_story: true
+    address_as: the Captain
+  - npc: Will Carter
+    description: One of the Lieutenant's sailors; he has never met him.
+    source: p. 5
+    standing: stranger
+    known_before_story: false
+  notable_quotes: []
+  present_from_order: 13
+  present_from_chapter: Bath-Town
+- name: Mr. Knight
+  race: Human
+  role: npc
+  personality: A nervous, smooth official who is terrified of being found out.
+  history: Secretary to the Governor of North Carolina and collector for the province. He took twenty hogsheads
+    of the pirate's plunder.
+  voice: Careful, flustered, insisting on his honesty.
+  goals: Keep his part in it hidden.
+  secrets: He wrote to Black-beard warning him to be on his guard.
+  location: storehouse
+  hp: 12
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Black-beard
+    description: His secret partner, whom he warned that the sloops were coming.
+    source: p. 6
+    standing: ally
+    known_before_story: true
+  - npc: Lieutenant Maynard
+    description: The officer who has come to search the storehouse, whom he fears.
+    source: p. 11
+    standing: enemy
+    known_before_story: false
+  - npc: Will Carter
+    description: One of the Lieutenant's sailors, a stranger whom he would rather not have looking about.
+    source: p. 5
+    standing: stranger
+    known_before_story: false
+  notable_quotes: []
+  present_from_order: 14
+  present_from_chapter: Bath-Town
+quests:
+- name: The Planters' Plea
+  description: A pirate is robbing the river, and Virginia has been asked for help.
+  discovered: true
+  stages:
+  - description: In the Council Chamber at Williamsburg, ask Governor Spotswood about Black-beard.
+    completed: false
+    order: 1
+    chapter: The Planters' Plea
+    advance_when:
+      talked_to: Governor Spotswood
+      topic:
+      - pirate
+      - black
+      - beard
+      - teach
+      - pyrate
+      - reward
+      - help
+      at: council_chamber
+    dm_notes: He shows you the proclamation and sends you to Lieutenant Maynard.
+    staging: The scene ends when the Governor sends the player to the Kicquetan Waterfront.
+    book_dialogue: Governor Spotswood calls pyrates a "Sort of People, who may be truly called Enemies to Mankind".
+  - description: Go to the Anchor Tavern and deal with the men listening for news.
+    completed: false
+    order: 2
+    chapter: The Planters' Plea
+    advance_when:
+      location: anchor_tavern
+      encounter: tavern_spies
+    dm_notes: Invented for this adventure to add a fight; it is not in the book.
+  - description: At the Kicquetan Waterfront, offer to sail with Lieutenant Maynard.
+    completed: false
+    order: 3
+    chapter: Up the River
+    advance_when:
+      talked_to: Lieutenant Maynard
+      topic:
+      - sail
+      - join
+      - crew
+      - come
+      - spies
+      - tavern
+      at: waterfront
+    dm_notes: He takes you aboard. They sail in secret.
+    staging: The scene ends when Maynard orders everyone aboard.
+    book_dialogue: 'Note: the book gives Maynard no words here; keep him brief and secretive.'
+- name: Up the River
+  description: Keep the voyage secret and find where the pirate lies.
+  discovered: false
+  stages:
+  - description: On the Trader's Deck, stop anyone carrying a warning ahead.
+    completed: false
+    order: 4
+    chapter: Up the River
+    advance_when:
+      location: trading_vessel
+      encounter: smugglers
+    dm_notes: Invented for this adventure to add a fight; it is not in the book.
+  - description: At the Lookout's Landing, stop the signal fire.
+    completed: false
+    order: 5
+    chapter: Up the River
+    advance_when:
+      location: lookout_landing
+      encounter: lookout
+    dm_notes: Invented for this adventure to add a fight; it is not in the book.
+  - description: On the Deck of Maynard's Sloop, tell Lieutenant Maynard where the pirate is lurking.
+    completed: false
+    order: 6
+    chapter: Okerecock Inlet
+    advance_when:
+      talked_to: Lieutenant Maynard
+      topic:
+      - okerecock
+      - lurking
+      - inlet
+      - pirate
+      - found
+      at: sloop_deck
+    dm_notes: 'The boats all say the same: Okerecock Inlet.'
+    staging: The scene ends when Maynard sets course for the inlet.
+    book_dialogue: 'Note: the book says Maynard learned from the vessels he stopped where the pirate was lurking;
+      no words are quoted.'
+- name: The Fight at Okerecock
+  description: The pirate is in sight, the water is shallow and you have no great guns.
+  discovered: false
+  stages:
+  - description: Go to the Shoals of the Inlet and help lighten the sloop.
+    completed: false
+    order: 7
+    chapter: Okerecock Inlet
+    advance_when:
+      location: shoals
+    dm_notes: Over go the ballast and the water casks. Black-beard hails them and swears to give no quarter.
+    then_tell: You bend to the work with the others. Over goes the ballast, the water casks are staved, and the
+      lightened sloop begins to slide forward over the sand.
+  - description: Go down into the Hold of Maynard's Sloop and make ready.
+    completed: false
+    order: 8
+    chapter: Okerecock Inlet
+    advance_when:
+      location: hold
+    dm_notes: Pistols and swords ready; wait for the signal.
+    then_tell: Below in the dark, pistols and swords are made ready. Overhead the guns roar and the deck is swept
+      with shot; you wait for the word to climb.
+  - description: On the Bows of Maynard's Sloop, defeat Black-beard.
+    completed: false
+    order: 9
+    chapter: The Pyrate's Sloop
+    advance_when:
+      location: bows
+      encounter: black_beard
+    dm_notes: The great fight.
+- name: Powder and Papers
+  description: The captain has fallen, but the danger is not over.
+  discovered: false
+  stages:
+  - description: On the Deck of Black-beard's Sloop, make the last pirates surrender.
+    completed: false
+    order: 10
+    chapter: The Pyrate's Sloop
+    advance_when:
+      location: pirate_deck
+      encounter: last_pirates
+    dm_notes: ''
+  - description: In the Powder Room of the Pirate Sloop, save the ship from being blown up.
+    completed: false
+    order: 11
+    chapter: The Pyrate's Sloop
+    advance_when:
+      location: powder_room
+      encounter: powder_match
+    dm_notes: ''
+  - description: Take Black-beard's Letters from the Pirates' Tent Ashore.
+    completed: false
+    order: 12
+    chapter: Bath-Town
+    advance_when:
+      has_item: Black-beard's Letters
+    dm_notes: The letters name the secretary Knight and the Governor of North Carolina.
+- name: What the Pyrate Left Behind
+  description: Sail to Bath-Town and settle accounts.
+  discovered: false
+  stages:
+  - description: In the Governor's Storehouse at Bath-Town, ask Israel Hands about his captain.
+    completed: false
+    order: 13
+    chapter: Bath-Town
+    advance_when:
+      talked_to: Israel Hands
+      topic:
+      - captain
+      - black
+      - beard
+      - teach
+      - knee
+      - pistols
+      at: storehouse
+    dm_notes: He tells how Black-beard blew out the candle and fired under the table, laming him.
+    staging: The scene ends when the story of the pistols is told.
+    book_dialogue: 'Note: the book tells this story in the author''s voice; Hands tells it in his own words.'
+    then_tell: Hands rubs his lame knee. His captain, he says, sat drinking with him, blew out the candle, crossed
+      his pistols under the table and fired, and afterwards only laughed at it.
+  - description: Show Lieutenant Maynard the letters in the Governor's Storehouse.
+    completed: false
+    order: 14
+    chapter: Bath-Town
+    advance_when:
+      talked_to: Lieutenant Maynard
+      topic:
+      - letters
+      - sugar
+      - knight
+      - proof
+      - found
+      at: storehouse
+    dm_notes: Maynard seizes the sugar. Knight is found out. The hunt is over.
+    book_dialogue: 'Note: the book gives no words for this scene.'
+    then_tell: Maynard reads the letters through. He seizes the sugar in the storehouse, and Mr. Knight's part in
+      the pirate's trade is found out. The hunt is over.
+reactions:
+- id: open_river
+  when: chapter_reached:Up the River
+  once: true
+  then:
+  - type: reveal_quest
+    quest: Up the River
+- id: open_fight
+  when: chapter_reached:Okerecock Inlet
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Fight at Okerecock
+- id: open_powder
+  when: chapter_reached:The Pyrate's Sloop
+  once: true
+  then:
+  - type: reveal_quest
+    quest: Powder and Papers
+- id: open_bath
+  when: chapter_reached:Bath-Town
+  once: true
+  then:
+  - type: reveal_quest
+    quest: What the Pyrate Left Behind
+- id: letters
+  when: chapter_reached:The Pyrate's Sloop
+  once: true
+  then:
+  - type: spawn_item
+    location: pirate_tent
+    name: Black-beard's Letters
+    description: Letters and papers showing who dealt with the pirate, among them a warning from Mr. Knight to be
+      upon his guard.
+music:
+  default: Skye Cuillin.mp3
+  combat: Volatile Reaction.mp3
+  credit: 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0'
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Skye Cuillin
+    - Village Consort
+    - Crossing the Chasm
+    - Five Armies
+    - Gathering Darkness
+    - Volatile Reaction
+  locations:
+    council_chamber: Skye Cuillin.mp3
+    waterfront: Skye Cuillin.mp3
+    anchor_tavern: Village Consort.mp3
+    sloop_deck: Skye Cuillin.mp3
+    trading_vessel: Village Consort.mp3
+    lookout_landing: Crossing the Chasm.mp3
+    inlet_anchorage: Crossing the Chasm.mp3
+    shoals: Five Armies.mp3
+    bows: Five Armies.mp3
+    hold: Five Armies.mp3
+    pirate_deck: Five Armies.mp3
+    powder_room: Gathering Darkness.mp3
+    pirate_tent: Crossing the Chasm.mp3
+    storehouse: Skye Cuillin.mp3
+  tracks:
+    Skye Cuillin.mp3:
+      title: Skye Cuillin
+      artist: Kevin MacLeod
+    Village Consort.mp3:
+      title: Village Consort
+      artist: Kevin MacLeod
+    Crossing the Chasm.mp3:
+      title: Crossing the Chasm
+      artist: Kevin MacLeod
+    Five Armies.mp3:
+      title: Five Armies
+      artist: Kevin MacLeod
+    Gathering Darkness.mp3:
+      title: Gathering Darkness
+      artist: Kevin MacLeod
+    Volatile Reaction.mp3:
+      title: Volatile Reaction
+      artist: Kevin MacLeod
+theme:
+  base: nautical
+  font: period
+  heading_font: period

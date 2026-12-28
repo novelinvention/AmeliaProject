@@ -37,7 +37,9 @@ progression call is a no-op and the hint falls back to the LLM nudge.
 
 from __future__ import annotations
 
+import difflib
 import json
+import re
 import logging
 from dataclasses import dataclass, field
 from typing import Any
@@ -144,7 +146,48 @@ def _mentions(value: Any, text: str) -> bool:
     if not text_l:
         return False
     candidates = value if isinstance(value, list) else [value]
-    return any(str(c).strip().lower() in text_l for c in candidates if str(c).strip())
+    # From the start of a word: "cross" is in "crossing", not in "across".
+    return any(re.search(r"(?<![a-z])" + re.escape(str(c).strip().lower()), text_l) for c in candidates if str(c).strip())
+
+
+#: `request: true` on a talked_to trigger: the beat is something ASKED of them, so a taunt or remark that merely names
+#: the topic ("I bet you are too scared to jump that") does not do it.
+_REQUEST_RE = re.compile(
+    r"\?|\b(?:please|ask|talk to|tell|can (?:you|we|he|she|they)|could (?:you|we)|will you|would you|let'?s|we need|help)\b"
+    r"|^(?:[\w' ]+,\s*)?(?:build|make|take|carry|jump|chop|save)\b", re.IGNORECASE)
+
+
+#: "I will not sail with you" names the topic only to turn it down.
+_DECLINE = (r"(?:\b(?:i|we)\s+(?:will not|won'?t|would not|wouldn'?t|shall not|shan'?t|do not want to|don'?t want to|refuse to|"
+            r"am not going to|never)|\b(?:i'?m not|i am not|ignore|forget(?: about)?|never mind|not going to))"
+            r"\s+(?!you\b)(?:(?!(?:until|unless|without|sure|certain)\b)[\w']+\s+){0,6}")
+
+
+#: "I eat the letters" names the thing to destroy it, not to show or discuss it.
+_NONE_OF = r"\bno\s+(?:more\s+)?"      # "go away, no carols"
+_SPOIL = (r"\bi\s+(?:will\s+)?(?:eat|burn|tear up|tear|rip up|rip|destroy|swallow|throw away|shred|lick)\s+"
+          r"(?:(?:the|my|these|those|all|[\w-]+'s)\s+){0,3}")
+
+
+def _declines(value: Any, text: str) -> bool:
+    candidates = value if isinstance(value, list) else [value]
+    text_l = (text or "").lower().replace("\u2019", "'")
+    return any(re.search(pre + re.escape(str(c).strip().lower()), text_l)
+               for c in candidates if str(c).strip() for pre in (_DECLINE, _SPOIL, _NONE_OF))
+
+
+def _without_address(text: str, who: Any) -> str:
+    """'Curdie, do you like it here?' without the 'Curdie,': calling someone by name says nothing about the subject."""
+    m = re.match(r"\s*((?:(?:mr|mrs|ms|dr)\.\s*)?[^,?.!]{1,40}),", text or "", re.IGNORECASE)
+    names = who if isinstance(who, list) else [who]
+    words = {w for n in names for w in str(n).lower().split() if len(w) > 2 and w not in ("the", "mr.", "mrs.")}
+    return text[m.end():] if m and words & set(m.group(1).lower().split()) else (text or "")
+
+
+def in_place(advance_when: dict[str, Any] | None, ctx: TurnContext) -> bool:
+    """`at: <location id>` limits a trigger to that room: unlike `location`, it is never enough on its own."""
+    at = advance_when.get("at") if isinstance(advance_when, dict) else None
+    return not at or _matches(at, ctx.location_id)
 
 
 def stage_satisfied(
@@ -167,6 +210,8 @@ def stage_satisfied(
     """
     if not isinstance(advance_when, dict) or not advance_when:
         return False
+    if not in_place(advance_when, ctx):
+        return False
 
     if (
         _matches(advance_when.get("location"), ctx.location_id)
@@ -188,10 +233,13 @@ def stage_satisfied(
             # `topic` NARROWS talked_to rather than standing alone: "talked to
             # Pip about the conch" is one condition, not two independent
             # ones, so a chat about the weather can't tick off a plot beat.
+            if advance_when.get("request") and not _REQUEST_RE.search((ctx.topic or "").strip()):
+                return False
             required_topic = advance_when.get("topic")
             if required_topic is None:
                 return True
-            if _mentions(required_topic, ctx.topic):
+            said = _without_address(ctx.topic, advance_when["talked_to"])
+            if _mentions(required_topic, said) and not _declines(required_topic, said):
                 return True
 
     return False
@@ -479,6 +527,89 @@ def _beat_jumps_chapter_forward(stage: dict, ctx: TurnContext, campaign_chapters
         return False
 
 
+async def completes_current_beat(db, campaign_id: int, ctx: TurnContext) -> bool:
+    """Would this message finish the story step? Then no dice: a failed roll must not sit beside a step that counts."""
+    async with db.execute("SELECT stages, current_stage FROM quests WHERE campaign_id = ? AND status = 'active' "
+                          "ORDER BY id", (campaign_id,)) as cur:
+        quests = [{"stages": json.loads(r["stages"] or "[]"), "current_stage": r["current_stage"]}
+                  for r in await cur.fetchall()]
+    beat = current_beat(quests)
+    when = (beat[2].get("advance_when") or {}) if beat and isinstance(beat[2], dict) else {}
+    return "talked_to" in when and exchange_completes(when, ctx, int(beat[2].get("exchanges", 0) or 0))
+
+
+#: "Tin Woodman, chop down the tree": asking someone to do something is no reason for them to attack.
+_ASKING_RE = re.compile(
+    r"^\s*(?:[\w' ]+,\s*)(?:please\b|can\b|could\b|will\b|would\b|build|make|take|carry|chop|help|mend|jump|come|open)|\bplease\b",
+    re.IGNORECASE)
+
+
+def is_asking_for_help(action: str) -> bool:
+    return bool(_ASKING_RE.search(action or ""))
+
+
+async def not_yet_here(db, campaign_id: int, location_id: str, action: str) -> str:
+    """The reply when the player asks for the current step's talk before reaching the room it happens in (`at`), else ''.
+    Left to the model, the person answers about a thing that is not there."""
+    async with db.execute("SELECT stages, current_stage FROM quests WHERE campaign_id = ? AND status = 'active' "
+                          "ORDER BY id", (campaign_id,)) as cur:
+        quests = [{"stages": json.loads(r["stages"] or "[]"), "current_stage": r["current_stage"]}
+                  for r in await cur.fetchall()]
+    beat = current_beat(quests)
+    when = (beat[2].get("advance_when") or {}) if beat and isinstance(beat[2], dict) else {}
+    at, who = str(when.get("at") or ""), when.get("talked_to")
+    if not (at and who) or at == location_id or not when.get("topic") or not _mentions(when["topic"], action):
+        return ""
+    names = [str(n) for n in (who if isinstance(who, list) else [who])]
+    said = action.lower()
+    heard = re.findall(r"[a-z]+", said)       # near enough counts: "woodsman" for the Tin Woodman
+    name = next((n for n in names if any(difflib.get_close_matches(w, heard, 1, 0.85)
+                                         for w in n.lower().split() if w != "the")), "")
+    if not name and re.match(r"\s*(?:please|build|make|take|carry|chop|can you|will you|could you)\b", said):
+        name = names[0]                         # a request with no name is still asked of them
+    if not name:
+        return ""
+    from app.db.repositories.world import LocationRepository
+    from app.world.chapters import walkable_view
+    rooms = await walkable_view(db, campaign_id, await LocationRepository(db).list_for_campaign(campaign_id))
+    titles = {str(r["location_id"]): r["name"] for r in rooms}
+    way = _go_to_phrase(at, titles.get(at, at), location_id, titles, rooms)
+    side = next((d for r in rooms if r["location_id"] == location_id
+                 for d, to in (r.get("connections") or {}).items() if to == at), "")
+    return f"That is not something to settle here. {way}{f' It is {side} of here.' if side else ''} Then ask {name}."
+
+
+async def apply_departures(db, campaign_id: int, departs: Any, location_id: str) -> list[str]:
+    """Move each person a finished stage sends away (`departs: [{npc, to, text}]`) and return the lines to narrate.
+    Only someone alive and standing where the player is can walk out in front of them."""
+    lines: list[str] = []
+    for d in departs or []:
+        if not isinstance(d, dict):
+            continue
+        name, to = str(d.get("npc", "")).strip(), str(d.get("to", "")).strip()
+        if not (name and to and location_id):
+            continue
+        cur = await db.execute(
+            "UPDATE npcs SET location = ? WHERE campaign_id = ? AND name = ? COLLATE NOCASE AND location = ? "
+            "AND is_alive = 1", (to, campaign_id, name, location_id))
+        if not cur.rowcount:
+            continue
+        if d.get("gone"):       # left for good: no later scene or chapter brings them back
+            await db.execute("UPDATE npcs SET scene_locations = '[]', location_by_chapter = '{}' "
+                             "WHERE campaign_id = ? AND name = ? COLLATE NOCASE", (campaign_id, name))
+        # They have left this room: walking back into it must not pull them there again (scene_locations).
+        async with db.execute("SELECT id, scene_locations FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE",
+                              (campaign_id, name)) as rows:
+            for row in await rows.fetchall():
+                scenes = json.loads(row["scene_locations"] or "[]")
+                if location_id in scenes:
+                    await db.execute("UPDATE npcs SET scene_locations = ? WHERE id = ?",
+                                     (json.dumps([s for s in scenes if s != location_id]), row["id"]))
+        if str(d.get("text", "")).strip():
+            lines.append(str(d["text"]).strip())
+    return lines
+
+
 async def advance_story(
     db, campaign_id: int, ctx: TurnContext, *, force: bool = False,
 ) -> list[dict[str, Any]]:
@@ -563,6 +694,8 @@ async def advance_story(
             return []
     elif not stage_satisfied(advance_when, ctx, location_pending) and not talked_to_unreachable:
         return []
+    if not force and not in_place(advance_when, ctx):
+        return []
 
     # ── Defer the teleport on a scene-jumping quiet beat ─────────────
     # The stage, the hint and the chapter marker all advance right now --
@@ -618,6 +751,18 @@ async def advance_story(
         # from whatever is still active rather than from this quest.
         quests = [q for q in quests if q["id"] != quest["id"]]
 
+    departures = await apply_departures(db, campaign_id, _stage_field(stage, "departs", []), ctx.location_id)
+    told = str(_stage_field(stage, "then_tell", "") or "").strip()
+    if told:                      # what happens next, narrated word for word (someone leaving comes after it)
+        departures.insert(0, told)
+    ride = str(_stage_field(stage, "move_to", "") or "").strip()
+    if ride and ctx.location_id:
+        await db.execute("UPDATE player_characters SET current_location = ? WHERE campaign_id = ? AND current_location = ?",
+                         (ride, campaign_id, ctx.location_id))
+        from app.world.world_engine import place_scene_npcs_for_location, relocate_traveling_npcs
+        await relocate_traveling_npcs(db, campaign_id, ride)
+        await place_scene_npcs_for_location(db, campaign_id, ride)
+
     # Completing a beat can move the story into a new chapter. Chapters are
     # narrative time rather than place: this campaign returns to the Platform
     # in most of its twelve chapters, so location tags could never express
@@ -671,6 +816,7 @@ async def advance_story(
         "chapter": chapter_moved,
         "relocate_to": relocate_to,
         "from_chapter_index": from_chapter_index,
+        "departures": departures,
     }
     # A chapter-jumping conversation: the beat/hint/chapter all advance
     # now, but the caller should hold the physical relocation + the "new
@@ -805,8 +951,13 @@ def _trigger_directions(advance_when: dict[str, Any] | None,
         else:
             out.append("Go to " + " or ".join(pretty) + ".")
 
+    at = str(advance_when.get("at") or "")
+    if at and at != here:
+        out.append(_go_to_phrase(at, location_names.get(at, at), here, location_names, all_locations,
+                                 open_barriers=open_barriers))
+
     who = advance_when.get("talked_to")
-    if who:
+    if who and not (at and at != here):      # offering "Talk to X" before they are at that room gets a reply that goes nowhere
         names = who if isinstance(who, list) else [who]
         topic = advance_when.get("topic")
         topics = (topic if isinstance(topic, list) else [topic]) if topic else []
@@ -821,7 +972,7 @@ def _trigger_directions(advance_when: dict[str, Any] | None,
                     all_locations, suffix=f"to find {name}",
                     open_barriers=open_barriers,
                 ))
-            if topics:
+            if topics and (str(topics[0]).lower().split() or [""])[0] not in _ACTION_WORDS:      # "about the begin" is nonsense
                 # Topic triggers are stored as the bare distinctive keyword so
                 # they match whatever the player types ("conch" catches both
                 # "the conch" and "about the conch"). Read back to the player
@@ -844,9 +995,14 @@ def _trigger_directions(advance_when: dict[str, Any] | None,
     item = advance_when.get("has_item")
     if item:
         items = item if isinstance(item, list) else [item]
-        out.append(f"Get hold of the {items[0]}.")
+        out.append(f"Get hold of the {items[0]} (press Take beside it under Loot Here).")
 
     return out
+
+
+#: A topic key beginning with one of these is a thing to do, not a thing to talk about: the hint just says "Talk to X."
+_ACTION_WORDS = {"begin", "start", "initiate", "commence", "run", "go", "come", "wait", "help", "carry", "mend",
+                 "fix", "chop", "send", "cross", "ask", "tell", "give", "take", "open", "follow", "leave"}
 
 
 def story_hint(
@@ -940,3 +1096,27 @@ def current_objective_detail(quests: list[Any]) -> dict[str, Any] | None:
         "quest_description": str(_stage_field(quest, "description", "") or "").strip(),
         "target_location": target_location,
     }
+
+
+#: Looking for something: "I search both suits", "I look inside the helmet", "I check the desk drawer".
+_SEARCHING = re.compile(r"\b(?:search|check|examine|inspect|rummage|turn\s+(?:\w+\s+){0,3}over|look\s+(?:in|inside|into|through|under|behind)|"
+                        r"open|take|grab|pick\s+up)\b", re.IGNORECASE)
+
+
+async def searching_for_step_item(db, campaign_id: int, location_id: str, action: str) -> bool:
+    """The current step asks for an item that is in this room and the player is looking for it: the story must not hang
+    on a dice roll."""
+    if not _SEARCHING.search(action or ""):
+        return False
+    async with db.execute("SELECT stages, current_stage FROM quests WHERE campaign_id = ? AND status = 'active' "
+                          "ORDER BY id", (campaign_id,)) as cur:
+        quests = [{"stages": json.loads(r["stages"] or "[]"), "current_stage": r["current_stage"]}
+                  for r in await cur.fetchall()]
+    beat = current_beat(quests)
+    wanted = str(((_stage_field(beat[2], "advance_when", {}) or {}) if beat else {}).get("has_item") or "")
+    if not wanted:
+        return False
+    async with db.execute("SELECT 1 FROM items i JOIN locations l ON l.id = i.owner_id WHERE i.campaign_id = ? "
+                          "AND i.owner_type = 'location' AND l.location_id = ? AND i.name = ? COLLATE NOCASE",
+                          (campaign_id, location_id, wanted)) as cur:
+        return await cur.fetchone() is not None

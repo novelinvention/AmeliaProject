@@ -1,0 +1,114 @@
+{
+  "covers": {
+    "cover": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Original adventure book cover painting, vertical composition: the whole top third is plain empty stormy sky, below it a broad heavy set middle aged English sea captain of 1718 with a gigantic thick bushy jet black beard covering his whole face up to the eyes and hanging down to his belt, the end of the beard tied into several small tails with coloured ribbons, short hair hidden under a plain black tricorn hat, two thin smoking slow match cords under the hat brim beside his face, fierce wild eyes, a wide leather sling across his chest holding six flintlock pistols, long dark crimson coat, holding a cutlass, on a small sloop deck wreathed in gun smoke, facing him a clean shaven British naval lieutenant of about thirty five in a plain dark blue coat and black tricorn with a drawn sword, tall mast and rigging, dramatic and exciting, no blood, dark calm water in the bottom tenth, clean unsigned picture"
+    }
+  },
+  "locations": {
+    "anchor_tavern": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a low smoky riverside tavern room of 1718 lit only by tallow candles and a small hearth, low ceiling of bare heavy oak beams, bare rough plaster walls, sticky wooden tables and benches, pewter mugs, barrels, a small plank back door. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "bows": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "bare empty plank foredeck and pointed bow of a small wooden merchant sloop, nobody aboard, splintered broken wooden rail, drifting thick grey smoke, the plain tall wooden side of another ship with a rope ladder pressed right against the rail filling the background, iron grappling hooks and ropes, only wood rope and canvas. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "council_chamber": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a colonial governor's council chamber in Virginia, a long polished table heaped with papers, a freshly printed broadsheet, inkwell and quills, tall sash windows, panelled walls, candlesticks. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "hold": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a dark cramped wooden ship's hold, two ladders set ready up into a square open hatchway with a shaft of smoky daylight. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "inlet_anchorage": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "the plank deck of a small sloop at anchor on a still evening seen from on board, a ships lantern, low rail, across the flat water one other small single masted sloop at anchor near low sand banks, orange and violet dusk sky. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "lookout_landing": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a rotting old plank jetty among tall reeds and dark trees in cool blue dusk, a big stacked pile of cut dry bushes and twigs waiting on the planks, still black water, silent and cold. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "pirate_deck": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "tilted plank deck of an abandoned small wooden sloop run aground, empty of people, one leaning mast and torn ropes, green glass bottles and spent flintlock pistols scattered across the bare planks in the foreground, sandy shore beyond the low rail. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "pirate_tent": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a large sailcloth tent pitched on a sandy beach, open front, stacked with big wooden hogsheads of sugar and bulging sacks of cocoa. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "powder_room": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a close view from inside a tiny windowless black wooden storeroom in the bottom of a ship, stacks of small wooden gunpowder barrels with iron hoops filling the space up to heavy low beams, one dim lantern on the floor, total darkness around, no window, no sky. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "shoals": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a narrow crooked channel of very shallow brown water between pale sand banks in flat grey overcast windless morning light, low colourless cloud, a small rowing boat with a long sounding pole, mirror still water. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "sloop_deck": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "deserted empty wooden deck of a small sloop seen from the stern looking forward to the bowsprit, one mast with ropes and patched sail, very low side rails, long oars lying in neat stacks along both rails, coiled rope, a wide calm river, nobody aboard. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "storehouse": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a long dim timber storehouse crammed to the rafters with big wooden hogsheads of sugar, light through plank gaps. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "trading_vessel": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "deserted empty wooden deck of a small river trading boat crowded with casks, bales and crates, the foot of one mast with a patched brown sail overhead, a river beyond, nobody aboard, only cargo. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    },
+    "waterfront": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a muddy river waterfront under a grey November sky, in the foreground two small sailing ships each with one tall mast and furled sail, moored side by side against a plank wharf, far out on the wide river two large three masted warships at anchor. Original hand-painted golden age of illustration adventure oil painting, 1718 colonial America, age of sail, salt air, rich warm light and deep sea blues. completely empty of people, no figures"
+    }
+  },
+  "monsters": {
+    "boarder": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a stocky bald pirate with a short ginger beard and a sunburnt face, plain grey woollen shirt, rolled sleeves, wide canvas breeches, raising a cutlass, full figure. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "lookout": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a lean weathered grown man of about forty with short grey hair and grey stubble, fully dressed in a long sleeved brown linen shirt, long full length dark canvas trousers to the ankles and leather shoes, looking through a brass spyglass, full figure. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "pirate_spy": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a shifty eyed man in a patched brown coat with a low slouch hat, peering sideways, a hand near a knife at his belt, full figure. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "powder_guard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a young Black sailor of about twenty with short cropped hair, clean shaven, bare headed, plain torn linen shirt and canvas breeches, anxious determined face, holding a smouldering slow match cord on a stick, full figure. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "smuggler": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a burly unshaven river smuggler with a red neckerchief and leather apron holding a wooden cudgel, full figure. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  },
+  "npcs": {
+    "Black-beard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a broad middle aged English sea captain of 1718 with an enormously long and wide black beard growing high on the cheeks right up to the eyes and reaching down to his waist, the long beard divided into many small braided tails each tied with a bright red ribbon, plain black tricorn hat with two thin smoking cords under the brim, fierce wild eyes, a wide leather sling across the chest holding six flintlock pistols, long dark crimson coat. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, fully clothed in early eighteenth century dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Governor Spotswood": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a dignified colonial governor of about forty, long curled brown periwig, rich dark red coat with gold buttons, white lace cravat, holding a rolled paper. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, fully clothed in early eighteenth century dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Israel Hands": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a lean grizzled old sailing master leaning on a wooden crutch with a bandaged lame knee, knitted cap, worn sea coat, sly wary eyes. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, fully clothed in early eighteenth century dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Lieutenant Maynard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a resolute British naval first lieutenant of 1718, clean shaven, weathered face, hair tied back, black tricorn hat, plain dark blue coat with brass buttons, sword at his side. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, fully clothed in early eighteenth century dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Mr. Knight": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a plump nervous colonial secretary and tax collector, powdered wig, fine grey coat, spectacles, clutching a ledger and a folded letter. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, fully clothed in early eighteenth century dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Will Carter": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a young English sailor of about eighteen in 1718, tanned, tied back brown hair, loose white linen shirt, short blue jacket, wide canvas breeches, a short heavy cutlass at his belt. Original hand-painted adventure book oil painting, 1718, age of sail, warm directional light, fully clothed in early eighteenth century dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  }
+}

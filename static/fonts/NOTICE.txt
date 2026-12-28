@@ -1,3 +1,11 @@
 NotoSerifDisplay-Regular.ttf and NotoSerifDisplay-Italic.ttf: Noto Serif Display, copyright The Noto Project
 Authors. Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), which allows
 free use, bundling and redistribution with software. Used for the book cover title and author line.
+
+UnifrakturMaguntia-Book.ttf: copyright (c) 2010 j. 'mach' wust and 2009 Peter Wiegel. Orbitron.ttf: copyright 2018 The Orbitron
+Project Authors. Both under the SIL Open Font License 1.1, unmodified; full texts in OFL-UnifrakturMaguntia.txt and
+OFL-Orbitron.txt. Used for the headings of the gothic and science-fiction looks.
+
+Courgette-Regular.ttf (The Road of Yellow Brick headings) and IMFeENrm28P.ttf / IMFeENit28P.ttf (IM Fell English by Igino
+Marini, the nautical look): SIL Open Font License 1.1, unmodified; copyright lines and full texts in OFL-Courgette.txt
+and OFL-IMFellEnglish.txt.

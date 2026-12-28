@@ -196,6 +196,17 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
                             "status": value,
                         })
                     continue
+                if kind == "narration_after":
+                    # A further bit of narration once the reply is done (someone walks out): its own block on screen.
+                    yield f"data: {json.dumps({'after_narration': value})}\n\n"
+                    if event_bus and witnessed:
+                        await event_bus.publish(session.campaign_id, {
+                            "type": "party_action_chunk",
+                            "character_id": body.character_id,
+                            "location_id": character.current_location,
+                            "text": "\n\n" + value,
+                        })
+                    continue
                 if kind == "notice":
                     # A private system message -- movement/item pickup-drop
                     # is buttons-only now, and typed phrasing for either

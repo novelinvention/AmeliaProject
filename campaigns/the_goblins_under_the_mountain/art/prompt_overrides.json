@@ -1,0 +1,158 @@
+{
+  "covers": {
+    "cover": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Original hand-painted children's book cover illustration, vertical composition: inside a great dark goblin cavern, a small princess of about eight with golden hair and a sky blue cloak walks forward, one finger held out touching a fine shining silver thread that runs ahead of her across the cave toward a warm glow of daylight; close behind her follows a miner boy of about twelve in rough working clothes, holding a lantern in one hand and a pickaxe over his shoulder; small comical goblins with big heads peep from behind the rocks. Full bleed painting reaching every edge of the page. Deep blue shadows, silver and warm gold light, the whole top quarter is plain dark cave shadow, dark calm ground in the bottom tenth. No text, no lettering"
+    }
+  },
+  "locations": {
+    "back_yard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a small cobbled back yard of an old stone country house at dawn, a closed dark oak kitchen door, and a stout wooden door in a high stone wall standing open onto a mountainside. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "castle_court": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a stone courtyard of a great old house that is half castle half farmhouse, one round crenellated stone tower joined to the gabled farmhouse, stables with a weathercock, an open gate onto a mountain road. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "cottage": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "inside a poor cosy miner's cottage with a clay floor, a fire on the hearth, a stool and chair, a ladder to a tiny garret. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "dark_mountainside": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a bare mountainside on a pitch black night with a thick clouded sky, no moon, no stars, a rough road barely visible, one small round silver lamp glowing far off high in the air. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "dark_way": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a narrow crooked cave passage of bare wet grey brown rock twisting away into darkness, uneven natural stone steps climbing it, dim shadowy light, deep black around the far bend. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "door_passages": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a long silent old passage with many identical closed doors on both sides, dusty boards, a narrow steep stair at the far end. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "great_hall": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "indoors, inside a long high stone great hall of an old country house with rough beams, a huge hearth, a stone flagged floor and a great arched door open to a courtyard. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "housekeeper_room": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a snug old room with a carved cabinet of many little drawers and a table of queer old ornaments, rain on the panes. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "kitchen": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a warm old medieval farmhouse kitchen with a huge open stone hearth and a log fire, an iron pot hanging on a chain, long plank tables and benches, hanging copper pans, no stove, no oven. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "moon_bedroom": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a lofty domed bedroom with blue walls spangled with silver stars, a great oval bed with a rose coverlet and pale blue curtains, a round glowing moon lamp, a hearth with a fire shaped like red roses, a silver bath. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "mountain_road": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a steep hard mountain road at evening with brown brooks, ferns and dripping trees, long shadows, odd shaped rocks. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "narrow_rocks": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a mountain path squeezed between two tall wet rocks at dusk, a side path leading off. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "nursery": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a playroom with a blue ceiling painted with stars, a great table covered with old fashioned wooden toys, painted tin soldiers, spinning tops and a rocking horse, a doll's house and a small bed, rain on the window. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "oak_stair": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a curious old narrow stair of worm eaten oak climbing into dimness, thick dust in the corners, grey light from a high window. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "pigeon_loft": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "outdoors on the roof of an old stone house under open sky, a little open doorway onto the flat leads between slate roofs and chimneys, a multitude of pigeons, mostly white, walking about and bowing to each other. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "rising_ground": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a rough mountain slope at night under stars, a great stone house far below, a wide foaming torrent of flood water roaring down the stony mountain road, the house door closed. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "rock_garden": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a garden on a mountainside with great rocks among roses, lilies and heather, a stone seat under an overhanging rock, a little stream running out of a dark opening. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "royal_cave": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a cavern with walls of glittering minerals, red embers of a dying fire, a huge sloping heap of stones against a flat slab of rock. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "sleeping_cave": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a great dark cavern with a wide low platform of rock covered by flat tanned sheepskin rugs as bedding, faint torchlight. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "spinning_room": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a bare attic room with no carpet, an old wooden spinning wheel and a low chair, moonlight through the window. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "stream_rock": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "high on a rough bare mountain at sunrise, a little stream running out of a tall dark hole in a rock. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "tower_landing": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "indoor view from the top of a narrow stair onto a small wooden landing inside an old house, three closed weathered oak doors: one in the left wall, one in the right wall facing it, one straight ahead, grey light. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "underground_stream": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a narrow natural cave passage of rough jagged rock deep inside a mountain, very dark, strong shallow water rushing along its floor, lit by one faint lantern glow, no masonry, no daylight. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    }
+  },
+  "monsters": {
+    "long_legged_cat": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a strange cat with a small ordinary cat body and legs as long as a horse's, thin as stilts, bright green eyes. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, full figure, grotesque but comical storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "path_goblin": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a small stumpy goblin with a big head and long arms, in a ragged brown sackcloth tunic and trousers, bare feet shaped like two smooth round potatoes, crouching like a lump of earth. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, full figure, grotesque but comical storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  },
+  "npcs": {
+    "Curdie": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a merry brave miner boy about twelve of the 1800s, bareheaded with tousled brown hair, pale face, sparkling dark eyes, rough woollen miner's jacket, holding up a small candle lantern. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Grandmother Irene": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a very old yet beautiful queen with a smooth white face, wise eyes and long flowing silver white hair, black velvet gown with thick white lace. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Lootie": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of an anxious, loving young nursemaid in a white cap and apron over a dark dress. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Mrs. Peterson": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a warm sensible miner's wife with a kind weathered face, shawl and apron. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Peter Peterson": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a sturdy steady miner of the 1800s with a short beard, rough woollen work shirt, a plain soft brown leather cap with nothing on it. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Princess Irene": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a little princess about eight years old with a fair sweet face, long golden hair and dark blue eyes, a simple pale dress and sky blue cloak. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Sir Walter": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a dignified captain of the king's guard in shining armour, courteous face. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Goblin King": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a very broad squat goblin king with a grand pompous expression, a crown and belt of dull gorgeous stones. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Goblin Queen": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a spiteful comical goblin queen, squat, broad nose, odd upright eyes, wild hair, a crooked crown of shining stones. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Housekeeper": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a plump kind old housekeeper with spectacles, lace cap and a ring of keys. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The King": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a tall gentle king with blue eyes, an aquiline nose, a long dark beard streaked with silver, a narrow gold circlet set with jewels. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, gentle rim light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  }
+}

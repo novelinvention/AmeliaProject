@@ -50,16 +50,18 @@ def pick_greeters(candidates: list[tuple[str, str]], rng: Callable[[], float] | 
     return chosen[:MAX_GREETERS]
 
 
-async def mark_walked_in(world_engine: Any, campaign_id: int, character_id: int, from_id: str, to_id: str) -> None:
+async def mark_walked_in(world_engine: Any, campaign_id: int, character_id: int, from_id: str, to_id: str,
+                         came_along: list[str] | None = None) -> None:
     """Record that the character walked (not teleported) from `from_id` into `to_id`."""
     try:
         await world_engine.set_state(campaign_id, WALKED_IN_KEY.format(character_id=character_id),
-                                     json.dumps({"from": from_id, "to": to_id}))
+                                     json.dumps({"from": from_id, "to": to_id, "came_along": list(came_along or [])}))
     except Exception as exc:  # never let this break a move
         logger.debug("walked-in mark skipped: %s", exc)
 
 
-async def take_walked_in(world_engine: Any, campaign_id: int, character_id: int, current_location: str) -> bool:
+async def take_walked_in(world_engine: Any, campaign_id: int, character_id: int, current_location: str,
+                         came_along: set[str] | None = None) -> bool:
     """True once per walk, when the character is still in the room they walked into. Clears the mark either way."""
     key = WALKED_IN_KEY.format(character_id=character_id)
     try:
@@ -67,7 +69,10 @@ async def take_walked_in(world_engine: Any, campaign_id: int, character_id: int,
         if not raw:
             return False
         await world_engine.set_state(campaign_id, key, "")
-        return (json.loads(raw) or {}).get("to") == current_location
+        mark = json.loads(raw) or {}
+        if came_along is not None:      # those the walk itself brought in (friends following the player)
+            came_along.update(mark.get("came_along") or [])
+        return mark.get("to") == current_location
     except Exception as exc:
         logger.debug("walked-in read skipped: %s", exc)
         return False
@@ -85,7 +90,9 @@ async def attitudes_of(campaign_id: int, character_id: int, names: list[str]) ->
                 (campaign_id, character_id, name),
             ) as cur:
                 rows = await cur.fetchall()
-            async with db.execute("SELECT id FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE AND is_alive = 1",
+            # someone travelling with the player walked in beside them, so has no hello to say
+            async with db.execute("SELECT id FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE AND is_alive = 1"
+                                  " AND travels_with_player = 0",
                                   (campaign_id, name)) as cur2:
                 npc = await cur2.fetchone()
             if not npc:
@@ -128,7 +135,8 @@ async def build_greeting_block(world_engine: Any, campaign_id: int, character_id
                                present_names: list[str], shown: dict[str, str] | None = None,
                                rng: Callable[[], float] | None = None) -> str:
     """The narrator block for this turn, or "" (not a walk-in, nobody here, nobody friendly, or the dice said no)."""
-    if not present_names or not await take_walked_in(world_engine, campaign_id, character_id, current_location):
+    came: set[str] = set()
+    if not present_names or not await take_walked_in(world_engine, campaign_id, character_id, current_location, came):
         return ""
-    cands = await attitudes_of(campaign_id, character_id, list(present_names))
+    cands = await attitudes_of(campaign_id, character_id, [n for n in present_names if n not in came])
     return format_block(pick_greeters(cands, rng), shown)

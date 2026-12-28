@@ -194,7 +194,7 @@ These are the lines the source novel itself gives the characters in exactly this
 # SECTION: script_format
 ═══ HOW TO WRITE YOUR REPLY (strict) ═══
 Write your reply as a script, one line per beat. Every line starts with a label:
-  > text          narration: what is seen and done. No quotation marks and no speech in a > line.
+  > text          narration: what is seen and done, in the present tense. No quotation marks and no speech in a > line.
   Name: words     a person who is PHYSICALLY HERE speaking: their full name, a colon, then their exact words (no quotation marks)
   YOU: words      the player's character speaking. Only for lines the book script gives them; never invent their words.
 The shape (fill it from this scene, never copy these placeholders):

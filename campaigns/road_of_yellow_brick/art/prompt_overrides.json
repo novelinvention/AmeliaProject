@@ -1,0 +1,230 @@
+{
+  "covers": {
+    "cover": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Original hand-painted children's book cover illustration, vertical composition: a view from behind of four friends walking together away from the viewer along a road of yellow brick toward a distant city, all of them showing only the backs of their heads and their backs, no faces anywhere, each one a separate figure with clear space between them. From left to right: the back of a floppy stuffed scarecrow with a pointed blue hat, a faded blue cloth suit and straw poking from his cuffs; the back of a small girl in a blue and white checked dress and silver shoes, with a little black dog beside her, also seen from behind; the back of a woodman made entirely of smooth shiny silver tin with a tin funnel hat, tin hands and tin feet, his right fist closed firmly around the wooden handle of a single bladed axe that hangs straight down at his side with the blade near his knee; the back of a big gentle lion with a shaggy mane and his tail toward the viewer. Far ahead, a fairytale city of nothing but round green domes and green spires, with empty sky around it, behind a high smooth wall of green marble blocks studded with emeralds. Green fields, bright sky with a small grey whirlwind far off. Rich warm color, open sky in the top quarter, calm ground in the bottom tenth. No text, no lettering"
+    }
+  },
+  "locations": {
+    "beast_forest": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a very old forest of enormous mossy oaks, soft dried leaves, a clearing with deep claw scratches on the bark. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "boqs_house": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a large round blue house with a domed roof, a green lawn with a long table loaded with fruit, pies and cakes, blue fences, evening light. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "castle_yard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a small stone courtyard of a yellow castle with a tall iron bar fence, a locked gate and a heap of straw. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "china_country": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a miniature country of tiny bright painted china houses, barns and animals on a floor as smooth and white as a platter, behind a high china wall. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "city_gate": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a high thick bright green wall with a great gate studded with glittering emeralds and a bell beside it, the yellow road ending there. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "cornfield": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "close view of a footpath of bright yellow bricks filling the whole bottom half of the picture, every rectangular brick clearly drawn in staggered rows, beyond it a low blue rail fence and a great field of tall ripe corn, one bare wooden pole standing in the corn with a single peg near its top, crows in the sky. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "dark_forest": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a road of broken yellow brick through a thick dark forest, huge trunks and branches meeting overhead, dry leaves, deep shadows. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "fighting_trees": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a wall of strange gnarled trees with wide low branches bent like arms at the front of a thick wood. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "glinda_castle": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "inside a beautiful castle hall with polished floors, red silk hangings and an empty throne of glowing rubies. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "great_ditch": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "seen from the near edge: a yellow brick road through a forest stops abruptly at the brink of an enormous deep ravine with steep rock walls and jagged rocks far below, the road continuing on the far side across the wide empty gap. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "green_farmhouse": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a tidy farmhouse painted green with green fences beside a smooth yellow brick road, a faint green glow in the western sky. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "hammerhead_hill": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a steep bare hill covered from top to bottom with great pieces of rock, barring the way. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "kalidah_gulf": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a huge deep ravine splitting a forest, seen from above the edge, one long fallen tree trunk spanning the empty gap as a bridge high over the dark depths, a yellow brick road ending at each side. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "kansas_farmhouse": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "inside a plain one-room wooden farmhouse on a grey prairie: a plank ceiling, rusty cookstove, cupboard, table and chairs, a big bed and a little bed, a trap door in the floor, through the open door a dark funnel cloud far off on the prairie. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "kansas_home": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a new wooden farmhouse on the broad Kansas prairie with a barnyard, cows, a patch of cabbages, golden evening. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "lost_fields": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "endless fields of yellow buttercups and daisies rolling to the horizon under a clouded sun, no road. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "mouse_meadow": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a sweet green field of soft grass with tiny winding paths, a few riverside trees, red poppies at the far edge. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "munchkin_clearing": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a small grey wooden farmhouse set down on bright green grass among fruit trees, flowers and a brook, a road of yellow brick leading away, a cheerful blue-fenced country. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "palace_forecourt": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a broad square of green marble before an emerald domed palace, a huge green silk balloon tied with ropes, a pile of chopped wood. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "palace_hall": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a grand palace hall with green carpet and green marble, emerald studded furniture, a perfume fountain, a small door. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "poppy_field": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "an endless meadow of huge scarlet poppies beside a river under a hazy warm sky, drowsy and dazzling. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "quadling_farm": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a farmhouse painted bright red among ripening grain, rippling brooks and red bridges. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "river_bank": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a broad swift river at the edge of a forest, green meadows and fruit trees on the far bank, small trees and a half built log raft on the near bank. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "rocky_plain": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a bare plain thickly covered with sharp grey rocks under a wide sky, a broken rusty axe lying among them. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "rusty_clearing": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a sunlit forest clearing with a big tree chopped partly through, old wood chips, a shaft of sunshine among dark trunks. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "tall_tree": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "one very tall tree with a smooth bare trunk, a bundle of blue cloth caught high in its top branches, open sky. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "throne_room": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a vast round room with a high domed roof, walls and floor covered with emeralds, an empty green marble throne in the middle, a painted folding screen in one corner, a bright light above. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "western_fields": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "rough hilly untilled fields dotted with daisies and buttercups under a hot sunset, no road, a distant yellow castle. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "witch_castle": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a big old medieval castle kitchen with yellow stone walls, black iron pots and kettles hanging over a wood fire, a scrubbed board floor, a full wooden bucket of water, a plain wooden cupboard. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "woodman_cottage": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "inside a small dim cottage of logs and branches, a bed of dried leaves in one corner, a wooden shelf with a little oil can, a doorway to a forest spring. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    }
+  },
+  "monsters": {
+    "fighting_tree": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a gnarled living tree with a bare crooked crown, two long thick branches bent forward like reaching arms with twig fingers, and a scowling face in the knotted trunk. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, full figure, storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "great_spider": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a gigantic hairy black monster spider shown from the side, its small fierce head held high up on a long slender neck like the waist of a wasp, well apart from its enormous round shaggy body, a wide mouth full of long sharp teeth, eight long thick furry legs, coarse black hair, living animal. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, full figure, storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "hammer_head": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a very short stout little man fully dressed in a smooth egg shaped brown overcoat buttoned down the front from neck to knees with plain seamless sides, dark trousers and boots, a very big head with a completely flat top, a thick neck full of wrinkles, a clear grumpy face with two eyes, a nose and a frowning mouth. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, full figure, storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "kalidah": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a fierce monster beast with the huge shaggy dark brown body, thick legs and clawed paws of a grizzly bear and the striped orange head of a snarling tiger. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, full figure, storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "witch_wolf": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a great grey wolf with long legs, fierce eyes and sharp teeth, standing. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, full figure, storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  },
+  "npcs": {
+    "Aunt Em": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a thin, gaunt, sun-worn prairie farm woman in a faded grey dress and apron, grey hair pinned back, tired kind eyes. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Boq": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a small round grave countryman no taller than a child but elderly, with a beard, blue clothes and a tall pointed blue hat with little bells. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Dorothy": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a sturdy Kansas farm girl about ten years old with brown hair in two braids, a blue and white checked gingham dress and a pink sunbonnet, brave open face. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Glinda": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a beautiful wise good sorceress with rich red hair in ringlets, blue eyes and a pure white dress. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Oz": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a mysterious shadow of an unseen figure behind a folding screen of green silk, only a dim shape and green light, no face visible. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The China Princess": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a delicate little figurine princess made of glazed white porcelain with painted pink cheeks and a gilded gown. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Cowardly Lion": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a big shaggy golden lion with a great mane and a worried, gentle expression. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Farmer's Wife in Green": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a careful plain country woman in a green dress and green apron. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Guardian of the Gates": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a short elderly grown man with a wrinkled face and grey whiskers, dressed all in green, pale greenish skin, wearing green tinted spectacles, a key on a chain. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The King of the Winged Monkeys": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a big bare headed mischievous monkey with large feathered wings, a sly friendly grin. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Queen of the Field Mice": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a tiny dignified grey field mouse wearing a little golden crown. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Scarecrow": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a friendly scarecrow with a painted sack head stuffed with straw, painted blue eyes, a pointed blue hat and faded blue suit. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Soldier with the Green Whiskers": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a polite palace soldier in a green uniform and tall cap with a very long bright green beard. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Stork": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a white stork with a long red beak and bright alert eyes. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Tin Woodman": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a woodman made entirely of polished silver tin, a tin face of smooth riveted metal with a pointed tin nose, tin ears, tin neck joint and tin shoulders, a tin funnel for a hat, gentle eyes, holding the handle of an axe. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Wicked Witch of the West": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a cunning wicked old witch who has only one eye, a black leather eye patch covering her left side, one single sharp bright eye, pointed chin, black hat and dark ragged dress, sneering, resting one hand on the curved crook handle of a single old black umbrella, the handle joined straight to the rolled umbrella below it. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Witch of the North": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a kindly little old woman, wrinkled face, white hair, a white pointed hat and a white gown sprinkled with glittering stars. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Toto": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a little black dog with long silky hair, small black eyes twinkling on each side of a funny nose. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Uncle Henry": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a stern, solemn old prairie farmer with a long grey beard, rough work shirt and braces. Original hand-painted watercolor and gouache storybook illustration, warm and clear, gentle wonder, soft even light. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  }
+}

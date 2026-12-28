@@ -225,6 +225,10 @@ def _lead_sentence_subject(before: str, npc_names, aliases):
                 s = _match_speaker(f"{article} {' '.join(words[:k])}", npc_names, aliases)
                 if s:
                     break
+            for k in range(min(len(words), 3), 0, -1):   # "The Tin Woodman steps forward" is that character's name
+                if s or not article[:1].isupper() or not all(w[:1].isupper() for w in words[:k]):   # "the ..." ends a tag
+                    continue
+                s = _match_speaker(f"{article} {' '.join(words[:k])}", npc_names, aliases)
         else:                                # a bare proper name, all words Capitalised
             for k in range(min(len(words), 3), 0, -1):
                 if not all(w[:1].isupper() for w in words[:k]):
@@ -723,6 +727,9 @@ _WRITTEN_BEFORE = re.compile(
     r"[^\"“”]{0,30}$", re.IGNORECASE)
 
 
+_PRONOUN_REPLY = re.compile(r'^["”\s,]*(?:he|she|they)\s+(?:repl(?:ies|ied|y)|answer(?:s|ed)?)\b')
+
+
 def split_dialogue(text: str, npc_names: list[str] | None = None,
                    npc_genders: dict[str, str] | None = None,
                    forced: dict[str, str] | None = None,
@@ -815,7 +822,9 @@ def split_dialogue(text: str, npc_names: list[str] | None = None,
     # "the red-haired young woman" -- up to four lowercase words after
     # "the"/"a"/"an", so an `appearance` tag resolves), or a pronoun.
     _TAGNAME = (
-        r"(?:(?:the|a|an)\s+[a-z][a-z'-]+(?:\s+[a-z][a-z'-]+){0,3}"
+        r"(?:(?:Mr|Mrs|Ms|Dr)\.\s+[A-Z][\w’'-]+(?:\s+[A-Z][\w’'-]+)?"          # "Mr. Badger": the title's dot ends no sentence
+        r"|(?:[Tt]he)\s+[A-Z][\w’'-]+(?:\s+of\s+the(?:\s+[A-Z][\w’'-]+){1,2}|(?:\s+[A-Z][\w’'-]+){0,2})"   # "The King of the Winged Monkeys"
+        r"|(?:the|a|an)\s+[a-z][a-z'-]+(?:\s+[a-z][a-z'-]+){0,3}"
         r"|[A-Z][\w’'-]+(?:\s+[A-Z][\w’'-]+)?|he|she|they)"
     )
 
@@ -1191,6 +1200,17 @@ def split_dialogue(text: str, npc_names: list[str] | None = None,
                         speaker = scene_g[0]
             elif len(set(recent)) == 1:
                 speaker = recent[0]
+
+        # `"Why don't you jump?" asks the Scarecrow. "...," he replies.` -- the one replying to a question is not the one
+        # who asked it: the last OTHER character to speak (of the pronoun's gender, where known) answers.
+        if (not forced_narration and last_speaker and _PRONOUN_REPLY.match(after)
+                and text[:last_i_e].rstrip().endswith("?") and _norm_quote(text[i_s:i_e]) not in (forced or {})):
+            want_g = {"he": "male", "she": "female"}.get((pronoun or "").lower())
+            other = next((s.speaker for s in reversed(raw)
+                          if s.role == "speaker" and s.speaker != last_speaker
+                          and npc_genders.get(s.speaker, "unknown") in (want_g or "unknown", "unknown")), None)
+            if other:
+                speaker = other
 
         # Self-address veto: a quote attributed to X that ITSELF opens by calling X by name ("Naomi, it could take
         # time...") is a contradiction nobody makes -- a real person doesn't call out their own name. Confirmed

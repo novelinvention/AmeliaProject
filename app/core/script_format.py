@@ -71,6 +71,13 @@ def _spoken_words(words: str) -> str:
     return words.strip().strip("\"“”").strip().replace('"', "'")
 
 
+def _nickname(who: str, names: list[str]) -> str | None:
+    """"Ratty" is the Water Rat: a pet form of one word of one present name."""
+    hits = [n for n in names for w in n.lower().split()
+            if len(w) > 2 and who.lower() in (w + "y", w + "ie", w + w[-1] + "y", w + w[-1] + "ie")]
+    return hits[0] if len(set(hits)) == 1 else None
+
+
 def parse_script(text: str, present_names: list[str], player_names: tuple | list = (),
                  book_player_lines: list[str] | None = None) -> list[Beat]:
     """The reply as beats. A label naming no one present is narration (the model's "Time:" or "Name: YOU" lines). The
@@ -80,6 +87,9 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
     pn = {p.lower() for p in player_names or () if p}
     allowed = [_plain(x) for x in (book_player_lines or []) if x]
     beats: list[Beat] = []
+    if names:        # "…his eyes clouded with worry. Water Rat: Well, …": a label run on after narration starts its own line
+        labels = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+        text = re.sub(rf"(?<=[.!?])[ \t]+(?=(?:{labels}):\s)", "\n", text or "")
     for raw in (text or "").splitlines():
         line = raw.strip()
         if not line:
@@ -98,6 +108,7 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
             continue                                       # a label with nothing after it ("YOU:"): the model stopped there
         # "Name: Rosanlen Tavolis: Consider it done." -- the format's placeholder label kept in front of the real one
         line = re.sub(r"(?i)^(?:name|speaker|character|label)\s*:\s*(?=[A-Za-z][^:\n]{0,48}:)", "", line)
+        marked = bool(_NARRATION.match(raw.strip()))
         lm = _LABEL.match(line)
         if lm:
             who = lm.group("who").strip()
@@ -116,7 +127,7 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
                     # "YOU: Trying the readout, you find the interface glitching": a description of the player, not speech
                     beats.append(Beat("narration", lm.group("words").strip()))
                 continue
-            speaker = _match_speaker(who, names) if names else None
+            speaker = (_match_speaker(who, names) or _nickname(who, names)) if names else None
             if speaker and re.fullmatch(r"[(\[][^)\]]*[)\]]\.?", words or ""):
                 continue                                  # "Kelilmir: (Silence)" -- nothing said
             if speaker and words and len(words.split()) <= 10 and _SILENCE.search(words):
@@ -126,6 +137,13 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
                     continue
             if speaker and words:
                 beats.append(Beat("speech", words, speaker))
+                continue
+            # "Sailor 1: What are you drawing?", "Flintlock Pistol: You look around": a label for no one who is here.
+            # The label never reaches the player; what follows it stays only when it reads as description.
+            if not speaker and not marked and re.fullmatch(r"[A-Z][\w'’.\-]*(?: (?:[A-Z][\w'’.\-]*|\d+)){1,3}", who):
+                told = lm.group("words").strip()
+                if re.match(r"(?:You|The|A|An|He|She|They|It)\b", told):
+                    beats.append(Beat("narration", told))
                 continue
         if re.fullmatch(r"\((.+)\)", line):
             line = line[1:-1].strip()                    # "(The viewscreen shows the ship correcting its drift.)"
@@ -167,8 +185,9 @@ LONG_LINE_WORDS = 14
 
 
 def _quote(words: str, speaker: str | None, tag: bool, present: bool) -> str:
+    words = words[:1].upper() + words[1:]
     if not tag:
-        return f'"{words}"'
+        return f'"{words}."' if words.rstrip()[-1:].isalnum() else f'"{words}"'
     asked = words.rstrip().endswith("?")
     if speaker == "player":
         verb = ("ask" if asked else "say")
@@ -176,6 +195,8 @@ def _quote(words: str, speaker: str | None, tag: bool, present: bool) -> str:
     else:
         verb = ("asks" if asked else "says") if present else ("asked" if asked else "said")
         who = speaker
+    if who and who.startswith("The "):
+        who = "the " + who[4:]                        # "…," the Landlady says.
     body = words.rstrip()
     if body.endswith("...") or body.endswith(".."):
         pass
@@ -249,10 +270,14 @@ def render_beats(beats: list[Beat], player_names: tuple | list = ()) -> Rendered
         if p.get("control"):
             out.append(p["control"])
             continue
-        narr = " ".join(x.strip() for x in p["narr"] if x.strip())
+        # each narration line is its own sentence: one the model left open would run into the next, or into the speech
+        narr = " ".join(x + "." if x[-1].isalnum() else x for x in (x.strip() for x in p["narr"]) if x)
         if len(p["words"]) > 1 and p["speaker"]:
             force(_norm_quote(" ".join(p["words"])), p["speaker"])     # the joined quote the voices will see
-        quote = _quote(" ".join(p["words"]), p["speaker"], p["tag"], present) if p["words"] else ""
+        # one quote made of several lines: each but the last closes its own sentence ("the great Oz. Well, …")
+        words = [w + "." if i < len(p["words"]) - 1 and w.rstrip()[-1:].isalnum() else w
+                 for i, w in enumerate(p["words"])]
+        quote = _quote(" ".join(words), p["speaker"], p["tag"], present) if words else ""
         out.append((narr + " " + quote).strip())
     # the control block stays as separate lines at the top, exactly as the narrator's parser expects it
     text = ""

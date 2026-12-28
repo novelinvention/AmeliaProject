@@ -297,8 +297,8 @@ beside a campaign) to ask the model to find and propose fixes. You confirm each 
 **Have Claude write one.** `CLAUDE_IMPORT.md` explains how to use the Claude skill in `.claude/skills/claude-import`
 to author a complete campaign by hand from a book.
 
-Campaigns made from published books are for your own private use. They cannot be shared. Campaigns you create from your
-own ideas belong to you.
+Campaigns you make from books still in copyright are for your own private use. They cannot be shared. The book
+adaptations that come with the game are of public-domain works. Campaigns you create from your own ideas belong to you.
 
 Every campaign is a folder under `campaigns/` with a `campaign.yaml` and, optionally, an `art` folder with pictures.
 To check one for problems, run:

@@ -783,7 +783,20 @@ class PiperTTSEngine:
         key = " ".join((speaker or "").strip().lower().split())
         self._load_persisted_cast(campaign_id)
         cache = self._cast_cache.setdefault(campaign_id, {})
-        if key in cache and self._voice_exists(cache[key]):
+        said = guess_gender(npc)
+
+        def remembered() -> str | None:
+            # A saved voice of the wrong sex (picked before the profile could be read right) is not kept.
+            voice = cache.get(key)
+            if not voice or not self._voice_exists(voice):
+                return None
+            bank, spk = _bank_and_speaker(voice)
+            if spk is not None and spk not in self._gender_maps.get(bank, {}):
+                return voice            # bank not probed yet: _gender_of would only be guessing "male"
+            has = self._gender_of(voice)
+            return voice if said == "unknown" or has not in ("male", "female") or has == said else None
+
+        if remembered():
             return cache[key]
         # A cache miss falls through to a full recompute-and-write below,
         # which must be serialized: two concurrent narration calls that both
@@ -800,7 +813,7 @@ class PiperTTSEngine:
         # two different voices this way.
         with self._cast_pick_lock:
             self._load_persisted_cast(campaign_id)
-            if key in cache and self._voice_exists(cache[key]):
+            if remembered():
                 return cache[key]
             self._start_gender_probe()   # non-blocking; banks join the pool as ready
             all_ids = [v for v in self._cast_ids() if v != narrator_voice]
@@ -859,7 +872,7 @@ class PiperTTSEngine:
     def _cache_path_narration(self, text: str, narrator_voice: str, speed: float,
                               lead_ms: int, tail_ms: int, campaign_id: int) -> Path:
         key = hashlib.sha1(
-            f"piper-cast{PRONUNCIATION_VERSION}{pron_cache_key()}\0{campaign_id}\0{narrator_voice}\0{speed:.2f}\0"
+            f"piper-cast4{PRONUNCIATION_VERSION}{pron_cache_key()}\0{campaign_id}\0{narrator_voice}\0{speed:.2f}\0"
             f"{lead_ms}/{tail_ms}\0{text}".encode()
         ).hexdigest()
         return self.cache_dir / f"{key}.wav"
@@ -873,7 +886,7 @@ class PiperTTSEngine:
         import numpy as np
         import soundfile as sf
         from app.core.dialogue_split import split_dialogue, find_narration_name_mentions, _norm_name
-        from app.core.voice_cast import guess_gender
+        from app.core.voice_cast import guess_gender, is_beast
 
         cache = self._cache_path_narration(text, narrator_voice, speed, lead_ms, tail_ms, campaign_id)
         if not warm_only:
@@ -924,9 +937,13 @@ class PiperTTSEngine:
             if not spoken:
                 continue
             samples = self._synth_raw_cached(spoken, voice, speed)
-            if seg.role == "speaker" and (npc_by_name.get(_norm_name(seg.speaker or "")) or {}).get("effect") == "radio":
+            effect = (npc_by_name.get(_norm_name(seg.speaker or "")) or {}).get("effect") if seg.role == "speaker" else None
+            if effect == "radio":
                 from app.core.radio_effect import radio_voice
                 samples = radio_voice(samples, _SAMPLE_RATE)
+            elif effect == "growl" or (seg.role == "speaker" and not effect and is_beast(seg.speaker or "")):
+                from app.core.growl_effect import growl
+                samples = growl(spoken, _SAMPLE_RATE, samples.dtype)
             spoken_for_log = displayable(spoken)
             start_ms = round(cur / _SAMPLE_RATE * 1000) + lead_ms
             pieces.append(samples)

@@ -904,7 +904,8 @@ class WorldEngine:
         # An ordinary walk (chapter jumps and restarts write the location directly and never come through here):
         # lets the next narrator turn have friendly people in the room say hello.
         from app.world.greetings import mark_walked_in
-        await mark_walked_in(self, campaign_id, character_id, current_id, dest_id)
+        await mark_walked_in(self, campaign_id, character_id, current_id, dest_id,
+                             came_along=scene_arrivals)
         if transit_note:
             dest = {**dest, "transit_note": transit_note}
         return dest
@@ -1362,7 +1363,9 @@ class WorldEngine:
                     from app.db.repositories.character import CharacterRepository
                     from app.world.chapters import get_respawn_candidates
                     async with get_db() as db:
-                        candidates = await get_respawn_candidates(db, campaign_id)
+                        fallen = await CharacterRepository(db).get(character_id)
+                        candidates = await get_respawn_candidates(
+                            db, campaign_id, fell_at=getattr(fallen, "current_location", None))
                         chapter_id = candidates["chapter_location_id"]
                         chapter_name = candidates["chapter_location_name"]
                         campaign_loc_id = candidates["campaign_location_id"]

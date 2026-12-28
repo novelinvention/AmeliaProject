@@ -77,6 +77,37 @@ async def get_campaign_language_endpoint(campaign_id: int):
     }
 
 
+def _race_label(race: str) -> str:
+    """'Water rat' -> 'Water Rat'; 'Field-mouse' stays as written."""
+    return " ".join(w[:1].upper() + w[1:] for w in str(race or "").split())
+
+
+async def _story_races(db, campaign_id: int, protagonist_name: str) -> tuple[list[str], str]:
+    """(races, the protagonist's race) for a campaign made from a book: the races of the book's own characters, read
+    from the campaign's template (the protagonist's record leaves the world once someone plays them). A top-level
+    `races:` list in campaign.yaml says it outright. Falls back to the characters in the game."""
+    npcs, listed = [], []
+    try:
+        from pathlib import Path
+        import yaml
+        from app.world.scene_art import get_campaign_template_name
+        template = await get_campaign_template_name(db, campaign_id)
+        if template:
+            data = yaml.safe_load((Path(get_config().campaigns_path) / template / "campaign.yaml")
+                                  .read_text(encoding="utf-8")) or {}
+            npcs = [(n.get("name"), n.get("race")) for n in data.get("npcs") or [] if isinstance(n, dict)]
+            listed = list(data.get("races") or [])
+    except Exception:
+        logger.warning("Campaign %s: story races unreadable from its template", campaign_id, exc_info=True)
+    if not npcs:
+        async with db.execute("SELECT name, race FROM npcs WHERE campaign_id = ? AND COALESCE(is_combat_temp, 0) = 0",
+                              (campaign_id,)) as cur:
+            npcs = [(r["name"], r["race"]) for r in await cur.fetchall()]
+    own = next((_race_label(r) for n, r in npcs if n == protagonist_name and r), "")
+    races = [_race_label(r) for r in (listed or [own, *(r for _, r in npcs)]) if r]
+    return list(dict.fromkeys(races)), own
+
+
 @router.get("/{campaign_id}/character-options")
 async def get_character_options(campaign_id: int):
     """This campaign's genre plus the race/class lists character creation
@@ -109,6 +140,14 @@ async def get_character_options(campaign_id: int):
         ) as cur:
             row = await cur.fetchone()
     settings = json.loads(row["settings"] or "{}") if row else {}
+    # A campaign made from a book (it names a protagonist) offers that book's races, starting on the protagonist's;
+    # any other campaign keeps the genre's list.
+    races, default_race = list(races_for_genre(genre)), ""
+    if settings.get("protagonist_name"):
+        async with get_db() as db:
+            story_races, own = await _story_races(db, campaign_id, settings["protagonist_name"])
+        if story_races:
+            races, default_race = story_races, own
     display_names = {
         entry.get("archetype"): entry.get("name")
         for entry in settings.get("character_classes") or []
@@ -120,7 +159,8 @@ async def get_character_options(campaign_id: int):
     ]
     return {
         "genre": genre,
-        "races": list(races_for_genre(genre)),
+        "races": races,
+        "default_race": default_race,
         "classes": classes,
         # The class the creation form starts on: the campaign's protagonist_class when it names one of the classes offered.
         "default_class": _protagonist_class_value(settings, classes),

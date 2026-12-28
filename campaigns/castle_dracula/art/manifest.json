@@ -1,0 +1,40 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "bedchamber": "locations/bedchamber.png",
+    "borgo_pass": "locations/borgo_pass.png",
+    "castle_wall": "locations/castle_wall.png",
+    "circular_stair": "locations/circular_stair.png",
+    "count_room": "locations/count_room.png",
+    "courtyard": "locations/courtyard.png",
+    "entrance_hall": "locations/entrance_hall.png",
+    "golden_krone": "locations/golden_krone.png",
+    "ladies_wing": "locations/ladies_wing.png",
+    "library": "locations/library.png",
+    "old_chapel": "locations/old_chapel.png",
+    "south_window": "locations/south_window.png",
+    "supper_room": "locations/supper_room.png",
+    "vault": "locations/vault.png",
+    "winding_stair": "locations/winding_stair.png",
+    "wolf_road": "locations/wolf_road.png"
+  },
+  "monsters": {
+    "pale_woman": "monsters/pale_woman.png",
+    "pass_wolf": "monsters/pass_wolf.png",
+    "sleeper": "monsters/sleeper.png"
+  },
+  "npcs": {
+    "Count Dracula": {
+      "default": "npcs/count_dracula.png"
+    },
+    "Jonathan Harker": {
+      "default": "npcs/jonathan_harker.png"
+    },
+    "The Landlady": {
+      "default": "npcs/the_landlady.png"
+    },
+    "The Strange Driver": {
+      "default": "npcs/the_strange_driver.png"
+    }
+  }
+}

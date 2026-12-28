@@ -1,0 +1,106 @@
+{
+  "covers": {
+    "cover": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Original gothic book cover painting, vertical composition: the whole top third is plain empty dark night sky, and below it, seen from below, a vast ruined castle on the edge of a sheer black precipice, one single window lit warm yellow halfway up, broken battlements with a small pale moon low beside the towers, a lone young Victorian gentleman of the 1890s in a long dark travelling overcoat and bowler hat, carrying a leather valise and a lantern, climbing the rocky road in the foreground, grey wolves as small shapes among dark pines, drifting fine snow, deep indigo and silver with one warm accent, terrifying and menacing, the cliff is plain bare jagged rock, very dark with almost black shadows, a sickly blood red sky behind the moon, dark calm ground in the bottom tenth, clean unsigned picture"
+    }
+  },
+  "locations": {
+    "bedchamber": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a great stone bedroom at night lit only by a log fire, a great curtained bed with rich old hangings, a writing table, a deep window showing a pitch black night sky, no mirror. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "borgo_pass": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a high mountain road at night through a pass, steep frowning mountains, dark thunder clouds, seen from the front: four coal black horses standing side by side in one row facing the viewer, four horse heads clearly visible, pulling a black open carriage with small glowing lamps behind them. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "castle_wall": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "the outer wall of a castle at night, big rough stones with the mortar washed away, above a steep and terrible drop to black pine forest, heavy overcast storm sky, cold blue grey gloom. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "circular_stair": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "indoors inside a thick stone tower, looking down a very narrow tight spiral staircase of worn stone steps that winds steeply down around a central stone pillar, curved walls close on both sides, one tiny arrow slit showing black night, deep darkness. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "count_room": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a barely furnished dusty stone room at night lit by one dim candle, odd unused furniture, a great heap of old gold coins filmed with dust in one corner, a heavy door in another corner, a small window black with night. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "courtyard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "the courtyard of a vast ruined castle by moonlight, tall black windows with no light, broken battlements jagged against the sky, dark round arches, a great old iron-studded door in massive stone. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "entrance_hall": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "indoors, a bare stone hall behind a great studded door with huge bolts and chains, a long passage to a winding stone stair, an antique silver oil lamp burning on a stone ledge. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "golden_krone": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a thoroughly old-fashioned inn bedroom at night in an eastern European frontier town, wooden bed and washstand, one candle, a closed window with panes completely black with night, plain wooden walls, painted edge to edge. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "ladies_wing": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a long abandoned ladies' chamber at night, curtainless diamond paned windows showing a black cloudy night sky with a faint veiled moon, cold dim blue gloom over thick dust, a great couch, a little oak table, old soft furniture, deep darkness. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "library": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "an old castle library crowded with books, magazines and newspapers, a sofa, a table with a lamp and an open atlas. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "old_chapel": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "indoors inside a ruined old chapel at night, broken roof open to a black storm clouded sky, one small lantern on freshly dug earth floor, rows of big plain wooden boxes filled with earth, stone steps going down into vaults. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "south_window": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a tall deep stone window with no glass frame looking south over a terrible precipice to a sea of green tree tops and a silver river in a gorge, moonlight. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "supper_room": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a well lit dining room with a great log fire, a long table laid for one supper with a service of beautiful gold, costly old faded curtains, no mirrors on any wall. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "vault": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a low stone vault with dim light, one great closed wooden box on a pile of new earth against the wall, its lid pierced with small holes, dust and old fragments. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "winding_stair": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a great winding stone stair and long stone passages with many closed locked doors, one sagging heavy door, one old brass oil lamp with a glass chimney on a stone ledge, night. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "wolf_road": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a narrow roadway under trees arching like a tunnel among great rocks at night, fine powdery snow falling, one small faint blue flame flickering far off. Original terrifying gothic horror oil painting painted edge to edge, 1890s Transylvania, very dark, almost black shadows, harsh cold light, oppressive dread and menace, desaturated with sickly highlights. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    }
+  },
+  "monsters": {
+    "pale_woman": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a ghostly pale woman with golden hair and sapphire blue eyes, long flowing white high-necked gown with long sleeves, standing in moonlight, casting no shadow, a predatory unnatural smile with sharp white teeth, hollow glittering eyes, deathly skin, terrifying and cold, full figure. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "pass_wolf": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a lean grey mountain wolf in falling snow, white teeth and lolling red tongue, bared fangs, burning yellow eyes, snarling and about to spring, full body. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "sleeper": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a tall old man clad in black from head to foot lying still on his back in a long plain wooden box filled with earth, bald high domed forehead with thin short white hair only at the temples, a long drooping white moustache, smooth bare chin, thin high bridged aquiline nose, bushy white eyebrows, pointed ears, very pale waxen face, eyes open and staring with a red glint, very red lips parted showing two long sharp white canine fangs, look of hate, deep black shadows, seen from the side, full figure. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  },
+  "npcs": {
+    "Count Dracula": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a tall old man whose smooth bare pointed chin and bare cheeks are fully visible above a high white collar, a thin drooping white moustache on his upper lip, clad in black from head to foot, high bridged aquiline nose, lofty domed forehead, bushy eyebrows, thin white hair at the temples, pointed ears, very pale, courtly yet terrifying, red glint in the eyes, cruel thin smile with sharp white teeth. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated, fully clothed in modest period dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Jonathan Harker": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a careful young English solicitor's clerk of the 1890s, neat short brown hair, clean shaven, brown travelling suit and waistcoat, holding a small journal. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated, fully clothed in modest period dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Landlady": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a kindly elderly Transylvanian innkeeper's wife, worried face, headscarf, white blouse and long coloured double apron, holding out a crucifix on a string of beads. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated, fully clothed in modest period dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Strange Driver": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a very tall coachman with a long brown beard, very bright eyes, a great black hat that shades his face, two eyes gleaming red from the shadow, a long dark coat, menacing. Original terrifying gothic horror oil painting, 1890s, harsh dramatic side lighting, deep shadows across the face, menacing, desaturated, fully clothed in modest period dress. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "covers": {
+    "cover": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Original hand-painted children's book cover illustration, vertical composition: a small black mole and a small brown water vole with round ears and a thin furry tail in a little blue rowing boat with a wicker luncheon basket on a sparkling river, willows trailing on the bank, a plump warty olive brown toad with dry bumpy skin in motoring goggles waving from a lawn before a mellow red brick manor, a dark winter wood far off, golden light, open sky in the top quarter, calm water in the bottom tenth, clean unsigned picture"
+    }
+  },
+  "locations": {
+    "backwater": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a little land-locked backwater with green turf sloping to the water, a foaming weir, a dripping mill wheel and grey gabled mill house. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "badgers_door": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a snowy dell of humps and hummocks at night under a dark blue sky with a bright moon, a solid little door painted dark green set in a snow bank, an iron bell pull, a door scraper and shabby door mat. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "badgers_kitchen": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a large warm underground kitchen with worn red brick floor, wide hearth with log fire, high backed settles, a long trestle table with benches, dresser of plates, hams, herbs, onion nets and egg baskets hanging from the rafters. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "badgers_tunnels": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "long dim underground passages of ancient stone masonry with pillars and arches deep below ground, the far end lost in total darkness, lit only by one lantern on the floor, no windows, no daylight. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "banqueting_hall": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "indoors, a great old banqueting hall in disorder, bare polished wooden floorboards, long tables, overturned chairs, broken windows, a great fireplace, jelly, cold chicken and trifle left on a sideboard. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "butlers_pantry": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "inside a small butlers pantry room with shelves of crockery and a basket of bread rolls, in the middle of the plank floor a square trap door lifted open on its hinge showing a dark hole with a ladder going down. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "front_gate": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "the front gate and palings of a red brick manor, a long carriage drive, smoke from the chimneys, small wooden sentry boxes. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "high_road": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a wide old unpaved country road of pale dust with cart wheel ruts, a deep ditch and hedges, a far cloud of dust in the distance, open summer sky, Edwardian countryside. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "meadow": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a great sunny spring meadow with a long hedge full of rabbit holes, flowers budding, birds in the sky. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "mole_end": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a small sunken front courtyard before a little front door dug into an earth bank on a winter night, lit by a lantern, a garden seat, a garden roller, a skittle alley with wooden skittles and benches, a small round goldfish pond edged with cockle shells with a silvered glass ball, small plaster busts, dark night sky. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "old_ford": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a shallow gravelly spit in an English summer river late at night, dark blue moonlight, deep blue black sky with a bright moon and stars, weeping willows and osier bushes, a grassy tow path. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "rats_parlour": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a cosy riverside parlour inside a bank, bright fire, arm-chairs, a breakfast table, a window with river water lapping just at the sill. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "river_bank": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a full sleek sparkling river and grassy bank, a dark snug round hole in the far bank just above the water, a little rowing boat painted blue outside and white within. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "secret_passage": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a narrow low damp earth and stone tunnel sloping upward, lit by a dark lantern. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "stable_yard": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "one single small wooden gypsy caravan standing alone in the middle of an empty cobbled stable yard, four big red wheels, a curved roof, a tin chimney pipe, painted canary yellow picked out with green, curtained windows, wooden steps, a brick coach house wall behind. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "toad_hall": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a broad handsome old entrance hall with armchairs, a hat stand with a mirror, a wide wooden stair. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "toad_lawn": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "wide well kept lawns running down to the river before a handsome dignified old house of mellow red brick, a boat house on a creek. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "toads_bedroom": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a handsome bedroom with an open stone mullioned Tudor casement window, an escape rope made of several white bed sheets twisted and tied end to end with big fat knots, one end knotted round the stone centre post of the window, the rest trailing over the sill and out, a stripped bare bed, two chairs pushed face to face. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "village": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a little English village street on a December night, dark blue black sky, thin powdery snow, small latticed windows glowing bright orange, a bird cage silhouetted behind a white blind. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "weir_island": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a small island in the arms of a foaming weir at dawn, willow, silver birch and alder, a lawn of marvellous green ringed by crab apple, wild cherry and sloe, pale golden light. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    },
+    "wild_wood": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a dark threatening winter wood at dusk, crouching trees, many black holes in the banks, a hollow old beech tree, snow beginning to fall. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame"
+    }
+  },
+  "monsters": {
+    "stoat_sentry": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a haughty stoat standing guard with an old long gun over his shoulder, a belt. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "weasel": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "a little weasel with a narrow wedge shaped face and hard eyes, crouching warily, the whole animal from nose to tail. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  },
+  "npcs": {
+    "Mole": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a small mole with velvety black fur, tiny eyes, pink snout, eager happy face, a simple waistcoat. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Mr. Badger": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a gruff fatherly badger with a striped head and high shoulders, wearing a long dark red tartan woollen dressing gown tied with a cord and carpet slippers, holding a flat candlestick. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Mr. Toad": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a short stout common toad standing upright on his two hind legs like a gentleman, dry warty olive brown bumpy skin, a wide conceited grin, bare headed, a smart check suit, waistcoat and trousers, hands on hips. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Otter": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a big hearty otter with a broad glistening muzzle, wet sleek coat, cheerful grin. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Portly": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a tiny newborn-sized baby otter curled up sitting, round fluffy downy pale fur, oversized head, eyes half closed and sleepy, tiny paws held to its chest, natural animal. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Chief Weasel": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a sly lean weasel with a little evil wedge shaped face, a gaudy dinner jacket, raising a glass. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Elderly Rabbit": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of an elderly fussy rabbit with greying fur and spectacles, a worn coat. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "The Field-mouse": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a shy little field mouse with bright beady eyes, a red knitted woollen scarf, holding a horn lantern. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    },
+    "Water Rat": {
+      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
+      "prompt": "Head-and-shoulders portrait of a small slim friendly brown rat standing upright, pointed whiskered nose, small neat rounded ears, thick silky dark brown fur, a long thin tail, twinkling black eyes, a blue boating jacket. Original hand-painted watercolor and ink storybook illustration, Edwardian English riverside, warm cosy and funny, an animal who walks upright and wears Edwardian clothes, friendly storybook character. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+    }
+  }
+}

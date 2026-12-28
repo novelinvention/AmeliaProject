@@ -83,6 +83,9 @@ def find_question(narration: str, present_names: list[str], player_name: str = "
     return speakers[0], text
 
 
+_TAG_QUESTION = re.compile(r",\s*(?:isn[’']t it|is it not|aren[’']t they|don[’']t you think|right|eh)\s*\?\W*$", re.IGNORECASE)
+
+
 def classify_response(action: str, npc_name: str, left: bool = False) -> str:
     """'ignored_now' | 'strike' | 'answered' | 'unclear' for the player's next move."""
     if left:
@@ -106,7 +109,7 @@ def classify_response(action: str, npc_name: str, left: bool = False) -> str:
 async def record_new_question(campaign_id: int, session_id: int, character_id: int, location: str,
                               narration: str, present_names: list[str], player_name: str = "") -> str | None:
     found = find_question(narration, present_names, player_name)
-    if not found:
+    if not found or _TAG_QUESTION.search(found[1]):      # "A fine day, isn't it?" is small talk, not a question owed
         return None
     name, question = found
     async with get_db() as db:
@@ -140,6 +143,9 @@ async def resolve_pending(campaign_id: int, session_id: int, character_id: int, 
         for r in rows:
             moved_away = bool(r["location"]) and r["location"] != current_location
             here = r["npc_name"].lower() in present_low
+            if here and moved_away:      # they came along: nobody was walked out on, and there is time to answer
+                await db.execute("UPDATE npc_pending_questions SET location = ? WHERE id = ?", (current_location, r["id"]))
+                moved_away = False
             if not here and not moved_away:
                 await db.execute("UPDATE npc_pending_questions SET status = 'dropped' WHERE id = ?", (r["id"],))
                 continue  # they left; nothing to hold against the player

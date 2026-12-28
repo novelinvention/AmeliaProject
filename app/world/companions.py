@@ -42,6 +42,9 @@ _JOIN_PATTERN = re.compile(
 )
 
 
+_VISIT = re.compile(r"\b(?:will you come|come along|come)\s+(?:and|to)\s+(?:see|look|visit|meet|hear)\b", re.IGNORECASE)
+
+
 def detect_companion_request(player_action: str) -> str | None:
     """'join', 'leave', or None. Quoted speech is never treated as a real
     request -- same guard app/world/theft.py's is_steal_intent uses, for
@@ -52,7 +55,8 @@ def detect_companion_request(player_action: str) -> str | None:
         return None
     if _LEAVE_PATTERN.search(player_action):
         return "leave"
-    if _JOIN_PATTERN.search(player_action):
+    # "Will you come and see my garden?" asks for a visit, not for them to join the party.
+    if _JOIN_PATTERN.search(_VISIT.sub(" ", player_action)):
         return "join"
     return None
 

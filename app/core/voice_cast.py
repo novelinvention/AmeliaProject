@@ -17,22 +17,22 @@ import threading
 from app.core.tts import _LANG_BY_PREFIX, _voice_meta  # noqa: F401  (shared metadata)
 
 _FEMALE = re.compile(
-    r"\b(she|her|hers|herself|woman|women|female|lady|ladies|mistress|madam|"
-    r"madame|dame|queen|princess|duchess|countess|baroness|marchioness|maiden|"
-    r"girl|mother|sister|daughter|widow|priestess|sorceress|witch|nun|abbess|"
+    r"\b(she|her|hers|herself|\w*(?:woman|women|lady|ladies|girl|girls)|female|mistress|madam|"
+    r"madame|dame|hostess|queen|princess|duchess|countess|baroness|marchioness|maiden|"
+    r"mother|sister|daughter|widow|priestess|sorceress|witch|nun|abbess|"
     r"actress|waitress|barmaid|seamstress|matron|crone|hag|wife|aunt|niece|"
     r"granddaughter|grandmother|heroine|goddess|maid|governess)\b", re.IGNORECASE)
 _MALE = re.compile(
     r"\b(he|him|his|himself|man|men|male|lord|lords|sir|master|king|prince|"
-    r"duke|count|baron|marquis|earl|father|brother|son|widower|priest|monk|"
+    r"duke|count|baron|marquis|earl|landlord|father|brother|son|widower|priest|monk|"
     r"friar|sorcerer|wizard|warlock|actor|waiter|barman|grandfather|grandson|"
     r"uncle|nephew|husband|fellow|lad|boy|gentleman|guy|hero|god|manservant)\b",
     re.IGNORECASE)
 _NAME_FEMALE = re.compile(
     r"\b(lady|queen|princess|duchess|countess|baroness|mistress|dame|sister|"
-    r"mother|madam|abbess|priestess)\b", re.IGNORECASE)
+    r"mother|madam|abbess|priestess|hostess|\w*(?:woman|women|lady|ladies|girl|girls))\b", re.IGNORECASE)
 _NAME_MALE = re.compile(
-    r"\b(lord|king|prince|duke|count|baron|sir|master|brother|father|friar|"
+    r"\b(lord|king|prince|duke|count|baron|sir|master|brother|father|friar|landlord|"
     r"monk)\b", re.IGNORECASE)
 
 # Coarse tone buckets from a character's personality text. Kokoro voices
@@ -59,6 +59,17 @@ _VOICE_TONE = {
     "bright": {"am_puck", "am_echo", "af_sky", "af_nova", "af_river", "bf_lily", "af_jessica"},
     "regal":  {"bm_fable", "am_adam", "af_bella", "bf_isabella", "bf_alice", "af_aoede"},
 }
+
+
+# Beast-men growl rather than talk. A list of animals, not any "...man": a boatman, a frogman (a diver) or a Hoffman
+# talks like anyone else.
+_NAME_BEAST = re.compile(
+    r"\b(?:wolf|were|lizard|snake|serpent|rat|fish|beast|boar|pig|goat|hyena|jackal|gator|crocodile|spider|insect)"
+    r"[- ]?(?:man|men|woman|women)\b|\bwerewol(?:f|ves)\b", re.IGNORECASE)
+
+
+def is_beast(name: str) -> bool:
+    return bool(_NAME_BEAST.search(name or ""))
 
 
 def _flatten(v) -> str:

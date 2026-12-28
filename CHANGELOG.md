@@ -1,0 +1,63 @@
+# Change log
+
+## 0.0.4 technology preview (2026-12-27)
+
+### Stories
+
+Five stories adapted from public-domain books are now included beside The Electron Emissary, for **six campaigns
+available for testing**. Each has its own pictures, music, colors and About page.
+
+| Campaign | Adapted from |
+|---|---|
+| The Road of Yellow Brick | L. Frank Baum, *The Wonderful Wizard of Oz* (1900) |
+| The Wind in the Willows | Kenneth Grahame, *The Wind in the Willows* (1908) |
+| The Goblins Under the Mountain | George MacDonald, *The Princess and the Goblin* (1872) |
+| Castle Dracula | Bram Stoker, *Dracula* (1897), first four chapters |
+| The Hunt for Black-beard | Captain Charles Johnson, *A General History of the Pyrates* (1724) |
+
+**These five have not been independently screened.** Please report problems: see the README.
+
+### Look and feel
+
+- New Amelia Project logo in the header and on the start screen, in each story's colors.
+- Each story has its own colors and heading lettering; a **Theme** button changes them (saving needs the PIN).
+- Character portraits are separate cards: up to five at once, arrows to see more, and a click shows their details.
+- The area map keeps true compass directions and shows an icon for each place; click a place to walk there.
+- The story name at the top opens the book's About page.
+- The Conditions heading appears only when your character has a condition.
+- Less used buttons moved into a menu.
+- Second portraits that change with the story chapter or during a fight.
+
+### Characters and story
+
+- A story's race list comes from its own characters, and starts on the protagonist's race.
+- Speaking to someone who is not in the room is answered plainly.
+- Characters who leave a room are shown and narrated leaving.
+- A story can have things its rooms refuse to let you do.
+- A fight settled another way can no longer be started afterwards.
+- A defeated foe the story keeps alive leaves no body behind.
+- After a defeat you wake somewhere you can get back from.
+- Taking something that is not there says so; higher improvisation settings still allow invented objects.
+- Story steps complete at once when you arrive, pick something up or say the right thing.
+
+### Narration and voices
+
+- Fewer lines given to the wrong speaker, and fewer stray labels or repeated text in replies.
+- Ladies, women and girls get female voices; beasts growl instead of talking.
+- The narrator is kept to the time of day and to speaking in the first person for characters.
+- The chapter pop-up waits until you have read the reply.
+
+### Fonts
+
+- UnifrakturMaguntia, Orbitron, Courgette and IM Fell English (SIL Open Font License 1.1).
+
+### Known limits
+
+- The narrator is a small AI model: it can repeat a line or invent small details.
+- Some places on the map show a plain doorway icon.
+- The automated test suite was not run for the final changes in this version.
+
+### After updating
+
+Restart the game, then reload the page. Story fixes apply to new or restarted campaigns; restarting erases that
+campaign's progress.

@@ -206,8 +206,12 @@ def check_dialog(action: str, text: str, present: list[str], player_names: list[
                 subject = next((n for n in present if n.lower() == tb.group(1).lower() or _first_name(n) == tb.group(1).split()[0].lower()), subject)
             after = text[s.end:s.end + 90].split("\n")[0]                        # a tag only counts on the same line
             tv = _TAG_VERB_COMMA if line.endswith(",") else _TAG_VERB       # '"...Gil," Sandra finishes' is a tag; '"..." Sandra adds, "' is not
-            tag = re.match(rf"[\"”]?\s*,?\s*((?:[A-Z][\w'’.-]*)(?: [A-Z][\w'’.-]*){{0,2}}) {tv}\b(?![,:]?\s*[\"“])", after)
-            tagged = next((n for n in present if tag and (n.lower() == tag.group(1).lower() or _first_name(n) == tag.group(1).split()[0].lower())), None)
+            tag = re.match(rf"[\"”]?\s*,?\s*((?:[A-Z][\w'’.-]*)(?: (?:of the )?[A-Z][\w'’.-]*){{0,3}}) {tv}\b(?![,:]?\s*[\"“])", after)
+            said_by = tag.group(1).lower() if tag else ""
+            tagged = next((n for n in present if n.lower() == said_by), None)
+            if said_by and not tagged:          # by first name only when that picks out one person ("Mr." does not)
+                alike = [n for n in present if _first_name(n) == said_by.split()[0]]
+                tagged = alike[0] if len(alike) == 1 else None
             expected = tagged or subject
             if expected and expected != s.speaker and not (lead_sentence.lower().startswith("you") and not tagged):
                 out.append(Finding("wrong-speaker", f"voiced as {s.speaker}, but the text points to {expected}",

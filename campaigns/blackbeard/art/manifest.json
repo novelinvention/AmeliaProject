@@ -1,0 +1,46 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "anchor_tavern": "locations/anchor_tavern.png",
+    "bows": "locations/bows.png",
+    "council_chamber": "locations/council_chamber.png",
+    "hold": "locations/hold.png",
+    "inlet_anchorage": "locations/inlet_anchorage.png",
+    "lookout_landing": "locations/lookout_landing.png",
+    "pirate_deck": "locations/pirate_deck.png",
+    "pirate_tent": "locations/pirate_tent.png",
+    "powder_room": "locations/powder_room.png",
+    "shoals": "locations/shoals.png",
+    "sloop_deck": "locations/sloop_deck.png",
+    "storehouse": "locations/storehouse.png",
+    "trading_vessel": "locations/trading_vessel.png",
+    "waterfront": "locations/waterfront.png"
+  },
+  "monsters": {
+    "boarder": "monsters/boarder.png",
+    "lookout": "monsters/lookout.png",
+    "pirate_spy": "monsters/pirate_spy.png",
+    "powder_guard": "monsters/powder_guard.png",
+    "smuggler": "monsters/smuggler.png"
+  },
+  "npcs": {
+    "Black-beard": {
+      "default": "npcs/black_beard.png"
+    },
+    "Governor Spotswood": {
+      "default": "npcs/governor_spotswood.png"
+    },
+    "Israel Hands": {
+      "default": "npcs/israel_hands.png"
+    },
+    "Lieutenant Maynard": {
+      "default": "npcs/lieutenant_maynard.png"
+    },
+    "Mr. Knight": {
+      "default": "npcs/mr_knight.png"
+    },
+    "Will Carter": {
+      "default": "npcs/will_carter.png"
+    }
+  }
+}

@@ -669,7 +669,7 @@ class TurnResult:
                 where = f" at {self.respawn_location_name}" if self.respawn_location_name else ""
                 result += (
                     f" DEFEATED: {', '.join(self.respawned_players)} immediately "
-                    f"wake up back{where} where the adventure began, wounds fully healed."
+                    f"wake up{where}, wounds fully healed."
                 )
             if self.respawn_choice_pending:
                 names = ", ".join(p["character_name"] for p in self.respawn_choice_pending)

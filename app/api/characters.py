@@ -1086,6 +1086,34 @@ async def transfer_item(item_id: int, body: dict[str, Any]):
     return {"success": True}
 
 
+async def _advance_on_pickup(character_id: int, event_bus: Any) -> list[str]:
+    """Taking a thing can complete a `has_item` story step. Move the story on here, so the player isn't left on the
+    old objective (and refused at the next door) until they happen to type something."""
+    try:
+        from app.db.repositories.campaign import SessionRepository
+        from app.world.chapters import apply_advance_steps, get_campaign_chapters, get_current_chapter_index
+        from app.world.story_progress import TurnContext, advance_story
+
+        async with get_db() as db:
+            character = await CharacterRepository(db).get(character_id)
+            campaign_id = character.campaign_id
+            chapters = await get_campaign_chapters(db, campaign_id)
+            index = await get_current_chapter_index(db, campaign_id) if chapters else 0
+            held = [it.name for it in await ItemRepository(db).list_for_owner("player", character_id)]
+            advanced = await advance_story(db, campaign_id, TurnContext(
+                location_id=character.current_location or "", items_held=held,
+                chapter=chapters[index] if 0 <= index < len(chapters) else ""))
+            if not advanced:
+                return []
+            await db.commit()
+            session = await SessionRepository(db).get_active(campaign_id)
+            return await apply_advance_steps(db, campaign_id, character_id, advanced,
+                                             session_id=session.id if session else None, event_bus=event_bus)
+    except Exception as exc:
+        logger.warning("Story progression error on take (non-fatal): %s", exc)
+        return []
+
+
 @item_router.post("/{item_id}/take")
 async def take_item(item_id: int, body: dict[str, Any], request: Request):
     """Pick up an item lying at the requesting character's current
@@ -1144,7 +1172,7 @@ async def take_item(item_id: int, body: dict[str, Any], request: Request):
             "item_name": item.name,
         })
 
-    return {"success": True}
+    return {"success": True, "notices": await _advance_on_pickup(character_id, event_bus)}
 
 
 @item_router.post("/{item_id}/drop")

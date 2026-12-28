@@ -1,0 +1,12 @@
+# Music sources
+
+Chosen for a gentle storybook feel (2026-12-25); files from incompetech.com. Each track's license and credit:
+
+- **Teller of the Tales** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Teller of the Tales by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Crossing the Chasm** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Crossing the Chasm by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Dreamy Flashback** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Dreamy Flashback by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Fairytale Waltz** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Fairytale Waltz by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Dark Walk** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Dark Walk by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Gymnopedie No 1** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Gymnopedie No 1 by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Village Consort** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Village Consort by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).
+- **Enchanted Valley** by Kevin MacLeod (https://incompetech.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: "Enchanted Valley by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0" (shown in the game's About and Music windows).

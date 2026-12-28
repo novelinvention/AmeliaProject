@@ -72,7 +72,7 @@ async def get_current_objective(campaign_id: int, request: Request):
     beat currently active, same contract as the chapter/story-progress
     endpoints above; the frontend hides the badge then."""
     from app.db.repositories.character import QuestRepository
-    from app.world.story_progress import current_objective_detail
+    from app.world.story_progress import _stage_field, current_beat, current_objective_detail
     from app.world.story_unstick import unstick_story
 
     await unstick_story(campaign_id, getattr(request.app.state, "event_bus", None))   # a satisfied step never leaves the player stuck
@@ -93,6 +93,18 @@ async def get_current_objective(campaign_id: int, request: Request):
             (campaign_id,),
         ) as cur:
             row = await cur.fetchone()
+    # Where the area map puts its star: the room of the step, or of the person it asks you to talk to.
+    detail["map_target"] = detail.get("target_location")
+    if not detail["map_target"]:
+        beat = current_beat([{"stages": q.stages, "current_stage": q.current_stage} for q in quests if q.status == "active"])
+        when = (_stage_field(beat[2], "advance_when", {}) or {}) if beat else {}
+        detail["map_target"] = when.get("at")
+        if not detail["map_target"] and when.get("talked_to"):
+            async with get_db() as db:
+                async with db.execute("SELECT location FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE",
+                                      (campaign_id, when["talked_to"])) as cur:
+                    who = await cur.fetchone()
+            detail["map_target"] = who["location"] if who else None
     detail["scene_ready"] = row is not None
     detail["scene_held_to"] = None
     if row is not None:
@@ -224,7 +236,7 @@ async def ask_objective_question(campaign_id: int, body: ObjectiveQuestionReques
 
 @router.get("/{campaign_id}/locations")
 async def list_locations(campaign_id: int, request: Request):
-    from app.world.chapters import get_campaign_chapters, get_current_chapter_index, hide_locked_exits
+    from app.world.chapters import get_campaign_chapters, get_current_chapter_index, hide_locked_exits, walkable_view
     from app.world.story_unstick import unstick_story
     await unstick_story(campaign_id, getattr(request.app.state, "event_bus", None))     # a satisfied step never leaves an exit locked
     async with get_db() as db:
@@ -247,7 +259,8 @@ async def list_locations(campaign_id: int, request: Request):
     for l in locs:
         if l["location_id"] in here:
             l["is_visited"] = True
-    return hide_locked_exits(locs, chapters, idx)
+    async with get_db() as db:
+        return await walkable_view(db, campaign_id, hide_locked_exits(locs, chapters, idx))
 
 
 @router.get("/{campaign_id}/chapter")
@@ -268,25 +281,107 @@ async def get_chapter_status(campaign_id: int):
     return {"chapter": chapters[index], "index": index, "total": len(chapters)}
 
 
+@router.get("/{campaign_id}/theme")
+async def get_campaign_theme(campaign_id: int):
+    """The page's colours and typeface for this campaign (app/world/themes.py). Always 200."""
+    from app.agents.genre_classifier import get_campaign_genre
+    from app.config import get_config
+    from app.world.scene_art import get_campaign_template_name
+    from app.world.themes import campaign_theme
+
+    cfg = get_config()
+    async with get_db() as db:
+        template_name = await get_campaign_template_name(db, campaign_id)
+        genre = await get_campaign_genre(db, campaign_id)
+    return campaign_theme(template_name, genre, cfg.campaigns_path)
+
+
+@router.get("/{campaign_id}/theme/options")
+async def get_theme_options(campaign_id: int):
+    """What the theme picker offers, and this campaign's current choice."""
+    from app.config import get_config
+    from app.world.scene_art import get_campaign_template_name
+    from app.world.themes import FONTS, PRESETS, declared_theme
+
+    cfg = get_config()
+    async with get_db() as db:
+        template_name = await get_campaign_template_name(db, campaign_id)
+    if not template_name:
+        raise HTTPException(status_code=400, detail="This campaign has no campaign.yaml to record a theme in.")
+    spec = declared_theme(template_name, cfg.campaigns_path)
+    colors = spec.get("colors") if isinstance(spec.get("colors"), dict) else {}
+    return {"looks": list(PRESETS), "fonts": list(FONTS),
+            "current": {"base": spec.get("base") or "", "accent": colors.get("accent") or "",
+                        "font": spec.get("font") or ""}}
+
+
+@router.get("/{campaign_id}/theme/preview")
+async def preview_campaign_theme(campaign_id: int, base: str = "", accent: str = "", font: str = ""):
+    """The colours a choice in the picker would give. Changes nothing."""
+    from app.agents.genre_classifier import get_campaign_genre
+    from app.config import get_config
+    from app.world.scene_art import get_campaign_template_name
+    from app.world.themes import ThemeEditError, build_theme, declared_theme, picker_spec
+
+    cfg = get_config()
+    async with get_db() as db:
+        template_name = await get_campaign_template_name(db, campaign_id)
+        genre = await get_campaign_genre(db, campaign_id)
+    old = declared_theme(template_name, cfg.campaigns_path) if template_name else {}
+    try:
+        return build_theme(picker_spec(old, base, accent, font), genre)
+    except ThemeEditError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+class ThemeSetBody(BaseModel):
+    pin: str
+    base: str = ""                 # "" = the genre's look
+    accent: str = ""               # "" = the look's own; else "#rrggbb"
+    font: str = ""                 # "" = the look's own
+
+
+@router.post("/{campaign_id}/theme/set")
+async def set_campaign_theme_choice(campaign_id: int, body: ThemeSetBody):
+    """PIN-gated: record the picker's choice in this campaign's campaign.yaml, for every player."""
+    from app.config import get_config
+    from app.world.scene_art import get_campaign_template_name
+    from app.world.themes import ThemeEditError, set_campaign_theme
+
+    cfg = get_config()
+    if body.pin != cfg.campaigns_pin:
+        raise HTTPException(status_code=403, detail="Incorrect PIN.")
+    async with get_db() as db:
+        template_name = await get_campaign_template_name(db, campaign_id)
+    if not template_name:
+        raise HTTPException(status_code=400, detail="This campaign has no campaign.yaml to record a theme in.")
+    try:
+        return await set_campaign_theme(template_name, body.base, body.accent, body.font,
+                                        campaigns_path=cfg.campaigns_path)
+    except ThemeEditError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
 @router.get("/{campaign_id}/scene-art/manifest")
 async def get_scene_art_manifest(campaign_id: int):
     """The pre-generated location-background/NPC-portrait manifest (see
     SCENE_ART.md, tools/scene_art.py) for this campaign, or an empty one.
 
-    Fetched once by the frontend (not on every move -- it's a small,
-    static-for-the-session JSON, not per-turn state) and cached client-
-    side; each move/location-change then just looks up local ids in it.
+    The frontend asks again whenever it redraws who is in the room, because
+    a campaign may swap a portrait as the story goes (app/world/portraits.py).
     Always 200, never 404: a campaign with no art pack at all is the
     ordinary case for nearly every campaign today, not an error, and the
     optional art panel must fail open (no art -> no panel) rather than
     the frontend having to special-case a 404."""
     from app.config import get_config
+    from app.world.portraits import apply_portraits
     from app.world.scene_art import get_campaign_template_name, load_art_manifest
 
     cfg = get_config()
     async with get_db() as db:
         template_name = await get_campaign_template_name(db, campaign_id)
-    return load_art_manifest(template_name, cfg.campaigns_path)
+        return await apply_portraits(db, campaign_id, load_art_manifest(template_name, cfg.campaigns_path),
+                                     template_name, cfg.campaigns_path)
 
 
 @router.get("/{campaign_id}/arrival-message/{location_id}")
@@ -535,6 +630,9 @@ async def list_location_npcs(campaign_id: int, location_id: str):
         except Exception:
             _display = {}
 
+        from app.world.settled_fights import settled_opponents
+        _settled = await settled_opponents(db, campaign_id, location_id)
+
         result = []
         for n in npcs:
             # Trade shows only for a real vendor (app/core/vendors.py). Owning items is
@@ -558,6 +656,7 @@ async def list_location_npcs(campaign_id: int, location_id: str):
             }
             if n.is_alive and n.name.strip().lower() in hostile_participants:
                 row["pending_combatant"] = True
+            row["fight_settled"] = str(row.get("name", "")).lower() in _settled
             result.append(row)
 
         # Pending-encounter creatures not yet materialised as real NPC rows,
@@ -710,10 +809,16 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
     modal shows, and clear the flag. A no-op (advanced: false) if nothing
     is held.
     """
+    return await _release_held_scene(campaign_id, body.character_id,
+                                     getattr(request.app.state, "event_bus", None))
+
+
+async def _release_held_scene(campaign_id: int, character_id: int, event_bus: Any, enter: bool = True) -> dict[str, Any]:
+    """Make the held scene change happen. `enter=False` when the player has just walked into the room themselves and the
+    move will process their arrival."""
     import json as _json
-    event_bus = getattr(request.app.state, "event_bus", None)
     async with get_db() as db:
-        char = await CharacterRepository(db).get(body.character_id)
+        char = await CharacterRepository(db).get(character_id)
         if not char or char.campaign_id != campaign_id:
             raise HTTPException(status_code=404, detail="Character not found")
 
@@ -725,6 +830,11 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
             row = await cur.fetchone()
         if not row:
             return {"advanced": False}
+        async with db.execute("SELECT value FROM world_state WHERE campaign_id = ? AND key = ?",
+                              (campaign_id, f"respawn_choice_pending_{character_id}")) as cur:
+            _down = await cur.fetchone()
+        if _down and _down["value"]:      # no moving on while knocked out; the scene stays held
+            raise HTTPException(status_code=400, detail=f"{char.name} is down and needs to choose where to wake up first.")
         try:
             held = _json.loads(row["value"])
         except (TypeError, ValueError):
@@ -749,7 +859,7 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
         location_changed = char.current_location != dest_id
         await db.execute(
             "UPDATE player_characters SET current_location = ? WHERE id = ?",
-            (dest_id, body.character_id),
+            (dest_id, character_id),
         )
         await db.execute(
             "UPDATE locations SET is_visited = 1 WHERE campaign_id = ? AND location_id = ?", (campaign_id, dest_id))
@@ -773,7 +883,7 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
         # narrate into the new, unrelated location.
         try:
             from app.agents.narrator import clear_history_for_character
-            clear_history_for_character(body.character_id)
+            clear_history_for_character(character_id)
         except Exception as exc:
             logger.warning("advance-scene history-clear error: %s", exc)
         await db.execute(
@@ -789,6 +899,20 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
             logger.warning("advance-scene held reactions error: %s", exc)
         await db.commit()
 
+        # Arriving counts at once: a step that only asks to reach this room must not wait for the next typed turn.
+        if enter:
+            try:
+                from app.world.chapters import apply_advance_steps
+                from app.world.story_progress import TurnContext, advance_story
+                got = await advance_story(db, campaign_id, TurnContext(location_id=dest_id, chapter=chapter))
+                if got:
+                    await db.commit()
+                    _active = await SessionRepository(db).get_active(campaign_id)
+                    await apply_advance_steps(db, campaign_id, character_id, got,
+                                              session_id=_active.id if _active else None, event_bus=event_bus)
+            except Exception as exc:
+                logger.warning("advance-scene story progression error: %s", exc)
+
         dest = await LocationRepository(db).get(campaign_id, dest_id)
         loc_name = dest["name"] if dest else dest_id
         # Same gap as the direct chapter-jump path had (see
@@ -799,19 +923,19 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
         # substation sniper) never surfaces "Begin Encounter" -- a real,
         # confirmed softlock via this specific path (the direct-jump path
         # was fixed first; this deferred path was missed).
-        if dest:
+        if dest and enter:
             try:
                 from app.world.world_engine import WorldEngine
                 engine = WorldEngine()
                 entry_result = await engine.process_location_entry(
-                    campaign_id, body.character_id, dest, event_bus,
+                    campaign_id, character_id, dest, event_bus,
                 )
                 await engine.set_state(
-                    campaign_id, f"pending_entry_{body.character_id}", json.dumps(entry_result),
+                    campaign_id, f"pending_entry_{character_id}", json.dumps(entry_result),
                 )
                 _enc = (entry_result or {}).get("encounter")
                 await engine.set_state(
-                    campaign_id, f"last_encounter_{body.character_id}",
+                    campaign_id, f"last_encounter_{character_id}",
                     json.dumps(_enc) if _enc and _enc.get("mandatory", True) else "",
                 )
             except Exception as exc:
@@ -820,7 +944,7 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
         try:
             await SessionRepository(db).log_event(
                 session_id=session.id if session else None, campaign_id=campaign_id,
-                character_id=body.character_id, event_type="chapter_advance",
+                character_id=character_id, event_type="chapter_advance",
                 description=f"You travel on to {loc_name}.",
                 location_id=dest_id,
             )
@@ -855,7 +979,7 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
                 "chapter": chapter,
                 "index": index,
                 "total": total,
-                "character_id": body.character_id,
+                "character_id": character_id,
                 "location_name": loc_name,
                 "location_changed": location_changed,
                 "transition_note": note or None,
@@ -1017,8 +1141,7 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
         raise HTTPException(
             status_code=400,
             detail=(
-                f"{char_name} cannot slip away — {pending_encounter} is already "
-                "upon them. Begin the encounter (fleeing is an option once it "
+                f"{char_name} cannot slip away from {pending_encounter}. Begin the encounter (fleeing is an option once it "
                 "has started)."
             ),
         )
@@ -1107,6 +1230,17 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
                 new_loc = _dest
     except Exception as exc:
         logger.warning("Post-advance location refresh error: %s", exc)
+
+    # Walking to where a held scene change leads is the same as pressing Continue: what was waiting on it happens now.
+    try:
+        async with get_db() as db:
+            async with db.execute("SELECT value FROM world_state WHERE campaign_id = ? AND key LIKE 'scene_held_%' LIMIT 1",
+                                  (campaign_id,)) as cur:
+                _held = await cur.fetchone()
+        if _held and (json.loads(_held["value"]) or {}).get("loc") == new_loc.get("location_id"):
+            await _release_held_scene(campaign_id, body.character_id, event_bus, enter=False)
+    except Exception as exc:
+        logger.warning("Held-scene release on move failed: %s", exc)
 
     # Resolve on-enter encounters/traps for the mover and stash the result
     # for the narrator's next turn to surface (app/agents/narrator.py

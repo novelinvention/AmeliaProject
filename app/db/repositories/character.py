@@ -270,6 +270,13 @@ class CharacterRepository:
                WHERE id = ?""",
             (starting_location, character_id),
         )
+        # Companions are brought along as they are when walking in: waking up somewhere is arriving there too.
+        from app.world.world_engine import place_scene_npcs_for_location, relocate_traveling_npcs
+        async with self.db.execute("SELECT campaign_id FROM player_characters WHERE id = ?", (character_id,)) as cur:
+            row = await cur.fetchone()
+        if row:
+            await relocate_traveling_npcs(self.db, row[0], starting_location)
+            await place_scene_npcs_for_location(self.db, row[0], starting_location)
         await self.db.commit()
 
     async def update_conditions(self, character_id: int, conditions: list[str]) -> None:

@@ -356,6 +356,13 @@ class QuestStage(BaseModel):
     #: narrator is told to have those characters say exactly these lines instead of inventing a reply
     #: or borrowing a line from some other moment. Empty means no such constraint.
     book_dialogue: str = ""
+    #: People who walk out when this stage is done: `[{npc, to, text}]`. Each one standing in the player's room moves to
+    #: location `to`, and `text` is narrated. See app/world/story_progress.py's apply_departures.
+    departs: list[dict[str, Any]] = []
+    #: Narrated word for word once this stage is done: what the exchange leads to (a crossing, a gift).
+    then_tell: str = ""
+    #: Where this stage carries the player (and whoever shares the room) once it is done: a ride, not a walk.
+    move_to: str = ""
     #: Exchanges counted so far toward advance_when.min_exchanges (maintained by app/world/story_progress.py).
     exchanges: int = 0
     #: How to STAGE this beat (non-secret: the look, sound and stakes of the scene). Unlike dm_notes -- which never reach

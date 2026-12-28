@@ -698,6 +698,8 @@ async def load_campaign_from_yaml(
                 chapter_starts = data.get("chapter_starting_locations") or {}
                 if chapter_starts:
                     campaign_settings["chapter_starting_locations"] = chapter_starts
+                if data.get("chapter_respawn_locations"):
+                    campaign_settings["chapter_respawn_locations"] = data["chapter_respawn_locations"]
                 # {chapter_title: "what happened since the last chapter"} --
                 # hand-authored, grounded in the source (never invented: a
                 # jump-cut the book itself doesn't bridge -- e.g. a
@@ -713,6 +715,10 @@ async def load_campaign_from_yaml(
                 # Top-level `glossary:` -- [{terms: [...], means: "..."}] kid-friendly meanings of story words (titles,
                 # kinds of gods, why birds talk ...). The narrator hands the matching ones to a player who asks about
                 # them (app/agents/player_support.py's glossary_notes), instead of guessing.
+                # Top-level `open_chapter_exits: true` -- rooms of chapters already reached stay walkable in both directions
+                # (a book whose journey simply walks on from one chapter into the next). Later chapters stay locked.
+                if data.get("open_chapter_exits"):
+                    campaign_settings["open_chapter_exits"] = True
                 glossary = data.get("glossary") or []
                 if glossary:
                     campaign_settings["glossary"] = glossary
@@ -769,7 +775,9 @@ async def load_campaign_from_yaml(
                 # see this function's own docstring for why the default is
                 # False here even though the real player-facing entry point
                 # always passes True.
-                if add_trading_post:
+                # Top-level `trading_post: false` -- this story opens in its own first scene, with no shop
+                # area before it (and so no shop as a wake-up place after a defeat).
+                if add_trading_post and data.get("trading_post") is not False:
                     campaign_settings["has_trading_post"] = True
                 # the improvisation slider (app/world/improvisation.py): a stop 0-4, or the older on/off
                 if improvisation_level is not None:
@@ -871,6 +879,8 @@ async def _populate_campaign_content(db, campaign_id: int, data: dict[str, Any])
     # Locations
     _campaign_bestiary = data.get("bestiary") or {}
     for loc in data.get("locations", []):
+        if data.get("refusals"):      # campaign-wide ones apply in every room
+            loc = {**loc, "refusals": [*(loc.get("refusals") or []), *data["refusals"]]}
         await _insert_location(db, campaign_id, loc, _campaign_bestiary)
 
     # Store starting_location in world_state so character creation can use it
@@ -1219,6 +1229,9 @@ async def _inject_trading_post(
         "inventory": for_sale,
     }
     await _insert_npc(db, campaign_id, npc)
+    # Companions start where the player starts: a suit's AI or a dog does not wait in the next room.
+    await db.execute("UPDATE npcs SET location = ? WHERE campaign_id = ? AND travels_with_player = 1",
+                     (_TRADING_POST_LOCATION_ID, campaign_id))
 
     if free_items:
         await _insert_location_inventory(
@@ -1227,8 +1240,9 @@ async def _inject_trading_post(
 
 
 #: campaign.yaml-derived settings a restart re-reads (everything else in settings is identity and stays).
-_RESTART_REFRESHED_SETTINGS = ("voices", "chapters", "chapter_starting_locations", "chapter_transitions", "glossary", "character_classes",
-                               "powers")
+_RESTART_REFRESHED_SETTINGS = ("voices", "chapters", "chapter_starting_locations", "chapter_respawn_locations",
+                               "chapter_transitions", "glossary", "character_classes",
+                               "powers", "open_chapter_exits")
 
 
 async def restart_campaign(campaign_id: int, campaigns_path: str = "campaigns") -> Campaign:
@@ -1457,6 +1471,8 @@ async def _insert_location(
     # What a Scan Sweep (any `reveal` power) finds in this room, given to the narrator as the result to report.
     if loc.get("scan_result"):
         state["scan_result"] = str(loc["scan_result"]).strip()
+    if loc.get("refusals"):
+        state["refusals"] = list(loc["refusals"])
     if loc.get("hint_more"):
         # shown from the player's 3rd Hint at the same objective: the plain answer, for when the gentler nudge didn't land
         state["hint_more"] = str(loc["hint_more"]).strip()
@@ -1703,6 +1719,8 @@ def _normalize_encounters(
             entry["outcomes"] = enc["outcomes"]
         if enc.get("canon_note"):
             entry["canon_note"] = enc["canon_note"]
+        if enc.get("foes_survive"):
+            entry["foes_survive"] = True    # the beaten foe cannot die here: no body is left
         # Same recurring bug, occurrences #4/#5: `situation` (present-tense,
         # player-safe scene framing -- already generated by the import
         # pipeline and sitting unused in campaign.yaml for dozens of
@@ -1922,8 +1940,10 @@ async def _insert_npc(
     # pulls the NPC to whichever of these the player enters. Always ensure
     # the spawn location leads the list so a single-scene NPC is still
     # correct if only scene_locations is consulted.
+    # Not for one with a chapter timeline: the spawn room would drag them back there after the story moved them on.
+    spawn = [] if location_by_chapter else [location]
     scene_locations = [
-        lid for lid in dict.fromkeys([location, *(npc.get("scene_locations") or [])]) if lid
+        lid for lid in dict.fromkeys([*spawn, *(npc.get("scene_locations") or [])]) if lid
     ]
     # Optional richer combat block for a boss NPC (see NPCCreate.combat_profile
     # / app/combat/encounter.py's Combatant.from_npc). Hand-/Claude-authored or
@@ -2026,6 +2046,11 @@ async def _insert_quest(db, campaign_id: int, quest: dict[str, Any]) -> None:
             "chapter": (s.get("chapter", "") if isinstance(s, dict) else ""),
             # The book's own lines for the exchange that completes this stage (see QuestStage.book_dialogue).
             "book_dialogue": (str(s.get("book_dialogue") or "").strip() if isinstance(s, dict) else ""),
+            # Who walks out once this stage is done (see QuestStage.departs).
+            "departs": (s.get("departs") or [] if isinstance(s, dict) else []),
+            # Narrated once this stage is done (see QuestStage.then_tell).
+            "move_to": (str(s.get("move_to") or "").strip() if isinstance(s, dict) else ""),
+            "then_tell": (str(s.get("then_tell") or "").strip() if isinstance(s, dict) else ""),
             # How to stage the scene (see QuestStage.staging).
             "staging": (str(s.get("staging") or "").strip() if isinstance(s, dict) else ""),
         }

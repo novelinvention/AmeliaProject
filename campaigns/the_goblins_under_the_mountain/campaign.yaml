@@ -1,0 +1,1685 @@
+schema_version: 2
+name: The Goblins Under the Mountain
+author: George MacDonald
+cover_title: The Goblins Under the Mountain
+cover_author: after the book by George MacDonald
+foreword: Adapted for the Amelia Project from George MacDonald's children's book The Princess and the Goblin, which
+  is in the public domain in the United States.
+description: A little princess climbs an old stair and finds a great-great-grandmother nobody else knows about,
+  while goblins under the mountain make their plans. Follow an invisible thread, and keep your word.
+setting: A great country of mountains and valleys. The mountains are full of mines and caverns, and in the caverns
+  live the goblins, who hate the people above and come out only at night.
+tone: a gentle, wonder-filled children's fairy tale; danger is brief and nothing is gory
+genre: fantasy
+open_chapter_exits: true
+trading_post: false
+narrator_tools_off:
+- move_npc
+- npc_follows
+- npc_stays
+- create_item
+- create_npc
+- reveal_clue
+- give_item
+- take_item
+- alter_npc
+- kill_npc
+- move_item
+starting_location: nursery
+protagonist_name: Princess Irene
+auto_loot: false
+story_hook: You have come to stay in the great house on the mountain where the little Princess Irene is brought
+  up. The grown-ups will not say why the doors are shut before sunset.
+protagonist_class: Princess
+character_classes:
+- archetype: Ranger
+  name: Princess
+  description: Brave and truthful, sure-footed on the mountain, keeps her word.
+- archetype: Fighter
+  name: Miner
+  description: Strong from the pick and shovel, ready to stamp on a goblin's foot.
+- archetype: Bard
+  name: Rhyme Maker
+  description: Makes up verses, which goblins cannot bear.
+- archetype: Rogue
+  name: Creeper
+  description: Small and quiet, good at watching without being seen.
+- archetype: Wizard
+  name: Old Lore Keeper
+  description: Remembers the old tales and sees what others miss.
+protagonist_starting_equipment:
+- name: Dainty Slippers
+  description: Your dainty little slippers.
+  properties: {}
+- name: Sturdy Stick
+  description: A stick that fits your hand.
+  item_type: weapon
+  properties:
+    damage_dice: 1d6
+    damage_type: bludgeoning
+- name: Warm Hooded Cloak
+  description: A thick cloak against the mountain wind.
+  item_type: armor
+  properties:
+    armor_class: 15
+    armor_type: medium
+    max_dex_bonus: 2
+    strength_req: 0
+    item_type: armor
+chapters:
+- Why the Princess Has a Story About Her
+- The Princess Loses Herself
+- The Princess and--We Shall See Who
+- What the Nurse Thought of It
+- The Princess Lets Well Alone
+- The Little Miner
+- The Mines
+- The Goblins
+- The Hall of the Goblin Palace
+- The Princess's King-Papa
+- The Old Lady's Bedroom
+- A Short Chapter About Curdie
+- The Cobs' Creatures
+- That Night Week
+- Woven and then Spun
+- The Ring
+- Springtime
+- Curdie's Clue
+- Goblin Counsels
+- Irene's Clue
+- The Escape
+- The Old Lady and Curdie
+- Curdie and His Mother
+- Irene Behaves Like a Princess
+- Curdie Comes to Grief
+- The Goblin-Miners
+- The Goblins in the King's House
+- Curdie's Guide
+- Masonwork
+- The King and the Kiss
+- The Subterranean Waters
+- The Last Chapter
+chapter_starting_locations:
+  The Little Miner: mountain_road
+  The Princess's King-Papa: castle_court
+  That Night Week: nursery
+  Springtime: great_hall
+  Irene's Clue: nursery
+  Irene Behaves Like a Princess: nursery
+  Curdie's Guide: nursery
+  The King and the Kiss: castle_court
+  The Subterranean Waters: great_hall
+  The Last Chapter: rising_ground
+chapter_transitions:
+  The Princess and--We Shall See Who: You ran down passage after passage, past door after door, and could not find
+    the way back. After a good cry you got up, dusted your frock, and found a stair that went up, so narrow and
+    steep that you climbed it on hands and feet.
+  The Little Miner: The rain goes on and on. When at last the sun breaks out, you and Lootie set off walking up
+    the mountain. You keep asking to go a little farther, and the sun is getting low.
+  The Princess's King-Papa: 'Curdie saw you safely home. Working alone in the mine at night, he overheard the goblins:
+    they are planning something against the people above. Weeks of fine weather follow. Then one sunny day you hear
+    a bugle: your king-papa is coming.'
+  That Night Week: Your hand is perfectly well again. Curdie has been spying on the goblins at night, and strange
+    creatures have been seen on the lawn. All week you have thought about your promise, and now Friday has come.
+    You are in the Royal Nursery.
+  Springtime: You fell asleep on your grandmother's lap and woke at your own nursery table. The winter passes quietly.
+    Spring comes, and your king-papa rides through the budding valleys to see you again.
+  Irene's Clue: 'Deep in the mountain, Curdie''s spying has got him into trouble. Early one morning you wake in
+    a terrible fright: something is snarling and hissing in your room. You remember what your grandmother told you,
+    put your ring under your pillow, and find the thread.'
+  Irene Behaves Like a Princess: Curdie told his mother everything, and she said he had no right to think you were
+    telling stories. You wake from the sweetest of sleeps in your own nursery, with half the household staring at
+    you.
+  Curdie's Guide: Summer passes. Curdie, watching at night in the garden, was wounded and locked up by the guards,
+    who would not believe him. Tunnelling goblins have been making noises under the house. One night something wakes
+    you, frightened, and you feel for the thread.
+  The Subterranean Waters: You give Curdie the kiss you promised. That evening the whole household sits down together
+    in the great house.
+  The Last Chapter: 'Curdie was right about the noise: water is coming through the goblins'' tunnel. Everyone hurries
+    out of the house and up the rising ground while the flood pours from the doors and windows.'
+  The King and the Kiss: Curdie and his father and the miners walled up the mine against the goblins' water. A great
+    storm kept you at the cottage all night. In the morning Curdie and his mother take you home, and there is your
+    king-papa's troop at the gate.
+glossary:
+- terms:
+  - cobs
+  - cob
+  - goblins
+  - goblin
+  means: A strange people who live in caves under the mountain. Miners call them cobs. They hate rhymes, and their
+    feet are very soft.
+- terms:
+  - king-papa
+  means: Irene's name for her father, the king.
+- terms:
+  - lootie
+  - nursie
+  means: Irene's pet names for her nurse.
+- terms:
+  - spinning wheel
+  - spinning-wheel
+  means: A wheel used to twist wool or web into thread.
+- terms:
+  - petticoat
+  means: A warm skirt worn under a dress.
+- terms:
+  - men-at-arms
+  means: The king's soldiers.
+- terms:
+  - harelip
+  - prince harelip
+  means: The goblin prince. The goblins want to marry him to a princess.
+locations:
+- id: nursery
+  name: The Royal Nursery
+  type: indoor
+  chapter: Why the Princess Has a Story About Her
+  description: Your nursery has a blue ceiling painted with stars, a great table covered with toys, a doll's house,
+    and a little bed. A curious old stair of worm-eaten oak begins just outside the door.
+  connections:
+    up: oak_stair
+    south: great_hall
+  dm_notes: Chapters I and II. Irene is about eight. She is never let out after sunset because of the goblins; nobody
+    is allowed to mention goblins to her.
+  prose:
+    arrival: Your nursery has a blue ceiling painted with stars, a great table covered with toys, a doll's house,
+      and a little bed. A curious old stair of worm-eaten oak begins just outside the door.
+    return: You are back at The Royal Nursery. Toys crowd the great table under the painted stars.
+    look: Toys crowd the great table under the painted stars. The window looks over the mountain. The old oak stair
+      goes up from just outside one door.
+    listen: Rain makes a great trampling noise on the roof and drips from the eaves.
+    examine: The toys are so many that it is hard to choose, and somehow none of them is amusing today.
+    ambient:
+    - Raindrops run down the window.
+    - The painted stars seem to watch from the ceiling.
+  nudge: Talk to whoever is here. The old oak stair outside the door goes up to the top of the house.
+  hint_more: Go up to the Old Oak Stair, then up again to the Passages of Doors.
+- id: oak_stair
+  name: The Old Oak Stair
+  type: indoor
+  chapter: Why the Princess Has a Story About Her
+  description: A curious old stair of worm-eaten oak climbs from beside the nursery, looking as if nobody had ever
+    set foot on it.
+  connections:
+    down: nursery
+    up: door_passages
+  dm_notes: Chapter II. Irene had only ever been up six steps before. On a later moonlit night the moon shines down
+    it and she climbs in a silver path.
+  prose:
+    arrival: A curious old stair of worm-eaten oak climbs from beside the nursery, looking as if nobody had ever
+      set foot on it.
+    return: You are back at The Old Oak Stair. The stair goes up flight after flight into dimness.
+    look: The stair goes up flight after flight into dimness. The nursery door is below.
+    listen: Your footsteps sound small on the old boards.
+    examine: The dust lies thick and soft in the corners of the steps.
+    ambient:
+    - A board creaks.
+    - Grey light falls from a window high above.
+- id: door_passages
+  name: The Passages of Doors
+  type: indoor
+  chapter: Why the Princess Has a Story About Her
+  description: Long silent passages run one into another at the top of the stairs, with doors and only doors on
+    each side, all alike.
+  connections:
+    down: oak_stair
+    up: tower_landing
+  dm_notes: Chapter II. Irene gets lost and cries, then gets up, dusts herself and goes wisely to work to find her
+    way.
+  prose:
+    arrival: Long silent passages run one into another at the top of the stairs, with doors and only doors on each
+      side, all alike.
+    return: You are back at The Passages of Doors. Door after door, passage after passage, every one the same.
+    look: Door after door, passage after passage, every one the same. The dust is very old. At the end of one, a
+      narrow steep stair goes up.
+    listen: It is very silent except for the rain drumming on the roof.
+    examine: Brush your frock and it gives off old dust. Behind the doors are empty rooms.
+    ambient:
+    - A far door rattles in the wind.
+    - Your footsteps echo.
+  nudge: It is easy to get lost here. Look for the narrow, steep stair that goes up.
+  hint_more: Go up to the Tower Landing.
+- id: tower_landing
+  name: The Tower Landing
+  type: indoor
+  chapter: The Princess and--We Shall See Who
+  description: 'At the top of a narrow, steep stair is a little square landing with three doors: two facing each
+    other, and one opposite the stair.'
+  connections:
+    down: door_passages
+    east: spinning_room
+    west: moon_bedroom
+    north: pigeon_loft
+  dm_notes: Chapter III.
+  prose:
+    arrival: 'At the top of a narrow, steep stair is a little square landing with three doors: two facing each other,
+      and one opposite the stair.'
+    return: 'You are back at The Tower Landing. Three doors: the workroom to one side, the bedroom to the other,
+      and a third straight ahead.'
+    look: 'Three doors: the workroom to one side, the bedroom to the other, and a third straight ahead. The stair
+      drops steeply behind.'
+    listen: A low, sweet humming comes from somewhere close, like a very happy bee.
+    examine: The boards are bare. Each door has an old lock.
+    ambient:
+    - The humming stops, then starts again.
+    - A feather drifts across the floor.
+  nudge: Something is humming behind one of the doors. Open the workroom door and talk to whoever is inside.
+  hint_more: 'Go east to the Spinning Workroom and say: "Who are you?"'
+- id: spinning_room
+  name: The Spinning Workroom
+  type: indoor
+  chapter: The Princess and--We Shall See Who
+  description: 'A bare room with no carpet and no table: nothing but a spinning wheel, a low chair beside it, and
+    a window that lets in the moon.'
+  connections:
+    west: tower_landing
+  dm_notes: Chapter III. She has been here since Irene came. Nobody else in the house knows. She spins spider web
+    brought by her pigeons from over the sea.
+  prose:
+    arrival: 'A bare room with no carpet and no table: nothing but a spinning wheel, a low chair beside it, and
+      a window that lets in the moon.'
+    return: You are back at The Spinning Workroom. The spinning wheel stands by the chair.
+    look: The spinning wheel stands by the chair. There is hardly more furniture than a poor spinner would have.
+    listen: When the wheel turns it hums like a bee in a flower.
+    examine: The wheel is well used and the boards under it are worn.
+    ambient:
+    - A mote of dust floats in the light.
+    - The wheel stirs a little.
+  nudge: Ask the old lady who she is.
+  hint_more: 'Say: "What is your name?"'
+- id: pigeon_loft
+  name: The Pigeon Loft
+  type: outdoor
+  chapter: The Princess and--We Shall See Who
+  description: A door opens on the roofs of the house and the open sky, where a multitude of lovely pigeons, mostly
+    white, walk about bowing to each other.
+  connections:
+    south: tower_landing
+  dm_notes: Chapter III. These are the grandmother's 'poultry'; she eats their eggs and never kills a chicken.
+  prose:
+    arrival: A door opens on the roofs of the house and the open sky, where a multitude of lovely pigeons, mostly
+      white, walk about bowing to each other.
+    return: You are back at The Pigeon Loft. Roofs and sky.
+    look: Roofs and sky. A little loop of string in the wall beside the door lifts a shutter on rows of nests.
+    listen: A great flapping of wings and soft talk in a language you can't understand.
+    examine: In the pigeon-holes are nests, some with eggs and some with young ones.
+    ambient:
+    - A white pigeon struts past.
+    - Wings clap and settle.
+- id: moon_bedroom
+  name: Grandmother's Moonlit Bedroom
+  type: indoor
+  chapter: The Old Lady's Bedroom
+  description: A large, lofty, dome-shaped room with blue walls spangled with silver stars, a great oval bed with
+    a rose-coloured coverlid and pale blue curtains, and a lamp like a round moon hanging from the middle.
+  connections:
+    east: tower_landing
+  dm_notes: 'Chapters XI, XV, XXII. The lamp never goes out and guides her pigeons. The silver bath has no bottom:
+    stars shine in it. To a person who cannot yet believe, this room looks like a bare garret with an old tub, musty
+    straw and a withered apple.'
+  prose:
+    arrival: A large, lofty, dome-shaped room with blue walls spangled with silver stars, a great oval bed with
+      a rose-coloured coverlid and pale blue curtains, and a lamp like a round moon hanging from the middle.
+    return: You are back at Grandmother's Moonlit Bedroom. The moon-lamp shines on a strange cabinet, a chest of
+      drawers, a low chair by the hearth and a large silver bath.
+    look: The moon-lamp shines on a strange cabinet, a chest of drawers, a low chair by the hearth and a large silver
+      bath.
+    listen: All is hushed, except a soft rustle of fire on the hearth.
+    examine: The fire burns in the shapes of red roses between two silver cherubs, and smells of roses.
+    ambient:
+    - The silver stars on the walls glimmer.
+    - A scent of roses and lilies drifts by.
+- id: great_hall
+  name: The Great Hall of the House
+  type: indoor
+  chapter: Why the Princess Has a Story About Her
+  description: The great hall of the house, hardly ever used except when the king comes to see his daughter.
+  connections:
+    north: nursery
+    west: kitchen
+    east: housekeeper_room
+    south: castle_court
+  dm_notes: Chapters X, XVII, XXXI.
+  prose:
+    arrival: The great hall of the house, hardly ever used except when the king comes to see his daughter.
+    return: You are back at The Great Hall of the House. A long high hall with a wide door to the court.
+    look: A long high hall with a wide door to the court. The kitchen and the housekeeper's room open off it.
+    listen: Voices and the clink of armour carry here from other parts of the house.
+    examine: The floor is wide and hard, fit for feasting.
+    ambient:
+    - A draught stirs the hangings.
+    - A far door bangs.
+  nudge: If your king-papa is here, talk to him.
+  hint_more: Say what the objective asks, such as "Where did I get this ring?" or "Do you hear that noise?"
+- id: kitchen
+  name: The Great Kitchen
+  type: indoor
+  chapter: What the Nurse Thought of It
+  description: The warm, busy-smelling kitchen of the house, with its big hearth and long tables.
+  connections:
+    east: great_hall
+    south: back_yard
+  dm_notes: Chapter V. Irene is a great favourite with the servants and is not allowed here alone.
+  prose:
+    arrival: The warm, busy-smelling kitchen of the house, with its big hearth and long tables.
+    return: You are back at The Great Kitchen. Pans hang by the hearth.
+    look: Pans hang by the hearth. A passage leads out to a small back yard.
+    listen: The fire mutters and a pot lid clinks.
+    examine: Everything is scrubbed and put by.
+    ambient:
+    - A smell of bread drifts past.
+    - The fire crackles.
+- id: housekeeper_room
+  name: The Housekeeper's Room
+  type: indoor
+  chapter: The Old Lady's Bedroom
+  description: The housekeeper's snug room, with an old cabinet against the wall and a table for sorting things.
+  connections:
+    west: great_hall
+  dm_notes: Chapter XI. The brooch pin runs into Irene's thumb; her hand swells and burns that night.
+  prose:
+    arrival: The housekeeper's snug room, with an old cabinet against the wall and a table for sorting things.
+    return: You are back at The Housekeeper's Room. An old cabinet full of little drawers stands by the table.
+    look: An old cabinet full of little drawers stands by the table.
+    listen: The wind howls outside and rain patters on the glass.
+    examine: The cabinet holds queer old ornaments and things whose use you cannot guess.
+    ambient:
+    - Rain lashes the window.
+    - A drawer creaks.
+  nudge: It is a dreary day. The old cabinet is full of treasures. Take the Old Brooch.
+  hint_more: Type "take the Old Brooch".
+- id: back_yard
+  name: The Small Back Yard
+  type: outdoor
+  chapter: Irene's Clue
+  description: A small back yard behind the kitchen, with a door in the wall that opens on the mountainside.
+  connections:
+    north: kitchen
+    up: narrow_rocks
+  dm_notes: Chapter XX. The thread runs across the yard at ankle height, and on the mountain rises to where Irene
+    can hold it easily.
+  prose:
+    arrival: A small back yard behind the kitchen, with a door in the wall that opens on the mountainside.
+    return: You are back at The Small Back Yard. Cobbles, the kitchen door, and the door in the wall standing on
+      the bare mountain beyond.
+    look: Cobbles, the kitchen door, and the door in the wall standing on the bare mountain beyond.
+    listen: Early birds, and maids stirring indoors.
+    examine: A great rock stands close beside the door in the wall.
+    ambient:
+    - The morning wind blows over the wall.
+    - Dew drips from a gutter.
+- id: castle_court
+  name: The Castle Court
+  type: outdoor
+  chapter: The Little Miner
+  description: The court of the great house, half castle and half farmhouse, with its gate on the mountain road
+    and stables to one side.
+  connections:
+    north: great_hall
+    east: rock_garden
+    south: mountain_road
+    west: rising_ground
+    up: dark_mountainside
+  dm_notes: Chapters X, XIV, XXX.
+  prose:
+    arrival: The court of the great house, half castle and half farmhouse, with its gate on the mountain road and
+      stables to one side.
+    return: You are back at The Castle Court. The gate, the stables with their weathercock, the front door, and
+      the garden off to one side.
+    look: The gate, the stables with their weathercock, the front door, and the garden off to one side.
+    listen: Hooves stamp in the stables.
+    examine: The stones are worn by many horses.
+    ambient:
+    - The weathercock creaks round.
+    - A banner flaps.
+  nudge: 'This is the middle of everything: the garden is east, the mountain road south, the mountainside up.'
+  hint_more: Choose the way your objective names.
+- id: rock_garden
+  name: The Rock Garden
+  type: outdoor
+  chapter: The Princess's King-Papa
+  description: A lovely garden on the mountain side, where great rocks come through among the roses and lilies,
+    with a garden seat under an overhanging rock and a little stream running out of an opening beside it.
+  connections:
+    west: castle_court
+    east: underground_stream
+  dm_notes: Chapters X, XIII, XXI. The goblins' creatures come out by the stream channel at night.
+  prose:
+    arrival: A lovely garden on the mountain side, where great rocks come through among the roses and lilies, with
+      a garden seat under an overhanging rock and a little stream running out of an opening beside it.
+    return: You are back at The Rock Garden. Heather on the rocks, roses and lilies below, the seat in the shadow
+      and the stream pouring out of the rock.
+    look: Heather on the rocks, roses and lilies below, the seat in the shadow and the stream pouring out of the
+      rock. A little path climbs to a second seat on top.
+    listen: The little stream chatters merrily.
+    examine: The stream comes out of a dark opening, big enough to wade into.
+    ambient:
+    - Bees visit the heather.
+    - The stream splashes past the seat.
+  nudge: Sit by the stream with your king-papa and tell them about the lady upstairs.
+  hint_more: 'Say to The King: "Will you come and see my grandmother?"'
+- id: dark_mountainside
+  name: The Dark Mountainside
+  type: outdoor
+  chapter: That Night Week
+  description: The bare mountain above the house on a black night, with not a single star and the rough road hardly
+    to be seen.
+  connections:
+    down: castle_court
+  dm_notes: Chapter XIV. Irene flees from a long-legged cat-like creature. She should have run up the stairs. The
+    lamp guides her home.
+  prose:
+    arrival: The bare mountain above the house on a black night, with not a single star and the rough road hardly
+      to be seen.
+    return: You are back at The Dark Mountainside. Darkness all round.
+    look: Darkness all round. Far off and low, a great round light like silver hangs in the air.
+    listen: Wind, and a drop of rain, and your own breath.
+    examine: The road is very rough. There is a stone to sit on.
+    ambient:
+    - A raindrop falls on your face.
+    - The wind goes by.
+  nudge: 'You are lost in the dark. Look up for a silver light: it is grandmother''s lamp.'
+  hint_more: Choose to look for the lamp and walk toward it, then go back to the house and up to the bedroom.
+  encounters:
+  - id: long_legged_cat
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: long_legged_cat
+      count: 1
+      name: Long-Legged Cat
+    behavior: A goblin household animal that leaps and glowers; it does not actually follow far.
+    situation: Something with a cat's small body and legs as long as a horse's has chased you out into the night,
+      or so it seems. Its eyes shone green at the window. You cannot see it now, and you cannot see the way home.
+    canon_note: Chapter XIV. The way through is to see the lamp and keep it in view, not to fight.
+    book_excerpt:
+      text: It was like a cat, with legs as long as a horse's, Irene said, but its body no bigger and its legs no
+        thicker than those of a cat.
+      citation: p. 73
+    alt_approach:
+      name: Look for grandmother's lamp
+      skill: Perception
+      ability: WIS
+      dc: 6
+      failure_forces_combat: false
+      success: A great silver globe hangs in the air. It must be your grandmother's lamp! Looking at it and then
+        down, you can see the road for a yard or two, and you walk home.
+      failure: You can see nothing but dark, and you sit very still until your eyes find the silver light again.
+- id: mountain_road
+  name: The Road Up the Mountain
+  type: outdoor
+  chapter: The Little Miner
+  description: A hard, steep road climbs the mountain above the house, with brown brooks tumbling down beside it
+    and trees hung with drops that sparkle like jewels.
+  connections:
+    north: castle_court
+    south: narrow_rocks
+  dm_notes: Chapter VI. It is against express orders to be out after sunset. Lootie is terrified and runs. Coarse
+    tittering and a hoarse voice saying 'Lies! lies! lies!' follow.
+  prose:
+    arrival: A hard, steep road climbs the mountain above the house, with brown brooks tumbling down beside it and
+      trees hung with drops that sparkle like jewels.
+    return: You are back at The Road Up the Mountain. Ferns arch over streams, shining stones lie by the wayside,
+      and the house is below.
+    look: Ferns arch over streams, shining stones lie by the wayside, and the house is below. The shadow of a great
+      peak reaches across the road.
+    listen: Swollen brooks roar all the way down.
+    examine: Some of the lumps of rock look strangely like little men peeping.
+    ambient:
+    - A bird flies over.
+    - The shadows grow long.
+- id: narrow_rocks
+  name: The Narrow Place Between the Rocks
+  type: outdoor
+  chapter: The Little Miner
+  description: The path narrows between tall rocks so that only one can pass at a time; beyond, a side path turns
+    off toward a miner's cottage.
+  connections:
+    north: mountain_road
+    down: back_yard
+    east: cottage
+    west: stream_rock
+  dm_notes: Chapter VI. Curdie comes up whistling and singing. Goblins cannot sing and hate verse. If you are not
+    afraid of them, they are afraid of you. Do not run.
+  prose:
+    arrival: The path narrows between tall rocks so that only one can pass at a time; beyond, a side path turns
+      off toward a miner's cottage.
+    return: You are back at The Narrow Place Between the Rocks. Rocks close on both sides.
+    look: Rocks close on both sides. Side paths lead off across the dusky mountain.
+    listen: Somewhere water gurgles; the rest is very still.
+    examine: The stone is wet and dark, and there are plenty of places to hide behind.
+    ambient:
+    - Grit trickles off a rock.
+    - The evening wind sighs.
+  nudge: Something in the path is moving! Goblins hate rhymes and singing.
+  hint_more: Choose to sing a rhyme at it. Then talk to Curdie and ask him to take you home.
+  encounters:
+  - id: thing_in_the_path
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: path_goblin
+      count: 1
+      name: Goblin in the Path
+    behavior: Crouches in the way and teases; flees from rhymes and stamping.
+    situation: In the middle of the narrow path, what looked like a great lump of earth begins to move and shoots
+      out four long things like arms and legs. The miner boy lets go of your hand and begins to sing.
+    canon_note: Chapter VI. Curdie sings and rushes it; it runs up the rock like a spider.
+    book_excerpt:
+      text: But at that instant the something in the middle of the way, which had looked like a great lump of earth
+        brought down by the rain, began to move.
+      citation: p. 30
+    alt_approach:
+      name: Join in the goblin rhyme
+      skill: Performance
+      ability: CHA
+      dc: 6
+      failure_forces_combat: false
+      success: '"Hurry! scurry!" The thing gives a great spring and runs straight up one of the rocks like a huge
+        spider.'
+      failure: Your voice wobbles and you miss a word. The thing grins, until Curdie sings louder and you try again.
+- id: cottage
+  name: Curdie's Cottage
+  type: indoor
+  chapter: Curdie's Guide
+  description: A poor little cottage high on the mountain, built against a huge rock, with a clay floor, a hearth
+    with a stool beside it, and a tiny garret room above.
+  connections:
+    west: narrow_rocks
+  dm_notes: Chapters XXVIII and XXIX. In the storm the streams run on both sides and nobody can go down.
+  prose:
+    arrival: A poor little cottage high on the mountain, built against a huge rock, with a clay floor, a hearth
+      with a stool beside it, and a tiny garret room above.
+    return: You are back at Curdie's Cottage. The fire, a chair, a stool, and a little window low in the roof.
+    look: The fire, a chair, a stool, and a little window low in the roof.
+    listen: The wind tries the door.
+    examine: Everything is plain and well cared for.
+    ambient:
+    - Smoke curls up the chimney.
+    - The latch rattles.
+  nudge: Curdie and his mother live here. Talk to them.
+  hint_more: 'Say to Curdie: "Do you believe me now?"'
+- id: stream_rock
+  name: The Rock Where the Stream Comes Out
+  type: outdoor
+  chapter: Irene's Clue
+  description: High on the rough, bare mountain a little stream runs out of a hole in a rock, big enough to walk
+    into without stooping.
+  connections:
+    east: narrow_rocks
+    down: dark_way
+  dm_notes: Chapter XX. Irene does not hesitate, though she shudders.
+  prose:
+    arrival: High on the rough, bare mountain a little stream runs out of a hole in a rock, big enough to walk into
+      without stooping.
+    return: You are back at The Rock Where the Stream Comes Out. The stream babbles out of the dark hole.
+    look: The stream babbles out of the dark hole. The level country has vanished behind the mountain.
+    listen: The stream prattles joyfully.
+    examine: Inside the hole there is a brown glimmer, and after the first turn none.
+    ambient:
+    - The sun touches the top of the rock.
+    - Water splashes over your toes.
+  nudge: The thread goes into the hole. Keep your finger on it and go down.
+  hint_more: Go down to the Dark Way Under the Mountain, then down again.
+- id: dark_way
+  name: The Dark Way Under the Mountain
+  type: outdoor
+  chapter: Irene's Clue
+  description: Narrow passages wind down into the great hollow mountain in total darkness, with rough stairs and
+    sometimes a ladder.
+  connections:
+    up: stream_rock
+    down: royal_cave
+  dm_notes: Chapter XX. The thread is too fine to see; only Irene can feel it.
+  prose:
+    arrival: Narrow passages wind down into the great hollow mountain in total darkness, with rough stairs and sometimes
+      a ladder.
+    return: You are back at The Dark Way Under the Mountain. You can see nothing, until far on there is a dull red
+      shine through a window of mica.
+    look: You can see nothing, until far on there is a dull red shine through a window of mica.
+    listen: Water gurgles inside the rock, and now and then far-off blows.
+    examine: Your feet find sand, clay and lumps of rock.
+    ambient:
+    - A stone ticks away below you.
+    - Cold air moves past.
+- id: royal_cave
+  name: The Cave of the Stone Heap
+  type: outdoor
+  chapter: Irene's Clue
+  description: A cavern where the red embers of a fire still glow, its sides full of shining minerals, and a huge
+    heap of stones piled against one wall.
+  connections:
+    up: dark_way
+    north: sleeping_cave
+  dm_notes: 'Chapter XXI. Irene throws stones away until her hands bleed; Curdie pushes the slab over. The thread
+    only leads forward: backwards it vanishes.'
+  prose:
+    arrival: A cavern where the red embers of a fire still glow, its sides full of shining minerals, and a huge
+      heap of stones piled against one wall.
+    return: You are back at The Cave of the Stone Heap. Embers, glittering walls, and the great heap of stones sloping
+      up against a flat slab of rock.
+    look: Embers, glittering walls, and the great heap of stones sloping up against a flat slab of rock.
+    listen: The embers tick. Someone, somewhere, might be breathing.
+    examine: Behind the heap a slab of rock has been heaved against the mouth of a hole.
+    ambient:
+    - An ember flares and fades.
+    - The shining stones wink.
+  nudge: The thread goes through the heap of stones. Clear them away, and talk to whoever is behind the slab.
+  hint_more: 'Say to Curdie: "I am clearing the stones. Push the slab!"'
+- id: sleeping_cave
+  name: The Goblin Sleeping Cave
+  type: outdoor
+  chapter: The Escape
+  description: A great dark cavern with a platform of rock covered with sheepskins.
+  connections:
+    south: royal_cave
+    down: underground_stream
+  dm_notes: Chapter XXI. Curdie pulls off one of the queen's granite shoes (she has six toes) and she wakes. Irene
+    dashes out the torch and runs where the thread guides.
+  prose:
+    arrival: A great dark cavern with a platform of rock covered with sheepskins.
+    return: You are back at The Goblin Sleeping Cave. Torchlight would show a raised bed of rock and sheepskins,
+      and very little else.
+    look: Torchlight would show a raised bed of rock and sheepskins, and very little else.
+    listen: Heavy snoring comes from the sheepskins.
+    examine: Sheepskins are heaped thick on the platform of rock.
+    ambient:
+    - A snore catches and starts again.
+    - The sheepskins shift.
+  nudge: 'The goblin king and queen are asleep. If they wake, do not fight: hold the thread and run.'
+  hint_more: Choose to put out the torch and follow the thread in the dark.
+  encounters:
+  - id: waking_goblins
+    trigger: on_enter
+    once: true
+    npc_participant: The Goblin Queen
+    behavior: Bellows and calls for torches; too stout to get through the narrow openings.
+    situation: Under the sheepskins lie the goblin king and queen. The queen growls and sits up, and then the king
+      beside her.
+    canon_note: Chapter XXI. Irene puts out the torch and leads by the thread.
+    book_excerpt:
+      text: Irene shuddered when she saw the frightful creatures, whom she had passed without observing them
+      citation: p. 115
+    alt_approach:
+      name: Put out the torch and run by the thread
+      skill: Stealth
+      ability: DEX
+      dc: 7
+      failure_forces_combat: false
+      success: The torch hisses out. With your finger on the thread you run where it guides, and the queen's great
+        bellow falls behind.
+      failure: You stumble in the dark, find the thread again, and hurry on with the queen's shouting close behind.
+- id: underground_stream
+  name: The Underground Stream
+  type: outdoor
+  chapter: The Escape
+  description: Below a narrow break in the cavern floor, strong but shallow water runs down a tight passage with
+    just room to walk.
+  connections:
+    up: sleeping_cave
+    west: rock_garden
+  dm_notes: Chapter XXI. It comes out in the king's own garden by the stream channel.
+  prose:
+    arrival: Below a narrow break in the cavern floor, strong but shallow water runs down a tight passage with just
+      room to walk.
+    return: You are back at The Underground Stream. Black water, wet rock, and far ahead a glimmer of light.
+    look: Black water, wet rock, and far ahead a glimmer of light.
+    listen: The rush of water fills everything.
+    examine: In places the rock is so tight that it would need breaking to let a bigger body by.
+    ambient:
+    - Cold water tugs at your ankles.
+    - A spark of daylight shows ahead.
+  nudge: Follow the water and the thread down to the daylight.
+  hint_more: Go west to the Rock Garden.
+- id: rising_ground
+  name: The Rising Ground Above the Gate
+  type: outdoor
+  chapter: The Last Chapter
+  description: A slope of the mountain above the gate, under a starry sky, with a new torrent roaring down the road
+    below.
+  connections:
+    east: castle_court
+  dm_notes: Chapters XXXI and XXXII. A happy, short ending. A silver light shines above the house and a white pigeon
+    circles the king, Curdie and Irene.
+  prose:
+    arrival: A slope of the mountain above the gate, under a starry sky, with a new torrent roaring down the road
+      below.
+    return: You are back at The Rising Ground Above the Gate. The house stands below with water pouring from its
+      doors and lower windows.
+    look: The house stands below with water pouring from its doors and lower windows. The road down is half washed
+      away.
+    listen: The flood roars down into the valley.
+    examine: The ground here is high and dry.
+    ambient:
+    - Horses snort in the dark.
+    - Spray drifts up from the torrent.
+  nudge: Everyone is safe. Talk to your king-papa about Curdie's family before you ride away.
+  hint_more: 'Say to The King: "Curdie''s mother would like a red petticoat."'
+bestiary:
+  path_goblin:
+    name: Goblin in the Path
+    size: Small
+    type: humanoid
+    ac: 11
+    hp: 7
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 10
+      dex: 12
+      con: 12
+      int: 6
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Pinch
+      attack_bonus: 1
+      damage_dice: 1d2
+      damage_type: bludgeoning
+    traits: []
+  long_legged_cat:
+    name: Long-Legged Cat
+    size: Small
+    type: beast
+    ac: 11
+    hp: 6
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 10
+      dex: 12
+      con: 12
+      int: 6
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Scratch
+      attack_bonus: 1
+      damage_dice: 1d2
+      damage_type: slashing
+    traits: []
+npcs:
+- name: Princess Irene
+  race: Human
+  role: protagonist
+  personality:
+    traits: A brave, sweet and lively little girl who does as she is bid, hates not being believed, and is never
+      rude even when offended.
+    ideals: A real princess tells the truth and keeps her word.
+    bonds: Her king-papa; Lootie, her nurse, whom she loves dearly; the mother she does not remember.
+    flaws: Fear can make her run the wrong way, and she cries when she thinks she is forsaken.
+  history: Irene is a princess of about eight. Because her mother was not very strong, she was sent soon after birth
+    to be brought up by country people in a large house on the side of a mountain.
+  voice: 'Eager, direct and courteous: ''please'', ''Oh, Lootie!'', ''king-papa''; argues fairly and solemnly when
+    doubted.'
+  goals: Be believed, and keep her promises.
+  secrets: ''
+  location: nursery
+  hp: 14
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Lootie
+    description: Her own dear nurse.
+    source: p. 20
+    standing: friend
+    known_before_story: true
+    address_as: Lootie
+  - npc: The King
+    description: Her father, whom she loves very dearly.
+    source: p. 53
+    standing: family
+    known_before_story: true
+    address_as: king-papa
+- name: Lootie
+  race: Human
+  role: npc
+  personality: She is a loving, anxious nurse who does not believe what she cannot see, stands on her dignity, and
+    is quick to scold and quick to cry.
+  history: Irene's nurse; Lootie is the princess's pet name for her. The servants have strict orders never to mention
+    goblins to the child, and it is forbidden to have her out after sunset.
+  voice: Fussy and proper, exclaiming; 'princess', 'child', 'my cherub'.
+  goals: Keep the princess safe and keep her own place.
+  secrets: ''
+  location: nursery
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: Her charge, whom she loves dearly, though she thinks her stories are make-believe.
+    source: p. 17
+    standing: friend
+    known_before_story: true
+    address_as: princess
+  - npc: Curdie
+    description: A miner-boy she thinks impudent and beneath a princess.
+    source: p. 33
+    standing: stranger
+    known_before_story: false
+    address_as: boy
+    since_chapter: The Little Miner
+  notable_quotes:
+  - text: Why, where can you have been, princess?
+    citation: p. 15
+    location: nursery
+  - text: We must not be out a moment longer.
+    citation: p. 24
+    location: mountain_road
+  - text: A princess mustn't give kisses. It's not at all proper,
+    citation: p. 32
+    location: mountain_road
+  location_by_chapter:
+    The Little Miner: mountain_road
+    The Princess's King-Papa: nursery
+    The King and the Kiss: castle_court
+    The Subterranean Waters: great_hall
+    The Last Chapter: rising_ground
+- name: Grandmother Irene
+  race: Human
+  role: npc
+  personality: A very old lady who is beautiful, straight and smooth-faced, with eyes so wise you cannot help seeing
+    she is old; gentle, merry, patient and truthful.
+  history: She is Irene's great-great-grandmother, a queen, and the princess's namesake. She came to live at the
+    top of the house to take care of Irene; nobody else there knows it.
+  voice: Sweet and a little shaky; calls Irene 'my dear' and 'my child'; answers plainly and leaves some things
+    to be understood later.
+  goals: Take care of the princess and teach her to trust.
+  secrets: She is far older than a hundred. Her lamp shines through walls when she pleases, and only some people
+    can see her.
+  location: spinning_room
+  hp: 40
+  armor_class: 18
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: Her great-great-granddaughter, whom she has watched over since she came.
+    source: p. 11
+    standing: family
+    known_before_story: true
+    address_as: my child
+  - npc: Curdie
+    description: A good and brave boy who is not yet able to believe some things.
+    source: p. 121
+    standing: acquaintance
+    known_before_story: false
+    since_chapter: The Old Lady and Curdie
+  notable_quotes:
+  - text: Come in, my dear; come in. I am glad to see you.
+    citation: p. 9
+    location: spinning_room
+  - text: A name is one of those things one can give away and keep all the same.
+    citation: p. 11
+    location: spinning_room
+  - text: Of one thing you may be sure, that while you hold it, I hold it too.
+    citation: p. 83
+    location: moon_bedroom
+  - text: People must believe what they can, and those who believe more must not be hard upon those who believe
+      less.
+    citation: p. 121
+    location: moon_bedroom
+  - text: Seeing is not believing--it is only seeing.
+    citation: p. 124
+    location: moon_bedroom
+  location_by_chapter:
+    The Old Lady's Bedroom: moon_bedroom
+- name: Curdie
+  race: Human
+  role: npc
+  personality: He is a merry, fearless, good-hearted miner boy of about twelve, pale from working underground, quick
+    with a rhyme, a little teasing, and honest.
+  history: Curdie Peterson is Peter the miner's son and works beside his father in the mine.
+  voice: Plain, cheerful mountain talk; makes up rhymes; calls the goblins 'cobs'.
+  goals: Keep the goblins down and earn his mother a warm red petticoat.
+  secrets: ''
+  location: narrow_rocks
+  hp: 20
+  armor_class: 13
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: A little princess he met out too late, saw home, and promised he would come again.
+    source: p. 33
+    standing: friend
+    known_before_story: false
+    address_as: Irene
+    since_chapter: The Little Miner
+  - npc: Lootie
+    description: The nurse he enjoys teasing but will not harm.
+    source: p. 34
+    standing: acquaintance
+    known_before_story: false
+    address_as: Lootie
+    since_chapter: The Little Miner
+  - npc: Grandmother Irene
+    description: Someone he cannot see or hear, even in the same room, where he sees only a bare garret; so he does
+      not believe in her.
+    source: p. 122
+    standing: stranger
+    known_before_story: false
+    since_chapter: The Old Lady and Curdie
+  - npc: Mrs. Peterson
+    description: His mother, whom he will not leave.
+    source: p. 167
+    standing: family
+    known_before_story: true
+    address_as: mother
+  - npc: Peter Peterson
+    description: His father and work mate.
+    source: p. 36
+    standing: family
+    known_before_story: true
+    address_as: father
+  notable_quotes:
+  - text: If you're not afraid of them, they're afraid of you.
+    citation: p. 27
+    location: narrow_rocks
+  - text: You mustn't kiss me tonight. But you shan't break your word.
+    citation: p. 33
+    location: narrow_rocks
+  - text: I am very sorry I did not believe you.
+    citation: p. 155
+    location: cottage
+  location_by_chapter:
+    The Little Miner: narrow_rocks
+    Irene's Clue: royal_cave
+    The Old Lady and Curdie: moon_bedroom
+    Curdie's Guide: cottage
+    The King and the Kiss: castle_court
+    The Subterranean Waters: great_hall
+    The Last Chapter: rising_ground
+  scene_locations:
+  - sleeping_cave
+  - underground_stream
+  present_from_order: 4
+- name: The King
+  race: Human
+  role: npc
+  personality: He is a tall, gentle, grave father with blue eyes, a nose like an eagle's and a long dark beard streaked
+    with silver; wise, just and tender.
+  history: Irene's father rules a great country of mountains and valleys and travels it so that all his people may
+    know him, visiting his daughter when he can. Irene's mother has died. He will not visit Grandmother Irene in
+    her tower unasked, for great old ladies like her do not choose to be visited without leave asked and given.
+  voice: Quiet, few and weighed words; 'my child', 'my little daughter'.
+  goals: Keep his daughter safe and rule his people well.
+  secrets: ''
+  location: rock_garden
+  hp: 30
+  armor_class: 16
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: His beloved daughter.
+    source: p. 53
+    standing: family
+    known_before_story: true
+    address_as: my child
+  - npc: Lootie
+    description: His daughter's nurse, whom he holds to his orders.
+    source: p. 56
+    standing: superior
+    known_before_story: true
+    address_as: Lootie
+  - npc: Curdie
+    description: A boy he comes to trust in a moment of danger.
+    source: p. 165
+    standing: ally
+    known_before_story: false
+    address_as: Curdie
+    since_chapter: The King and the Kiss
+  notable_quotes:
+  - text: you know, and great old ladies like her do not choose to be visited without leave asked and given.
+    citation: p. 56
+    location: rock_garden
+  - text: Because she's gone where all those rings are made.
+    citation: p. 89
+    location: great_hall
+  - text: Indeed she must, my child--except it be wrong,
+    citation: p. 163
+    location: castle_court
+  present_from_order: 6
+  location_by_chapter:
+    The Princess's King-Papa: rock_garden
+    Springtime: great_hall
+    The King and the Kiss: castle_court
+    The Subterranean Waters: great_hall
+    The Last Chapter: rising_ground
+  appearance: king-papa, papa
+- name: Sir Walter
+  race: Human
+  role: npc
+  personality: A courteous, dignified captain who takes the princess's words seriously, though he is slow to believe
+    tales of goblins.
+  history: Captain of the gentlemen-at-arms the king left to guard the house.
+  voice: 'Formal and gallant: ''Your Royal Highness''.'
+  goals: Guard the princess.
+  secrets: ''
+  location: nursery
+  hp: 24
+  armor_class: 16
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: The princess he is sworn to guard.
+    source: p. 138
+    standing: subordinate
+    known_before_story: true
+    address_as: Your Royal Highness
+  notable_quotes:
+  - text: I shall send my servant at once, on the fastest horse in the stable, to tell your king-papa
+    citation: p. 139
+    location: nursery
+  present_from_order: 19
+- name: The Housekeeper
+  race: Human
+  role: npc
+  personality: A good, kind old woman who makes much of the princess and is a little afraid of the nurse.
+  history: She keeps the house where Irene is brought up.
+  voice: Soothing, anxious to patch things up.
+  goals: Keep peace in the house.
+  secrets: ''
+  location: housekeeper_room
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: The little princess she likes to amuse.
+    source: p. 58
+    standing: friend
+    known_before_story: true
+    address_as: princess
+  notable_quotes:
+  - text: I am sure, princess, nursie did not mean to be rude to you.
+    citation: p. 138
+    location: housekeeper_room
+- name: Mrs. Peterson
+  race: Human
+  role: npc
+  personality: A warm, sensible miner's wife with rough hands, few clever words and a clear head; fair to those
+    who tell strange tales.
+  history: Curdie's mother keeps the cottage on the mountain, and once saw a great silver light and a white bird
+    that drove the goblins away from her.
+  voice: 'Calm and homely: ''my boy''.'
+  goals: Care for her husband and son.
+  secrets: ''
+  location: cottage
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: A good child she took to her lap and her hearth.
+    source: p. 154
+    standing: friend
+    known_before_story: false
+    address_as: Princess Irene
+    since_chapter: Curdie's Guide
+  - npc: Curdie
+    description: Her son.
+    source: p. 66
+    standing: family
+    known_before_story: true
+    address_as: my boy
+  notable_quotes:
+  - text: Do not wake her. I'm so glad you're come!
+    citation: p. 154
+    location: cottage
+  - text: It all depends on what kind your inside house is,
+    citation: p. 159
+    location: cottage
+  present_from_order: 20
+  location_by_chapter:
+    The King and the Kiss: castle_court
+    The Last Chapter: rising_ground
+- name: Peter Peterson
+  race: Human
+  role: npc
+  personality: A steady, brave miner who trusts his son's courage.
+  history: Curdie's father works in the mine and knows the ways of the goblins.
+  voice: Short, practical.
+  goals: Keep the mine and his family safe.
+  secrets: ''
+  location: cottage
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: The king's daughter, a guest under his roof.
+    source: p. 160
+    standing: acquaintance
+    known_before_story: false
+    address_as: princess
+    since_chapter: Masonwork
+  - npc: Curdie
+    description: His son.
+    source: p. 36
+    standing: family
+    known_before_story: true
+    address_as: my boy
+  notable_quotes:
+  - text: They will be dreadfully frightened about you,
+    citation: p. 160
+    location: cottage
+  present_from_order: 20
+  location_by_chapter:
+    The Last Chapter: rising_ground
+- name: The Goblin Queen
+  race: Goblin
+  role: npc
+  personality: Proud, spiteful and fierce, she wears great shoes of granite and will not let anyone see her feet.
+  history: The second wife of the goblin king.
+  voice: Sharp, scornful, shrieking.
+  goals: Trouble the sun-people.
+  secrets: ''
+  location: sleeping_cave
+  hp: 24
+  armor_class: 15
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: A sun-child she does not know.
+    source: p. 115
+    standing: stranger
+    known_before_story: false
+  - npc: The Goblin King
+    description: Her husband, whom she bullies.
+    source: p. 103
+    standing: partner
+    known_before_story: true
+  notable_quotes: []
+  present_from_order: 16
+- name: The Goblin King
+  race: Goblin
+  role: npc
+  personality: Short and very broad, the squarest of the goblins, grand in his manners and afraid of his wife.
+  history: King of the goblins who live in the caverns under the mountains.
+  voice: Slow and stately.
+  goals: Take revenge on the people above.
+  secrets: ''
+  location: sleeping_cave
+  hp: 20
+  armor_class: 14
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Princess Irene
+    description: The sun-king's child.
+    source: p. 115
+    standing: stranger
+    known_before_story: false
+  - npc: The Goblin Queen
+    description: His wife.
+    source: p. 93
+    standing: partner
+    known_before_story: true
+  notable_quotes: []
+  present_from_order: 16
+quests:
+- name: The Lady in the Tower
+  description: A wet day, too many toys, and an old stair nobody climbs.
+  discovered: true
+  stages:
+  - description: Go up from the Royal Nursery by the Old Oak Stair to the Passages of Doors.
+    completed: false
+    order: 1
+    chapter: The Princess and--We Shall See Who
+    advance_when:
+      location: door_passages
+    dm_notes: ''
+  - description: In the Spinning Workroom, ask Grandmother Irene who she is.
+    completed: false
+    order: 2
+    chapter: What the Nurse Thought of It
+    advance_when:
+      talked_to: Grandmother Irene
+      topic:
+      - name
+      - who
+      at: spinning_room
+    dm_notes: She washes your face, tells you she is your great-great-grandmother, and shows you her pigeons. Then
+      you must go back to Lootie.
+    book_dialogue: 'Grandmother Irene says: "Do you know my name, child?"
+
+      Grandmother Irene says: "My name is Irene."'
+  - description: Go back down to the Royal Nursery and tell Lootie about your grandmother.
+    completed: false
+    order: 3
+    chapter: The Little Miner
+    advance_when:
+      talked_to: Lootie
+      topic:
+      - grandmother
+      - old lady
+      - lady
+      - upstairs
+    dm_notes: Lootie does not believe a word. Irene is hurt at not being believed; later they make it up.
+    book_dialogue: 'Princess Irene says: "Nursie," and "why won''t you believe me?"
+
+      Lootie says: "Because I can''t believe you,"'
+- name: Out After Sunset
+  description: Lootie walked too far and the sun is going down.
+  discovered: false
+  stages:
+  - description: Go on to the Narrow Place Between the Rocks, and get past the thing in the path.
+    completed: false
+    order: 4
+    chapter: The Little Miner
+    advance_when:
+      location: narrow_rocks
+      encounter: thing_in_the_path
+    dm_notes: ''
+  - description: In the Narrow Place Between the Rocks, ask Curdie to see you home.
+    completed: false
+    order: 5
+    chapter: The Princess's King-Papa
+    advance_when:
+      talked_to: Curdie
+      topic:
+      - home
+      - lost
+      - name
+      - who
+      - kiss
+      at: narrow_rocks
+    dm_notes: He sees you safe to the door. You promised him a kiss; Lootie will not allow it.
+    staging: A scared walk home in the dusk. Curdie is cheerful and unafraid. The scene ends when you reach the
+      door and Curdie promises to come again for his kiss.
+    book_dialogue: 'Curdie says: "My name''s Curdie, little princess."
+
+      Princess Irene says: "You dear, good, kind Curdie!"'
+- name: The Great Old Grandmother
+  description: Is the lady at the top of the house real, or a dream?
+  discovered: false
+  stages:
+  - description: In the Rock Garden, ask The King to come and see your grandmother.
+    completed: false
+    order: 6
+    chapter: The Old Lady's Bedroom
+    advance_when:
+      talked_to: The King
+      topic:
+      - grandmother
+      - old lady
+      - tower
+      - queen irene
+      at: rock_garden
+    dm_notes: He looks grave; a white pigeon settles on your head. He says she has not invited him.
+    book_dialogue: 'Princess Irene says: "I should like you to take me to see my great old grandmother."
+
+      The King says: "What does my little daughter mean?"'
+    then_tell: A white pigeon settles on your head. Your king-papa looks grave. She has not invited me, he says;
+      great old ladies like her do not choose to be visited without leave asked and given.
+  - description: In the Housekeeper's Room, take the Old Brooch out of the cabinet.
+    completed: false
+    order: 7
+    chapter: The Old Lady's Bedroom
+    advance_when:
+      has_item: Old Brooch
+    dm_notes: Its pin runs into your thumb, and the hand swells and burns in the night.
+  - description: Go up to Grandmother's Moonlit Bedroom and show Grandmother Irene your hurt hand.
+    completed: false
+    order: 8
+    chapter: That Night Week
+    advance_when:
+      talked_to: Grandmother Irene
+      topic:
+      - hand
+      - thumb
+      - hurt
+      - brooch
+      - pain
+      - burn
+    dm_notes: She puts ointment on it and lets you sleep beside her. She asks you to come back on Friday, a week
+      from tonight.
+    book_dialogue: 'Grandmother Irene says: "My child!"
+
+      Grandmother Irene says: "what is the matter?"'
+  - description: Leave the house by the Castle Court and find your way on the Dark Mountainside.
+    completed: false
+    order: 9
+    chapter: Woven and then Spun
+    advance_when:
+      location: dark_mountainside
+      encounter: long_legged_cat
+    dm_notes: ''
+    move_to: castle_court
+  - description: In Grandmother's Moonlit Bedroom, tell Grandmother Irene about the long-legged cat.
+    completed: false
+    order: 10
+    chapter: Woven and then Spun
+    advance_when:
+      talked_to: Grandmother Irene
+      topic:
+      - cat
+      - afraid
+      - frightened
+      - legs
+      - lamp
+      - ran
+      at: moon_bedroom
+    dm_notes: She is not angry. She gives you the gift she has been spinning.
+    book_dialogue: 'Grandmother Irene says: "Why, what''s the matter?"'
+  - description: Take the Fire-Opal Ring in Grandmother's Moonlit Bedroom.
+    completed: false
+    order: 11
+    chapter: Springtime
+    advance_when:
+      has_item: Fire-Opal Ring
+    dm_notes: 'If ever in danger: put the ring under your pillow, lay your finger on the thread and follow it wherever
+      it leads. Do not doubt the thread.'
+  - description: In the Great Hall of the House, ask The King where your ring came from.
+    completed: false
+    order: 12
+    chapter: Irene's Clue
+    advance_when:
+      talked_to: The King
+      topic:
+      - ring
+      - opal
+      - mamma
+      - mother
+      at: great_hall
+    dm_notes: It was your queen-mamma's once.
+    book_dialogue: 'The King says: "It was your queen-mamma''s once,"'
+- name: Follow the Thread
+  description: You woke in a fright. Grandmother's thread is waiting.
+  discovered: false
+  stages:
+  - description: Follow the thread through the Great Kitchen into the Small Back Yard.
+    completed: false
+    order: 13
+    chapter: Irene's Clue
+    advance_when:
+      location: back_yard
+    dm_notes: ''
+  - description: Follow the thread up the mountain to the Rock Where the Stream Comes Out.
+    completed: false
+    order: 14
+    chapter: Irene's Clue
+    advance_when:
+      location: stream_rock
+    dm_notes: ''
+  - description: In the Cave of the Stone Heap, clear the stones and talk to Curdie.
+    completed: false
+    order: 15
+    chapter: The Escape
+    advance_when:
+      talked_to: Curdie
+      topic:
+      - stones
+      - thread
+      - push
+      - slab
+      - out
+      - curdie
+      at: royal_cave
+    dm_notes: Curdie has been shut in behind the slab. He cannot feel the thread and does not believe in it.
+    book_dialogue: 'Curdie says: "Why, how ever did you come here, Irene?"
+
+      Princess Irene says: "My great-great-grandmother sent me;"'
+  - description: Get past the sleepers in the Goblin Sleeping Cave.
+    completed: false
+    order: 16
+    chapter: The Escape
+    advance_when:
+      location: sleeping_cave
+      encounter: waking_goblins
+    dm_notes: ''
+  - description: Follow the Underground Stream out to the Rock Garden.
+    completed: false
+    order: 17
+    chapter: The Old Lady and Curdie
+    advance_when:
+      location: rock_garden
+    dm_notes: ''
+  - description: Bring Curdie to Grandmother's Moonlit Bedroom and talk to Grandmother Irene.
+    completed: false
+    order: 18
+    chapter: Irene Behaves Like a Princess
+    advance_when:
+      talked_to: Grandmother Irene
+      topic:
+      - curdie
+      - believe
+      - see
+    dm_notes: 'Curdie sees only a bare garret and goes away angry. She says to give him time: it is more necessary
+      to understand others than to be understood.'
+    book_dialogue: 'Curdie says: "I don''t see any grandmother,"
+
+      Grandmother Irene says: "You must give him time,"'
+  - description: In the Royal Nursery, ask Sir Walter to take charge of you.
+    completed: false
+    order: 19
+    chapter: Curdie's Guide
+    advance_when:
+      talked_to: Sir Walter
+      topic:
+      - charge
+      - papa
+      - lootie
+      - believe
+      - care
+      at: nursery
+    dm_notes: Lootie accuses you of hiding and telling stories. Stand up like a princess.
+    book_dialogue: 'Princess Irene says: "Sir Walter, will you take charge of me?"
+
+      Sir Walter says: "With the greatest of pleasure, princess,"'
+- name: The Goblins in the King's House
+  description: Something woke you in the dark, and the thread is under your finger.
+  discovered: false
+  stages:
+  - description: Follow the thread from the Royal Nursery up the mountain to Curdie's Cottage.
+    completed: false
+    order: 20
+    chapter: Curdie's Guide
+    advance_when:
+      location: cottage
+    dm_notes: 'The goblins have broken into the house to carry you off. Nothing of this reaches you: the thread
+      takes you away first.'
+  - description: In Curdie's Cottage, tell Curdie where the thread brought you.
+    completed: false
+    order: 21
+    chapter: The King and the Kiss
+    advance_when:
+      talked_to: Curdie
+      topic:
+      - thread
+      - grandmother
+      - brought
+      - believe
+      - goblins
+      - here
+      at: cottage
+    dm_notes: Curdie says he is sorry he did not believe you, and tells you the goblins came to carry you off. A
+      storm keeps you here the night.
+    book_dialogue: 'Curdie says: "I am very sorry I did not believe you."
+
+      Princess Irene says: "Oh, never mind, Curdie!"'
+  - description: In the Castle Court, tell The King you are safe and that Curdie has earned a kiss.
+    completed: false
+    order: 22
+    chapter: The Subterranean Waters
+    advance_when:
+      talked_to: The King
+      topic:
+      - kiss
+      - curdie
+      - here
+      - safe
+      - papa
+      - promise
+      at: castle_court
+    dm_notes: A princess must do as she promises. Kiss Curdie, as you promised long ago.
+    book_dialogue: 'Princess Irene says: "here I am!"
+
+      The King says: "Indeed she must, my child--except it be wrong,"'
+  - description: In the Great Hall of the House, ask The King to listen to the noise.
+    completed: false
+    order: 23
+    chapter: The Last Chapter
+    advance_when:
+      talked_to: The King
+      topic:
+      - noise
+      - listen
+      - hear
+      - thunder
+      - water
+      at: great_hall
+    dm_notes: The goblins' flood is coming through the tunnel. Curdie tells everyone to get out and up the mountain.
+    staging: Curdie has heard water roaring under the floor and knows the goblins' flood is coming; he is sure of
+      it and never puts it down to the wind or the fire. The King hears nothing at first, and listens.
+    book_dialogue: 'Princess Irene says: "King-papa, do you hear that noise?"
+
+      The King says: "I hear nothing,"'
+    then_tell: 'Everyone stands still, listening. Then you all hear it: a low roar somewhere under the floor, growing
+      louder.'
+  - description: On the Rising Ground Above the Gate, ask The King for a red petticoat for Curdie's mother.
+    completed: false
+    order: 24
+    chapter: The Last Chapter
+    advance_when:
+      talked_to: The King
+      topic:
+      - petticoat
+      - curdie
+      - mother
+      - red
+      at: rising_ground
+    dm_notes: The king offers Curdie a place in the bodyguard; he will not leave his parents, but asks for the petticoat.
+      The end of the story.
+    staging: The noise was the goblins' water, which they meant for the mine and which has burst into the house;
+      Curdie knows this and speaks of the water, not of anything stirring.
+    book_dialogue: 'The King says: "As soon as we get home,"'
+reactions:
+- id: brooch_in_cabinet
+  when: chapter_reached:The Old Lady's Bedroom
+  once: true
+  then:
+  - type: spawn_item
+    location: housekeeper_room
+    name: Old Brooch
+    description: A curious old-fashioned brooch from the cabinet, with a sharp pin.
+- id: ring_from_grandmother
+  when: chapter_reached:Woven and then Spun
+  once: true
+  then:
+  - type: spawn_item
+    location: moon_bedroom
+    name: Fire-Opal Ring
+    description: A ring set with a red fire-opal, with an end of thread too fine to see fastened to it.
+- id: open_sunset
+  when: chapter_reached:The Little Miner
+  once: true
+  then:
+  - type: reveal_quest
+    quest: Out After Sunset
+- id: open_grandmother
+  when: chapter_reached:The Princess's King-Papa
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Great Old Grandmother
+- id: open_thread
+  when: chapter_reached:Irene's Clue
+  once: true
+  then:
+  - type: reveal_quest
+    quest: Follow the Thread
+- id: open_invasion
+  when: chapter_reached:Curdie's Guide
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Goblins in the King's House
+music:
+  default: Angevin B.mp3
+  combat: Hall of the Mountain King.mp3
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Angevin B
+    - Hall of the Mountain King
+    - Magic Forest
+    - Ossuary 5 - Rest
+    - Skye Cuillin
+    - Achaidh Cheide
+  locations:
+    nursery: Angevin B.mp3
+    great_hall: Angevin B.mp3
+    kitchen: Angevin B.mp3
+    housekeeper_room: Angevin B.mp3
+    back_yard: Angevin B.mp3
+    castle_court: Angevin B.mp3
+    oak_stair: Magic Forest.mp3
+    door_passages: Magic Forest.mp3
+    tower_landing: Magic Forest.mp3
+    spinning_room: Magic Forest.mp3
+    pigeon_loft: Magic Forest.mp3
+    moon_bedroom: Magic Forest.mp3
+    rock_garden: Skye Cuillin.mp3
+    mountain_road: Skye Cuillin.mp3
+    narrow_rocks: Skye Cuillin.mp3
+    stream_rock: Skye Cuillin.mp3
+    rising_ground: Skye Cuillin.mp3
+    cottage: Achaidh Cheide.mp3
+    dark_mountainside: Ossuary 5 - Rest.mp3
+    dark_way: Ossuary 5 - Rest.mp3
+    royal_cave: Ossuary 5 - Rest.mp3
+    sleeping_cave: Ossuary 5 - Rest.mp3
+    underground_stream: Ossuary 5 - Rest.mp3
+  tracks:
+    Angevin B.mp3:
+      title: Angevin B
+      artist: Kevin MacLeod
+    Hall of the Mountain King.mp3:
+      title: Hall of the Mountain King
+      artist: Kevin MacLeod
+    Magic Forest.mp3:
+      title: Magic Forest
+      artist: Kevin MacLeod
+    Ossuary 5 - Rest.mp3:
+      title: Ossuary 5 - Rest
+      artist: Kevin MacLeod
+    Skye Cuillin.mp3:
+      title: Skye Cuillin
+      artist: Kevin MacLeod
+    Achaidh Cheide.mp3:
+      title: Achaidh Cheide
+      artist: Kevin MacLeod
+  credit: 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0'
+theme:
+  base: cavern
+  font: book
+  heading_font: book
+refusals:
+- match: ^\s*i\s+(try to\s+)?(swim|dive)\b
+  say: There is no water here deep enough to swim in.

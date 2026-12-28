@@ -1,0 +1,67 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "back_yard": "locations/back_yard.png",
+    "castle_court": "locations/castle_court.png",
+    "cottage": "locations/cottage.png",
+    "dark_mountainside": "locations/dark_mountainside.png",
+    "dark_way": "locations/dark_way.png",
+    "door_passages": "locations/door_passages.png",
+    "great_hall": "locations/great_hall.png",
+    "housekeeper_room": "locations/housekeeper_room.png",
+    "kitchen": "locations/kitchen.png",
+    "moon_bedroom": "locations/moon_bedroom.png",
+    "mountain_road": "locations/mountain_road.png",
+    "narrow_rocks": "locations/narrow_rocks.png",
+    "nursery": "locations/nursery.png",
+    "oak_stair": "locations/oak_stair.png",
+    "pigeon_loft": "locations/pigeon_loft.png",
+    "rising_ground": "locations/rising_ground.png",
+    "rock_garden": "locations/rock_garden.png",
+    "royal_cave": "locations/royal_cave.png",
+    "sleeping_cave": "locations/sleeping_cave.png",
+    "spinning_room": "locations/spinning_room.png",
+    "stream_rock": "locations/stream_rock.png",
+    "tower_landing": "locations/tower_landing.png",
+    "underground_stream": "locations/underground_stream.png"
+  },
+  "monsters": {
+    "long_legged_cat": "monsters/long_legged_cat.png",
+    "path_goblin": "monsters/path_goblin.png"
+  },
+  "npcs": {
+    "Curdie": {
+      "default": "npcs/curdie.png"
+    },
+    "Grandmother Irene": {
+      "default": "npcs/grandmother_irene.png"
+    },
+    "Lootie": {
+      "default": "npcs/lootie.png"
+    },
+    "Mrs. Peterson": {
+      "default": "npcs/mrs_peterson.png"
+    },
+    "Peter Peterson": {
+      "default": "npcs/peter_peterson.png"
+    },
+    "Princess Irene": {
+      "default": "npcs/princess_irene.png"
+    },
+    "Sir Walter": {
+      "default": "npcs/sir_walter.png"
+    },
+    "The Goblin King": {
+      "default": "npcs/the_goblin_king.png"
+    },
+    "The Goblin Queen": {
+      "default": "npcs/the_goblin_queen.png"
+    },
+    "The Housekeeper": {
+      "default": "npcs/the_housekeeper.png"
+    },
+    "The King": {
+      "default": "npcs/the_king.png"
+    }
+  }
+}

@@ -34,6 +34,8 @@ from app.db.repositories.character import CharacterRepository, QuestRepository, 
 from app.db.repositories.world import LocationRepository
 from app.agents.rules_agent import RulesAgent
 from app.core.dice import parse_roll, ability_modifier
+from app.world.room_fights import hold_room_fight
+from app.world.story_progress import is_asking_for_help
 from app.world.reactions import ReactionEngine, make_trigger
 from app.agents.genre_classifier import get_campaign_genre
 from app.world.campaign_rules import get_campaign_rules
@@ -269,7 +271,8 @@ _SENTENCE_SPLIT_RE = re.compile(r'(?<=[.!?])[\'"’”)]*\s+')
 _DICE_SUCCESS_CUE_RE = re.compile(
     r"\b(succeed(?:s|ed)?|successful(?:ly)?|manages? to|"
     r"unlocks?|unlocked|clicks? open|swings? (?:open|inward)|gives? way|"
-    r"pops? open|springs? open|slides? open)\b",
+    r"pops? open|springs? open|slides? open|bursts? open|crashes? (?:open|in|down)|splinters? (?:with|open|apart)|"
+    r"as you (?:kick|break|force|knock|smash|pull|push|wrench) (?:it|them|the [\w ]{1,30}?) (?:down|open|in|apart))\b",
     re.IGNORECASE,
 )
 _DICE_FAILURE_CUE_RE = re.compile(
@@ -534,6 +537,10 @@ _PROSE_SLOT_TAG_RE = re.compile(
     r"\[(?:arrival|return|look|listen|examine|search_success|search_empty|"
     r"ambient)(?:_\d+)?\]\s?"
     r"|\[[a-z][a-z0-9]*_[a-z0-9_]+\]\s?"
+    # the same labels copied without their brackets ("ambient_1 A dog howls")
+    r"|\b(?:arrival|return|look|listen|examine|search_success|search_empty|ambient)_\d+\b:?\s?"
+    # a stray opening bracket left in front of a sentence ("[A May-fly swerves"), never closed on its line
+    r"|(?<!\[)\[(?=[A-Z][a-z]* )(?![^\]\n]*\])"
 )
 
 
@@ -549,11 +556,13 @@ def strip_narration_markup(text: str) -> str:
         return text
     if "*" in text:
         text = text.replace("*", "")
+    # "Sunlight moves across the floor: ambient_2 The hall is warm." -- the colon goes with the label
+    text = re.sub(r":[ \t]*(?:arrival|return|look|listen|examine|search_success|search_empty|ambient)_\d+\b:?[ \t]*", ". ", text)
     # The pre-written passages are labelled "[arrival] ...", "[look_2] ..."
     # in the prompt; a small model sometimes copies the bracket tag into
     # its narration (confirmed live: TTS read "arrival" aloud). Authored
     # prose never contains these.
-    if "[" in text:
+    if "[" in text or "_" in text:
         text = _PROSE_SLOT_TAG_RE.sub("", text)
     # Only worth running on a full passage -- the per-word SSE stream calls
     # this on single tokens, which can't have a meaningful quote imbalance.
@@ -821,6 +830,86 @@ class NarratorAgent:
         self.combat_manager = combat_manager
         self.spell_agent = spell_agent
         self.item_agent = item_agent
+
+    async def _fixed_reply(self, campaign_id: int, character: Any, player_action: str) -> str:
+        """What the game itself answers, so the model cannot play along: typing during a fight, something the room
+        refuses (app/world/refusals.py), and picking up by typing (only the Take button moves an item)."""
+        from app.db.repositories.world import LocationRepository
+        from app.world.refusals import refusal_for
+        from app.world.room_fights import authored_fight_waiting, in_fight, is_typed_attack
+        async with get_db() as db:
+            if await in_fight(db, campaign_id, character.id):
+                return "You are in the middle of a fight. Use the combat buttons to act, or run away."
+            if is_typed_attack(player_action) and await authored_fight_waiting(db, campaign_id, character):
+                return "To fight, press Begin Encounter."
+            loc = await LocationRepository(db).get(campaign_id, character.current_location)
+            async with db.execute("SELECT name FROM items WHERE campaign_id = ? AND owner_type = 'player' AND owner_id = ?",
+                                  (campaign_id, character.id)) as cur:
+                held = [r["name"] for r in await cur.fetchall()]
+            said = refusal_for(((loc or {}).get("state") or {}).get("refusals"), player_action, held)
+            if said:
+                return said
+            # Showing or handing over a thing that is somewhere else in this world: the model would play along.
+            if re.search(r"\b(?:show|give|hand|present|offer)\b|\bi found\b", player_action, re.IGNORECASE):
+                said_words = set(re.findall(r"[a-z]+", player_action.lower()))
+                async with db.execute("SELECT name FROM items WHERE campaign_id = ? AND NOT (owner_type = 'player' AND "
+                                      "owner_id = ?)", (campaign_id, character.id)) as cur:
+                    others = [r["name"] for r in await cur.fetchall()]
+                for name in others:
+                    noun = re.findall(r"[a-z]+", name.lower())[-1:]
+                    if (noun and len(noun[0]) > 3 and noun[0] in said_words
+                            and not any(noun[0] in h.lower() for h in held)):
+                        return f"You don't have the {name}."
+            if not re.match(r"\s*(?:i\s+)?(?:take|grab|pick up|collect)\b", player_action, re.IGNORECASE):
+                return ""
+            async with db.execute(
+                "SELECT i.name FROM items i JOIN locations l ON l.id = i.owner_id WHERE i.campaign_id = ? "
+                "AND i.owner_type = 'location' AND l.location_id = ?", (campaign_id, character.current_location),
+            ) as cur:
+                lying = [r["name"] for r in await cur.fetchall()]
+        words = set(re.findall(r"[a-z]+", player_action.lower()))
+        for name in lying:
+            if words & {w for w in re.findall(r"[a-z]+", name.lower()) if len(w) > 3}:
+                return f"To pick up the {name}, press Take beside it under Loot Here."
+        # It lies somewhere else: don't let the story narrate picking it up from here.
+        async with get_db() as db:
+            async with db.execute("SELECT name FROM items WHERE campaign_id = ? AND owner_type = 'location'",
+                                  (campaign_id,)) as cur:
+                elsewhere = [r["name"] for r in await cur.fetchall()]
+        for name in elsewhere:
+            long = {w for w in re.findall(r"[a-z]+", name.lower()) if len(w) > 2}
+            if long and long <= words and name not in held:
+                return f"You don't see the {name} here."
+        return ""
+
+    async def _not_here_reply(self, campaign_id: int, character: Any, all_npcs: list, npcs_here: list[str],
+                              player_action: str, encounter_here: bool) -> str:
+        """"<Someone> is not here." when the action speaks to a person who is not in the room, else ''."""
+        from app.world.absent_addressed import (
+            absent_addressed, as_typed, not_here_reply, suit_ai_name, unknown_addressed,
+        )
+        from app.world.npc_identity import resolve_display_names
+        who = ""
+        async with get_db() as db:
+            ai = await suit_ai_name(db, campaign_id)
+            gone = absent_addressed(all_npcs, npcs_here, player_action, skip=ai)
+            if gone:
+                npc = next(n for n in all_npcs if n.name == gone)
+                who = as_typed(player_action, gone, getattr(npc, "appearance", ""))
+            elif not encounter_here:        # creatures waiting here are not NPCs yet: don't deny one of them
+                party = [c.name for c in await CharacterRepository(db).list_for_campaign(campaign_id)]
+                async with db.execute("SELECT name FROM locations WHERE campaign_id = ? AND location_id = ?",
+                                      (campaign_id, character.current_location)) as cur:
+                    room = await cur.fetchone()
+                async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+                    row = await cur.fetchone()
+                voices = json.loads((row["settings"] if row else None) or "{}").get("voices") or []
+                who = unknown_addressed(all_npcs, [*party, ai, room["name"] if room else "",
+                                                   *(v.get("name", "") for v in voices)], player_action)
+            if not who:
+                return ""
+            shown = await resolve_display_names(db, campaign_id, [n for n in all_npcs if n.name in npcs_here])
+        return not_here_reply(who, [shown.get(n) or n for n in npcs_here])
 
     async def process_action(
         self,
@@ -1192,6 +1281,7 @@ class NarratorAgent:
         from app.world.world_engine import is_movement_intent
         movement_intent = is_movement_intent(player_action)
         flee_results_str = ""
+        fight_held = False  # fled, but the room's fight still blocks the way on: its buttons go back up
         if self.combat_manager and movement_intent:
             try:
                 flee = await self.combat_manager.resolve_flee(session_id, character_id)
@@ -1211,7 +1301,12 @@ class NarratorAgent:
                             "you did NOT escape and remain in the fight."
                         )
                     else:
+                        if self.world_engine:
+                            fight_held = bool(await hold_room_fight(self.world_engine, campaign_id, character))
                         lines.append(
+                            f"You break away (HP {flee['hp_after']}/{flee['max_hp']}), but the way on is still "
+                            f"barred: the fight is yours to face again when you are ready."
+                            if fight_held else
                             f"You break free of the fight (HP {flee['hp_after']}/{flee['max_hp']}). "
                             f"The encounter has ended — the enemies do not pursue."
                         )
@@ -1527,6 +1622,39 @@ class NarratorAgent:
             if npc.location == character.current_location and npc.is_alive
             and _npc_present_now(npc)
         ]
+        # ── Speaking to someone who is not in the room ──
+        # Answered here, not by the model: it lets someone else answer, or describes the room and never says they're gone.
+        try:
+            _absent = "" if flee_results_str else await self._fixed_reply(campaign_id, character, player_action)
+            _absent = _absent or await self._not_here_reply(campaign_id, character, all_npcs, npcs_here,
+                                                            player_action, encounter_scene_here)
+            if (not _absent and not encounter_scene_here      # the step's question, asked before reaching its room
+                    and not npcs_named_in_action(all_npcs, npcs_here, player_action)):   # someone named is here: let them answer
+                from app.world.story_progress import not_yet_here
+                async with get_db() as _ndb:
+                    _absent = await not_yet_here(_ndb, campaign_id, character.current_location, player_action)
+        except Exception as exc:
+            logger.warning("Absent-addressed check error: %s", exc)
+            _absent = ""
+        if _absent:
+            if lang.translate_output:
+                from app.agents.translation import translate_notice
+                _absent = await translate_notice(_absent, lang.output, self.llm)
+            _h = _session_histories.setdefault((session_id, character_id), [])
+            _h.append({"role": "user", "content": player_action})
+            _h.append({"role": "assistant", "content": _absent})
+            try:
+                async with get_db() as _edb:
+                    _sr = SessionRepository(_edb)
+                    await _sr.log_event(session_id, campaign_id, "action", player_action, character_id)
+                    await _sr.log_event(session_id, campaign_id, "narration", _absent, character_id)
+            except Exception as exc:
+                logger.debug("absent event log skipped: %s", exc)
+            yield ("narration_full", _absent)
+            for _i, _w in enumerate(_absent.split(" ")):
+                yield ("text", _w if _i == 0 else " " + _w)
+            return
+
         # Module-mode progressive name disclosure: what the PLAYER is shown
         # for each present NPC -- the real name, or "an old tinker" until the
         # party learns it (app/world/npc_identity.py). `npcs_here` stays real
@@ -1597,7 +1725,12 @@ class NarratorAgent:
         # the playthrough this blocked.
         addressing = speaking or bool(
             npcs_named_in_action(all_npcs, npcs_here, dialogue_action)
-        )
+        # "Here's the letter": the one person here, whom the step is about, is who it is said to
+        ) or (len(npcs_here) == 1 and _objective_partner(active_quests, npcs_here) == npcs_here[0]
+              and not re.match(r"\s*(?:i\s+)?(?:look|search|examine|listen|inspect)\b", player_action or "", re.IGNORECASE))
+        # "I want to see the great Oz", at the gate among companions: a wish or question about the step is put to
+        # the person that step names
+        addressing = addressing or _asks_about_step(active_quests, npcs_here, player_action)
         # Captured here (not re-derived near the no-reply guard far below)
         # so it reflects the SAME addressing/spoken_to computation this
         # turn already did, not a second, possibly different call against
@@ -1607,6 +1740,8 @@ class NarratorAgent:
             spoken_to = _addressed_npc(
                 all_npcs, npcs_here, player_action, prior_partner,
             )
+            if not spoken_to:
+                spoken_to = _objective_partner(active_quests, npcs_here)
             if spoken_to:
                 _active_conversations[convo_key] = spoken_to
                 turn_addressed_npc = spoken_to
@@ -1800,6 +1935,7 @@ class NarratorAgent:
         # this turn" apart from "one exists but wasn't found below" without
         # relying on a variable that might never get assigned at all.
         triggered_encounter: dict[str, Any] | None = None
+        fight_announced = False     # an earlier turn already told the player about the waiting fight
         if self.world_engine:
             try:
                 pending_key = f"pending_entry_{character_id}"
@@ -1839,6 +1975,7 @@ class NarratorAgent:
                                     raw_pending = _json.dumps({
                                         "encounter": _json.loads(raw_last), "mechanics": [],
                                     })
+                                    fight_announced = True
                     except Exception as exc:
                         logger.warning("Owed-encounter re-check error: %s", exc)
                 if not raw_pending:
@@ -2021,14 +2158,34 @@ class NarratorAgent:
         # resolution is additive rather than exclusive.
         dice_results_str = ""
         dice_struct: dict[str, Any] | None = None
-        if not flee_results_str and not steal_results_str:
+        story_step_now = False
+        try:
+            from app.world.story_progress import TurnContext as _DiceTC, completes_current_beat
+            async with get_db() as _sdb:
+                from app.world.story_progress import searching_for_step_item
+                story_step_now = await searching_for_step_item(
+                    _sdb, campaign_id, character.current_location or "", player_action
+                ) or await completes_current_beat(_sdb, campaign_id, _DiceTC(
+                    location_id=character.current_location or "", talked_to=_active_conversations.get(convo_key, ""),
+                    topic=player_action))
+        except Exception as exc:
+            logger.warning("Story-step dice check error: %s", exc)
+        _reading_now = False
+        try:                        # reading a note or playing a log you have takes no roll
+            from app.world.readables import readable_texts
+            async with get_db() as _ldb:
+                _reading_now = bool(await readable_texts(_ldb, campaign_id, character, player_action))
+        except Exception as exc:
+            logger.warning("Readable dice check error: %s", exc)
+        if not flee_results_str and not steal_results_str and not story_step_now and not _reading_now:
             try:
                 from app.core.turn_timing import phase as _phase
                 with _phase("rules_check"):
                     roll_decision = await self.rules_agent.analyse_action(
                         player_action, character
                     )
-                if roll_decision.get("requires_roll"):
+                # An attack typed outside a fight hurts no one, so it gets no hit-or-miss roll.
+                if roll_decision.get("requires_roll") and roll_decision.get("roll_type") != "attack":
                     dice_struct = self._execute_roll(roll_decision, character)
                     dice_results_str = (dice_struct or {}).get("text", "")
             except Exception as exc:
@@ -2110,22 +2267,17 @@ class NarratorAgent:
         except Exception as exc:
             logger.warning("Readable item error: %s", exc)
 
-        # ── Speaking to someone who is not in the room: nobody answers for them ──
-        _gone = ""
-        _missing = ""
         try:
-            from app.world.absent_addressed import absent_addressed, absent_note, nobody_answers, suit_ai_name
-            async with get_db() as _adb:
-                _ai = await suit_ai_name(_adb, campaign_id)
-            _gone = absent_addressed(all_npcs, npcs_here, player_action, skip=_ai)
-            if _gone:
-                _note = absent_note(_gone, npcs_here)
-                item_block = f"{item_block}\n\n{_note}".strip() if item_block else _note
-                player_action = nobody_answers(player_action, _gone)
+            from app.world.settled_fights import settled_note
+            async with get_db() as _odb:
+                _over = await settled_note(_odb, campaign_id, character.current_location) if character else ""
+            if _over:
+                item_block = f"{item_block}\n\n{_over}".strip() if item_block else _over
         except Exception as exc:
-            logger.warning("Absent-addressed check error: %s", exc)
+            logger.warning("Settled-fight note error: %s", exc)
 
         # ── An object the player claims but does not carry ("I pull a rocket launcher out of my pack") ──
+        _missing = ""
         try:
             from app.world.unowned import missing_item as _missing_item, reach_and_find_nothing
             async with get_db() as _mdb:
@@ -2307,6 +2459,11 @@ class NarratorAgent:
                 from app.world.story_progress import beat_is_reachable_from_chapter as _reach
                 if _reach(_q.stages, _q.current_stage, campaign_chapters, current_chapter_index):
                     book_dialogue_this_turn = (getattr(_st, "book_dialogue", "") or "").strip()
+                    # The player is the hero: the book's lines for the hero are theirs to say, not the narrator's.
+                    _own = re.escape((getattr(character, "name", "") or "").strip())
+                    if _own:
+                        book_dialogue_this_turn = re.sub(rf"(?m)^[ \t]*{_own}\s*(?:says)?\s*:.*(?:\n|$)", "",
+                                                         book_dialogue_this_turn).strip()
                     # The script covers only the people the book gives lines to. If the player also spoke to the
                     # room or to someone else ("a status report from everyone, and Mr. Tam, the contract?"), they answer too.
                     book_dialogue_this_turn += book_script_note(player_action, book_dialogue_this_turn, list(npcs_here or []))
@@ -2576,7 +2733,7 @@ class NarratorAgent:
             and scene_established and not is_system_action and not scene_resolves_this_turn
             and not (dice_struct or triggered_encounter or encounter_context or book_dialogue_this_turn or entry_events
                      or flee_results_str or steal_results_str or break_results_str or barrier_results_str
-                     or companion_results_str or _read or _gone or _missing))
+                     or companion_results_str or _read or _missing))
         if conversation:
             from app.llm.prompts import _section
             from app.world.game_actions import TOOLS, prompt_block
@@ -2612,7 +2769,9 @@ class NarratorAgent:
             """The script-format reply as prose plus its {quote -> speaker} map (app/core/script_format.py)."""
             from app.core.script_format import render_script_reply
             _vnames = [v["name"] for v in campaign_voices if v.get("name")]    # voice-only speakers may speak anywhere
-            return render_script_reply(text, list(npcs_here or []) + _vnames,
+            _foes = [str(c.get("name") or "") for c in (triggered_encounter or {}).get("creatures") or []]
+            _foes.append(str((triggered_encounter or {}).get("npc_participant") or ""))
+            return render_script_reply(text, list(npcs_here or []) + _vnames + [f for f in _foes if f],
                                        (character.name, getattr(character, "protagonist_source_name", None)),
                                        book_dialogue_this_turn, player_action,
                                        only=(only_speakers | set(_vnames)) if only_speakers is not None else None,
@@ -2742,6 +2901,14 @@ class NarratorAgent:
             no_recap=bool(scene_established and not book_dialogue_this_turn and not is_scene_look_action(player_action)),
             rendered=_script_rendered,
             bodiless_names=[n.name for n in all_npcs if is_bodiless_npc(n)])
+        from app.core.reply_tidy import drop_absent_speakers
+        full_response = drop_absent_speakers(full_response, [n.name for n in all_npcs if n.name not in (npcs_here or [])])
+        if self.world_engine:
+            from app.core.reply_tidy import drop_room_echo
+            _room = await self.world_engine.get_location(campaign_id, character.current_location) or {}
+            _prose = (_room.get("state") or {}).get("prose") or {}
+            full_response = drop_room_echo(full_response, [_room.get("description"), *_prose.values()], player_action)
+            full_response = strip_closing_prompt(full_response)
 
         # The people asked have no line (the model gave it to someone else, or wrote none): ask once for theirs.
         if asked_speakers and self.config.script_format and self.config.enable_no_reply_guard \
@@ -3078,9 +3245,9 @@ class NarratorAgent:
                 logger.warning("stray function line check skipped: %s", exc)
         # Words on an item (a log, a note) were to be reported exactly; where the model dropped or reworded some, put them back.
         if full_response and _read_texts:
-            from app.world.readables import restore_exact_text
+            from app.world.readables import drop_tail, restore_exact_text
             for _exact in _read_texts:
-                full_response = restore_exact_text(full_response, _exact)
+                full_response = drop_tail(restore_exact_text(full_response, _exact), _exact)
         # Guard against location drift -- see detect_location_drift's
         # docstring for the full rationale (extracted so tools/
         # model_compare.py can reuse the exact same detection logic).
@@ -3636,9 +3803,25 @@ class NarratorAgent:
         if self.config.enable_encounter_guard and full_response:
             try:
                 hallucinated = detect_encounter_hallucination(encounter_context, full_response)
-                omitted = not hallucinated and detect_encounter_omission(
+                # a reply to something else the player does while the fight waits need not mention it again
+                omitted = not hallucinated and not fight_announced and detect_encounter_omission(
                     triggered_encounter, full_response
                 )
+                # once the fight has been announced, a reply about something else keeps its words and gets a short reminder
+                if fight_announced and not hallucinated:
+                    full_response = strip_closing_prompt(full_response)
+                    # "facing the Goblin in the Path", but a person keeps their bare name
+                    _people = {getattr(n, "name", "") for n in all_npcs}
+                    _foes = " and ".join(
+                        w if w in _people or re.match(r"(?i)(?:the|a|an|two|three|four|five|six|\d)\b", w) else f"the {w}"
+                        for w in _encounter_who_list(triggered_encounter))
+                    if _foes and (barrier_dice or dice_struct):
+                        # a roll cannot settle a waiting fight, and the model tends to say it did
+                        _alt = str(((triggered_encounter or {}).get("alt_approach") or {}).get("name") or "")
+                        full_response = (f"That does not settle it. You are still facing {_foes}: begin the encounter"
+                                         + (f", or choose to {_alt[0].lower()}{_alt[1:]}." if _alt else "."))
+                    elif _foes and detect_encounter_omission(triggered_encounter, full_response):
+                        full_response = f"{full_response.rstrip()}\n\nYou are still facing {_foes}."
                 if hallucinated or omitted:
                     logger.warning(
                         "Detected encounter %s for session=%s character=%s -- %s; "
@@ -3687,6 +3870,10 @@ class NarratorAgent:
                         logger.warning("Dice-contradiction correction log error: %s", exc)
             except Exception as exc:
                 logger.warning("Dice-contradiction guard error: %s", exc)
+
+        if dice_struct and dice_struct.get("outcome") == "failure" and full_response:
+            from app.core.reply_tidy import failed_as_tried
+            full_response = failed_as_tried(full_response, player_action)
 
         # ── No-reply guard ─────────────────────────────────────────────────
         # User-directed 2026-09-20: a turn that clearly addressed a present
@@ -4031,6 +4218,16 @@ class NarratorAgent:
                     and not _SCENERY_ACTION_RE.search(player_action or "")
                     and not re.search(r"\b(smell|sniff|scent|listen|hear|air|breathe)\b", player_action or "", re.IGNORECASE)):
                 full_response = strip_repeated_ambience(full_response)
+            if book_dialogue_this_turn:
+                full_response = keep_book_lines(full_response, book_dialogue_this_turn)
+            # again, last: a script reply rendered above still names the player ("Dorothy knocks her heels")
+            full_response = second_person_player(
+                full_response, (character.name, getattr(character, "protagonist_source_name", None)))
+            from app.core.reply_tidy import polish_reply
+            full_response = polish_reply(full_response, npcs_here_shown, current_location_name)
+            if _missing:      # the small narrator often talks past the empty hand: say it plainly
+                from app.world.unowned import say_empty_handed
+                full_response = say_empty_handed(full_response, _noun)
             display_text = full_response
             # This turn resolves the scene and the engine teleports the
             # player to a new place right after -- a trailing "What do you
@@ -4220,13 +4417,16 @@ class NarratorAgent:
             if (
                 self.world_engine
                 and not triggered_encounter
+                and not is_asking_for_help(player_action)
                 and _PROVOKED_HOSTILITY_CUE_RE.search(full_response)
                 and not await self.world_engine.get_state(
                     campaign_id, f"owed_encounter_{character_id}"
                 )
             ):
+                from app.world.room_fights import authored_fight_waiting
                 async with get_db() as db:
-                    here_npcs = [
+                    # Nobody to provoke while the room's own fight is on offer: it must not be replaced.
+                    here_npcs = [] if await authored_fight_waiting(db, campaign_id, character) else [
                         n for n in await NPCRepository(db).list_at_location(
                             campaign_id, character.current_location
                         )
@@ -4389,6 +4589,15 @@ class NarratorAgent:
                 advanced = []
 
         if advanced:
+            for _line in [ln for s in advanced for ln in s.pop("departures", None) or []]:
+                _histories = _session_histories.setdefault((session_id, character_id), [])
+                _histories.append({"role": "assistant", "content": _line})
+                try:
+                    async with get_db() as db:
+                        await SessionRepository(db).log_event(session_id, campaign_id, "narration", _line, character_id)
+                except Exception as exc:
+                    logger.debug("departure event log skipped: %s", exc)
+                yield ("narration_after", _line)
             # Apply the side effects (relocate, NPC sync, chapter event,
             # notices) through the shared helper. A `defer_relocate` step
             # (a chapter-jumping conversation) holds the teleport + modal
@@ -4430,6 +4639,8 @@ class NarratorAgent:
 
         # The narrator's hidden game-action tags, checked against the real game state before they do anything.
         try:
+            if _read_texts:      # a clue noted while reading is the model's guess at what the words mean
+                game_actions_taken = [a for a in game_actions_taken if a[0] != "reveal_clue"]
             _acted = await apply_game_actions(campaign_id, character, session_id, game_actions_taken, list(npcs_here or []),
                                               narration=full_response, player_action=player_action, off=_tools_off)
             if broadcast_notice:
@@ -4438,6 +4649,23 @@ class NarratorAgent:
                 yield ("notice", _note)
             if _acted["combat_offered"]:
                 yield ("encounter_pending", True)
+            # Something handed over or picked up by the story can finish the step that asked for it: now, not next turn.
+            if any(str(n).startswith(("You pick up", "You picked up")) or " gave you " in str(n)
+                   for n in _acted.get("notices", [])):
+                from app.db.repositories.character import ItemRepository
+                from app.world.chapters import apply_advance_steps
+                from app.world.story_progress import TurnContext, advance_story
+                async with get_db() as _idb:
+                    _held_now = [it.name for it in await ItemRepository(_idb).list_for_owner("player", character_id)]
+                    _got = await advance_story(_idb, campaign_id, TurnContext(
+                        location_id=character.current_location or "", items_held=_held_now))
+                    if _got:
+                        await _idb.commit()
+                        for _line in [ln for s in _got for ln in s.pop("departures", None) or []]:
+                            yield ("narration_after", _line)
+                        for _n in await apply_advance_steps(_idb, campaign_id, character_id, _got,
+                                                            session_id=session_id, event_bus=self.event_bus):
+                            yield ("notice", _n)
         except Exception as exc:
             logger.warning("Game action error: %s", exc)
 
@@ -4474,7 +4702,7 @@ class NarratorAgent:
                 _uloc = (_urow["current_location"] if _urow else None) or character.current_location
                 _npcs_now = list(await self._npc_names_here(campaign_id, character_id) or [])
                 for _ig in await resolve_pending(campaign_id, session_id, character_id, player_action, _npcs_now, _uloc):
-                    yield ("notice", f"{_ig['npc']} is annoyed that you ignored their question.")
+                    yield ("notice", f"{_ig['npc']} is annoyed that you did not answer.")
                 await record_new_question(campaign_id, session_id, character_id, _uloc, full_response,
                                           _npcs_now, character.name)
             except Exception as exc:
@@ -4529,7 +4757,7 @@ class NarratorAgent:
         if encounter_context:
             yield ("encounter_pending", _encounter_pending_payload(
                 triggered_encounter, absent_present_npc_names))
-        elif self.world_engine and not flee_results_str:
+        elif self.world_engine and (not flee_results_str or fight_held):
             # A prior turn already told the player about this fight (an
             # owed_encounter_ debt exists) but combat never actually
             # started -- re-offer the Begin Encounter button every turn
@@ -4763,8 +4991,16 @@ class NarratorAgent:
         from app.world.chapters import (
             get_campaign_chapters, get_current_chapter_index,
         )
-        from app.world.story_progress import campaign_is_story_mode, story_hint
+        from app.world.story_progress import campaign_is_story_mode, current_beat, story_hint
         async with get_db() as db:
+            async with db.execute("SELECT stages, current_stage, status FROM quests WHERE campaign_id = ?",
+                                  (campaign_id,)) as _cur:
+                _rows = [dict(r) for r in await _cur.fetchall()]
+            _staged = [r for r in _rows if json.loads(r["stages"] or "[]")]
+            if _staged and not current_beat([{"stages": json.loads(r["stages"]), "current_stage": r["current_stage"]}
+                                             for r in _staged if r["status"] == "active"]):
+                yield ("text", "The story is complete. There is nothing more you need to do.")
+                return
             character = await CharacterRepository(db).get(character_id)
             # discovered_only=False, and it MUST match what advance_story
             # sees or the player is stuck with no way out. advance_story
@@ -4814,6 +5050,9 @@ class NarratorAgent:
         # deterministically from the CURRENT quest stage, so it changes by
         # itself every time the story advances.
         if story_mode:
+            from app.world.chapters import walkable_view
+            async with get_db() as db:
+                hint_map = await walkable_view(db, campaign_id, all_locations)
             explicit = story_hint(
                 active_quests,
                 # Subscript access, not attributes: LocationRepository
@@ -4837,7 +5076,7 @@ class NarratorAgent:
                 # place name (confirmed live on the Hunter: "go to the
                 # Rolling Hills" three hops from the player's actual
                 # location, with nothing in their exits matching it).
-                all_locations=all_locations,
+                all_locations=hint_map,
                 open_barriers=await _open_barrier_ids(db, campaign_id),
             )
             if explicit:
@@ -4894,6 +5133,13 @@ class NarratorAgent:
                     if lang.debug_translation:
                         yield ("debug_translation", {"narrated_english": explicit})
                 yield ("text", display_text)
+                return
+            async with get_db() as db:      # told to the end: say so, rather than have the model make up a puzzle
+                async with db.execute("SELECT COUNT(*) AS n, SUM(status != 'completed') AS open FROM quests "
+                                      "WHERE campaign_id = ?", (campaign_id,)) as _qc:
+                    _done = await _qc.fetchone()
+            if _done and _done["n"] and not _done["open"]:
+                yield ("text", "The story is complete. You can keep exploring, or start another story.")
                 return
             # No authored triggers to work from -- fall through to the nudge
             # rather than inventing a next step.
@@ -5873,7 +6119,8 @@ _SPEECH_ACTION_RE = re.compile(
     r"|\b(say|says|said|tell|tells|ask|asks|asked|answer|reply|replies|"
     r"speak|talk|talks|talking|greet|shout|shouts|whisper|whispers|"
     r"call out|respond|responds|demand|demands|question|hear|heard)\b"
-    r"|\b(you|your|you're|youre)\b",     # addressed to a person
+    r"|\b(you|your|you're|youre)\b"      # addressed to a person
+    r"|^\s*(hello|hullo|hallo|hi|hey|greetings|good (morning|afternoon|evening|day))\b",   # a greeting is said to someone
     re.IGNORECASE,
 )
 
@@ -6209,8 +6456,9 @@ def clean_narration_text(text: str, *, player_action: str, player_names: tuple |
     if bodiless_names:
         text = strip_bodiless_motion(text, bodiless_names)
     text = second_person_player(text, tuple(player_names or ()))
-    if scene_resolves:
-        text = strip_closing_prompt(text)
+    text = strip_closing_prompt(text)
+    from app.core.reply_tidy import tidy_reply
+    text = tidy_reply(text)
     return text
 
 
@@ -6222,7 +6470,8 @@ _NOT_A_POSSESSIVE_NEXT = frozenset({"a", "an", "the", "to", "that", "about", "fo
 _COMMON_VERBS_S = frozenset("""pushes pulls grabs takes looks watches turns steps moves reaches lifts raises lowers opens closes
  checks listens speaks says asks nods shrugs smiles frowns waits stands sits walks runs climbs jumps kneels bows leans holds drops
  throws picks puts sets places draws aims fires shouts calls whispers tries wipes presses touches tests scans reads has is does goes
- feels hears sees finds notices gives hands offers shows uses wears carries steadies adjusts checks braces breathes lets""".split())
+ feels hears sees finds notices gives hands offers shows uses wears carries steadies adjusts checks braces breathes lets
+ begins starts dances sings continues keeps follows makes goes comes stops""".split())
 
 
 def _you_verb(verb: str) -> str:
@@ -6270,6 +6519,9 @@ def second_person_player(text: str, names: tuple | list) -> str:
         if chunk.startswith(('"', "\u201c")):
             out.append(chunk)
             continue
+        # "looks at Dorothy", "at Dorothy's side": the player named where the story should say you
+        chunk = re.sub(rf"\b(?:{alt})['\u2019]s\b", "your", chunk)
+        chunk = re.sub(rf"\b(at|to|of|toward|towards|with|for|beside|near|behind)\s+(?:{alt})\b(?!\s+[A-Z])", r"\1 you", chunk)
         sents = re.split(r"(?<=[.!?])(\s+)", chunk)
         out.append("".join(fix_sentence(x) if i % 2 == 0 else x for i, x in enumerate(sents)))
     return "".join(out)
@@ -6415,7 +6667,7 @@ def _addressed_npc(
         if name not in present:
             continue
         for a in npc_name_aliases(name, getattr(npc, "appearance", "")):
-            m = re.search(rf"(?:^|[.;!?]\s+|,\s+)({re.escape(a)})\s*[,:]", low)
+            m = re.search(rf"(?:^|[.;!?]\s+|,\s+)({re.escape(a)})(?:-\w+|\s+(?:papa|mamma|sir))?\s*[,:]", low)
             if m:
                 vocative_hits.append((m.start(1), name))
                 break
@@ -6450,6 +6702,35 @@ def _addressed_npc(
     if len(present) == 1:
         return next(iter(present))
     return active_npc if active_npc in present else ""
+
+
+def _objective_partner(quests: list[Any], npcs_here: list[str]) -> str:
+    """The person the current story step asks the player to talk to, if they are here. Used when a line names nobody
+    and more than one could be meant: "how do I get home?" beside the Witch and a dog is meant for the Witch."""
+    from app.world.story_progress import current_beat
+    beat = current_beat(quests)
+    aw = getattr(beat[2], "advance_when", None) if beat else None
+    if aw is not None and not isinstance(aw, dict):
+        aw = aw.model_dump() if hasattr(aw, "model_dump") else None
+    want = str((aw or {}).get("talked_to") or "").strip().lower()
+    return next((n for n in (npcs_here or []) if want and n.strip().lower() == want), "")
+
+
+_ASKING_RE = re.compile(r"\?|\b(?:please|i (?:want|wish|would like|need|have come|'ve come)|may i|can you|will you|come with)\b",
+                        re.IGNORECASE)
+
+
+def _asks_about_step(quests: list[Any], npcs_here: list[str], action: str) -> bool:
+    """The person the current step is about is here, and the line asks or wishes something using the step's words."""
+    from app.world.story_progress import current_beat
+    if not _objective_partner(quests, npcs_here) or not _ASKING_RE.search(action or ""):
+        return False
+    aw = getattr(current_beat(quests)[2], "advance_when", None)
+    if not isinstance(aw, dict):
+        aw = aw.model_dump() if hasattr(aw, "model_dump") else {}
+    topic = (aw or {}).get("topic") or []
+    return any(re.search(rf"\b{re.escape(str(w).strip())}\b", action or "", re.IGNORECASE)
+               for w in (topic if isinstance(topic, list) else [topic]) if str(w).strip())
 
 
 _NAME_QUESTION_RE = re.compile(
@@ -7119,7 +7400,14 @@ def ongoing_hazard_text(text: str) -> str:
     """Only the sentences that describe a hazard happening now. "a wall of fire and a leaping mother MAY meet the first to
     cross" is a future event, not a fire that is burning; a reminder built from it would be wrong (found by the loop)."""
     return " ".join(x for x in re.split(r"(?<=[.!?])\s+", text or "")
-                    if _HAZARD_WORD_RE.search(x) and not _CONDITIONAL_RE.search(x))
+                    if _HAZARD_WORD_RE.search(_TAME_FIRE_RE.sub("", x)) and not _CONDITIONAL_RE.search(x))
+
+
+#: A fire in its hearth, or smoke from a chimney, is furniture, not a hazard.
+_TAME_FIRE_RE = re.compile(
+    r"\b(?:(?:bright|warm|cheerful|cosy|cozy|good|little|small|open|cooking|peat|log|wood|kitchen|glowing|crackling|merry|roaring)"
+    r"\s+fire\b|fire\s+(?:in|on)\s+the\s+(?:hearth|grate)|(?:by|beside|before|over|round|around)\s+the\s+fire\b|"
+    r"smoke\s+(?:from|of)\s+(?:every\s+|the\s+|a\s+)?(?:chimneys?|pipes?))", re.IGNORECASE)
 
 
 _HAZARD_WORD_RE = re.compile(
@@ -7567,7 +7855,7 @@ def drop_repeated_passages(text: str) -> str:
 
 
 _CLOSING_PROMPT = re.compile(
-    r"^\s*(?:what|how)\s+(?:do|does|would|will|should|can|is|are|'s)\s+(?:you|your)\b[^.!]*\?\s*$"
+    r"^\s*(?:what|how)\s+(?:do|does|would|will|should|can|is|are|'s)\s+(?:you|your)\b(?:(?:mr|mrs|dr)\.|[^.!])*\?\s*$"
     r"|^\s*what\s+happens\s+next\s*\?\s*$", re.I)
 
 
@@ -7612,6 +7900,20 @@ def _split_run_on_labels(text: str) -> str:
 
 
 _SCRIPT_LINE_RE = re.compile(r"^\s*(?:\{\{L\d+\}\}\s*)?(?P<who>[A-Z][^\n:]*?)(?P<pc> \(the player.s character\))? says:\s*[\"\u201c](?P<q>.*)[\"\u201d]\s*$", re.M)
+
+
+def keep_book_lines(text: str, script: str) -> str:
+    """The reply to the exchange that completes a step has the book's lines word for word. A small model told so still
+    splices them with lines from earlier turns; when any line is not there as written, the book's lines ARE the reply."""
+    lines = [(m.group("who").strip(), re.sub(r"\{\{L\d+\}\}", "", m.group("q")).strip())
+             for m in _SCRIPT_LINE_RE.finditer(script or "") if not m.group("pc")]
+    bare = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+    said = f" {bare(text or '')} "
+    # Speech with nobody named anywhere ('"..." "..."') is a splice too, even with the book's line inside it.
+    named = bare(re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', " ", text or ""))
+    if not lines or (named and all(f" {bare(q)} " in said for _, q in lines)):
+        return text
+    return "\n\n".join(f'"{q[:-1] + "," if q.endswith(".") else q}" {who} says.' for who, q in lines)
 
 
 _LABEL_HEAD = re.compile(r"^\s*(?:\{\{L\d+\}\}\s*)?(?:[A-Z][^\n:\"“]{0,40}?(?: \([^)]*\))?\s+(?:says?|said)\s*[:,]?\s*)?(?:\{\{L\d+\}\}\s*)?", re.I)
@@ -7782,7 +8084,10 @@ def strip_protocol_leaks(text: str) -> str:
     out = _PLACEHOLDER.sub(" ", out)
     for term, plain in _PROMPT_TERMS:
         out = out.replace(term, plain)
-    return out.lstrip("\n") if out.strip() else text
+    if out.strip():
+        return out.lstrip("\n")
+    # nothing but the model's own notes: never show them ("REASON: ... PROSE:" was once the whole reply)
+    return "Nothing comes of it." if _PROTOCOL_LINE.search(text) else text
 
 
 def location_confirmation_mismatch(confirmed_location: str, current_location_name: str) -> bool:

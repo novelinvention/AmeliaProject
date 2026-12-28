@@ -454,6 +454,11 @@ async def apply_game_actions(campaign_id: int, character: Any, session_id: int, 
                         if att["known"] and att["level"] <= -2:
                             result["ignored"].append(f"{tool} {args!r}: they are hostile to the player")
                             continue
+                    # Nobody stops travelling with the player unless something said was about staying or going.
+                    if tool == "npc_stays" and player_action is not None and not re.search(r"\b(?:stay|wait|remain|stop|leave|here|behind|go on|go without|"
+                                                             r"alone|goodbye|farewell)\b", player_action or "", re.IGNORECASE):
+                        result["ignored"].append(f"npc_stays {args!r}: the player did not ask them to")
+                        continue
                     await db.execute("UPDATE npcs SET travels_with_player = ? WHERE id = ?",
                                      (1 if tool == "npc_follows" else 0, npc["id"]))
                     result["done"].append(f"{npc['name']} {'follows' if tool == 'npc_follows' else 'stays'}")
@@ -659,11 +664,16 @@ async def apply_game_actions(campaign_id: int, character: Any, session_id: int, 
                     result["done" if done else "ignored"].append(
                         f"{nm}: {parts[1]} changed" if done else f"alter_npc {args!r}: unknown field or bad value")
                 elif tool == "start_combat":
+                    from app.world.story_progress import is_asking_for_help
+                    if is_asking_for_help(player_action or ""):
+                        result["ignored"].append(f"start_combat {args!r}: the player asked for help, not for a fight")
+                        continue
                     npc = present(args)
                     if not npc:
                         result["ignored"].append(f"start_combat {args!r}: NPC not here")
                         continue
                     from app.db.repositories.world import WorldStateRepository
+                    from app.world.room_fights import authored_fight_waiting
                     # An authored encounter is already waiting here (its creatures are in the bestiary): a fight the narrator
                     # makes up must not replace it, or the real opponents are lost and the player faces whoever was named.
                     waiting = await WorldStateRepository(db).get(campaign_id, f"last_encounter_{character.id}")
@@ -671,7 +681,7 @@ async def apply_game_actions(campaign_id: int, character: Any, session_id: int, 
                         waiting_creatures = bool((json.loads(waiting) if waiting else {}).get("creatures"))
                     except (TypeError, ValueError):
                         waiting_creatures = False
-                    if waiting_creatures:
+                    if waiting_creatures or await authored_fight_waiting(db, campaign_id, character):
                         result["ignored"].append(f"start_combat {args!r}: an encounter is already waiting here")
                         continue
                     await WorldStateRepository(db).set(

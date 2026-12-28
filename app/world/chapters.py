@@ -61,6 +61,33 @@ async def get_campaign_voices(db, campaign_id: int) -> list[dict]:
     return v if isinstance(v, list) else []
 
 
+def progress_notices(step: dict[str, Any]) -> list[str]:
+    """What to tell the player after a story beat. Finishing one quest of several is not the end of the story."""
+    left = list(step.get("departures") or [])
+    if left:
+        return left + progress_notices({**step, "departures": []})
+    if step.get("next_step"):
+        done = [f"Part finished: {step['quest']}."] if step.get("quest_complete") else []
+        return done + [f"The story moves forward — next: {step['next_step']}"]
+    return [f"Story complete: {step['quest']}."] if step.get("quest_complete") else []
+
+
+async def walkable_view(db, campaign_id: int, locations: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """`locations` as the screen and the Hint should read them. Normally unchanged: an exit between two chapters' rooms is
+    not shown, because the story moves the player across it. A campaign with `open_chapter_exits: true` wants those walked,
+    so the rooms' chapter tags are left out of this copy (call AFTER hide_locked_exits: later chapters stay shut)."""
+    async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+        row = await cur.fetchone()
+    try:
+        open_exits = bool(json.loads((row["settings"] if row else "") or "{}").get("open_chapter_exits"))
+    except (TypeError, ValueError):
+        open_exits = False
+    if not open_exits:
+        return locations
+    return [{**l, "state": {k: v for k, v in l["state"].items() if k != "chapter"}}
+            if isinstance(l.get("state"), dict) else l for l in locations]
+
+
 async def get_chapter_starting_locations(db, campaign_id: int) -> dict[str, str]:
     """{chapter_title: location_id} for every declared chapter that has at
     least one location tagged with it -- {} if this campaign doesn't use
@@ -86,6 +113,18 @@ async def get_chapter_starting_locations(db, campaign_id: int) -> dict[str, str]
         return {}
     starts = settings.get("chapter_starting_locations")
     return starts if isinstance(starts, dict) else {}
+
+
+async def get_chapter_respawn_locations(db, campaign_id: int) -> dict[str, str]:
+    """{chapter_title: location_id} from `chapter_respawn_locations`: where a player beaten in that chapter may wake.
+    Unlike `chapter_starting_locations` it never moves anyone when the chapter begins."""
+    async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+        row = await cur.fetchone()
+    try:
+        wakes = json.loads((row and row["settings"]) or "{}").get("chapter_respawn_locations")
+    except json.JSONDecodeError:
+        return {}
+    return wakes if isinstance(wakes, dict) else {}
 
 
 async def get_chapter_transitions(db, campaign_id: int) -> dict[str, str]:
@@ -158,7 +197,19 @@ async def get_current_chapter_index(db, campaign_id: int) -> int:
         return 0
 
 
-async def get_respawn_candidates(db, campaign_id: int) -> dict[str, str | None]:
+def _walks_to(links: dict[str, dict], start: str | None, goal: str) -> bool:
+    seen, todo = set(), [start] if start else []
+    while todo:
+        here = todo.pop()
+        if here == goal:
+            return True
+        if here not in seen:
+            seen.add(here)
+            todo.extend(links.get(here, {}).values())
+    return False
+
+
+async def get_respawn_candidates(db, campaign_id: int, fell_at: str | None = None) -> dict[str, str | None]:
     """Where a defeated character could wake back up, by id and display
     name: the CURRENT chapter's own starting location (pick up where the
     story is) and the campaign's absolute starting location (return to
@@ -184,11 +235,26 @@ async def get_respawn_candidates(db, campaign_id: int) -> dict[str, str | None]:
             idx = await get_current_chapter_index(db, campaign_id)
             if 0 <= idx < len(chapters):
                 starts = await get_chapter_starting_locations(db, campaign_id)
-                chapter_location_id = starts.get(chapters[idx])
+                wakes = await get_chapter_respawn_locations(db, campaign_id)
+                chapter_location_id = wakes.get(chapters[idx]) or starts.get(chapters[idx])
     except Exception as exc:
         logger.warning("Chapter-start respawn-candidate lookup failed: %s", exc)
 
     campaign_location_id = await WorldStateRepository(db).get(campaign_id, "starting_location")
+
+    # Never wake someone where the map gives no way back to where they fell (a story that left its opening scene
+    # behind: the farmhouse, after the cyclone). With neither start usable, wake them next door to where they fell.
+    if fell_at:
+        links = {}
+        for loc in await LocationRepository(db).list_for_campaign(campaign_id):
+            links[loc["location_id"]] = loc.get("connections") or {}
+        if not _walks_to(links, chapter_location_id, fell_at):
+            chapter_location_id = None
+        if not _walks_to(links, campaign_location_id, fell_at):
+            campaign_location_id = None
+        if not chapter_location_id and not campaign_location_id:
+            chapter_location_id = next(
+                (n for n in links.get(fell_at, {}).values() if _walks_to(links, n, fell_at)), fell_at)
 
     async def _name(loc_id: str | None) -> str | None:
         if not loc_id:
@@ -637,10 +703,7 @@ async def apply_advance_steps(
     notices: list[str] = []
     for step in advanced or []:
         if not step.get("chapter"):
-            if step.get("quest_complete"):
-                notices.append(f"Story complete: {step['quest']}.")
-            elif step.get("next_step"):
-                notices.append(f"The story moves forward — next: {step['next_step']}")
+            notices.extend(progress_notices(step))
             continue
         # `defer_relocate`: the beat/hint/chapter advanced, but the
         # physical teleport + the "you find yourself at X" modal are held
@@ -659,6 +722,10 @@ async def apply_advance_steps(
             await db.execute(
                 "UPDATE player_characters SET current_location = ? WHERE id = ?",
                 (step["relocate_to"], character_id),
+            )
+            await db.execute(      # the story carried the player off: no question left behind was walked out on
+                "UPDATE npc_pending_questions SET status = 'dropped' WHERE character_id = ? AND status = 'open'",
+                (character_id,),
             )
             await db.execute(      # being carried there counts as having been there (exit colours)
                 "UPDATE locations SET is_visited = 1 WHERE campaign_id = ? AND location_id = ?",
@@ -790,8 +857,5 @@ async def apply_advance_steps(
         elif deferred:
             line += "\nWhen you're finished here, press Continue to the next scene to move on."
         notices.append(line)
-        if step.get("quest_complete"):
-            notices.append(f"Story complete: {step['quest']}.")
-        elif step.get("next_step"):
-            notices.append(f"The story moves forward — next: {step['next_step']}")
+        notices.extend(progress_notices(step))
     return notices

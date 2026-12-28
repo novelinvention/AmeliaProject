@@ -78,7 +78,7 @@ def bake(campaign_dir: Path) -> Path:
     big_words = [t for k, t in lines if k == "big"]
     # one size for every big line, so the longest fits 76% of the width
     size = 10
-    for s in range(10, 400):
+    for s in range(10, round(H * 0.065) + 1):     # short words must not grow until the title swallows the picture
         f = ImageFont.truetype(str(reg), s)
         if max(_tracked_width(t, f, s * 0.16) for t in big_words) > W * 0.76:
             break
@@ -99,7 +99,12 @@ def bake(campaign_dir: Path) -> Path:
     for d, fill in ((gd, (70, 220, 200, 255)), (idr, (150, 200, 205, 255))):
         d.line([(W / 2 - rule_w / 2, y + size * 0.1), (W / 2 + rule_w / 2, y + size * 0.1)], fill=fill, width=max(2, size // 40))
     if by:
-        af = ImageFont.truetype(str(ital), round(size * 0.42))
+        asize = round(size * 0.42)
+        while asize > 10:
+            af = ImageFont.truetype(str(ital), asize)
+            if _tracked_width(by, af, asize * 0.08) <= W * 0.86:
+                break
+            asize -= 1
         ay = H * 0.925
         for d, fill in ((gd, (70, 220, 200, 255)), (idr, (232, 240, 242, 255))):
             _draw_tracked(d, W / 2, ay, by, af, af.size * 0.08, fill)

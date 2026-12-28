@@ -14,7 +14,8 @@ from app.config import get_config
 from app.core.dice import ability_check
 from app.db.database import get_db
 from app.db.repositories.combat import CombatRepository
-from app.db.repositories.character import CharacterRepository, ItemRepository
+from app.db.repositories.campaign import SessionRepository
+from app.db.repositories.character import CharacterRepository, ItemRepository, NPCRepository
 from app.db.repositories.world import LocationRepository
 from app.models.combat import StartEncounterRequest, CombatActionRequest
 from app.agents.narrator import strip_narration_markup
@@ -22,6 +23,8 @@ from app.llm.prompts import combat_narrator_system, combat_turn_context
 from app.agents.genre_classifier import get_campaign_genre
 
 logger = logging.getLogger(__name__)
+
+from app.world.settled_fights import settle, settled_opponents
 
 router = APIRouter(prefix="/api/combat", tags=["combat"])
 
@@ -436,6 +439,13 @@ async def _queue_encounter_outcome(
                     row = await cur.fetchone()
             if row and row["is_alive"]:
                 category = "merciful_or_partial_win"
+        # "he cannot be killed here": the fight is won, but the story leaves no body behind
+        if stashed.get("foes_survive") and stashed.get("location_id"):
+            async with get_db() as db:
+                await db.execute(
+                    "DELETE FROM npcs WHERE campaign_id = ? AND location = ? AND is_combat_temp = 1 AND is_alive = 0",
+                    (campaign_id, stashed["location_id"]))
+                await db.commit()
         encounter_id = stashed.get("id")
         location_id = stashed.get("location_id")
         if encounter_id and location_id:
@@ -465,6 +475,13 @@ async def start_encounter(body: StartEncounterRequest, request: Request):
     """Roll initiative and create a new combat encounter."""
     mgr = request.app.state.combat_manager
     event_bus = getattr(request.app.state, "event_bus", None)
+    async with get_db() as db:
+        character = await CharacterRepository(db).get(body.character_id)
+        done = await settled_opponents(db, body.campaign_id, character.current_location) if character else set()
+        for npc_id in body.enemy_npc_ids:
+            npc = await NPCRepository(db).get(npc_id)
+            if npc and npc.name.lower() in done:
+                raise HTTPException(status_code=400, detail=f"You already settled that with {npc.name} without a fight.")
     try:
         state, leading_results = await mgr.start(
             session_id=body.session_id,
@@ -566,6 +583,7 @@ async def start_location_encounter(body: dict, request: Request):
             "location_id": character.current_location if character else "",
             "outcomes": encounter.get("outcomes") or {},
             "npc_participant": encounter.get("npc_participant") or "",
+            "foes_survive": bool(encounter.get("foes_survive")),
         }),
     )
     result = state.to_api_dict()
@@ -579,7 +597,25 @@ async def start_location_encounter(body: dict, request: Request):
         p for r in leading_results for p in r.respawn_choice_pending
     ]
     await _publish_respawns(event_bus, campaign_id, respawned, respawn_loc)
+    # The enemy's opening blow can end the fight before the player ever acts, so the usual end-of-fight handling in
+    # combat_action never runs: the room's encounter stayed used up, and its other way out was gone on the next visit.
+    last = leading_results[-1] if leading_results else None
+    if last and last.combat_over and last.victor != "disengaged":
+        await _queue_encounter_outcome(world, campaign_id, character_id, last.victor)
     return result
+
+
+async def _record_alt_outcome(session_id: int | None, campaign_id: int, character_id: int, text: str | None) -> None:
+    """What happened is narration like any other: keep it in the session log and in the storyteller's memory."""
+    if not session_id or not text:
+        return
+    try:
+        from app.agents.narrator import _session_histories
+        _session_histories.setdefault((session_id, character_id), []).append({"role": "assistant", "content": text})
+        async with get_db() as db:
+            await SessionRepository(db).log_event(session_id, campaign_id, "narration", text, character_id)
+    except Exception as exc:
+        logger.warning("Could not record the alt-approach outcome: %s", exc)
 
 
 @router.post("/attempt-alt-approach")
@@ -647,12 +683,16 @@ async def attempt_alt_approach(body: dict, request: Request):
         raise HTTPException(status_code=400, detail=f"You cannot try that right now: {_help['missing']}.")
     score = _get_attr(character, alt["ability"])
     roll = ability_check(score, max(1, int(alt["dc"]) - int(_help["bonus"])))
+    await _record_alt_outcome(session_id, campaign_id, character_id, alt.get("success" if roll["success"] else "failure"))
+
+    # Settled without a fight (a success, or a failure that ends the scene): this fight can no longer be started.
+    settled = bool(roll["success"] or alt.get("failure_forces_combat", True) is False)
+    if settled:
+        async with get_db() as db:
+            await settle(db, campaign_id, character_id, encounter, character.current_location,
+                         alt.get("success" if roll["success"] else "failure") or "")
 
     if roll["success"]:
-        try:
-            await world.set_state(campaign_id, f"owed_encounter_{character_id}", "")
-        except Exception as exc:
-            logger.warning("Could not clear owed encounter after successful alt-approach: %s", exc)
         # Fire the same "this encounter is resolved" signal combat's own
         # npc_death reaction gives a campaign author for the fight-it-out
         # branch (app/combat/manager.py's _fire_npc_death_reactions), so a
@@ -687,7 +727,7 @@ async def attempt_alt_approach(body: dict, request: Request):
                 )
             except Exception as exc:
                 logger.warning("Story progression error after alt-approach (non-fatal): %s", exc)
-        return {"success": True, "narration": alt.get("success", "")}
+        return {"success": True, "settled": True, "narration": alt.get("success", "")}
 
     if alt.get("failure_forces_combat", True) is False:
         # `failure_forces_combat: false` means the failure branch IS a real,
@@ -698,10 +738,6 @@ async def attempt_alt_approach(body: dict, request: Request):
         # encounter resolved, and advance any quest stage gated on it.
         # Without this, a `{location, encounter}` story beat sits stuck
         # forever the moment the roll comes up short.
-        try:
-            await world.set_state(campaign_id, f"owed_encounter_{character_id}", "")
-        except Exception as exc:
-            logger.warning("Could not clear owed encounter after a non-forcing alt-approach failure: %s", exc)
         encounter_id = encounter.get("id")
         if encounter_id:
             try:
@@ -725,7 +761,7 @@ async def attempt_alt_approach(body: dict, request: Request):
             except Exception as exc:
                 logger.warning("Story progression error after non-forcing alt-approach failure (non-fatal): %s", exc)
 
-    return {"success": False, "narration": alt.get("failure", "")}
+    return {"success": False, "settled": settled, "narration": alt.get("failure", "")}
 
 
 @router.get("/active/{session_id}")

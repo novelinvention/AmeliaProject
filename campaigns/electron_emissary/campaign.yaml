@@ -1545,8 +1545,8 @@ bestiary:
     cr: 1
     attacks:
     - name: Rim blade
-      attack_bonus: 4
-      damage_dice: 1d6+2
+      attack_bonus: 2
+      damage_dice: 1d4
       damage_type: slashing
     traits: >-
       A flat disc the size of a dinner plate, with a ring of dark blades round its rim. It acts on reflex: it reacts to
@@ -1555,8 +1555,8 @@ bestiary:
     name: Gate Sentinel
     size: Large
     type: construct
-    ac: 16
-    hp: 52
+    ac: 13
+    hp: 24
     hit_dice: 7d10+14
     speed: 0
     abilities:
@@ -1569,8 +1569,8 @@ bestiary:
     cr: 3
     attacks:
     - name: Lance
-      attack_bonus: 6
-      damage_dice: 2d8+3
+      attack_bonus: 2
+      damage_dice: 1d6
       damage_type: piercing
     traits: >-
       An automatic lance turret set to challenge anything that moves toward the sky-slot. It treats stillness as friend
@@ -1593,8 +1593,8 @@ bestiary:
     cr: 1
     attacks:
     - name: Arc lance
-      attack_bonus: 3
-      damage_dice: 1d6+1
+      attack_bonus: 1
+      damage_dice: 1d4
       damage_type: lightning
     traits: >-
       A narrow pale walker on four jointed legs, with a lance of white arc-light folded along its back. It patrols a set
@@ -1838,14 +1838,14 @@ npcs:
   voice: Short, firm sentences. Says "Harper" and "ma'am". Prefers orders to explanations and facts to opinions.
   location: breach_tunnel
   challenge_rating: '3'
-  hp: 38
+  hp: 22
   armor_class: 16
   fate: alive
   combat_profile:
     attacks:
     - name: Service carbine
-      attack_bonus: 5
-      damage_dice: 1d10+3
+      attack_bonus: 2
+      damage_dice: 1d6
       damage_type: piercing
     traits: A disciplined shot who fights from cover and orders his team to hold fire unless fired on.
   known_relationships:
@@ -1977,6 +1977,7 @@ quests:
     chapter: Leonid Rain
     advance_when:
       talked_to: MICA
+      at: test_plateau
       topic:
       - begin
       - start
@@ -2539,3 +2540,7 @@ music:
     The Machine Thinks.mp3:
       title: The Machine Thinks
       artist: Kevin MacLeod
+theme:
+  base: scifi
+  font: standard
+  heading_font: future

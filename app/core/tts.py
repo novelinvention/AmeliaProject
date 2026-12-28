@@ -457,7 +457,7 @@ class TTSEngine:
     def _cache_path_narration(self, text: str, narrator_voice: str, speed: float,
                               lead_ms: int, tail_ms: int, campaign_id: int) -> Path:
         key = hashlib.sha1(
-            f"kokoro-cast{PRONUNCIATION_VERSION}{pron_cache_key()}\0{campaign_id}\0{narrator_voice}\0{speed:.2f}\0"
+            f"kokoro-cast4{PRONUNCIATION_VERSION}{pron_cache_key()}\0{campaign_id}\0{narrator_voice}\0{speed:.2f}\0"
             f"{lead_ms}/{tail_ms}\0{text}".encode()
         ).hexdigest()
         return self.cache_dir / f"{key}.wav"
@@ -486,7 +486,7 @@ class TTSEngine:
         import numpy as np
         import soundfile as sf
         from app.core.dialogue_split import split_dialogue, find_narration_name_mentions, _norm_name
-        from app.core.voice_cast import guess_gender
+        from app.core.voice_cast import guess_gender, is_beast
 
         cache = self._cache_path_narration(text, narrator_voice, speed, lead_ms, tail_ms, campaign_id)
         hit = self._narration_cached(cache)
@@ -544,9 +544,13 @@ class TTSEngine:
                 if fi < len(frags) - 1:
                     samples_list.append(np.zeros(int(sr * _PAUSE_GAP_MS / 1000), dtype=fs.dtype))
             samples = np.concatenate(samples_list) if len(samples_list) > 1 else samples_list[0]
-            if seg.role == "speaker" and (npc_by_name.get(_norm_name(seg.speaker or "")) or {}).get("effect") == "radio":
+            effect = (npc_by_name.get(_norm_name(seg.speaker or "")) or {}).get("effect") if seg.role == "speaker" else None
+            if effect == "radio":
                 from app.core.radio_effect import radio_voice
                 samples = radio_voice(samples, sr)
+            elif effect == "growl" or (seg.role == "speaker" and not effect and is_beast(seg.speaker or "")):
+                from app.core.growl_effect import growl
+                samples = growl(spoken, sr, samples.dtype)
             start_ms = round((cur) / sr * 1000) + lead_ms
             pieces.append(samples)
             cur += len(samples)

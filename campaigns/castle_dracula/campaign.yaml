@@ -1,0 +1,1058 @@
+schema_version: 2
+name: Castle Dracula
+author: Bram Stoker
+cover_title: Castle Dracula
+cover_author: an excerpt from Dracula by Bram Stoker
+foreword: Adapted for the Amelia Project from the first four chapters of Bram Stoker's Dracula, which is in the
+  public domain in the United States. A frightening story, meant for older players.
+description: An excerpt from Dracula (chapters I to IV). A young solicitor travels into the mountains to help a
+  courteous count buy a house in London, and slowly learns that he is not a guest.
+setting: 'Transylvania in the Carpathian mountains, in the late nineteenth century: a frontier town, a mountain
+  pass and a ruined castle above a precipice.'
+tone: slow, uneasy gothic horror; frightening by suggestion, never gory and never romantic
+genre: horror
+open_chapter_exits: true
+trading_post: false
+narrator_tools_off:
+- move_npc
+- npc_follows
+- npc_stays
+- create_item
+- create_npc
+- reveal_clue
+- give_item
+- take_item
+- alter_npc
+- kill_npc
+- move_item
+starting_location: golden_krone
+protagonist_name: Jonathan Harker
+auto_loot: false
+story_hook: You are travelling the same road to the same castle, on business you were told was simple.
+protagonist_class: Investigator
+character_classes:
+- archetype: Investigator
+  name: Solicitor
+  description: Notices details, writes them down and reasons them out.
+- archetype: Survivor
+  name: Traveller
+  description: Keeps going when things turn bad.
+- archetype: Brawler
+  name: Coachman
+  description: Strong, and not easily frightened.
+- archetype: Ascetic
+  name: Believer
+  description: Trusts in the old charms and keeps a steady heart.
+- archetype: Tinkerer
+  name: Locksmith
+  description: Good with doors, hinges and bolts.
+protagonist_starting_equipment:
+- name: Journal
+  description: Your travel journal, kept in shorthand.
+  properties: {}
+- name: Crucifix on a String of Beads
+  description: A good woman's gift, hung round your neck.
+  properties: {}
+- name: Walking Stick
+  description: A stout traveller's stick.
+  item_type: weapon
+  properties:
+    damage_dice: 1d6
+    damage_type: bludgeoning
+- name: Travelling Overcoat
+  description: A heavy overcoat for the mountain road.
+  item_type: armor
+  properties:
+    armor_class: 12
+    armor_type: light
+    max_dex_bonus: null
+    strength_req: 0
+    item_type: armor
+- name: Sealed Letter from Mr. Hawkins
+  description: A sealed letter from your employer, to be given to Count Dracula.
+  properties: {}
+chapters:
+- The Road to the Castle
+- The Count's House
+- The Prisoner
+- The Key and the Wall
+chapter_starting_locations:
+  The Count's House: courtyard
+  The Key and the Wall: bedchamber
+chapter_transitions:
+  The Count's House: The carriage climbs on through the night, past blue flames and howling wolves, until it stops
+    in the courtyard of a vast ruined castle.
+  The Prisoner: You have been here some days. Your host talks all night and is never seen by day. You have tried
+    the doors.
+  The Key and the Wall: You wake in your own bed. Weeks pass. You are made to write letters dated ahead, your travelling
+    clothes and papers vanish, and wagons bring great boxes. It is the last day of June, and the great door is locked
+    again.
+glossary:
+- terms:
+  - diligence
+  means: A public coach that carries passengers on a fixed route.
+- terms:
+  - calèche
+  - caleche
+  means: A light open carriage.
+- terms:
+  - solicitor
+  means: A kind of English lawyer.
+- terms:
+  - boyar
+  means: A nobleman of the old eastern European kind.
+- terms:
+  - szekelys
+  - szekely
+  means: A proud people of eastern Transylvania.
+- terms:
+  - szgany
+  means: A band of Roma who serve the Count in the story.
+- terms:
+  - herr
+  means: German for 'sir' or 'mister'.
+locations:
+- id: golden_krone
+  name: The Golden Krone Hotel at Bistritz
+  type: indoor
+  chapter: The Road to the Castle
+  description: A thoroughly old-fashioned inn in a frontier town. Your room is upstairs, and the yard below has
+    a wide archway with green tubs of oleander and orange trees.
+  connections:
+    east: borgo_pass
+  dm_notes: 4 May, the eve of St. George's Day. The coach leaves at three. The people are afraid of the place Harker
+    is going to and will not say why.
+  prose:
+    arrival: A thoroughly old-fashioned inn in a frontier town. Your room is upstairs, and the yard below has a
+      wide archway with green tubs of oleander and orange trees.
+    return: You are back at The Golden Krone Hotel at Bistritz. An old-fashioned inn room, with the yard and its
+      wide archway below the window.
+    look: An old-fashioned inn room, with the yard and its wide archway below the window. The coach for the Borgo
+      Pass leaves from here.
+    listen: Voices in the yard speak many languages. A dog howls somewhere under the window.
+    examine: The inn is plain and old, and the people here cross themselves often.
+    ambient:
+    - A dog howls in the distance.
+    - Someone below murmurs a prayer.
+  nudge: The landlady wants to tell you something before your coach leaves. Talk to her.
+  hint_more: 'Say: "Do you know Count Dracula and his castle?"'
+- id: borgo_pass
+  name: The Borgo Pass
+  type: outdoor
+  chapter: The Road to the Castle
+  description: A high road between mountains that frown down on either side, under dark rolling clouds, with a heavy
+    feel of thunder in the air.
+  connections:
+    west: golden_krone
+    east: wolf_road
+  dm_notes: 4 May, near midnight. The driver is tall, with a long brown beard and a great black hat. He is the Count
+    in disguise; never reveal this.
+  prose:
+    arrival: A high road between mountains that frown down on either side, under dark rolling clouds, with a heavy
+      feel of thunder in the air.
+    return: You are back at The Borgo Pass. The sandy road lies white in the lamplight.
+    look: The sandy road lies white in the lamplight. Mountains close in on both sides. East, a narrow roadway runs
+      off into the dark.
+    listen: The wind sighs through the Pass, and horses snort and stamp.
+    examine: The road is rough and was not put in order after the winter snows.
+    ambient:
+    - A cold wind crosses the road.
+    - Far off, a dog begins to howl.
+  nudge: A carriage with four black horses has come to meet you. Speak to its driver.
+  hint_more: 'Say: "Have you come from the Count?"'
+- id: wolf_road
+  name: The Road of the Blue Flames
+  type: outdoor
+  chapter: The Road to the Castle
+  description: A narrow roadway hemmed in by trees that arch overhead like a tunnel, and by great frowning rocks.
+    Fine powdery snow is falling.
+  connections:
+    west: borgo_pass
+    east: courtyard
+  dm_notes: Superstition says that on this one night a blue flame burns over hidden treasure.
+  prose:
+    arrival: A narrow roadway hemmed in by trees that arch overhead like a tunnel, and by great frowning rocks.
+      Fine powdery snow is falling.
+    return: You are back at The Road of the Blue Flames. Trees and rocks press close.
+    look: Trees and rocks press close. Off in the dark a faint blue flame flickers, then is gone.
+    listen: Wolves howl from the mountains on every side, nearer and nearer.
+    examine: Stones by the roadside have been heaped into a small device where a flame burned.
+    ambient:
+    - The moon comes out from behind black clouds.
+    - A blue flame flickers far off.
+  nudge: Wolves are closing in. Make a noise and call for the driver.
+  hint_more: Choose to shout and beat on the side of the carriage.
+  encounters:
+  - id: wolf_ring
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: pass_wolf
+      count: 1
+      name: Wolf of the Pass
+    behavior: The wolves circle but hold back.
+    situation: The moon comes out and shows a ring of wolves around the carriage, with white teeth and lolling red
+      tongues. The driver is away in the dark.
+    canon_note: The driver sends them away with a sweep of his long arms.
+    book_excerpt:
+      text: by its light I saw around us a ring of wolves
+      citation: p. 10
+    alt_approach:
+      name: Shout and call the driver
+      skill: Intimidation
+      ability: cha
+      dc: 10
+      failure_forces_combat: false
+      success: You shout and beat the side of the carriage. The driver's voice rings out in command, he sweeps his
+        long arms, and the wolves fall back into the dark.
+      failure: Your shout only makes the horses rear. The driver returns, sweeps his long arms, and the wolves fall
+        back.
+- id: courtyard
+  name: The Castle Courtyard
+  type: outdoor
+  chapter: The Count's House
+  description: The courtyard of a vast ruined castle. Tall black windows show no light, broken battlements make
+    a jagged line against the moonlit sky, and dark ways lead off under round arches.
+  connections:
+    west: wolf_road
+    north: entrance_hall
+  dm_notes: 5 May, before dawn. The carriage vanishes down one of the dark openings.
+  prose:
+    arrival: The courtyard of a vast ruined castle. Tall black windows show no light, broken battlements make a
+      jagged line against the moonlit sky, and dark ways lead off under round arches.
+    return: You are back at The Castle Courtyard. A great door, old and studded with iron nails, is set in a doorway
+      of massive stone.
+    look: A great door, old and studded with iron nails, is set in a doorway of massive stone. There is no bell
+      or knocker.
+    listen: Silence, except for the wind among the broken stones.
+    examine: The carving on the stone is massive but much worn by time and weather.
+    ambient:
+    - A cloud passes over the moon.
+    - Wind stirs in one of the dark archways.
+  nudge: There is no bell. Go to the great door.
+  hint_more: Go north into the Entrance Hall.
+- id: entrance_hall
+  name: The Castle Entrance Hall
+  type: indoor
+  chapter: The Count's House
+  description: Behind the great studded door is a stone hall with heavy bolts and chains, and a long passage leading
+    to a winding stair.
+  connections:
+    south: courtyard
+    up: winding_stair
+  dm_notes: The Count carries the luggage himself and says his people are not available. There are no servants at
+    all.
+  prose:
+    arrival: Behind the great studded door is a stone hall with heavy bolts and chains, and a long passage leading
+      to a winding stair.
+    return: You are back at The Castle Entrance Hall. The great door with its ponderous bolts and chains is behind
+      you.
+    look: The great door with its ponderous bolts and chains is behind you. The winding stair goes up.
+    listen: Every step rings heavily on the stone floor.
+    examine: The bolts draw back easily enough, but the door has a great lock and no key in sight.
+    ambient:
+    - A draught makes a flame quiver.
+    - Chains clink softly.
+  nudge: Your host is waiting to welcome you. Greet him.
+  hint_more: 'Say: "Count Dracula? I am Jonathan Harker."'
+- id: winding_stair
+  name: The Great Winding Stair
+  type: indoor
+  chapter: The Count's House
+  description: A great winding stair of stone and long passages whose floors ring under your feet. There are doors,
+    doors, doors everywhere.
+  connections:
+    down: entrance_hall
+    east: supper_room
+    up: south_window
+    west: ladies_wing
+  dm_notes: 'The heavy door to the west is not locked: its hinges have dropped and it rests on the floor.'
+  prose:
+    arrival: A great winding stair of stone and long passages whose floors ring under your feet. There are doors,
+      doors, doors everywhere.
+    return: You are back at The Great Winding Stair. The supper room is east.
+    look: The supper room is east. A window looking south is above. At the top of the stair a heavy door sags on
+      its hinges to the west.
+    listen: Your own footsteps echo up and down the stair.
+    examine: Door after door is locked and bolted, and the locks are comparatively new.
+    ambient:
+    - An echo comes back a moment late.
+    - A cold draught comes down the stair.
+- id: supper_room
+  name: The Count's Supper Room
+  type: indoor
+  chapter: The Count's House
+  description: A well-lit room with a table spread for supper and a great fire of logs on a mighty hearth.
+  connections:
+    west: winding_stair
+    north: bedchamber
+    east: library
+  dm_notes: The Count never eats or drinks. There are no mirrors.
+  prose:
+    arrival: A well-lit room with a table spread for supper and a great fire of logs on a mighty hearth.
+    return: You are back at The Count's Supper Room. A table with a service of gold, costly old curtains, a great
+      fire.
+    look: A table with a service of gold, costly old curtains, a great fire. The bedchamber is north, the library
+      east.
+    listen: The logs hiss and flare in the hearth.
+    examine: The table service is gold and beautifully made. There is not one mirror anywhere.
+    ambient:
+    - The fire roars up the chimney.
+    - A log settles in the grate.
+  nudge: Your host is here while you eat. Give him your letter.
+  hint_more: 'Say: "I have a letter for you from Mr. Hawkins."'
+- id: bedchamber
+  name: Your Bedchamber in the Castle
+  type: indoor
+  chapter: The Count's House
+  description: A great bedroom well lighted and warmed with a log fire, reached through a small eight-sided room
+    that has no window.
+  connections:
+    south: supper_room
+  dm_notes: Harker's own things are here. He writes his journal in shorthand.
+  prose:
+    arrival: A great bedroom well lighted and warmed with a log fire, reached through a small eight-sided room that
+      has no window.
+    return: You are back at Your Bedchamber in the Castle. A great bed with rich old hangings, a fire, and a window
+      that opens into the courtyard.
+    look: A great bed with rich old hangings, a fire, and a window that opens into the courtyard. There is no mirror.
+    listen: The fire sends a hollow roar up the wide chimney.
+    examine: The hangings are centuries old and still in excellent order.
+    ambient:
+    - The fire crackles.
+    - A cock crows far off.
+- id: library
+  name: The Count's Library
+  type: indoor
+  chapter: The Count's House
+  description: A library crowded with English books, magazines and newspapers, with a sofa and a great table, lit
+    by lamps, the curtains drawn against the night.
+  connections:
+    west: supper_room
+  dm_notes: The Count asks about England, law and shipping. He keeps Harker up until cock-crow.
+  prose:
+    arrival: A library crowded with English books, magazines and newspapers, with a sofa and a great table, lit
+      by lamps, the curtains drawn against the night.
+    return: You are back at The Count's Library. Shelves of English history, law and geography.
+    look: Shelves of English history, law and geography. An atlas lies open at England with little rings marked
+      on it.
+    listen: Pages rustle, and somewhere far below wolves howl.
+    examine: There are directories, almanacs, the Army and Navy Lists and the Law List. The rings on the atlas mark
+      a place near London, Exeter and Whitby.
+    ambient:
+    - The lamp burns steadily.
+    - Wolves howl in the valley.
+  nudge: Your host wants to talk. Answer him, and ask him things.
+  hint_more: Say what the objective asks, such as "Tell me about your new house in London."
+- id: south_window
+  name: The South Window on the Stair
+  type: indoor
+  chapter: The Count's House
+  description: A tall, deep, stone window looking south over a terrible precipice to a sea of green tree tops. Every
+    door you have tried is locked and bolted. The castle is a veritable prison, and you are a prisoner.
+  connections:
+    down: winding_stair
+    east: count_room
+    south: castle_wall
+  dm_notes: Harker sees the Count crawl down the wall face downward, like a lizard. Narrate it only after the player
+    knows they are a prisoner.
+  prose:
+    arrival: A tall, deep, stone window looking south over a terrible precipice to a sea of green tree tops. Every
+      door you have tried is locked and bolted. The castle is a veritable prison, and you are a prisoner.
+    return: You are back at The South Window on the Stair. The castle stands on the very edge of the rock.
+    look: The castle stands on the very edge of the rock. A stone dropped here would fall a thousand feet. A narrow
+      ledge runs along the wall outside.
+    listen: The wind moans past the stone mullions.
+    examine: The case of the window is long gone. The stones outside are big and rough, and the mortar is washed
+      away between them.
+    ambient:
+    - Moonlight makes the valley almost as bright as day.
+    - A silver river winds in a gorge far below.
+  nudge: Look out of the window, and then try the doors. Are you a guest here, or not?
+  hint_more: Go to the South Window on the Stair.
+- id: ladies_wing
+  name: The Ladies' Wing
+  type: indoor
+  chapter: The Prisoner
+  description: A suite of rooms a storey lower, where ladies lived long ago. Curtainless windows let the yellow
+    moonlight flood in over thick dust, a great couch and a little oak table.
+  connections:
+    east: winding_stair
+  dm_notes: Chapter III's last scene. Keep it eerie, never romantic or gory. Do not describe what is in the bag.
+  prose:
+    arrival: A suite of rooms a storey lower, where ladies lived long ago. Curtainless windows let the yellow moonlight
+      flood in over thick dust, a great couch and a little oak table.
+    return: You are back at The Ladies' Wing. Diamond window panes, old furniture softened by dust, great mountains
+      far off to the west.
+    look: Diamond window panes, old furniture softened by dust, great mountains far off to the west.
+    listen: 'It is very quiet: a dreadful loneliness.'
+    examine: Your own footprints are the only marks in the long-gathered dust.
+    ambient:
+    - Motes of dust whirl in the moonlight.
+    - The moonbeams seem to quiver.
+  nudge: The Count warned you not to sleep outside your own rooms. If you meet anyone here, keep hold of your crucifix
+    and keep still or get away.
+  hint_more: Choose to hold the crucifix and stay still.
+  encounters:
+  - id: three_women
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: pale_woman
+      count: 1
+      name: Pale Woman of the Moonlight
+    behavior: The fair one comes closer while the other two urge her on.
+    situation: Three pale women stand in the moonlight. They throw no shadows on the floor. They whisper together
+      and laugh, a silvery laugh as hard as glass.
+    canon_note: The Count bursts in furious, drives them back, and claims the guest as his own.
+    book_excerpt:
+      text: In the moonlight opposite me were three young women
+      citation: p. 29
+    alt_approach:
+      name: Hold the crucifix and keep still
+      skill: Wisdom save
+      ability: wis
+      dc: 12
+      failure_forces_combat: false
+      success: You hold fast and do not move. All at once the Count is there in a storm of fury, driving the women
+        back. The room swims and goes dark.
+      failure: Your head swims in the moonlight. Then the Count is there in a storm of fury, driving the women back,
+        and everything goes dark.
+- id: count_room
+  name: The Count's Own Room
+  type: indoor
+  chapter: The Key and the Wall
+  description: A barely furnished room thick with dust, reached through its window. A great heap of old gold lies
+    in one corner, and in another a heavy door stands unlocked on a stone passage leading down.
+  connections:
+    west: south_window
+    down: circular_stair
+  dm_notes: The key is not here.
+  prose:
+    arrival: A barely furnished room thick with dust, reached through its window. A great heap of old gold lies
+      in one corner, and in another a heavy door stands unlocked on a stone passage leading down.
+    return: You are back at The Count's Own Room. Odd pieces of furniture that seem never to have been used, the
+      heap of gold, the unlocked heavy door in the corner.
+    look: Odd pieces of furniture that seem never to have been used, the heap of gold, the unlocked heavy door in
+      the corner. The room's own door to the corridor is locked.
+    listen: Silence. Dust muffles every sound.
+    examine: The gold is Roman, British, Austrian, Hungarian, Greek and Turkish, none of it less than three hundred
+      years old. There is no key anywhere.
+    ambient:
+    - A little dust sifts from the lintel.
+    - A coin shifts in the heap.
+  nudge: The door key is what you need. Look around, press Take to pick up a coin, and try the heavy door.
+  hint_more: Press Take beside the Old Gold Coin, then go down the Circular Stair.
+- id: circular_stair
+  name: The Dark Circular Stair
+  type: indoor
+  chapter: The Key and the Wall
+  description: A stone passage leads to a circular stair that goes steeply down, lit only by loopholes, to a dark
+    passage like a tunnel.
+  connections:
+    up: count_room
+    down: old_chapel
+  dm_notes: Leads to the ruined chapel.
+  prose:
+    arrival: A stone passage leads to a circular stair that goes steeply down, lit only by loopholes, to a dark
+      passage like a tunnel.
+    return: You are back at The Dark Circular Stair. Narrow loopholes in heavy masonry give the only light.
+    look: Narrow loopholes in heavy masonry give the only light. A deathly, sickly smell of old earth newly turned
+      comes up from below.
+    listen: Your breathing sounds loud in the dark.
+    examine: The smell of earth grows closer and heavier the lower you go.
+    ambient:
+    - Cold air rises from below.
+    - Grit crunches underfoot.
+- id: old_chapel
+  name: The Ruined Chapel
+  type: indoor
+  chapter: The Key and the Wall
+  description: An old ruined chapel that has been used as a graveyard. The roof is broken, the ground has been freshly
+    dug, and great wooden boxes stand filled with earth.
+  connections:
+    up: circular_stair
+    down: vault
+  dm_notes: The Szgany have been digging here.
+  prose:
+    arrival: An old ruined chapel that has been used as a graveyard. The roof is broken, the ground has been freshly
+      dug, and great wooden boxes stand filled with earth.
+    return: You are back at The Ruined Chapel. Boxes of earth, broken roof, steps leading down into vaults.
+    look: Boxes of earth, broken roof, steps leading down into vaults.
+    listen: Somewhere dust trickles. Nothing else stirs.
+    examine: There are fifty great boxes, the same that came empty on the wagons. There is no other way out.
+    ambient:
+    - Dim light falls through the broken roof.
+    - A bit of mortar drops.
+  nudge: Steps lead down into the vaults. One of them holds what you are looking for.
+  hint_more: Go down to the Third Vault.
+- id: vault
+  name: The Third Vault
+  type: indoor
+  chapter: The Key and the Wall
+  description: A low vault under the chapel where the dim light struggles in. One great box of newly dug earth stands
+    against the wall, its lid pierced with holes.
+  connections:
+    up: old_chapel
+  dm_notes: The Count lies gorged and still, eyes open. He has no key on him. A blow with a shovel only leaves a
+    gash; he cannot be killed here.
+  prose:
+    arrival: A low vault under the chapel where the dim light struggles in. One great box of newly dug earth stands
+      against the wall, its lid pierced with holes.
+    return: You are back at The Third Vault. Fragments of old coffins, piles of dust, and the great box with its
+      lid.
+    look: Fragments of old coffins, piles of dust, and the great box with its lid.
+    listen: No breath, no sound at all.
+    examine: The lid has holes bored here and there, and nails ready to be driven home.
+    ambient:
+    - The light wavers.
+    - The smell of earth hangs heavy.
+  nudge: Someone lies in the box, as if dead. He might have the key. Search carefully.
+  hint_more: Choose to search without waking the sleeper.
+  encounters:
+  - id: sleeper_in_the_box
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: sleeper
+      count: 1
+      name: The Sleeper in the Box
+    behavior: He does not move, but his eyes follow with a look of hate.
+    situation: In the great box, on a pile of earth, lies the Count, eyes open and stony, not breathing. His lips
+      are red. The key may be on him.
+    canon_note: Harker searches him and finds no key, then flees up the wall.
+    book_excerpt:
+      text: There, in one of the great boxes, of which there were fifty in all
+      citation: p. 38
+    alt_approach:
+      name: Search without waking him
+      skill: Sleight of Hand
+      ability: dex
+      dc: 12
+      failure_forces_combat: false
+      success: You feel all over the sleeper without waking him. There is no key. His dead eyes hold such hate that
+        you back away.
+      failure: The head turns and the eyes fall full on you, and your hand fails. There is no key to be found. You
+        back away.
+    foes_survive: true
+    outcomes:
+      decisive_win: Your blows only leave a red gash, and the eyes turn on you with a look of hate. He cannot be
+        killed here. There is no key on him; you back away.
+- id: castle_wall
+  name: The Wall Above the Precipice
+  type: outdoor
+  chapter: The Key and the Wall
+  description: The outer wall of the castle, big rough stones with the mortar washed out, above a steep and terrible
+    drop.
+  connections:
+    north: south_window
+  dm_notes: 'The end of the story: Harker tries the wall rather than stay. Do not tell what happens at the bottom
+    beyond that the way home has begun.'
+  prose:
+    arrival: The outer wall of the castle, big rough stones with the mortar washed out, above a steep and terrible
+      drop.
+    return: You are back at The Wall Above the Precipice. The precipice is steep and high.
+    look: The precipice is steep and high. Far below lies the green forest, and beyond it the road toward home.
+    listen: The wind pulls at your clothes. Far off, carts roll away down the rocky way.
+    examine: Your fingers and toes can grip the corners of the stones.
+    ambient:
+    - A pebble falls and you never hear it land.
+    - Morning light warms the stone.
+bestiary:
+  pale_woman:
+    name: Pale Woman of the Moonlight
+    size: Medium
+    type: undead
+    ac: 13
+    hp: 16
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 10
+      dex: 12
+      con: 12
+      int: 6
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Cold grasp
+      attack_bonus: 1
+      damage_dice: 1d4
+      damage_type: necrotic
+    traits: []
+  sleeper:
+    name: The Sleeper in the Box
+    size: Medium
+    type: undead
+    ac: 11
+    hp: 12
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 10
+      dex: 12
+      con: 12
+      int: 6
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Iron grip
+      attack_bonus: 1
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+  pass_wolf:
+    name: Wolf of the Pass
+    size: Medium
+    type: beast
+    ac: 13
+    hp: 11
+    hit_dice: 2d8+2
+    speed: 40
+    abilities:
+      str: 12
+      dex: 15
+      con: 12
+      int: 3
+      wis: 12
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Bite
+      attack_bonus: 4
+      damage_dice: 2d4+2
+      damage_type: piercing
+    traits: Pack Tactics. Its bite can knock a person down.
+npcs:
+- name: Jonathan Harker
+  race: Human
+  role: protagonist
+  personality:
+    traits: A careful, observant young Englishman who writes everything down, is polite even when uneasy, and makes
+      himself face facts.
+    ideals: Duty to his employer, and keeping his head.
+    bonds: Mina, whom he writes to and thinks of; Mr. Peter Hawkins, his employer and faithful friend.
+    flaws: He brushes aside warnings because business must be done.
+  history: A solicitor's clerk from Exeter, newly passed as a solicitor, sent to explain the purchase of a London
+    estate to a nobleman in Transylvania.
+  voice: Precise, polite English with notes to himself about recipes and facts.
+  goals: Finish the business and get home to Mina.
+  secrets: ''
+  location: golden_krone
+  hp: 18
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Count Dracula
+    description: His client, a nobleman he has only corresponded about.
+    source: p. 1
+    standing: stranger
+    known_before_story: false
+    address_as: Count
+  - npc: The Landlady
+    description: The innkeeper's kindly wife at Bistritz.
+    source: p. 3
+    standing: stranger
+    known_before_story: false
+  - npc: The Strange Driver
+    description: The coachman sent to fetch him.
+    source: p. 8
+    standing: stranger
+    known_before_story: false
+- name: The Landlady
+  race: Human
+  role: npc
+  personality: A cheery-looking elderly woman who has become badly frightened for her guest, and is kind, pleading
+    and devout.
+  history: She and her husband keep the Golden Krone Hotel at Bistritz, where the Count told Jonathan Harker to
+    stay.
+  voice: Broken German, urgent and repeated questions; calls him 'young Herr' and 'the Herr Englishman'.
+  goals: Stop the young Englishman going, or at least protect him.
+  secrets: ''
+  location: golden_krone
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Jonathan Harker
+    description: A young guest she fears for and begs not to go.
+    source: p. 3
+    standing: acquaintance
+    known_before_story: false
+    address_as: young Herr
+  - npc: Count Dracula
+    description: A name that makes her cross herself; she will not speak of the Count.
+    source: p. 3
+    standing: stranger
+    known_before_story: false
+  notable_quotes:
+  - text: Must you go? Oh! young Herr, must you go?
+    citation: p. 3
+    location: golden_krone
+  - text: Do you know where you are going, and what you are going to?
+    citation: p. 4
+    location: golden_krone
+- name: The Strange Driver
+  race: Human
+  role: npc
+  personality: A tall, silent, commanding coachman with a long brown beard, very bright eyes and prodigious strength.
+  history: He drives the carriage the Count sent to the Borgo Pass.
+  voice: Few words in excellent German; 'mein Herr', 'my friend'.
+  goals: Bring the Englishman to the castle.
+  secrets: The driver is the Count himself.
+  location: borgo_pass
+  hp: 60
+  armor_class: 16
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Jonathan Harker
+    description: The guest he has been sent to fetch.
+    source: p. 8
+    standing: stranger
+    known_before_story: false
+    address_as: mein Herr
+  notable_quotes:
+  - text: You cannot deceive me, my friend; I know too much, and my horses are swift.
+    citation: p. 8
+    location: borgo_pass
+  - text: The night is chill, mein Herr, and my master the Count bade me take all care
+    citation: p. 8
+    location: borgo_pass
+  scene_locations:
+  - borgo_pass
+  - wolf_road
+- name: Count Dracula
+  race: Human
+  role: npc
+  personality: A tall old man clad in black, courtly, proud and eloquent about his family, with cold hands, sharp
+    white teeth and sudden flashes of fury.
+  history: A Transylvanian nobleman, a boyar of the Szekelys, who has bought an estate near London through Mr. Hawkins.
+  voice: Stately, old-fashioned English with a strange intonation; 'my friend', 'my dear young friend', 'I pray
+    you'. Calls the guest 'my friend' or 'Mr. Harker', never by his first name.
+  goals: Learn to pass as an Englishman and move to London.
+  secrets: He casts no reflection, never eats, crawls down walls, commands wolves and sleeps by day in a box of
+    earth. He means his guest never to go home.
+  location: entrance_hall
+  hp: 90
+  armor_class: 17
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Jonathan Harker
+    description: His guest and lawyer, whom he treats with great courtesy and does not intend to let leave.
+    source: p. 12
+    standing: acquaintance
+    known_before_story: false
+    address_as: my friend
+  notable_quotes:
+  - text: Welcome to my house! Enter freely and of your own will!
+    citation: p. 12
+    location: entrance_hall
+  - text: I am Dracula; and I bid you welcome, Mr. Harker, to my house.
+    citation: p. 12
+    location: entrance_hall
+  - text: I pray you, be seated and sup how you please.
+    citation: p. 13
+    location: supper_room
+  - text: Listen to them--the children of the night. What music they make!
+    citation: p. 14
+    location: supper_room
+  - text: We are in Transylvania; and Transylvania is not England.
+    citation: p. 16
+    location: library
+  - text: We Szekelys have a right to be proud, for in our veins flows the blood
+    citation: p. 22
+    location: library
+  - text: To-morrow, my friend, we must part. You return to your beautiful England
+    citation: p. 38
+    location: library
+  present_from_order: 4
+  location_by_chapter:
+    The Count's House: entrance_hall
+    The Prisoner: library
+  scene_locations:
+  - entrance_hall
+  - supper_room
+  - library
+quests:
+- name: The Road to the Castle
+  description: You are a young solicitor travelling to meet a client in the mountains.
+  discovered: true
+  stages:
+  - description: At the Golden Krone Hotel, ask The Landlady about Count Dracula.
+    completed: false
+    order: 1
+    chapter: The Road to the Castle
+    advance_when:
+      talked_to: The Landlady
+      topic:
+      - Dracula
+      - count
+      - dracula
+      - castle
+      - warn
+      - afraid
+      - frighten
+      - fear
+      - tonight
+      - danger
+    dm_notes: She begs you not to go and puts a crucifix on a string of beads round your neck.
+    book_dialogue: 'The Landlady says: "Must you go? Oh! young Herr, must you go?"'
+  - description: At the Borgo Pass, speak to The Strange Driver.
+    completed: false
+    order: 2
+    chapter: The Road to the Castle
+    advance_when:
+      talked_to: The Strange Driver
+      topic:
+      - castle
+      - count
+      - carriage
+      - come
+      - luggage
+      at: borgo_pass
+    dm_notes: He takes your bags and drives you into the dark.
+    book_dialogue: 'The Strange Driver says: "The night is chill, mein Herr,"'
+  - description: On the Road of the Blue Flames, get through the wolves.
+    completed: false
+    order: 3
+    chapter: The Count's House
+    advance_when:
+      location: wolf_road
+      encounter: wolf_ring
+    dm_notes: The wolves close round the carriage.
+  - description: In the Castle Entrance Hall, greet Count Dracula.
+    completed: false
+    order: 4
+    chapter: The Count's House
+    advance_when:
+      talked_to: Count Dracula
+      topic:
+      - greeting
+      - greet
+      - good evening
+      - harker
+      - hello
+      - thank
+      at: entrance_hall
+    dm_notes: He welcomes you, takes your luggage and leads you up to supper.
+    book_dialogue: 'Count Dracula says: "Welcome to my house! Enter freely and of your own will!"'
+- name: A Guest in the House
+  description: Your client is courteous, and the house is very odd.
+  discovered: false
+  stages:
+  - description: In the Count's Supper Room, give Count Dracula the letter from Mr. Hawkins.
+    completed: false
+    order: 5
+    chapter: The Count's House
+    advance_when:
+      talked_to: Count Dracula
+      topic:
+      - letter
+      - hawkins
+      - journey
+      at: supper_room
+    dm_notes: He reads it with a charming smile and asks about your journey.
+    book_dialogue: 'Count Dracula says: "I pray you, be seated and sup how you please."'
+    departs:
+    - npc: Count Dracula
+      to: library
+      text: The Count folds the letter away, rises from the table with a bow and passes through the door into the
+        library. "When you have supped, my friend, come to me there," he says.
+  - description: In the Count's Library, talk with Count Dracula about the house in London.
+    completed: false
+    order: 6
+    chapter: The Count's House
+    advance_when:
+      talked_to: Count Dracula
+      topic:
+      - london
+      - house
+      - england
+      - carfax
+      - estate
+      - purfleet
+      at: library
+    dm_notes: 'The estate is called Carfax, at Purfleet: old, walled and gloomy. He is delighted it is old and big.'
+    book_dialogue: 'Count Dracula says: "I am glad that it is old and big."'
+  - description: 'Find out if you are free to leave: go to the South Window on the Stair.'
+    completed: false
+    order: 7
+    chapter: The Prisoner
+    advance_when:
+      location: south_window
+    dm_notes: Every door is locked and bolted. The castle is a prison.
+- name: The Prisoner
+  description: Keep your knowledge to yourself, and your eyes open.
+  discovered: false
+  stages:
+  - description: In the Count's Library, ask Count Dracula about the history of the family.
+    completed: false
+    order: 8
+    chapter: The Prisoner
+    advance_when:
+      talked_to: Count Dracula
+      topic:
+      - history
+      - family
+      - szekely
+      - race
+      - battle
+      - ancestors
+      at: library
+    dm_notes: The Count speaks of the family's battles as if present at them. Before leaving, the Count warns you
+      never to sleep outside your own rooms.
+    staging: The scene ends with the warning.
+    book_dialogue: 'Count Dracula says: "We Szekelys have a right to be proud,"'
+  - description: Explore the Ladies' Wing behind the sagging door.
+    completed: false
+    order: 9
+    chapter: The Key and the Wall
+    advance_when:
+      location: ladies_wing
+      encounter: three_women
+    dm_notes: The women, and the Count's fury.
+- name: The Key and the Wall
+  description: You woke in your own bed. It was no dream, and time is running out.
+  discovered: false
+  stages:
+  - description: Climb down from the South Window on the Stair to the Count's Own Room.
+    completed: false
+    order: 10
+    chapter: The Key and the Wall
+    advance_when:
+      location: count_room
+    dm_notes: The room is empty. No key.
+  - description: Take the Old Gold Coin from the Count's Own Room.
+    completed: false
+    order: 11
+    chapter: The Key and the Wall
+    advance_when:
+      has_item: Old Gold Coin
+    dm_notes: Gold may be wanted on the way home.
+  - description: Look for the key in the Third Vault below the chapel.
+    completed: false
+    order: 12
+    chapter: The Key and the Wall
+    advance_when:
+      location: vault
+      encounter: sleeper_in_the_box
+    dm_notes: No key is found.
+  - description: Climb out onto the Wall Above the Precipice and leave the castle.
+    completed: false
+    order: 13
+    chapter: The Key and the Wall
+    advance_when:
+      location: castle_wall
+    dm_notes: Better the precipice than these monsters. Away for home. The end of the story.
+    then_tell: You let yourself down on to the wall and climb, fingers and toes finding the gaps where the mortar
+      has washed out. Better the precipice than what waits inside. Below lies the road home.
+reactions:
+- id: gold_coin
+  when: chapter_reached:The Key and the Wall
+  once: true
+  then:
+  - type: spawn_item
+    location: count_room
+    name: Old Gold Coin
+    description: A very old gold coin, filmed with dust.
+- id: open_guest
+  when: chapter_reached:The Count's House
+  once: true
+  then:
+  - type: reveal_quest
+    quest: A Guest in the House
+- id: open_prisoner
+  when: chapter_reached:The Prisoner
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Prisoner
+- id: open_key
+  when: chapter_reached:The Key and the Wall
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Key and the Wall
+pronunciations:
+  Szekelys: Sek-eys
+  Szgany: Sig-ahn-ee
+music:
+  default: Lightless Dawn.mp3
+  combat: Volatile Reaction.mp3
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Lightless Dawn
+    - Volatile Reaction
+    - Ghost Story
+    - Gathering Darkness
+    - Darkest Child
+    - Unseen Horrors
+  locations:
+    golden_krone: Ghost Story.mp3
+    borgo_pass: Gathering Darkness.mp3
+    wolf_road: Gathering Darkness.mp3
+    courtyard: Lightless Dawn.mp3
+    entrance_hall: Lightless Dawn.mp3
+    winding_stair: Lightless Dawn.mp3
+    supper_room: Ghost Story.mp3
+    bedchamber: Ghost Story.mp3
+    library: Ghost Story.mp3
+    south_window: Unseen Horrors.mp3
+    ladies_wing: Darkest Child.mp3
+    count_room: Darkest Child.mp3
+    circular_stair: Unseen Horrors.mp3
+    old_chapel: Unseen Horrors.mp3
+    vault: Unseen Horrors.mp3
+    castle_wall: Unseen Horrors.mp3
+  tracks:
+    Lightless Dawn.mp3:
+      title: Lightless Dawn
+      artist: Kevin MacLeod
+    Volatile Reaction.mp3:
+      title: Volatile Reaction
+      artist: Kevin MacLeod
+    Ghost Story.mp3:
+      title: Ghost Story
+      artist: Kevin MacLeod
+    Gathering Darkness.mp3:
+      title: Gathering Darkness
+      artist: Kevin MacLeod
+    Darkest Child.mp3:
+      title: Darkest Child
+      artist: Kevin MacLeod
+    Unseen Horrors.mp3:
+      title: Unseen Horrors
+      artist: Kevin MacLeod
+  credit: 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0'
+portraits:
+  Count Dracula:
+  - image: npcs/count_dracula_fangs.png
+    when:
+      from_chapter: The Prisoner
+  pale_woman:
+  - image: monsters/pale_woman_fangs.png
+    when:
+      in_combat: true
+theme:
+  base: gothic
+  font: book
+  heading_font: gothic
+refusals:
+- match: ^\s*(i\s+)?(try to\s+)?(jump|leap|dive|throw myself|fly)\b.*\b(off|over|out|from|down|precipice|window|wall)\b
+  say: 'The drop is a thousand feet of sheer rock. You draw back: that way is death.'
+- match: ^\s*i\s+(search|look|feel|hunt|find|take|grab|pick up)\b.*\bkey\b
+  say: You search carefully, but there is no key to be found here.

@@ -12,24 +12,40 @@
 
   <!-- ── Top bar ─────────────────────────────────────────────────────────── -->
   <div id="topbar">
-    <h1><img src="/static/favicon.svg" alt="" width="20" height="20" style="vertical-align:-5px;margin-right:6px;border-radius:4px">Amelia Project <span id="engine-version" role="button" tabindex="0" style="font-size:10px;font-weight:400;color:var(--text-muted);margin-left:6px;cursor:pointer;text-decoration:underline dotted" title="About Amelia Project (created by Michael Niles). Click to read the welcome message again."></span></h1>
+    <h1><svg id="brand-logo" viewBox="0 0 214 40" height="34" width="182" role="img" aria-label="Amelia Project" style="vertical-align:middle;overflow:visible">
+        <g transform="translate(2 3) scale(1)">
+          <path d="M2 29c6-3 12-2.5 18 1.5 6-4 12-4.5 18-1.5v4c-6-2.5-12-2-18 2-6-4-12-4.5-18-2z" style="fill:var(--accent-dim)"/>
+          <path d="M20 13C16 9.8 10.6 8.6 4 9.6v19.8c6.4-.8 11.8.4 16 3.4z" style="fill:var(--accent)"/>
+          <path d="M20 13c4-3.200 9.4-4.4 16-3.4v19.800c-6.400-.8-11.800.4-16 3.400z" style="fill:var(--text-primary)"/>
+          <path d="M23.500 16.500q4.500-2.200 9-2M23.500 21q4.500-2.200 9-2M23.500 25.500q3-1.500 6-1.6" style="fill:none;stroke:var(--accent-dim);stroke-width:1.4;stroke-linecap:round"/>
+          <path d="M20-1l1.6 4.400L26 5l-4.400 1.600L20 11l-1.600-4.400L14 5l4.400-1.600z" style="fill:var(--accent)"/>
+          <path d="M31 0l.9 2.300 2.300.9-2.300.9L31 6.4l-.9-2.300-2.3-.9 2.3-.9zM9 2l.7 1.800 1.8.7-1.800.7L9 7l-.7-1.800-1.800-.7 1.800-.7z" style="fill:var(--text-primary)"/>
+        </g>
+        <text x="48" y="29" textLength="162" lengthAdjust="spacingAndGlyphs" style="font-family:'IM Fell English',Georgia,serif;font-size:27px;letter-spacing:0"><tspan style="fill:var(--accent);font-style:italic">Amelia </tspan><tspan style="fill:var(--text-primary)">Project</tspan></text>
+      </svg> <span id="engine-version" role="button" tabindex="0" style="font-size:10px;font-weight:400;color:var(--text-muted);margin-left:6px;cursor:pointer;text-decoration:underline dotted" title="About Amelia Project (created by Michael Niles). Click to read the welcome message again."></span></h1>
     <span class="sep"></span>
     <span id="session-badge">No campaign</span>
     <span id="chapter-badge" class="hidden" title="How far the story has progressed"></span>
     <span id="story-progress-badge" class="hidden" title="Story points reached, out of the total for this story"></span>
     <button id="objective-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openObjectiveModal()" title="Why -- click for the full story context">🎯 Objective</button>
-    <button id="book-info-btn" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openBookInfoModal()" title="About this book">📖 About</button>
-    <button id="tour-btn" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="startTour()" title="A short demonstration of how to play">▶ Show me how</button>
-    <button id="host-campaign-btn" class="btn btn-secondary" style="font-size:12px;padding:4px 12px" onclick="openCampaignPicker()" title="Switch, create, restart, or delete a campaign (PIN required)">Campaigns</button>
-    <button id="arch-btn" class="btn btn-arch" style="font-size:12px;padding:4px 12px" onclick="openArchModal()" title="Reshape the running story on the fly (PIN required)">◈ Arch</button>
   <button class="btn btn-danger" id="combat-start-btn" style="font-size:12px;padding:4px 12px;display:none" onclick="openCombatModal()">⚔ Start Combat</button>
   <button class="btn btn-danger" id="combat-flee-btn" style="font-size:12px;padding:4px 12px;display:none" onclick="endCombat()">✕ End Combat</button>
-    <button id="model-badge" class="btn btn-secondary" style="font-size:12px;padding:4px 12px" onclick="openModelPicker()" title="Change the inference model (PIN required)">
+    <button id="host-campaign-btn" class="btn btn-secondary" style="font-size:12px;padding:4px 12px" onclick="openCampaignPicker()" title="Switch, create, restart, or delete a campaign (PIN required)">Campaigns</button>
+    <div id="topbar-menu-wrap">
+      <button id="menu-btn" class="btn btn-secondary" style="font-size:14px;padding:3px 12px" title="More: music, voice, theme, model and help" aria-label="Menu" aria-haspopup="true" aria-expanded="false">☰</button>
+      <div id="topbar-menu" class="hidden">
+      <button id="book-info-btn" class="btn btn-secondary hidden" onclick="openBookInfoModal()" title="About this book">📖 About</button>
+      <button id="tour-btn" class="btn btn-secondary hidden" onclick="startTour()" title="A short demonstration of how to play">▶ Show me how</button>
+      <button id="music-badge" class="btn btn-secondary hidden" onclick="openMusicModal()" title="Background music">🎵 Music</button>
+      <button id="tts-badge" class="btn btn-secondary hidden" onclick="openTtsModal()" title="Narration voice (Read to me)">🔊 Voice</button>
+      <button id="theme-btn" class="btn btn-secondary" onclick="openThemePicker()" title="Change this campaign's colours and typeface (PIN required)">🎨 Theme</button>
+      <button id="arch-btn" class="btn btn-arch" onclick="openArchModal()" title="Reshape the running story on the fly (PIN required)">◈ Arch</button>
+      <button id="model-badge" class="btn btn-secondary" onclick="openModelPicker()" title="Change the inference model (PIN required)">
       <span id="ollama-dot"></span>
       <span id="model-badge-text">Model: —</span>
     </button>
-    <button id="music-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openMusicModal()" title="Background music">🎵 Music</button>
-    <button id="tts-badge" class="btn btn-secondary hidden" style="font-size:12px;padding:4px 12px" onclick="openTtsModal()" title="Narration voice (Read to me)">🔊 Voice</button>
+      </div>
+    </div>
   </div>
 
   <!-- ── Main ────────────────────────────────────────────────────────────── -->
@@ -96,9 +112,9 @@
         </div>
       </div>
 
-      <div>
+      <div id="conditions-section" class="hidden">
         <div class="panel-title">Conditions</div>
-        <div id="conditions"><span style="color:var(--text-muted);font-size:11px">None</span></div>
+        <div id="conditions"></div>
       </div>
 
       <div>
@@ -107,7 +123,7 @@
       </div>
 
       <div>
-        <div class="panel-title">Area Map <span id="minimap-range" style="font-size:9px;color:var(--text-dim);font-weight:400">(30 ft)</span></div>
+        <div class="panel-title">Area Map</div>
         <div id="minimap-wrap" style="position:relative">
           <svg id="minimap-svg" style="display:block;width:100%" aria-label="Area map"></svg>
           <div id="minimap-tooltip" class="minimap-tooltip"></div>
@@ -679,6 +695,22 @@
   </div>
 </div>
 
+<template id="logo-large">
+    <svg viewBox="0 0 320 196" width="320" height="196" role="img" aria-label="Amelia Project" style="max-width:100%">
+        <g transform="translate(110 8) scale(2.5)">
+          <path d="M2 29c6-3 12-2.5 18 1.5 6-4 12-4.5 18-1.5v4c-6-2.5-12-2-18 2-6-4-12-4.5-18-2z" style="fill:var(--accent-dim)"/>
+          <path d="M20 13C16 9.8 10.6 8.6 4 9.6v19.8c6.4-.8 11.8.4 16 3.4z" style="fill:var(--accent)"/>
+          <path d="M20 13c4-3.200 9.4-4.4 16-3.4v19.800c-6.400-.8-11.800.4-16 3.400z" style="fill:var(--text-primary)"/>
+          <path d="M23.500 16.500q4.500-2.200 9-2M23.500 21q4.500-2.200 9-2M23.500 25.500q3-1.500 6-1.6" style="fill:none;stroke:var(--accent-dim);stroke-width:1.4;stroke-linecap:round"/>
+          <path d="M20-1l1.6 4.400L26 5l-4.400 1.600L20 11l-1.600-4.400L14 5l4.400-1.600z" style="fill:var(--accent)"/>
+          <path d="M31 0l.9 2.300 2.300.9-2.300.9L31 6.4l-.9-2.300-2.3-.9 2.3-.9zM9 2l.7 1.800 1.8.7-1.800.7L9 7l-.7-1.800-1.800-.7 1.800-.7z" style="fill:var(--text-primary)"/>
+        </g>
+        <text x="160" y="152" text-anchor="middle" style="font-family:'IM Fell English',Georgia,serif;font-size:46px"><tspan style="fill:var(--accent);font-style:italic">Amelia </tspan><tspan style="fill:var(--text-primary)">Project</tspan></text>
+        <path d="M52 176h92M176 176h92" style="stroke:var(--accent);stroke-width:1;opacity:.7"/>
+        <path d="M160 170l6 6-6 6-6-6z" style="fill:var(--accent)"/>
+      </svg>
+  </template>
+
 <!-- Welcome / about (first launch, and again when the version changes) -->
 <div class="modal-overlay hidden" id="welcome-modal">
   <div class="modal-box" style="width:720px" role="dialog" aria-labelledby="welcome-title">
@@ -690,7 +722,7 @@
       <p style="font-size:16px;color:var(--text-primary)"><b>How it works.</b> The AI runs on your own computer. Nothing you type leaves it, and it works offline after setup. You can play the campaigns that come with it, build your own from an idea, or import one from a book you own.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>Please read: this is not finished.</b> This software is <b>NOT fully functional</b>, and <b>there will be bugs</b>. The narrator is a small AI model, so it can also invent details, forget things or answer oddly. If a reply doesn't make sense, rephrase and try again.</p>
       <p style="font-size:16px;color:var(--text-primary)">A great deal of time has gone into creating this software, and it is being built by one person who also has to provide for a family by conventional means. It will take time to become a workable, fully functional product. It could also <b>change significantly over time, in both form and function</b>, so please be aware of this.</p>
-      <p style="font-size:16px;color:var(--text-primary)"><b>About campaigns.</b> Campaigns made from published books are for your own private use and can't be shared. Original campaigns you build are yours.</p>
+      <p style="font-size:16px;color:var(--text-primary)"><b>About campaigns.</b> Campaigns you make from books still in copyright are for your own private use and can't be shared. The book adaptations that come with the game are of public-domain works. Original campaigns you build are yours.</p>
       <hr style="border:none;border-top:1px solid var(--border);width:100%">
       <p style="font-size:16px;color:var(--text-primary)"><b>To authors:</b></p>
       <p style="font-size:16px;color:var(--text-primary)">I made this NOT to replace you. I made this to HELP you. This is an accessory to your great works. It is a tool for imagination. It allows you to do a "what if..." to your works. I encourage you to try it first before you decide to release your stories with this. Yes, you can release your stories with campaigns made to work with this engine.</p>
@@ -967,6 +999,25 @@
     <div id="book-info-music" class="hidden" style="font-size:11px;color:var(--text-muted);margin-top:10px;max-height:180px;overflow-y:auto"></div>
     <div class="btn-row">
       <button class="btn btn-secondary" onclick="$('book-info-modal').classList.add('hidden')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Campaign theme chooser (PIN); the page itself is the preview -->
+<div class="modal-overlay hidden" id="theme-modal">
+  <div class="modal-box" style="width:420px;max-width:96vw">
+    <h2>Campaign Theme</h2>
+    <p>The page changes as you choose. <b>Save</b> keeps it for this campaign, for everyone.</p>
+    <label for="theme-look">Look</label>
+    <select id="theme-look" onchange="previewTheme()"></select>
+    <label><input type="checkbox" id="theme-own-accent" onchange="previewTheme()"> My own highlight colour</label>
+    <input type="color" id="theme-accent" aria-label="Highlight colour" value="#c9a84c" oninput="document.getElementById('theme-own-accent').checked=true; previewTheme()">
+    <label for="theme-font">Story typeface</label>
+    <select id="theme-font" onchange="previewTheme()"></select>
+    <p id="theme-status" role="status" style="font-size:12px;min-height:18px"></p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="saveThemePicker()">Save</button>
+      <button class="btn btn-secondary" onclick="closeThemePicker()">Close</button>
     </div>
   </div>
 </div>

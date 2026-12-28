@@ -1,0 +1,1647 @@
+schema_version: 2
+name: The Wind in the Willows
+author: Kenneth Grahame
+cover_title: The Wind in the Willows
+cover_author: after the book by Kenneth Grahame
+foreword: Adapted for the Amelia Project from Kenneth Grahame's The Wind in the Willows (1908), which is in the
+  public domain in the United States. You play the Mole.
+description: The Mole leaves his spring-cleaning and finds the river, a boat, good friends, the Wild Wood, and a
+  very troublesome Toad.
+setting: An English riverside countryside where animals live in cosy homes, row boats, keep house and visit one
+  another; the Wild Wood stands beyond the water meadows.
+tone: warm, funny and gentle, with cosy firesides, a little peril and quiet wonder; written for children
+genre: fantasy
+open_chapter_exits: true
+trading_post: false
+nonlethal_combat: true
+narrator_tools_off:
+- move_npc
+- npc_follows
+- npc_stays
+- create_item
+- create_npc
+- reveal_clue
+- give_item
+- take_item
+- alter_npc
+- kill_npc
+- move_item
+starting_location: meadow
+chapter_respawn_locations:
+  The Return of Ulysses: butlers_pantry
+protagonist_name: Mole
+auto_loot: false
+story_hook: It is a bright spring day, and the friends of the River Bank have room in the boat for one more.
+protagonist_class: Ranger
+character_classes:
+- archetype: Ranger
+  name: Explorer
+  description: Keen-nosed, follows trails and finds the way home.
+- archetype: Fighter
+  name: Stick-wielder
+  description: Stands by friends with a stout stick.
+- archetype: Bard
+  name: Poet
+  description: Good with words, songs and tall stories.
+- archetype: Rogue
+  name: Tunneller
+  description: Small and quiet, at home underground.
+- archetype: Wizard
+  name: Clever Head
+  description: Works things out from small clues.
+protagonist_starting_equipment:
+- name: Stout Cudgel
+  description: A good heavy stick, the kind a sensible animal carries.
+  item_type: weapon
+  properties:
+    damage_dice: 1d6
+    damage_type: bludgeoning
+- name: Black Velvet Coat
+  description: Your own snug velvet fur.
+  item_type: armor
+  properties:
+    armor_class: 15
+    armor_type: medium
+    max_dex_bonus: 2
+    strength_req: 0
+    item_type: armor
+chapters:
+- The River Bank
+- The Open Road
+- The Wild Wood
+- Mr. Badger
+- Dulce Domum
+- Mr. Toad
+- The Piper at the Gates of Dawn
+- Toad's Adventures
+- Wayfarers All
+- The Further Adventures of Toad
+- Like Summer Tempests Came His Tears
+- The Return of Ulysses
+chapter_starting_locations:
+  Dulce Domum: meadow
+  Mr. Toad: rats_parlour
+  The Piper at the Gates of Dawn: river_bank
+  Wayfarers All: rats_parlour
+  Like Summer Tempests Came His Tears: rats_parlour
+chapter_transitions:
+  The Open Road: The long days of ripening summer go by. You learn to row and to swim, and you are longing to meet
+    the famous Mr. Toad.
+  The Wild Wood: Out on the high road a motor-car rushes past, poop-poop, and the canary-coloured cart goes into
+    the ditch. Nobody is hurt, but Toad can think of nothing else, and he has ordered a motor-car of his own. Summer
+    ends, and the cold and frost keep you indoors by the river.
+  Dulce Domum: Winter goes on. One December day you are hurrying home across the country with the Rat.
+  Mr. Toad: It is early summer again. You and the Rat are at breakfast after painting the boats, when there is a
+    heavy knock.
+  The Piper at the Gates of Dawn: Toad is off on the high road and in deep trouble. The Rat has told you that little
+    Portly, the Otter's son, has been missing for some days. A hot midsummer night comes to the river, and the Rat
+    means to go and look for him.
+  Wayfarers All: 'News comes of Toad: taken to prison for running off with a motor-car, and later escaped in a washerwoman''s
+    gown. Summer turns toward autumn and the birds are getting ready to go.'
+  Like Summer Tempests Came His Tears: Toad, on the run, has lost his money, ridden an engine, been thrown in a
+    canal by a bargewoman, sold her horse and wrecked a motor-car in a pond. Fleeing, he tumbles into the river
+    and is swept to the Water Rat's door. Meanwhile weasels and stoats have seized Toad Hall, and you and Badger
+    have been living rough to watch it.
+  The Return of Ulysses: Badger has a plan. The weasels are to feast tonight.
+glossary:
+- terms:
+  - sculls
+  - scull
+  means: A pair of short oars for rowing a small boat.
+- terms:
+  - painter
+  means: The rope at the front of a boat, for tying it up.
+- terms:
+  - wager-boat
+  means: A light racing boat.
+- terms:
+  - poop-poop
+  - poop-poop!
+  means: The sound of an old motor-car's horn.
+- terms:
+  - gaol
+  - gaoler
+  means: An old spelling of jail and jailer.
+- terms:
+  - comforter
+  means: A long woollen scarf.
+- terms:
+  - cudgel
+  means: A short thick stick.
+- terms:
+  - the friend and helper
+  means: The gentle, horned piper the animals see at dawn, who helps small creatures.
+locations:
+- id: meadow
+  name: The Meadow by the Hedge
+  type: outdoor
+  chapter: The River Bank
+  description: A great sunny meadow in spring, with a long hedge on the far side and rabbit holes all along it.
+    The river lies to the east.
+  connections:
+    east: river_bank
+    north: wild_wood
+    south: village
+  dm_notes: ''
+  prose:
+    arrival: A great sunny meadow in spring, with a long hedge on the far side and rabbit holes all along it. The
+      river lies to the east.
+    return: You are back at The Meadow by the Hedge. Warm grass, hedgerows and copses.
+    look: Warm grass, hedgerows and copses. The river is east, the Wild Wood lies dark to the north, and a lane
+      to a village runs south.
+    listen: Happy birds are singing everywhere, almost like a shout.
+    examine: Birds are building, flowers are budding and leaves are thrusting.
+    ambient:
+    - A soft breeze crosses the grass.
+    - A rabbit peeps from a hole and is gone.
+  nudge: You have never seen a river. It is east of here.
+  hint_more: Go east to The River Bank.
+- id: river_bank
+  name: The River Bank
+  type: outdoor
+  chapter: The River Bank
+  description: A full, sleek river chuckles and gurgles past a grassy bank. In the bank opposite is a dark, snug
+    hole just above the water.
+  connections:
+    west: meadow
+    north: rats_parlour
+    east: backwater
+    south: toad_lawn
+    down: secret_passage
+  dm_notes: ''
+  prose:
+    arrival: A full, sleek river chuckles and gurgles past a grassy bank. In the bank opposite is a dark, snug hole
+      just above the water.
+    return: You are back at The River Bank. The river glints and sparkles.
+    look: The river glints and sparkles. A little blue boat rides at a landing stage. Across the water meadows stands
+      a dark woodland.
+    listen: The river chatters on, telling its stories.
+    examine: The little boat is painted blue outside and white within, just the size for two.
+    ambient:
+    - A May-fly swerves over the current.
+    - A streak of bubbles travels along the water.
+  nudge: Someone lives in the hole across the water. Say hello.
+  hint_more: 'Say: "Hullo, Rat!"'
+- id: rats_parlour
+  name: The Water Rat's Parlour
+  type: indoor
+  chapter: The River Bank
+  description: A cosy riverside parlour with a bright fire, arm-chairs, and the river lapping at the sill of the
+    window.
+  connections:
+    south: river_bank
+  dm_notes: 'The story comes back here many times: chapters VI, IX, XI and XII.'
+  prose:
+    arrival: A cosy riverside parlour with a bright fire, arm-chairs, and the river lapping at the sill of the window.
+    return: You are back at The Water Rat's Parlour. An arm-chair by the fire, a breakfast table, a hall stand with
+      pegs, and the best bedroom upstairs.
+    look: An arm-chair by the fire, a breakfast table, a hall stand with pegs, and the best bedroom upstairs.
+    listen: The fire crackles, and the water laps outside.
+    examine: A stout cudgel stands in a corner of the hall.
+    ambient:
+    - A coal slips and sends up a flame.
+    - The river laps under the window.
+- id: backwater
+  name: The Backwater Picnic Place
+  type: outdoor
+  chapter: The River Bank
+  description: A little land-locked backwater with green turf sloping to the water, a foaming weir, and a dripping
+    mill-wheel by a grey mill-house.
+  connections:
+    west: river_bank
+    north: weir_island
+    east: old_ford
+  dm_notes: ''
+  prose:
+    arrival: A little land-locked backwater with green turf sloping to the water, a foaming weir, and a dripping
+      mill-wheel by a grey mill-house.
+    return: You are back at The Backwater Picnic Place. Brown tree-roots gleam under the quiet water.
+    look: Brown tree-roots gleam under the quiet water. The mill and weir fill the air with a soothing murmur. An
+      island lies north, and an old ford east.
+    listen: The weir rumbles softly, with little clear voices in it.
+    examine: The turf is just right for a table-cloth.
+    ambient:
+    - A moorhen sniggers in the reeds.
+    - The mill-wheel drips and turns.
+  nudge: Lunch is eaten and the sun is low. Home is back west, by The River Bank.
+  hint_more: Go west to The River Bank and ask to visit Toad.
+- id: toad_lawn
+  name: The Lawns of Toad Hall
+  type: outdoor
+  chapter: The Open Road
+  description: Wide well-kept lawns reach down to the water before a handsome old house of mellow red brick, with
+    a boat-house on a creek.
+  connections:
+    north: river_bank
+    east: stable_yard
+    south: toad_hall
+  dm_notes: ''
+  prose:
+    arrival: Wide well-kept lawns reach down to the water before a handsome old house of mellow red brick, with
+      a boat-house on a creek.
+    return: You are back at The Lawns of Toad Hall. Toad Hall stands to the south and the stable yard is east.
+    look: Toad Hall stands to the south and the stable yard is east. The boats hang unused in the boat-house.
+    listen: Pigeons murmur on the roof.
+    examine: A notice-board by the creek says, 'Private. No landing allowed.'
+    ambient:
+    - A wicker garden chair creaks.
+    - Pigeons settle on the roof.
+- id: stable_yard
+  name: Toad Hall Stable Yard
+  type: outdoor
+  chapter: The Open Road
+  description: A stable yard with a coach house and a paddock. A gipsy caravan stands here, shining new, painted
+    canary-yellow with green and red wheels.
+  connections:
+    west: toad_lawn
+    east: high_road
+    south: front_gate
+  dm_notes: ''
+  prose:
+    arrival: A stable yard with a coach house and a paddock. A gipsy caravan stands here, shining new, painted canary-yellow
+      with green and red wheels.
+    return: You are back at Toad Hall Stable Yard. The canary-coloured cart with its little windows and steps, the
+      paddock and the stables.
+    look: The canary-coloured cart with its little windows and steps, the paddock and the stables. The high road
+      is east and the gate is south.
+    listen: Harness chinks and a horse blows in the paddock.
+    examine: Inside are little bunks, a folding table, a stove, lockers and a bird-cage.
+    ambient:
+    - Straw blows across the yard.
+    - A wheel creaks.
+  nudge: Mr. Toad is bursting to show you something. Talk to him.
+  hint_more: 'Say: "What a fine caravan! Are we going on the road?"'
+- id: high_road
+  name: The High Road
+  type: outdoor
+  chapter: The Open Road
+  description: A wide dusty high road with a deep ditch at its side, far from the river.
+  connections:
+    west: stable_yard
+  dm_notes: The motor-car wrecks the canary-coloured cart here. Nobody is badly hurt. Toad falls in love with motor-cars.
+  prose:
+    arrival: A wide dusty high road with a deep ditch at its side, far from the river.
+    return: You are back at The High Road. White dust, deep ditch, hedges and the long road running away both ways.
+    look: White dust, deep ditch, hedges and the long road running away both ways.
+    listen: Far off there is a faint hum, like a distant bee.
+    examine: Wheel marks and a long trail in the dust.
+    ambient:
+    - A cloud of dust drifts and settles.
+    - A bee drones past.
+  nudge: Look along the road, and keep near the horse's head.
+  hint_more: Go to The High Road from the stable yard.
+- id: wild_wood
+  name: The Wild Wood
+  type: outdoor
+  chapter: The Wild Wood
+  description: A dark winter wood where trees crouch close and holes in the banks make ugly mouths on either side.
+    Snow is beginning to fall.
+  connections:
+    south: meadow
+    north: badgers_door
+  dm_notes: ''
+  prose:
+    arrival: A dark winter wood where trees crouch close and holes in the banks make ugly mouths on either side.
+      Snow is beginning to fall.
+    return: You are back at The Wild Wood. Holes, stumps, a hollow old beech tree.
+    look: Holes, stumps, a hollow old beech tree. The trees are all alike in the snow. Somewhere north the ground
+      is humpy and hilly.
+    listen: A shrill whistling, far behind, then far ahead.
+    examine: The hollow of the beech is deep and full of dry leaves.
+    ambient:
+    - Little feet patter and stop.
+    - Snow falls without a sound.
+  nudge: You are small and alone. Find somewhere to hide, and call for your friend.
+  hint_more: Choose to hide in the hollow of the old beech.
+  encounters:
+  - id: wild_wood_terror
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: weasel
+      count: 1
+      name: Wild Wood Watcher
+    behavior: The faces stare and the feet patter, but they do not come close to a steady heart.
+    situation: Dusk falls. A little wedge-shaped face looks from a hole, then another, then hundreds. Whistling
+      starts, then the pattering of many feet.
+    canon_note: 'No real fight happens in the book: the Mole hides in the hollow of a beech until the Rat finds
+      him.'
+    book_excerpt:
+      text: 'every hole, far and near, and there were
+
+        hundreds of them, seemed to possess its face'
+      citation: p. 22
+    alt_approach:
+      name: Hide in the hollow beech
+      skill: Stealth
+      ability: dex
+      dc: 9
+      failure_forces_combat: false
+      success: You tuck yourself deep into the dry leaves of the old beech. The pattering passes, and before long
+        a cheerful voice calls your name.
+      failure: You stumble about in panic before you find the hollow tree. At last a cheerful voice calls your name,
+        and the faces vanish.
+- id: badgers_door
+  name: Badger's Front Door
+  type: outdoor
+  chapter: The Wild Wood
+  description: A snowy dell of humps and hummocks. In the side of a snow-bank is a solid little door painted dark
+    green, with an iron bell-pull and a brass plate reading MR. BADGER.
+  connections:
+    south: wild_wood
+    north: badgers_kitchen
+  dm_notes: ''
+  prose:
+    arrival: A snowy dell of humps and hummocks. In the side of a snow-bank is a solid little door painted dark
+      green, with an iron bell-pull and a brass plate reading MR. BADGER.
+    return: You are back at Badger's Front Door. A door-scraper, a shabby door-mat, the green door and its bell-pull,
+      in the moonlight.
+    look: A door-scraper, a shabby door-mat, the green door and its bell-pull, in the moonlight.
+    listen: Deep inside, a deep-toned bell can answer.
+    examine: The door-scraper has a sharp metal edge.
+    ambient:
+    - Snow slides off a branch.
+    - The moon comes out.
+  nudge: There is a bell-pull. Ring it hard.
+  hint_more: Go north into Badger's Kitchen.
+- id: badgers_kitchen
+  name: Badger's Kitchen
+  type: indoor
+  chapter: Mr. Badger
+  description: A large warm kitchen with a worn red brick floor, a wide hearth, high-backed settles and a long table,
+    with hams and onions hanging from the rafters.
+  connections:
+    south: badgers_door
+    east: badgers_tunnels
+  dm_notes: ''
+  prose:
+    arrival: A large warm kitchen with a worn red brick floor, a wide hearth, high-backed settles and a long table,
+      with hams and onions hanging from the rafters.
+    return: You are back at Badger's Kitchen. Settles by the fire, plates winking on the dresser, hams, herbs and
+      baskets of eggs overhead.
+    look: Settles by the fire, plates winking on the dresser, hams, herbs and baskets of eggs overhead. Tunnels
+      lead east.
+    listen: Logs burn and crackle on the hearth.
+    examine: It is a place where friends could sit and eat and talk in comfort.
+    ambient:
+    - Firelight flickers over the plates.
+    - A log shifts.
+  nudge: Your host wants the news from the river. Tell him about Toad.
+  hint_more: 'Say: "Toad has been smashing up motor-cars."'
+- id: badgers_tunnels
+  name: Badger's Tunnels
+  type: indoor
+  chapter: Mr. Badger
+  description: Long dim passages with solid vaults, pillars, arches and pavements, and rooms both large and small
+    opening on either side.
+  connections:
+    west: badgers_kitchen
+  dm_notes: ''
+  prose:
+    arrival: Long dim passages with solid vaults, pillars, arches and pavements, and rooms both large and small
+      opening on either side.
+    return: You are back at Badger's Tunnels. Lantern light on old stone masonry that no badger built.
+    look: Lantern light on old stone masonry that no badger built.
+    listen: Your footsteps echo a long way.
+    examine: These are the stones of an old city of people, long since covered by the wood.
+    ambient:
+    - The lantern flame wavers.
+    - A cool draught comes from a far passage.
+  nudge: Ask your host who built all this.
+  hint_more: 'Say: "Who built all these passages?"'
+- id: village
+  name: The Village at Dusk
+  type: outdoor
+  chapter: Dulce Domum
+  description: A little village street in mid-December, with a first thin fall of powdery snow and squares of orange
+    light in the low windows.
+  connections:
+    north: meadow
+    south: mole_end
+  dm_notes: ''
+  prose:
+    arrival: A little village street in mid-December, with a first thin fall of powdery snow and squares of orange
+      light in the low windows.
+    return: You are back at The Village at Dusk. Lit windows, a bird-cage behind a white blind, and the dark fields
+      beyond.
+    look: Lit windows, a bird-cage behind a white blind, and the dark fields beyond. A lane runs south.
+    listen: Muffled talk and laughter behind the glass.
+    examine: 'A cat, a tea-table, a pipe being knocked out: home, seen from outside.'
+    ambient:
+    - A gust brings a sting of sleet.
+    - A lamp glows orange.
+  nudge: There is a smell on the night air that you know. Follow it south.
+  hint_more: Go south to Mole End.
+- id: mole_end
+  name: Mole End
+  type: indoor
+  chapter: Dulce Domum
+  description: A little underground house with its own front door and fore-court, a skittle-alley, a goldfish pond
+    and, inside, a parlour with sleeping bunks in the wall.
+  connections:
+    north: village
+  dm_notes: ''
+  prose:
+    arrival: A little underground house with its own front door and fore-court, a skittle-alley, a goldfish pond
+      and, inside, a parlour with sleeping bunks in the wall.
+    return: You are back at Mole End. Dust on everything, prints on the walls, bunks, a fireplace and a cellar door
+      at the end of the passage.
+    look: Dust on everything, prints on the walls, bunks, a fireplace and a cellar door at the end of the passage.
+    listen: Very quiet, until small feet scuffle in the gravel outside.
+    examine: Garibaldi, the infant Samuel and Queen Victoria stand in plaster by the door.
+    ambient:
+    - A candle gutters.
+    - The fire roars up the chimney.
+  nudge: There are small voices singing at the door. Let them in and talk to them.
+  hint_more: 'Say: "Sing us your carol."'
+- id: toad_hall
+  name: The Front Hall of Toad Hall
+  type: indoor
+  chapter: Mr. Toad
+  description: A broad old hall with armchairs, a smoking-room door and a wide stair going up.
+  connections:
+    north: toad_lawn
+    up: toads_bedroom
+  dm_notes: ''
+  prose:
+    arrival: A broad old hall with armchairs, a smoking-room door and a wide stair going up.
+    return: You are back at The Front Hall of Toad Hall. The carriage-drive outside the front door, comfortable
+      chairs, the smoking-room and the stair.
+    look: The carriage-drive outside the front door, comfortable chairs, the smoking-room and the stair.
+    listen: A clock ticks in the quiet house.
+    examine: It is a handsome, old and very comfortable house.
+    ambient:
+    - A door creaks.
+    - Sunlight moves across the floor.
+  nudge: Toad has been lectured, but is he sorry? Ask him.
+  hint_more: 'Say: "Are you truly sorry about the motor-cars?"'
+- id: toads_bedroom
+  name: Toad's Bedroom
+  type: indoor
+  chapter: Mr. Toad
+  description: A handsome bedroom with a Tudor window, a dressing-table and a big bed.
+  connections:
+    down: toad_hall
+  dm_notes: Toad has tricked the Water Rat and climbed out. The room is empty afterwards.
+  prose:
+    arrival: A handsome bedroom with a Tudor window, a dressing-table and a big bed.
+    return: You are back at Toad's Bedroom. Bedroom chairs pushed about in the shape of a motor-car, the bed, the
+      window with its stone mullion.
+    look: Bedroom chairs pushed about in the shape of a motor-car, the bed, the window with its stone mullion.
+    listen: Very quiet.
+    examine: Knotted sheets are tied round the middle of the window.
+    ambient:
+    - The curtain stirs at the open window.
+    - A chair lies on its side.
+- id: old_ford
+  name: The Old Ford
+  type: outdoor
+  chapter: The Piper at the Gates of Dawn
+  description: A shallow, gravelly spit by the bank where a ford used to be, before the bridge was built.
+  connections:
+    west: backwater
+  dm_notes: ''
+  prose:
+    arrival: A shallow, gravelly spit by the bank where a ford used to be, before the bridge was built.
+    return: You are back at The Old Ford. Shallow water, gravel, osiers and the tow-path under a wide summer sky.
+    look: Shallow water, gravel, osiers and the tow-path under a wide summer sky.
+    listen: The water murmurs over the stones.
+    examine: A fine place for a young otter's first swimming lesson.
+    ambient:
+    - A fish rises.
+    - The osiers rustle.
+- id: weir_island
+  name: The Island by the Weir
+  type: outdoor
+  chapter: The Piper at the Gates of Dawn
+  description: A small island held in the arms of the weir, fringed with willow, silver birch and alder, with a
+    little lawn of marvellous green among wild fruit trees.
+  connections:
+    south: backwater
+  dm_notes: The Friend and Helper appears for a moment as the light grows, pipes in hand, with little Portly asleep
+    at his hooves; then comes forgetfulness. Tell it with quiet wonder.
+  prose:
+    arrival: A small island held in the arms of the weir, fringed with willow, silver birch and alder, with a little
+      lawn of marvellous green among wild fruit trees.
+    return: You are back at The Island by the Weir. Crab-apple, wild cherry and sloe round a lawn.
+    look: Crab-apple, wild cherry and sloe round a lawn. The weir rumbles all about.
+    listen: Everything is utterly still but the water.
+    examine: There are hoof-marks, deep in the grass.
+    ambient:
+    - The light of dawn grows.
+    - A breeze tosses the aspens.
+  nudge: Something very quiet and wonderful is here, and so is someone who is lost. Look carefully.
+  hint_more: Go to The Island by the Weir at dawn.
+- id: front_gate
+  name: Toad Hall Gate
+  type: outdoor
+  chapter: The Return of Ulysses
+  description: The front gate of Toad Hall, with palings, the carriage-drive beyond, and sentry posts.
+  connections:
+    north: stable_yard
+  dm_notes: ''
+  prose:
+    arrival: The front gate of Toad Hall, with palings, the carriage-drive beyond, and sentry posts.
+    return: You are back at Toad Hall Gate. Palings, the drive, the house beyond with broken manners and smoke from
+      every chimney.
+    look: Palings, the drive, the house beyond with broken manners and smoke from every chimney.
+    listen: Thin little laughs behind the palings.
+    examine: Sentries are posted at every point.
+    ambient:
+    - A stone rattles down the drive.
+    - A thin laugh comes and goes.
+  nudge: The sentries will shoo away a washerwoman. Put on the gown and give them a fright with a tall story.
+  hint_more: Choose to fool them with talk of a great army.
+  encounters:
+  - id: stoat_sentries
+    trigger: on_enter
+    once: true
+    creatures:
+    - ref: stoat_sentry
+      count: 1
+      name: Stoat Sentry
+    behavior: They are haughty, nervous and tell the washerwoman to go away.
+    situation: Stoat sentries with guns are on the look-out at the gate. 'Who comes there?'
+    canon_note: The Mole frightens them with a tall story of an army and does not fight them.
+    book_excerpt:
+      text: 'The sentries were on
+
+        the look-out, of course, with their guns'
+      citation: p. 111
+    alt_approach:
+      name: Fool them as a washerwoman
+      skill: Deception
+      ability: cha
+      dc: 11
+      failure_forces_combat: false
+      success: You offer to take in their washing, then warn of badgers, rats and toads by the hundred. The sentries
+        fall over one another in a flurry.
+      failure: The sergeant tells you to run along. You add one more dreadful warning over your shoulder, and they
+        are flustered all the same.
+- id: secret_passage
+  name: The Secret Passage
+  type: indoor
+  chapter: The Return of Ulysses
+  description: A cold, dark, damp, low and narrow tunnel leading up from a hole in the river bank.
+  connections:
+    up: river_bank
+    north: butlers_pantry
+  dm_notes: ''
+  prose:
+    arrival: A cold, dark, damp, low and narrow tunnel leading up from a hole in the river bank.
+    return: You are back at The Secret Passage. Old stonework in the lantern light.
+    look: Old stonework in the lantern light. The floor begins to slope upward.
+    listen: Far overhead, a muffled roar of cheering and stamping.
+    examine: It was made hundreds of years ago and repaired by Toad's father.
+    ambient:
+    - Water drips.
+    - The noise overhead swells.
+- id: butlers_pantry
+  name: The Butler's Pantry
+  type: indoor
+  chapter: The Return of Ulysses
+  description: A small pantry under a trap-door, with only a door between you and the banqueting-hall.
+  connections:
+    south: secret_passage
+    north: banqueting_hall
+  dm_notes: ''
+  prose:
+    arrival: A small pantry under a trap-door, with only a door between you and the banqueting-hall.
+    return: You are back at The Butler's Pantry. Shelves, a basket of French rolls, a squeaky board and the door.
+    look: Shelves, a basket of French rolls, a squeaky board and the door.
+    listen: A simply deafening noise of feasting next door.
+    examine: The trap-door is heavy and needs four shoulders.
+    ambient:
+    - Glasses clink beyond the door.
+    - The floor shakes with stamping.
+  nudge: The door is all that stands between you and them.
+  hint_more: Go north into The Banqueting Hall.
+- id: banqueting_hall
+  name: The Banqueting Hall
+  type: indoor
+  chapter: The Return of Ulysses
+  description: The great old banqueting-hall of Toad Hall, with long tables, a fireplace and tall windows onto the
+    lawn.
+  connections:
+    south: butlers_pantry
+  dm_notes: ''
+  prose:
+    arrival: The great old banqueting-hall of Toad Hall, with long tables, a fireplace and tall windows onto the
+      lawn.
+    return: You are back at The Banqueting Hall. Upset chairs, long tables, broken windows and a great fireplace.
+    look: Upset chairs, long tables, broken windows and a great fireplace.
+    listen: The last echoes die away.
+    examine: Guava jelly, cold chicken, trifle and lobster salad are still on the sideboard.
+    ambient:
+    - A plate rolls and settles.
+    - The curtain flaps at a broken window.
+  nudge: Charge in together.
+  hint_more: Attack the Chief Weasel with your stick.
+  encounters:
+  - id: weasel_rout
+    trigger: on_enter
+    once: true
+    npc_participant: The Chief Weasel
+    behavior: The weasels panic and try to flee by windows and chimney.
+    situation: The Chief Weasel is singing a mocking song about Toad while the weasels bang the tables. Your friends
+      have their sticks ready.
+    canon_note: 'Comic battle: sticks only, and every weasel runs away. Nobody dies.'
+    book_excerpt:
+      text: when the four Heroes strode wrathfully into the room
+      citation: p. 115
+bestiary:
+  weasel:
+    name: Wild Wood Watcher
+    size: Small
+    type: beast
+    ac: 11
+    hp: 6
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 10
+      dex: 12
+      con: 12
+      int: 6
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Sharp nip
+      attack_bonus: 1
+      damage_dice: 1d4
+      damage_type: piercing
+    traits: []
+  stoat_sentry:
+    name: Stoat Sentry
+    size: Small
+    type: beast
+    ac: 12
+    hp: 8
+    hit_dice: 2d8
+    speed: 30
+    abilities:
+      str: 10
+      dex: 12
+      con: 12
+      int: 6
+      wis: 10
+      cha: 6
+    cr: 1/4
+    attacks:
+    - name: Poke with a stick
+      attack_bonus: 1
+      damage_dice: 1d4
+      damage_type: bludgeoning
+    traits: []
+npcs:
+- name: Mole
+  race: Mole
+  role: protagonist
+  personality:
+    traits: Eager, curious, warm-hearted and quick to be delighted or cast down; loyal to his friends.
+    ideals: Loyalty to a friend comes first.
+    bonds: The Water Rat, who taught him the river; Mr. Badger, Mr. Toad and his own little home, Mole End.
+    flaws: He rushes in before he has learned how, and can be jealous of what others do well.
+  history: A mole who was spring-cleaning his little underground home until the spring called him out into the sunshine.
+  voice: 'Simple, excited exclamations: ''O my!'' and ''Ratty!'''
+  goals: See the river and the wide new world, and keep his friends.
+  secrets: ''
+  location: meadow
+  hp: 14
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Water Rat
+    description: A neat brown animal with whiskers who lives in the river bank; he becomes his dearest friend.
+    source: p. 2
+    standing: friend
+    known_before_story: false
+    address_as: Ratty
+    since_chapter: The River Bank
+  - npc: Mr. Toad
+    description: A rich, boastful, good-natured animal he longs to meet.
+    source: p. 11
+    standing: acquaintance
+    known_before_story: false
+    address_as: Toad
+    since_chapter: The Open Road
+  - npc: Mr. Badger
+    description: A grey, gruff animal everyone respects, whom he longs to know.
+    source: p. 19
+    standing: acquaintance
+    known_before_story: false
+    address_as: Badger
+    since_chapter: The Wild Wood
+  - npc: Otter
+    description: A cheerful friend of the Rat's who swims like a fish.
+    source: p. 6
+    standing: acquaintance
+    known_before_story: false
+    address_as: Otter
+    since_chapter: The River Bank
+- name: Water Rat
+  race: Water rat
+  role: npc
+  personality: He is a kind, practical, poetry-making water rat, generous with his home and his luncheon-basket,
+    brave with a cudgel, and dreamy about the river.
+  history: 'He lives in a hole in the river bank and knows everyone along it: Otter, Badger and Toad.'
+  voice: 'Cheery, gentlemanly slang: ''old chap'', ''old fellow'', ''Look here!'''
+  goals: Live by his river, and look after his friends.
+  secrets: ''
+  location: river_bank
+  hp: 18
+  armor_class: 13
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mole
+    description: A shy newcomer he takes into his boat and his home.
+    source: p. 2
+    standing: friend
+    known_before_story: false
+    address_as: Mole
+    since_chapter: The River Bank
+  - npc: Mr. Toad
+    description: 'An old friend: good-hearted, conceited and tiring.'
+    source: p. 12
+    standing: friend
+    known_before_story: true
+    address_as: Toady
+  - npc: Mr. Badger
+    description: An old friend he respects and will not disturb without cause.
+    source: p. 19
+    standing: friend
+    known_before_story: true
+    address_as: Badger
+  - npc: Otter
+    description: A river friend of long standing.
+    source: p. 7
+    standing: friend
+    known_before_story: true
+    address_as: Otter
+  notable_quotes:
+  - text: 'Nothing seems
+
+      really to matter, that’s the charm of it.'
+    citation: p. 3
+    location: river_bank
+  - text: 'It’s brother and
+
+      sister to me, and aunts, and company, and food and drink'
+    citation: p. 4
+    location: river_bank
+  - text: 'What’s a little
+
+      wet to a Water Rat? I’m more in the water than out of it most days.'
+    citation: p. 10
+    location: river_bank
+  - text: 'I tell you, I’m
+
+      going to find this place now, if I stay out all night.'
+    citation: p. 43
+    location: village
+  - text: 'Row on, Mole, row! For the music and the call
+
+      must be for us.'
+    citation: p. 62
+    location: backwater
+  - text: 'Seawards first and then on shipboard, and so to the
+
+      shores that are calling me!'
+    citation: p. 86
+    location: rats_parlour
+  scene_locations:
+  - river_bank
+  - backwater
+  - toad_lawn
+  - stable_yard
+  - high_road
+  - wild_wood
+  - badgers_door
+  - badgers_kitchen
+  - village
+  - mole_end
+  - toad_hall
+  - old_ford
+  - weir_island
+  - secret_passage
+  - butlers_pantry
+  - banqueting_hall
+  location_by_chapter:
+    Dulce Domum: village
+    Mr. Toad: rats_parlour
+    The Piper at the Gates of Dawn: river_bank
+    Wayfarers All: rats_parlour
+- name: Mr. Toad
+  race: Toad
+  role: npc
+  personality: He is a short, stout, rich and boastful toad, hospitable and good-hearted, who throws himself wildly
+    into every new craze and is quickly sorry, until the next one.
+  history: He is the master of Toad Hall, left to him by his father, and has tried sailing, punting and house-boating
+    in turn.
+  voice: 'Loud, grand and self-praising: ''O my!'', ''poop-poop'', ''I am the Toad''.'
+  goals: Enjoy the newest craze and be admired for it.
+  secrets: ''
+  location: stable_yard
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mole
+    description: A new friend of Ratty's whom he sweeps along with his plans.
+    source: p. 12
+    standing: acquaintance
+    known_before_story: false
+    address_as: Mole
+    since_chapter: The Open Road
+  - npc: Water Rat
+    description: An old friend he relies on and will not listen to.
+    source: p. 12
+    standing: friend
+    known_before_story: true
+    address_as: Ratty
+  - npc: Mr. Badger
+    description: His late father's friend, the one animal who can make him behave.
+    source: p. 50
+    standing: friend
+    known_before_story: true
+    address_as: Badger
+  - npc: Otter
+    description: A neighbour who laughs at his crazes.
+    source: p. 7
+    standing: acquaintance
+    known_before_story: true
+  notable_quotes:
+  - text: 'The open road, the dusty
+
+      highway, the heath, the common, the hedgerows, the rolling downs!'
+    citation: p. 13
+    location: stable_yard
+  - text: 'O what a flowery track
+
+      lies spread before me, henceforth!'
+    citation: p. 18
+    location: high_road
+  - text: 'I faithfully
+
+      promise that the very first motor-car I see, poop-poop! off I go in it!'
+    citation: p. 52
+    location: toad_hall
+  - text: 'I’ve been through such times since I saw you last, you
+
+      can’t think!'
+    citation: p. 100
+    location: rats_parlour
+  location_by_chapter:
+    The Open Road: stable_yard
+    Mr. Toad: toad_hall
+    The Piper at the Gates of Dawn: front_gate
+    Like Summer Tempests Came His Tears: rats_parlour
+  scene_locations:
+  - high_road
+  - toads_bedroom
+  - secret_passage
+  - butlers_pantry
+  - banqueting_hall
+  present_from_order: 5
+- name: Mr. Badger
+  race: Badger
+  role: npc
+  personality: He is a grey, gruff, fatherly old badger who hates Society, speaks plainly and is obeyed by everyone.
+  history: He lives in the middle of the Wild Wood, in a house built among the ruins of an old city, and was a friend
+    of Toad's father.
+  voice: 'Short, solemn and homely: ''Now look here!'', ''The hour has come!'''
+  goals: Keep his peace, and save Toad from ruin.
+  secrets: ''
+  location: badgers_kitchen
+  hp: 30
+  armor_class: 13
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mole
+    description: A small guest who understands an underground home, and whom he comes to think very well of.
+    source: p. 35
+    standing: friend
+    known_before_story: false
+    address_as: Mole
+    since_chapter: Mr. Badger
+  - npc: Water Rat
+    description: A young friend he fondly calls his dear little man.
+    source: p. 29
+    standing: friend
+    known_before_story: true
+    address_as: Ratty
+  - npc: Mr. Toad
+    description: His old friend's son, who must be taken in hand.
+    source: p. 32
+    standing: mentor
+    known_before_story: true
+    address_as: Toad
+  - npc: Otter
+    description: A neighbour who is welcome at his table.
+    source: p. 35
+    standing: friend
+    known_before_story: true
+  notable_quotes:
+  - text: 'This is not the sort of night for small animals to
+
+      be out'
+    citation: p. 29
+    location: badgers_kitchen
+  - text: 'People come—they stay for a while, they
+
+      flourish, they build—and they go.'
+    citation: p. 36
+    location: badgers_tunnels
+  - text: 'Why, Toad’s hour!
+
+      The hour of Toad!'
+    citation: p. 50
+    location: rats_parlour
+  - text: 'There are more ways of getting back
+
+      a place than taking it by storm.'
+    citation: p. 108
+    location: rats_parlour
+  present_from_order: 9
+  location_by_chapter:
+    Mr. Toad: rats_parlour
+    The Piper at the Gates of Dawn: badgers_kitchen
+    Like Summer Tempests Came His Tears: rats_parlour
+  scene_locations:
+  - badgers_tunnels
+  - toad_hall
+  - secret_passage
+  - butlers_pantry
+  - banqueting_hall
+- name: Otter
+  race: Otter
+  role: npc
+  personality: He is a big, hearty, fearless otter who turns up wherever there is food or news, and a loving father.
+  history: He is a river-banker, a friend of the Rat and the Badger, and father of little Portly.
+  voice: 'Breezy and quick: ''Greedy beggars!'', ''Ratty''.'
+  goals: Enjoy the river and keep his son safe.
+  secrets: ''
+  location: backwater
+  hp: 16
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mole
+    description: The Rat's new friend, liked at once.
+    source: p. 7
+    standing: acquaintance
+    known_before_story: false
+    address_as: Mole
+    since_chapter: The River Bank
+  - npc: Water Rat
+    description: An old river friend.
+    source: p. 7
+    standing: friend
+    known_before_story: true
+    address_as: Ratty
+  - npc: Mr. Badger
+    description: A friend whose house is the place to go in trouble.
+    source: p. 34
+    standing: friend
+    known_before_story: true
+    address_as: Badger
+  - npc: Portly
+    description: His small son, whom he watches for every night when he is lost.
+    source: p. 59
+    standing: family
+    known_before_story: true
+  notable_quotes:
+  - text: 'All the world seems out on
+
+      the river to-day.'
+    citation: p. 7
+    location: backwater
+  location_by_chapter:
+    Mr. Badger: badgers_kitchen
+    The Piper at the Gates of Dawn: old_ford
+- name: Portly
+  race: Otter
+  role: npc
+  personality: He is a very small, round, adventurous baby otter who is always straying off.
+  history: He is the Otter's young son, who has not yet learnt to swim very well.
+  voice: Squeaks and whines.
+  goals: Play, and find his father.
+  secrets: ''
+  location: weir_island
+  hp: 4
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Otter
+    description: His father, who taught him to fish at the old ford.
+    source: p. 60
+    standing: family
+    known_before_story: true
+  - npc: Water Rat
+    description: His father's friend, who has often played with him.
+    source: p. 64
+    standing: friend
+    known_before_story: true
+  - npc: Mole
+    description: One of his father's friends.
+    source: p. 64
+    standing: friend
+    known_before_story: true
+  notable_quotes: []
+  present_from_chapter: The Piper at the Gates of Dawn
+  location_by_chapter:
+    Wayfarers All: old_ford
+- name: The Field-mouse
+  race: Field-mouse
+  role: npc
+  personality: He is a shy, polite, obliging little field-mouse in a red comforter who carries the lantern for the
+    carol-singers.
+  history: He goes carol-singing with the other field-mice at this time of year, and always comes to Mole End last.
+  voice: 'Respectful: ''Why, certainly, sir.'''
+  goals: Sing the carols and get warm.
+  secrets: ''
+  location: mole_end
+  hp: 4
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mole
+    description: A neighbour who used to give the singers hot drinks and supper.
+    source: p. 46
+    standing: acquaintance
+    known_before_story: true
+    address_as: sir
+  - npc: Water Rat
+    description: A masterful gentleman who sends him shopping.
+    source: p. 47
+    standing: stranger
+    known_before_story: false
+    address_as: sir
+  notable_quotes:
+  - text: 'Why, certainly, sir,” replied the field-mouse respectfully. “At this time of
+
+      the year our shops keep open'
+    citation: p. 47
+    location: mole_end
+  present_from_chapter: Dulce Domum
+- name: The Elderly Rabbit
+  race: Rabbit
+  role: npc
+  personality: He is a fussy elderly rabbit who likes to charge a toll and grumble afterwards.
+  history: He sits at a gap in the hedge by a private road.
+  voice: 'Short and officious: ''Hold up!'''
+  goals: Collect sixpence.
+  secrets: ''
+  location: meadow
+  hp: 4
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mole
+    description: A rude stranger who brushes past him.
+    source: p. 1
+    standing: stranger
+    known_before_story: false
+  notable_quotes:
+  - text: 'Sixpence for the privilege of
+
+      passing by the private road!'
+    citation: p. 1
+    location: meadow
+- name: The Chief Weasel
+  race: Weasel
+  role: npc
+  personality: He is a squeaky, jeering weasel who likes making songs and speeches at another animal's table.
+  history: He leads the weasels of the Wild Wood, who have taken over Toad Hall.
+  voice: Pompous after-dinner speech in a high voice.
+  goals: Feast in Toad Hall and mock its owner.
+  secrets: ''
+  location: banqueting_hall
+  hp: 10
+  armor_class: 11
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Mr. Toad
+    description: The owner whose house he has taken, and whom he mocks.
+    source: p. 114
+    standing: enemy
+    known_before_story: true
+  - npc: Mole
+    description: One of the river-bankers he has never reckoned on.
+    source: p. 115
+    standing: enemy
+    known_before_story: false
+  notable_quotes:
+  - text: 'I should like to say one word
+
+      about our kind host, Mr. Toad.'
+    citation: p. 114
+    location: banqueting_hall
+  present_from_chapter: The Return of Ulysses
+  combat_profile:
+    attacks:
+    - name: Stick whack
+      attack_bonus: 1
+      damage_dice: 1d4
+      damage_type: bludgeoning
+quests:
+- name: Messing About in Boats
+  description: Spring has called you out of your dark little house.
+  discovered: true
+  stages:
+  - description: At The River Bank, say hullo to the Water Rat.
+    completed: false
+    order: 1
+    chapter: The River Bank
+    advance_when:
+      talked_to: Water Rat
+      topic:
+      - river
+      - hullo
+      - hello
+      - rat
+      - hi
+      at: river_bank
+    dm_notes: He invites you over and fetches you in his boat.
+    book_dialogue: 'Water Rat says: "Would you like to come over?"'
+  - description: At The River Bank, ask the Water Rat about his boat.
+    completed: false
+    order: 2
+    chapter: The River Bank
+    advance_when:
+      talked_to: Water Rat
+      topic:
+      - boat
+      - river
+      - scull
+      at: river_bank
+    dm_notes: He proposes a long day on the river.
+    book_dialogue: 'Water Rat says: "Believe me, my young friend, there is nothing, absolute nothing, half so much
+      worth doing as simply messing about in boats."'
+  - description: Go east to The Backwater Picnic Place for lunch.
+    completed: false
+    order: 3
+    chapter: The River Bank
+    advance_when:
+      location: backwater
+    dm_notes: Lunch; the Otter drops in.
+  - description: Back at The River Bank, ask the Water Rat to take you to see Mr. Toad.
+    completed: false
+    order: 4
+    chapter: The Open Road
+    advance_when:
+      talked_to: Water Rat
+      topic:
+      - toad
+      - visit
+      - call on
+      at: river_bank
+    dm_notes: On the way home you once upset the boat and were forgiven. Now it is summer.
+    book_dialogue: 'Water Rat says: "It’s never the wrong time to call on Toad."'
+- name: The Open Road
+  description: Mr. Toad has a new passion, and you are all invited.
+  discovered: false
+  stages:
+  - description: At Toad Hall Stable Yard, talk to Mr. Toad about his caravan.
+    completed: false
+    order: 5
+    chapter: The Open Road
+    advance_when:
+      talked_to: Mr. Toad
+      topic:
+      - caravan
+      - cart
+      - road
+      - trip
+      - come
+      at: stable_yard
+    dm_notes: He talks you all into going.
+    book_dialogue: 'Mr. Toad says: "There’s real life for you, embodied in that little cart."'
+  - description: Go out onto The High Road with the caravan.
+    completed: false
+    order: 6
+    chapter: The Wild Wood
+    advance_when:
+      location: high_road
+    dm_notes: A motor-car rushes by; the cart goes in the ditch; Toad is bewitched.
+    staging: End with Toad sitting in the road murmuring 'Poop-poop!' The Rat walks everyone home. Winter comes.
+- name: The Wild Wood
+  description: Winter has come, and you want to meet Mr. Badger.
+  discovered: false
+  stages:
+  - description: Go to The Wild Wood, north of The Meadow by the Hedge, to look for Mr. Badger.
+    completed: false
+    order: 7
+    chapter: The Wild Wood
+    advance_when:
+      location: wild_wood
+      encounter: wild_wood_terror
+    dm_notes: The terror of the Wild Wood.
+  - description: 'Find the green front door: go north to Badger''s Front Door.'
+    completed: false
+    order: 8
+    chapter: Mr. Badger
+    advance_when:
+      location: badgers_door
+    dm_notes: The Rat finds a door-scraper, then a door-mat, then the door.
+  - description: In Badger's Kitchen, tell Mr. Badger the news about Toad.
+    completed: false
+    order: 9
+    chapter: Mr. Badger
+    advance_when:
+      talked_to: Mr. Badger
+      topic:
+      - toad
+      - news
+      - motor
+      - smash
+      at: badgers_kitchen
+    dm_notes: He promises to take Toad in hand when spring comes.
+    book_dialogue: 'Mr. Badger says: "How’s old Toad going on?"'
+  - description: In Badger's Tunnels, ask Mr. Badger who built all these passages.
+    completed: false
+    order: 10
+    chapter: Dulce Domum
+    advance_when:
+      talked_to: Mr. Badger
+      topic:
+      - passages
+      - built
+      - who
+      - city
+      - passage
+      - people
+      at: badgers_tunnels
+    dm_notes: A city of people once stood here.
+    book_dialogue: 'Mr. Badger says: "People come—they stay for a while, they flourish, they build—and they go."'
+- name: Home to Mole End
+  description: Hurrying home through the dusk, something calls to you.
+  discovered: false
+  stages:
+  - description: Go to The Village at Dusk, south of The Meadow by the Hedge.
+    completed: false
+    order: 11
+    chapter: Dulce Domum
+    advance_when:
+      location: village
+    dm_notes: Lit windows, and then the smell of home.
+  - description: Follow the smell of home south to Mole End.
+    completed: false
+    order: 12
+    chapter: Dulce Domum
+    advance_when:
+      location: mole_end
+    dm_notes: The Rat insists on turning back to find it.
+  - description: At Mole End, talk to The Field-mouse about the carols.
+    completed: false
+    order: 13
+    chapter: Mr. Toad
+    advance_when:
+      talked_to: The Field-mouse
+      topic:
+      - carol
+      - sing
+      - supper
+      - welcome
+      - come in
+      at: mole_end
+    dm_notes: A supper appears, and Mole End is home again.
+    book_dialogue: 'The Field-mouse says: "Why, certainly, sir,"'
+- name: Toad's Hour
+  description: It is early summer, and Mr. Badger has not forgotten his promise.
+  discovered: false
+  stages:
+  - description: At The Water Rat's Parlour, answer the door and talk to Mr. Badger.
+    completed: false
+    order: 14
+    chapter: Mr. Toad
+    advance_when:
+      talked_to: Mr. Badger
+      topic:
+      - night
+      - hour
+      - toad
+      - come
+      at: rats_parlour
+    dm_notes: The hour of Toad has come.
+    book_dialogue: 'Mr. Badger says: "The hour has come!"'
+  - description: At The Front Hall of Toad Hall, ask Mr. Toad if he is sorry.
+    completed: false
+    order: 15
+    chapter: Mr. Toad
+    advance_when:
+      talked_to: Mr. Toad
+      topic:
+      - sorry
+      - motor
+      - promise
+      - car
+      at: toad_hall
+    dm_notes: He is not sorry at all, and is locked in.
+    book_dialogue: 'Mr. Toad says: "It was simply glorious!"'
+  - description: Go up to Toad's Bedroom to check on him.
+    completed: false
+    order: 16
+    chapter: The Piper at the Gates of Dawn
+    advance_when:
+      location: toads_bedroom
+    dm_notes: Toad has escaped out of the window.
+    staging: Toad is gone. Tell it as the empty room and the knotted sheets.
+- name: The Piper at the Gates of Dawn
+  description: A hot midsummer night, and a small child is missing.
+  discovered: false
+  stages:
+  - description: At The River Bank, ask the Water Rat about little Portly.
+    completed: false
+    order: 17
+    chapter: The Piper at the Gates of Dawn
+    advance_when:
+      talked_to: Water Rat
+      topic:
+      - portly
+      - otter
+      - missing
+      - child
+      at: river_bank
+    dm_notes: The Otter watches by the ford every night.
+    staging: Little Portly, Otter's son, has been missing for some days and cannot swim well; the Water Rat is worried
+      about him, and Otter watches by the old ford every night.
+    book_dialogue: 'Water Rat says: "Little Portly is missing again;"'
+  - description: Row up to The Island by the Weir, north of The Backwater Picnic Place.
+    completed: false
+    order: 18
+    chapter: The Piper at the Gates of Dawn
+    advance_when:
+      location: weir_island
+    dm_notes: The vision at dawn; Portly is found.
+    staging: A quiet, awed scene. It ends as the animals forget, and find Portly.
+  - description: 'Take Portly home: at The Old Ford, talk to Otter.'
+    completed: false
+    order: 19
+    chapter: Wayfarers All
+    advance_when:
+      talked_to: Otter
+      topic:
+      - portly
+      - son
+      - found
+      at: old_ford
+    dm_notes: A joyful bark.
+    book_dialogue: 'Note: the book gives Otter no words here, only an amazed and joyous bark.'
+- name: The Call of the South
+  description: Autumn is coming, and the Rat is restless.
+  discovered: false
+  stages:
+  - description: At The Water Rat's Parlour, stop the Water Rat from going South.
+    completed: false
+    order: 20
+    chapter: Wayfarers All
+    advance_when:
+      talked_to: Water Rat
+      topic:
+      - stay
+      - stop
+      - don't go
+      - do not go
+      at: rats_parlour
+    dm_notes: His eyes are not his own; you hold him fast.
+    book_dialogue: 'Water Rat says: "Going South, with the rest of them,"'
+  - description: At The Water Rat's Parlour, give the Water Rat paper and pencil for a poem.
+    completed: false
+    order: 21
+    chapter: Like Summer Tempests Came His Tears
+    advance_when:
+      talked_to: Water Rat
+      topic:
+      - poem
+      - poetry
+      - pencil
+      - paper
+      - write
+      at: rats_parlour
+    dm_notes: The cure begins.
+    book_dialogue: 'Mole says: "It’s quite a long time since you did any poetry,"'
+- name: The Return of Toad
+  description: Toad is home, and Toad Hall is full of enemies.
+  discovered: false
+  stages:
+  - description: At The Water Rat's Parlour, welcome Mr. Toad home.
+    completed: false
+    order: 22
+    chapter: Like Summer Tempests Came His Tears
+    advance_when:
+      talked_to: Mr. Toad
+      topic:
+      - home
+      - welcome
+      - toad
+      - escape
+      - back
+      at: rats_parlour
+    dm_notes: He boasts of his escapes.
+    book_dialogue: 'Mr. Toad says: "I’ve been through such times since I saw you last,"'
+  - description: At The Water Rat's Parlour, ask Mr. Badger how to get Toad Hall back.
+    completed: false
+    order: 23
+    chapter: The Return of Ulysses
+    advance_when:
+      talked_to: Mr. Badger
+      topic:
+      - hall
+      - plan
+      - back
+      - passage
+      - how
+      at: rats_parlour
+    dm_notes: A secret passage leads into the butler's pantry.
+    book_dialogue: 'Mr. Badger says: "There are more ways of getting back a place than taking it by storm."'
+  - description: Take the Washerwoman's Gown in The Water Rat's Parlour.
+    completed: false
+    order: 24
+    chapter: The Return of Ulysses
+    advance_when:
+      has_item: Washerwoman's Gown
+    dm_notes: It hangs on a towel-horse before the fire.
+  - description: At Toad Hall Gate, south of Toad Hall Stable Yard, fool the stoat sentries.
+    completed: false
+    order: 25
+    chapter: The Return of Ulysses
+    advance_when:
+      location: front_gate
+      encounter: stoat_sentries
+    dm_notes: The stoats are rattled.
+  - description: Go down into The Secret Passage from The River Bank.
+    completed: false
+    order: 26
+    chapter: The Return of Ulysses
+    advance_when:
+      location: secret_passage
+    dm_notes: Badger leads with a lantern.
+  - description: From The Butler's Pantry, charge north into The Banqueting Hall.
+    completed: false
+    order: 27
+    chapter: The Return of Ulysses
+    advance_when:
+      location: banqueting_hall
+      encounter: weasel_rout
+    dm_notes: The weasels are routed.
+    departs:
+    - npc: The Chief Weasel
+      to: wild_wood
+      gone: 'yes'
+      text: The Chief Weasel and all his followers bolt through the windows and up the chimney. Toad Hall is yours
+        again.
+  - description: In The Banqueting Hall, talk to Mr. Toad about the banquet.
+    completed: false
+    order: 28
+    chapter: The Return of Ulysses
+    advance_when:
+      talked_to: Mr. Toad
+      topic:
+      - banquet
+      - speech
+      - song
+      - home
+      at: banqueting_hall
+    dm_notes: He is modest, and an altered Toad. The end.
+    book_dialogue: 'Mr. Toad says: "Badger’s was the mastermind; the Mole and the Water Rat bore the brunt of the
+      fighting; I merely served in the ranks and did little or nothing."'
+reactions:
+- id: open_0
+  when: chapter_reached:The Open Road
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Open Road
+- id: open_1
+  when: chapter_reached:The Wild Wood
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Wild Wood
+- id: open_2
+  when: chapter_reached:Dulce Domum
+  once: true
+  then:
+  - type: reveal_quest
+    quest: Home to Mole End
+- id: open_3
+  when: chapter_reached:Mr. Toad
+  once: true
+  then:
+  - type: reveal_quest
+    quest: Toad's Hour
+- id: open_4
+  when: chapter_reached:The Piper at the Gates of Dawn
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Piper at the Gates of Dawn
+- id: open_5
+  when: chapter_reached:Wayfarers All
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Call of the South
+- id: open_6
+  when: chapter_reached:Like Summer Tempests Came His Tears
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Return of Toad
+- id: gown
+  when: chapter_reached:The Return of Ulysses
+  once: true
+  then:
+  - type: spawn_item
+    location: rats_parlour
+    name: Washerwoman's Gown
+    description: A cotton print gown with a shawl and a rusty black bonnet, drying on a towel-horse.
+music:
+  default: Carefree.mp3
+  combat: Five Armies.mp3
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Carefree
+    - Five Armies
+    - Wallpaper
+    - Merry Go
+    - Folk Round
+    - Frost Waltz
+    - Angel Share
+    - Dark Walk
+  locations:
+    meadow: Carefree.mp3
+    river_bank: Carefree.mp3
+    rats_parlour: Wallpaper.mp3
+    backwater: Carefree.mp3
+    toad_lawn: Folk Round.mp3
+    stable_yard: Merry Go.mp3
+    high_road: Merry Go.mp3
+    wild_wood: Dark Walk.mp3
+    badgers_door: Frost Waltz.mp3
+    badgers_kitchen: Wallpaper.mp3
+    badgers_tunnels: Frost Waltz.mp3
+    village: Frost Waltz.mp3
+    mole_end: Wallpaper.mp3
+    toad_hall: Folk Round.mp3
+    toads_bedroom: Merry Go.mp3
+    old_ford: Angel Share.mp3
+    weir_island: Angel Share.mp3
+    front_gate: Dark Walk.mp3
+    secret_passage: Dark Walk.mp3
+    butlers_pantry: Dark Walk.mp3
+    banqueting_hall: Five Armies.mp3
+  tracks:
+    Carefree.mp3:
+      title: Carefree
+      artist: Kevin MacLeod
+    Five Armies.mp3:
+      title: Five Armies
+      artist: Kevin MacLeod
+    Wallpaper.mp3:
+      title: Wallpaper
+      artist: Kevin MacLeod
+    Merry Go.mp3:
+      title: Merry Go
+      artist: Kevin MacLeod
+    Folk Round.mp3:
+      title: Folk Round
+      artist: Kevin MacLeod
+    Frost Waltz.mp3:
+      title: Frost Waltz
+      artist: Kevin MacLeod
+    Angel Share.mp3:
+      title: Angel Share
+      artist: Kevin MacLeod
+    Dark Walk.mp3:
+      title: Dark Walk
+      artist: Kevin MacLeod
+  credit: 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0'
+theme:
+  base: riverbank
+  font: book
+  heading_font: book

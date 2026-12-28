@@ -78,6 +78,23 @@ def weaken_monsters(monsters, spec: dict) -> None:
         m.attack_bonus = m.attack_bonus - penalty
 
 
+async def _nonlethal_story(campaign_id: int) -> bool:
+    """The campaign's yaml says `nonlethal_combat: true`. Never raises."""
+    try:
+        import yaml
+        from pathlib import Path
+        from app.config import get_config
+        from app.world.scene_art import get_campaign_template_name
+        async with get_db() as db:
+            template = await get_campaign_template_name(db, campaign_id)
+        if not template:
+            return False
+        data = yaml.safe_load((Path(get_config().campaigns_path) / template / "campaign.yaml").read_text(encoding="utf-8")) or {}
+        return bool(data.get("nonlethal_combat"))
+    except Exception:
+        return False
+
+
 class CombatManager:
     """Stateless service — all state lives in the DB."""
 
@@ -548,6 +565,10 @@ class CombatManager:
         if power_effects:
             self._apply_power_effects(state, player_combatant, target_id, power_effects)
 
+        # A story in which nobody dies (`nonlethal_combat: true` in its campaign.yaml): a plain attack knocks out.
+        if action_type == "attack" and await _nonlethal_story(state.campaign_id):
+            action_type = "attack_nonlethal"
+
         # ── Execute player action ──────────────────────────────────────
         # A combatant with Extra Attack (attacks_per_turn > 1) resolves
         # more than one TurnResult for a single "attack" action.
@@ -794,7 +815,9 @@ class CombatManager:
         pending: list[dict] = []
 
         async with get_db() as db:
-            candidates = await get_respawn_candidates(db, state.campaign_id)
+            fallen = await CharacterRepository(db).get(defeated[0].db_id)
+            candidates = await get_respawn_candidates(
+                db, state.campaign_id, fell_at=getattr(fallen, "current_location", None))
             chapter_id = candidates["chapter_location_id"]
             chapter_name = candidates["chapter_location_name"]
             campaign_id_loc = candidates["campaign_location_id"]
