@@ -4555,6 +4555,7 @@ async function continueStory() {
       renderLocationPanel();
       refreshOpenSidebarTab();
       _nudgeLookAfterTeleport(locBefore);
+      (r.notices || []).forEach(n => addSystem(n));   // arriving completed a story step
       // Build the modal from this response directly rather than waiting on
       // the server's chapter_transition broadcast (still published, for
       // OTHER connected clients) -- a dropped/delayed event used to mean
@@ -5958,6 +5959,7 @@ async function moveCharacter(direction) {
       // otherwise vanish with no acknowledgment at all.
       addSystem(newLoc.transit_note);
     }
+    (newLoc.notices || []).forEach(n => addSystem(n));   // arriving completed a story step
     await loadPartyInRoom();
     await refreshChapterBadge();
     await refreshStoryProgress();

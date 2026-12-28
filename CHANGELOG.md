@@ -10,6 +10,7 @@
 - A line of speech is no longer told twice, and clicking a portrait works while the narrator is reading aloud.
 - New sample videos for the stories.
 - The trading post checkbox is greyed for stories that begin in their own first scene.
+- When a story step is completed by walking into a room, or by Continue to the next scene, its narration is now shown.
 
 ## 0.0.5 technology preview (2026-12-27)
 

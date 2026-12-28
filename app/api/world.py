@@ -900,6 +900,7 @@ async def _release_held_scene(campaign_id: int, character_id: int, event_bus: An
         await db.commit()
 
         # Arriving counts at once: a step that only asks to reach this room must not wait for the next typed turn.
+        notices: list[str] = []
         if enter:
             try:
                 from app.world.chapters import apply_advance_steps
@@ -908,8 +909,8 @@ async def _release_held_scene(campaign_id: int, character_id: int, event_bus: An
                 if got:
                     await db.commit()
                     _active = await SessionRepository(db).get_active(campaign_id)
-                    await apply_advance_steps(db, campaign_id, character_id, got,
-                                              session_id=_active.id if _active else None, event_bus=event_bus)
+                    notices = await apply_advance_steps(db, campaign_id, character_id, got,
+                                                        session_id=_active.id if _active else None, event_bus=event_bus)
             except Exception as exc:
                 logger.warning("advance-scene story progression error: %s", exc)
 
@@ -993,6 +994,7 @@ async def _release_held_scene(campaign_id: int, character_id: int, event_bus: An
         "relocated_to": dest_id,
         "location_changed": location_changed,
         "location_name": loc_name,
+        "notices": notices,
         # The acting client's own modal is built from this response, not
         # the SSE broadcast above -- an event-bus hiccup or a subscription
         # gap used to mean "Continue to the next scene" silently relocated the
@@ -1186,6 +1188,7 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
     # read talked_to/topic from), so this catches location-only triggers;
     # talked_to/topic triggers still advance from the narrator turn handler
     # as before.
+    story_notices: list[str] = []   # what a step completed by arriving has to say: the client shows it
     try:
         from app.world.story_progress import TurnContext, advance_story
         from app.world.chapters import (
@@ -1213,7 +1216,7 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
                 # the player with no modal (confirmed live: walked into
                 # granada_gate, instantly on the plane, no transition).
                 _sess = await SessionRepository(db).get_active(campaign_id)
-                await apply_advance_steps(
+                story_notices = await apply_advance_steps(
                     db, campaign_id, body.character_id, advanced,
                     session_id=_sess.id if _sess else None, event_bus=event_bus,
                 )
@@ -1301,6 +1304,8 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
     except Exception as exc:
         logger.warning("Room-described check error: %s", exc)
         new_loc["described"] = False
+
+    new_loc["notices"] = story_notices
 
     # For a player embodying the story's own protagonist, surface one or two
     # verbatim source-material lines spoken in this room the first time they
