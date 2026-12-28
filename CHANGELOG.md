@@ -9,6 +9,7 @@
 - Using a suit function no longer rolls a skill check as well, and a scan always tells you what it found.
 - A line of speech is no longer told twice, and clicking a portrait works while the narrator is reading aloud.
 - New sample videos for the stories.
+- The trading post checkbox is greyed for stories that begin in their own first scene.
 
 ## 0.0.5 technology preview (2026-12-27)
 

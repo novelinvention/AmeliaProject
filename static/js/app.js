@@ -6002,6 +6002,17 @@ async function moveCharacter(direction) {
 }
 
 // ── Campaign templates ────────────────────────────────────────────────────────
+const NO_TRADING_POST_NOTE = "This story begins in its own first scene: it has no trading post.";
+
+// A story with `trading_post: false` ignores the checkbox, so show that. The tick is left as the person set it.
+function greyTradingPost(grey) {
+  const box = $("new-campaign-trading-post");
+  if (!box) return;
+  box.disabled = grey;
+  box.closest("label").style.opacity = grey ? "0.4" : "";
+  $("trading-post-note").textContent = grey ? NO_TRADING_POST_NOTE : "";
+}
+
 async function loadTemplateList() {
   const el = $("template-list");
   try {
@@ -6015,6 +6026,12 @@ async function loadTemplateList() {
       btn.style.cssText = "font-size:12px;padding:5px 14px";
       btn.textContent = t.name;
       btn.onclick = () => loadTemplate(t.template_name, btn);
+      if (t.trading_post === false) {
+        // one click starts a story, so the checkbox is greyed while this button is pointed at or focused
+        btn.title = NO_TRADING_POST_NOTE;
+        btn.onmouseenter = btn.onfocus = () => greyTradingPost(true);
+        btn.onmouseleave = btn.onblur = () => greyTradingPost(false);
+      }
       const doctorBtn = document.createElement("button");
       doctorBtn.className = "campaign-restart-btn";
       doctorBtn.title = `Review ${t.name} with the import model -- describe problems, it proposes fixes`;

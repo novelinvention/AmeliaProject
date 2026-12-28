@@ -64,6 +64,7 @@ def list_templates(campaigns_path: str = "campaigns") -> list[dict[str, str]]:
                 "setting": data.get("setting", "Forgotten Realms"),
                 "tone": data.get("tone", "serious"),
                 "yaml_path": str(yaml_file),
+                "trading_post": data.get("trading_post") is not False,   # the picker greys its checkbox without one
             })
         except Exception as exc:
             logger.warning("Could not read template %s: %s", yaml_file, exc)
