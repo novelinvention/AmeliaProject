@@ -1145,3 +1145,22 @@ theme:
   base: nautical
   font: period
   heading_font: period
+# the wrap-up screen shown when the story is finished
+ending:
+  text: |
+    Lieutenant Maynard caught Black-beard at Ocracoke, and the two crews met on a deck thick with smoke. Teach
+    fought on through pistol shots and cutlass wounds until he fell dead. His head was hung from the bowsprit of
+    Maynard's sloop, and so he returned to Virginia.
+
+    Fifteen of his men were taken prisoner, and thirteen of them were hanged. Samuel Odell, who had been taken
+    from a trading sloop only the night before the fight and came through it with seventy wounds, was found
+    innocent and lived.
+
+    Israel Hands had missed the battle, lamed long before by a shot Black-beard fired under his own table so that
+    his men would not forget who he was. Hands was tried and condemned, but a ship arrived with the King's pardon
+    extended just before his hanging. He took it, and was last heard of in London, begging his bread.
+
+    The sugar, cocoa, indigo and cotton found with the pirates were sold, and the prize money was shared among the
+    crews of the King's ships. As for Black-beard's treasure, he had been asked the night before he died whether
+    anyone knew where it lay. Nobody but himself and the devil, he answered, and whoever lived longest should take
+    it all. No one has claimed it in this story.

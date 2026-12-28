@@ -1645,3 +1645,23 @@ theme:
   base: riverbank
   font: book
   heading_font: book
+# the wrap-up screen shown when the story is finished
+ending:
+  text: |
+    With the stoats and weasels driven out, Toad Hall belonged to Toad once more, and it was time for a banquet.
+    Toad had planned speeches and songs all about himself, but Rat and Badger told him kindly and firmly that it
+    would not do. Alone in his room, he arranged the chairs as an audience and sang his Last Little Song, twice
+    over. Then he brushed his hair down flat and went to meet his guests.
+
+    All evening Toad was a changed animal. When they praised him, he said that Badger had been the mastermind,
+    Mole and Rat had done the fighting, and he had merely served in the ranks. When they called for a speech or a
+    song, he only shook his head and offered them more to eat.
+
+    Afterwards the friends lived in great joy and contentment. Toad sent a gold chain and a grateful letter to the
+    gaoler's daughter, thanked the engine driver, and, under some pressure from Badger, paid the barge woman for
+    her horse.
+
+    On long summer evenings the four would stroll through the Wild Wood, and the mother weasels would bring out
+    their young ones and point. There goes the great Mr. Toad, they said, and the gallant Water Rat, and the
+    famous Mr. Mole. And if their babies would not behave, they warned them that the terrible grey Badger would
+    get them, which was most unfair, for Badger was rather fond of children.

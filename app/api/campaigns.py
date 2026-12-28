@@ -468,6 +468,55 @@ async def get_campaign(campaign_id: int):
     return campaign
 
 
+async def _spared_fights(db, campaign_id: int, record: list[dict], alive: set[str]) -> set[str]:
+    """Ids of the fights that were fought and won with the named opponent left alive (not talked through)."""
+    from app.db.repositories.world import WorldStateRepository
+
+    talked = {r.get("id") for r in record}
+    async with db.execute("SELECT state FROM locations WHERE campaign_id = ?", (campaign_id,)) as cur:
+        rows = await cur.fetchall()
+    out = set()
+    for row in rows:
+        state = json.loads(row["state"] or "{}")
+        for enc in state.get("encounters") or []:
+            if (enc.get("resolved") and enc.get("id") not in talked
+                    and str(enc.get("npc_participant") or "").lower() in alive):
+                out.add(enc.get("id"))
+    return out
+
+
+@router.get("/{campaign_id}/ending")
+async def get_ending(campaign_id: int):
+    """The wrap-up screen. `complete` once every step of a story is settled; the finale is only sent then, so it cannot
+    be read ahead."""
+    from app.core.update_check import REPO_URL
+    from app.db.repositories.character import QuestRepository
+    from app.world.ending import load_ending
+    from app.world.story_progress import campaign_is_story_mode, story_progress_counts
+
+    async with get_db() as db:
+        campaign = await CampaignRepository(db).get(campaign_id)
+        if not campaign:
+            raise HTTPException(status_code=404, detail="Campaign not found")
+        done = total = 0
+        if await campaign_is_story_mode(db, campaign_id):
+            done, total = story_progress_counts(
+                await QuestRepository(db).list_for_campaign(campaign_id, discovered_only=False))
+        if not total or done < total:
+            return {"complete": False}
+        from app.world.settled_fights import settled
+        record = await settled(db, campaign_id)
+        async with db.execute("SELECT name FROM npcs WHERE campaign_id = ? AND is_alive = 1", (campaign_id,)) as cur:
+            alive = {str(r["name"]).lower() for r in await cur.fetchall()}
+        async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+            row = await cur.fetchone()
+        spared = await _spared_fights(db, campaign_id, record, alive)
+    settings = json.loads((row["settings"] if row else None) or "{}")
+    # A build that turns the update check off has its own stories: do not send its player to the public page.
+    return {"complete": True, "repo_url": REPO_URL if get_config().check_for_updates else "",
+            **load_ending(settings.get("template_name"), get_config().campaigns_path, record, spared)}
+
+
 @router.get("/{campaign_id}/book-info")
 async def get_book_info(campaign_id: int):
     """Real-world book title/author/foreword for a story-mode campaign's

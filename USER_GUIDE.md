@@ -294,6 +294,23 @@ Every import ends with an automatic check and repair pass. This works best on st
 characters, and a small local model will make mistakes. Check the result, and use the **Campaign Doctor** (the 🩺
 beside a campaign) to ask the model to find and propose fixes. You confirm each change before it is saved.
 
+> **Import only works you have the right to use.** A campaign made from a book is for your own use: don't share it,
+> and don't put it in a shared or public repository.
+
+### Where to find free stories
+
+These sites are free and legal to download from. Check each work's own terms.
+
+| Site | What it offers |
+|---|---|
+| [Project Gutenberg](https://www.gutenberg.org) | Public-domain stories as plain text or HTML. No PDFs, and none are needed. |
+| [Standard Ebooks](https://standardebooks.org) | Carefully edited public-domain classics, as EPUB (convert to text or HTML before importing). |
+| [Internet Archive](https://archive.org) | Has PDFs. Take public-domain items only; it also lists copyrighted books for lending, and scan quality varies. |
+| [Baen Free Library](https://www.baen.com/allbooks/category/index/id/2012) | Free modern science fiction and fantasy novels. Still copyrighted: for your own use only. |
+
+A text file or web page is usually better than a scanned PDF: some PDFs have a scrambled or missing text layer and need
+OCR before the importer can read them.
+
 **Have Claude write one.** `CLAUDE_IMPORT.md` explains how to use the Claude skill in `.claude/skills/claude-import`
 to author a complete campaign by hand from a book.
 

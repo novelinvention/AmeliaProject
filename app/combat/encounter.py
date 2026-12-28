@@ -374,6 +374,9 @@ class Combatant:
                 stats["attack_bonus"], stats["damage_dice"], None,
             )
 
+        # An authored attack marked `ranged: true` is a weapon the narration names and treats as a shot.
+        ranged = isinstance(atk_source, dict) and bool(atk_source.get("ranged"))
+
         return cls(
             combatant_id=f"npc_{npc.id}",
             combatant_type="npc",
@@ -387,6 +390,8 @@ class Combatant:
             dex_score=getattr(npc, "dex_score", 10),
             str_score=getattr(npc, "str_score", 10),
             attack_bonus=attack_bonus,
+            weapon_name=str(atk_source.get("name") or "") if ranged else None,
+            weapon_ranged=ranged,
             damage_dice=damage_dice,
             damage_type=damage_type,
             cr=cr,
@@ -649,6 +654,8 @@ class TurnResult:
             # the weapon's name alone (which the model may not reliably
             # recognize as ranged, e.g. an imported or renamed weapon).
             ranged_note = " [RANGED ATTACK]" if self.weapon_ranged else ""
+            if self.weapon_ranged and self.damage_type == "ballistic":
+                ranged_note += " [FIRES BULLETS, not energy bolts]"
             # A Subdue swing: the blow is deliberately pulled to knock the
             # target out, not kill -- a restrained strike, never a shot.
             nl_note = " [NONLETHAL — pulling the blow to subdue, not kill]" if self.nonlethal_attack else ""

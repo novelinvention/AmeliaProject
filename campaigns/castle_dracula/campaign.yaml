@@ -1056,3 +1056,22 @@ refusals:
   say: 'The drop is a thousand feet of sheer rock. You draw back: that way is death.'
 - match: ^\s*i\s+(search|look|feel|hunt|find|take|grab|pick up)\b.*\bkey\b
   say: You search carefully, but there is no key to be found here.
+# the wrap-up screen shown when the story is finished
+ending:
+  text: |
+    Jonathan Harker did not die on the castle wall. He climbed down, escaped, and was found far away, ill with
+    brain fever, and nursed by the sisters of a hospital in Buda-Pesth. Mina went to him there, and they were
+    married.
+
+    By then the Count had reached England, carried in his boxes of earth. Mina's friend Lucy grew pale and died,
+    and rose again to prey on children, until Professor Van Helsing led her friends to give her rest. Harker's
+    journal told them what they were fighting. They found the boxes one by one and made them useless to him, so
+    the Count struck at Mina, and began to make her his own.
+
+    Dracula fled for home in the last of his boxes. The hunters followed by sea, by river and by land, with Mina
+    guiding them through the bond he had forced upon her. They overtook the cart below the castle as the sun was
+    going down. Harker's great knife swept through the Count's throat as Quincey Morris's blade plunged into his
+    heart, and before their eyes the body crumbled into dust.
+
+    Mina was free, the mark gone from her forehead. Quincey Morris died of his wounds, happy to have seen it.
+    Years later the Harkers gave his name to their son.

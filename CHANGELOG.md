@@ -24,6 +24,11 @@
   scenes are clearer.
 - A new typeface choice for story themes: Baskerville (Libre Baskerville, SIL Open Font License).
 - A story can carry a dedication, shown at the foot of its About page.
+- Every story now has an ending: finish it and "See how it ends" tells the book's finale, read aloud if you like, then
+  points to new campaigns and to creating your own.
+- The book cover shows again in the About window.
+- A weapon that fires bullets is narrated as one, and Start Combat is hidden in rooms where no fight is possible.
+- A story character can be called by a nickname or a title, and the hero's own lines from the book are kept.
 
 ## 0.0.5 technology preview (2026-12-27)
 

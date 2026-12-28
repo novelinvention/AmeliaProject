@@ -74,6 +74,9 @@ def load_art_manifest(template_name: str | None, campaigns_path: str = "campaign
     }
     if isinstance(monsters, dict) and monsters:        # creature pictures, keyed by the creature's name as a slug
         out["monsters"] = monsters
+    cover = data.get("cover") if isinstance(data.get("cover"), str) else "cover.png"   # About and ending screens
+    if (art_dir / cover).is_file():
+        out["cover"] = cover
     return out
 
 

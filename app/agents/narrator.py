@@ -886,13 +886,16 @@ class NarratorAgent:
                               player_action: str, encounter_here: bool) -> str:
         """"<Someone> is not here." when the action speaks to a person who is not in the room, else ''."""
         from app.world.absent_addressed import (
-            absent_addressed, as_typed, not_here_reply, suit_ai_name, unknown_addressed,
+            absent_addressed, as_typed, not_here_reply, suit_ai_name, unknown_addressed, yaml_aliases,
         )
         from app.world.npc_identity import resolve_display_names
         who = ""
         async with get_db() as db:
             ai = await suit_ai_name(db, campaign_id)
-            gone = absent_addressed(all_npcs, npcs_here, player_action, skip=ai)
+            async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
+                _set = await cur.fetchone()
+            other = yaml_aliases(json.loads((_set["settings"] if _set else "") or "{}").get("template_name"))
+            gone = absent_addressed(all_npcs, npcs_here, player_action, skip=ai, aliases=other)
             if gone:
                 npc = next(n for n in all_npcs if n.name == gone)
                 who = as_typed(player_action, gone, getattr(npc, "appearance", ""))
@@ -2191,6 +2194,11 @@ class NarratorAgent:
                     roll_decision = await self.rules_agent.analyse_action(
                         player_action, character
                     )
+                # Only a fantasy story has magic to know about: elsewhere that check is plain investigation.
+                if str(roll_decision.get("skill") or "").lower() == "arcana":
+                    async with get_db() as _gdb:
+                        if await get_campaign_genre(_gdb, campaign_id) != "fantasy":
+                            roll_decision["skill"] = "Investigation"
                 # An attack typed outside a fight hurts no one, so it gets no hit-or-miss roll.
                 if roll_decision.get("requires_roll") and roll_decision.get("roll_type") != "attack":
                     dice_struct = self._execute_roll(roll_decision, character)
@@ -6235,7 +6243,9 @@ def npc_name_aliases(name: str, appearance: str = "") -> list[str]:
     out: list[str] = []
     if name:
         parts = [p for p in re.split(r"[\s,]+", name.lower()) if len(p) > 2 and p not in _NAME_PARTICLES]
-        out = [name.lower(), *parts]
+        words = name.lower().split()
+        # "Captain Tomas" for Captain Tomas Pinto Rositor: the opening words of a long name, said together
+        out = [name.lower(), *parts, *(" ".join(words[:i]) for i in range(2, len(words)))]
     app = (appearance or "").strip().lower()
     if app:
         toks = [
@@ -7948,15 +7958,18 @@ _SCRIPT_LINE_RE = re.compile(r"^\s*(?:\{\{L\d+\}\}\s*)?(?P<who>[A-Z][^\n:]*?)(?P
 def keep_book_lines(text: str, script: str) -> str:
     """The reply to the exchange that completes a step has the book's lines word for word. A small model told so still
     splices them with lines from earlier turns; when any line is not there as written, the book's lines ARE the reply."""
-    lines = [(m.group("who").strip(), re.sub(r"\{\{L\d+\}\}", "", m.group("q")).strip())
-             for m in _SCRIPT_LINE_RE.finditer(script or "") if not m.group("pc")]
+    every = [(m.group("who").strip(), bool(m.group("pc")), re.sub(r"\{\{L\d+\}\}", "", m.group("q")).strip())
+             for m in _SCRIPT_LINE_RE.finditer(script or "")]
+    lines = [(who, q) for who, pc, q in every if not pc]
     bare = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
     said = f" {bare(text or '')} "
     # Speech with nobody named anywhere ('"..." "..."') is a splice too, even with the book's line inside it.
     named = bare(re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', " ", text or ""))
     if not lines or (named and all(f" {bare(q)} " in said for _, q in lines)):
         return text
-    return "\n\n".join(f'"{q[:-1] + "," if q.endswith(".") else q}" {who} says.' for who, q in lines)
+    # The hero's lines go in too ("you say"): without them the others answer questions nobody asked.
+    return "\n\n".join(f'"{q[:-1] + "," if q.endswith(".") else q}" ' + ("you say." if pc else f"{who} says.")
+                       for who, pc, q in every)
 
 
 _LABEL_HEAD = re.compile(r"^\s*(?:\{\{L\d+\}\}\s*)?(?:[A-Z][^\n:\"“]{0,40}?(?: \([^)]*\))?\s+(?:says?|said)\s*[:,]?\s*)?(?:\{\{L\d+\}\}\s*)?", re.I)

@@ -978,6 +978,27 @@
   </div>
 </div>
 
+<!-- The wrap-up of a finished story (static/js/ending.js) -->
+<div class="modal-overlay hidden" id="ending-modal">
+  <div class="modal-box ending-box">
+    <p class="ending-kicker">The end</p>
+    <img id="ending-cover" class="hidden" alt="Book cover">
+    <h2 id="ending-title"></h2>
+    <p id="ending-note" class="ending-note"></p>
+    <div id="ending-text"></div>
+    <div class="btn-row" id="ending-read-row"><button class="btn btn-secondary" id="ending-read">🔊 Read to me</button></div>
+    <div class="ending-next">
+      <h3>What next?</h3>
+      <p id="ending-repo-line">Check the <a id="ending-repo" target="_blank" rel="noopener noreferrer">Amelia Project page on GitHub</a> for new and updated campaigns.</p>
+      <p>You can also create your own: open <b>Campaigns</b>, then <b>Create your own campaign</b>.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeEnding()">Close</button>
+      <button class="btn btn-primary" onclick="closeEnding(); openCampaignModal()">Campaigns</button>
+    </div>
+  </div>
+</div>
+
 <!-- Book title/info page (story-mode campaigns only) -->
 <div class="modal-overlay hidden" id="book-info-modal">
   <div class="modal-box" style="width:560px">
@@ -1095,6 +1116,7 @@
 <script>window.__ASSET_V = "{{ asset_v | default('') }}";</script>
 <script src="/static/js/credits.js?v={{ asset_v | default('') }}"></script>
 <script src="/static/js/app.js?v={{ asset_v | default('') }}"></script>
+<script src="/static/js/ending.js?v={{ asset_v | default('') }}"></script>
 <script src="/static/js/builder.js?v={{ asset_v | default('') }}"></script>
 <script src="/static/js/music.js?v={{ asset_v | default('') }}"></script>
 <script src="/static/js/tour.js?v={{ asset_v | default('') }}"></script>

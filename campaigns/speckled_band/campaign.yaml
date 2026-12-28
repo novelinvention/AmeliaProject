@@ -1354,3 +1354,23 @@ theme:
     text-primary: '#efe3c6'
     text-muted: '#a8946e'
     text-dim: '#6b5a3e'
+# the wrap-up screen shown when the story is finished
+ending:
+  text: |
+    In the black silence of Helen Stoner's room there came a soft hiss, like steam from a kettle. Holmes sprang
+    up, struck a match, and lashed furiously at the bell-rope with his cane. A low whistle sounded, and a moment
+    later a terrible cry rang from the room next door.
+
+    Holmes and Watson found Dr. Grimesby Roylott in his chair beside the open iron safe, the long whip across his
+    lap. Bound round his brow was a yellow band with brownish speckles. It moved. It was a swamp adder, the
+    deadliest snake in India, and the doctor had died within seconds of its bite. Holmes noosed the creature with
+    the whip, threw it into the safe and shut the door.
+
+    Helen Stoner was taken by the morning train into the care of her aunt at Harrow. After a slow inquiry, the law
+    concluded that the doctor had met his fate while carelessly playing with a dangerous pet.
+
+    On the journey home Holmes explained the rest. The dead girl's words about a speckled band had first led him
+    to suspect the gipsies. The dummy bell-rope, the ventilator and the bed clamped to the floor showed him the
+    truth: a bridge for something to crawl down in the night. The doctor had trained the snake with milk and
+    called it back with a whistle before morning. By driving it back through the ventilator, Holmes had turned it
+    upon its own master, and he said that he could not feel it would weigh very heavily on his conscience.

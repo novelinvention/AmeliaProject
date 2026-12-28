@@ -4495,6 +4495,7 @@ async function refreshStoryProgress() {
       setTimeout(() => el.classList.remove("advanced"), 3500);
     }
     _lastStoryDone = p.done;
+    if (p.done >= p.total && !state.streaming) offerEnding();
   } catch {
     el.classList.add("hidden");
   }
@@ -5551,6 +5552,12 @@ async function _checkArrivalMessage(locationId) {
   } catch { /* a nicety: never block play */ }
 }
 
+// The manual Start Combat button, left out in a room where the server would refuse a fight anyway (`no_combat`).
+function _showCombatStart() {
+  const here = (state.locations || []).find(l => l.location_id === state.character?.current_location);
+  $("combat-start-btn").style.display = here?.state?.no_combat ? "none" : "";
+}
+
 function renderLocationPanel() {
   if (state.character && state.character.current_location && state.character.current_location !== _arrivalCheckedFor) {
     _arrivalCheckedFor = state.character.current_location;
@@ -5579,6 +5586,7 @@ function renderLocationPanel() {
     return;
   }
   _lastLocationRefetchFor = null;
+  if (typeof combatState === "undefined" || !combatState.encounter) _showCombatStart();
   if (_stickyExit.room && _stickyExit.room !== currentId) clearStickyExit();   // moved on some other way
   // The room you are standing in has been visited, however you got here. state.locations is only reloaded now and
   // then, so mark it here too -- otherwise walking back out shows the room you just left as unexplored.
@@ -7550,7 +7558,7 @@ async function resumeActiveCombat() {
   } catch {
     // No active encounter for this session -- the normal case.
     combatState.encounter = null;
-    $("combat-start-btn").style.display = "";
+    _showCombatStart();
   }
 }
 
@@ -7650,7 +7658,7 @@ function renderCombatTracker(encounter) {
   }
   if (!encounter) {
     $("combat-tracker").classList.add("hidden");
-    $("combat-start-btn").style.display = "";
+    _showCombatStart();
     $("combat-flee-btn").style.display = "none";
     _resetAutobattle();
     return;

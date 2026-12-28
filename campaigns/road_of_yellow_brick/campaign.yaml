@@ -2436,3 +2436,22 @@ refusals:
 - match: ^\s*i\s+(wear|put on|use)\b.*\bcap\b
   unless_item: Golden Cap
   say: You don't have the Golden Cap.
+# the wrap-up screen shown when the story is finished
+ending:
+  text: |
+    At last Dorothy and her friends stood before Glinda, the Good Witch, on her throne of rubies. In return for
+    the Golden Cap, Glinda promised each of them a way home.
+
+    The Winged Monkeys would carry the Scarecrow back to rule the Emerald City, the Tin Woodman to rule the
+    Winkies in the West, and the Cowardly Lion to the grand old forest where the beasts had made him their king.
+    After that the Cap would go to the King of the Monkeys, so that his band would be free for ever.
+
+    As for Dorothy, the Silver Shoes on her feet had held the power to take her home all along. The Scarecrow was
+    glad she had not known it, or he would never have had his brains; the Woodman, his heart; the Lion, his
+    courage.
+
+    Dorothy kissed the Lion and the Woodman, hugged the Scarecrow close, and found she was crying. She took Toto
+    in her arms, knocked her heels together three times, and said, "Take me home to Aunt Em!" In three steps she
+    was tumbling in the grass of the Kansas prairie, in her stocking feet, for the Silver Shoes had been lost in
+    the desert. Uncle Henry's new farmhouse stood before her, and Aunt Em came running out to fold her in her
+    arms. Dorothy was so glad to be at home again.

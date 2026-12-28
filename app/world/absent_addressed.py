@@ -10,6 +10,9 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
+
+import yaml
 
 _ADDRESS_VERBS = (r"(?:ask|tell|order|command|demand|beg|request|question|call (?:out )?(?:to|for)|greet|thank|hug|hail|"
                   r"(?:speak|talk|chat) (?:to|with)|chat up|say (?:hello |hi |goodbye )?to|reply to|answer|address|"
@@ -48,7 +51,19 @@ def addresses(action: str, aliases: list[str]) -> bool:
     )
 
 
-def absent_addressed(all_npcs: list, npcs_here: list[str], action: str, skip: str = "") -> str:
+def yaml_aliases(template_name: str | None, campaigns_path: str = "campaigns") -> dict[str, list[str]]:
+    """Each character's other names (`aliases:` on the NPC in campaign.yaml: "Doc", "XO"). Never raises."""
+    if not template_name:
+        return {}
+    try:
+        data = yaml.safe_load((Path(campaigns_path) / template_name / "campaign.yaml").read_text()) or {}
+        return {str(n["name"]): [str(a).lower() for a in n["aliases"]] for n in data.get("npcs") or [] if n.get("aliases")}
+    except (OSError, yaml.YAMLError, AttributeError, TypeError, KeyError):
+        return {}
+
+
+def absent_addressed(all_npcs: list, npcs_here: list[str], action: str, skip: str = "",
+                     aliases: dict[str, list[str]] | None = None) -> str:
     """The name of a character the action addresses who is not here (and nobody here is addressed), else ''."""
     from app.agents.narrator import npc_alias_in_text, npc_name_aliases, npcs_named_in_action
     if _FROM_AFAR.search(action or "") or npcs_named_in_action(all_npcs, npcs_here, action):
@@ -60,6 +75,9 @@ def absent_addressed(all_npcs: list, npcs_here: list[str], action: str, skip: st
         name = getattr(n, "name", "")
         if not name or name in here or not getattr(n, "location", "") or name.lower() == (skip or "").strip().lower():
             continue
+        other = (aliases or {}).get(name, [])
+        if other and addresses(action, other):
+            return name
         if not npc_alias_in_text(name, action, getattr(n, "appearance", "")):
             continue
         if addresses(action, npc_name_aliases(name, getattr(n, "appearance", ""))):

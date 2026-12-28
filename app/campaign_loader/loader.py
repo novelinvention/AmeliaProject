@@ -679,6 +679,8 @@ async def load_campaign_from_yaml(
                     campaign_settings["character_classes"] = character_classes
                 if protagonist_class:
                     campaign_settings["protagonist_class"] = protagonist_class
+                if data.get("protagonist_fallback_gear") is False:
+                    campaign_settings["protagonist_fallback_gear"] = False
                 # Story-mode-only (see app/world/chapters.py): ordered chapter
                 # titles, reading order. Presence/description gating below only
                 # does anything for a campaign that sets this -- absent (the

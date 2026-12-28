@@ -103,6 +103,9 @@ async def create_character(data: CharacterCreate, request: Request):
             settings = json.loads(row["settings"] or "{}") if row else {}
             starting_equipment = list(settings.get("protagonist_starting_equipment") or [])
 
+            # A story whose hero carries no weapon or armour says so (`protagonist_fallback_gear: false`).
+            add_fallback = settings.get("protagonist_fallback_gear") is not False
+
             # Genre-appropriate fallback weapon when nothing usable came out
             # of import-time generation (tools/import_adventure.py's
             # generate_protagonist_starting_equipment can legitimately
@@ -116,7 +119,7 @@ async def create_character(data: CharacterCreate, request: Request):
             # cached settings["genre"]), so the fallback can actually match
             # a modern/sci-fi/horror campaign instead of always being a
             # fantasy blade.
-            if not any(
+            if add_fallback and not any(
                 isinstance(spec, dict) and spec.get("item_type") == "weapon"
                 for spec in starting_equipment
             ):
@@ -132,7 +135,7 @@ async def create_character(data: CharacterCreate, request: Request):
             # generate_protagonist_starting_equipment rarely returns armour
             # (the source text names a signature blade far more often than a
             # cuirass), so fall back to class/genre-appropriate protection.
-            if not any(
+            if add_fallback and not any(
                 isinstance(spec, dict) and spec.get("item_type") == "armor"
                 for spec in starting_equipment
             ):

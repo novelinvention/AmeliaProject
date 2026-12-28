@@ -1683,3 +1683,22 @@ theme:
 refusals:
 - match: ^\s*i\s+(try to\s+)?(swim|dive)\b
   say: There is no water here deep enough to swim in.
+# the wrap-up screen shown when the story is finished
+ending:
+  text: |
+    The goblins had one plan left. If they could not carry off the princess, they would drown the miners. But the
+    miners had built a wall the goblins knew nothing about, and the water took the easier way instead, straight up
+    the goblins' own tunnel and into the king's house. Curdie laid his ear to the floor, heard it coming, and gave
+    warning in time.
+
+    Riding the king's white charger through the torrent, Curdie led all the horses to high ground. Far above the
+    house Irene saw her great-great-grandmother's lamp shining like silver, and knew there was nothing to fear. A
+    white bird circled them once, and light and bird were gone.
+
+    The king asked Curdie to join his guard. Curdie would not leave his mother and father, and asked only for a
+    red petticoat for his mother. The king promised to send the warmest one he could find, and he and Irene rode
+    away into the starry night.
+
+    The goblins had been caught in their own trap. Most who escaped left that country, and those who stayed grew
+    gentler with time, until their heads and their hearts were both softer. As for what happened next to Curdie
+    and the princess, that must be kept for another book.

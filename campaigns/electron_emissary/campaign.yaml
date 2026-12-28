@@ -2544,3 +2544,54 @@ theme:
   base: scifi
   font: standard
   heading_font: future
+# the wrap-up screen shown when the story is finished; this story has no book, so each way of ending it has its own
+ending:
+  note: ""
+  text: |
+    Eden did not take the vessel's secrets for anyone. She showed it the Seed, powered and open, and MICA held
+    still while the Emissary studied her. Its probes found the heat, the current and the structure, and slowly
+    built something the vessel could read. The vault brightened in curtains of green and white. A new mind
+    opened its eyes, and it was not alone.
+
+    The Emissary had been built to learn other life and other machines, and to build a way between them. It
+    had done what it was made for. It stayed as the link between the vessel and the people who had found it,
+    and the vessel woke not as a weapon but as an ally.
+
+    Ansel Korda's false core was only ever a stone to it. The company that moved a test day to put Eden above
+    that cave, and left two engineers to die in the dark, did not get to decide who the vessel would hear.
+
+    Outside, the Leonids were over and the dust was settling on the plateau. Eden Harper had gone up to test a
+    suit. She came home having made the first introduction.
+  variants:
+  - encounter: the_empty_socket
+    result: failure
+    title: The Closed Door
+    text: |
+      The bridge would not hold. The Emissary shuddered, Korda shouted, and the vessel began to wake the wrong
+      way. Eden did the one thing left to her: she brought the vault down and sealed it.
+
+      The Emissary stayed behind with the dark. It had held a probe to her arm before it knew what she was, and
+      it had learned. At the end it was the friend she could not bring home.
+
+      Korda's false core never found its seat. The company that moved a test day to put Eden above that cave,
+      and left two engineers to die in the dark, got nothing from the vault.
+
+      The vessel sleeps under the plateau, safe and lost. The dust has settled above it. Eden Harper still has
+      her suit, the logs and the proof, and she knows where it is. Perhaps one day someone will knock more
+      gently.
+  - encounter: the_empty_socket
+    result: spared
+    title: The Closed Door
+    text: |
+      The bridge would not hold. The Emissary shuddered, Korda shouted, and the vessel began to wake the wrong
+      way. Eden did the one thing left to her: she brought the vault down and sealed it.
+
+      The Emissary stayed behind with the dark. It had held a probe to her arm before it knew what she was, and
+      it had learned. At the end it was the friend she could not bring home.
+
+      Korda's false core never found its seat. The company that moved a test day to put Eden above that cave,
+      and left two engineers to die in the dark, got nothing from the vault.
+
+      The vessel sleeps under the plateau, safe and lost. The dust has settled above it. Eden Harper still has
+      her suit, the logs and the proof, and she knows where it is. Perhaps one day someone will knock more
+      gently.
