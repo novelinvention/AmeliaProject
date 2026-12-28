@@ -1,0 +1,70 @@
+{
+  "covers": {
+    "cover": {
+      "prompt": "Original Victorian mystery book cover painting, vertical composition, the top third plain dark night sky, below it an old grey stone manor house with one single window glowing yellow, in the foreground a long thick bell rope hanging with a yellow speckled snake coiled around it, deep blue-green and gold, ominous and elegant, dark calm ground in the bottom tenth, clean unsigned picture",
+      "negative": "text, letters, watermark, signature, people, gore, nudity"
+    }
+  },
+  "locations": {
+    "baker_street": {
+      "prompt": "a Victorian London bachelor sitting-room in the early morning, a lit coal fire with a steel poker, two armchairs, a writing desk with papers, a tall window with a chair beside it. Original Victorian book illustration in oil paint, painted edge to edge, England 1883, fine careful detail, muted rich colours, a mood of mystery. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light"
+    },
+    "doctors_commons": {
+      "prompt": "a quiet Victorian records office, tall wooden shelves of big bound ledgers, a clerk's high desk with inkwell and papers, pale daylight from a tall window. Original Victorian book illustration in oil paint, painted edge to edge, England 1883, fine careful detail, muted rich colours, a mood of mystery. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light"
+    },
+    "surrey_lane": {
+      "prompt": "A wooden stile in a hedge beside a country lane in early spring, a footpath across green fields, far away on a wooded hill the small grey gables of an old mansion. Victorian oil painting, 1883.",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light, cottage, red brick, house in foreground"
+    },
+    "lawn": {
+      "prompt": "A low two storey ancient grey stone manor house, tall central block with two long curved wings, one wing ruined with boarded windows and collapsed roof, wooden scaffolding at one end, rough unmown lawn. Victorian oil painting, 1883.",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light, ivy, tall town house, neat garden"
+    },
+    "corridor": {
+      "prompt": "Short narrow whitewashed hallway seen from the side, a plain white wall with exactly three closed brown wooden doors evenly spaced, wooden floor, one oil lamp. Victorian oil painting.",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light, long perspective, many doors, arches, open door, pictures"
+    },
+    "julias_room": {
+      "prompt": "Close view of an old brown oak panelled bedroom wall: a small black iron ventilation grille near the ceiling, a thick red velvet bell pull cord hanging straight down from just above the grille to the pillow of a narrow white bed. Victorian oil painting.",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light, window, curtains, chandelier, pulley, lamp, cupboard in front of bed"
+    },
+    "roylott_room": {
+      "prompt": "A huge black iron safe with a white saucer of milk on top stands in a plain bare bedroom, a canvas camp bed and a wooden chair. Victorian oil painting, 1883.",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light, bookshelves covering walls, ornate"
+    },
+    "helen_old_room": {
+      "prompt": "a bare old country bedroom with a ragged hole broken through the end wall, stone rubble and dust on the floor, heavy wooden window shutters, a covered bed. Original Victorian book illustration in oil paint, painted edge to edge, England 1883, fine careful detail, muted rich colours, a mood of mystery. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light"
+    },
+    "crown_inn": {
+      "prompt": "an upstairs room of an old English country inn at dusk, a window looking out on heavy iron park gates and dark trees with a distant manor house, a wooden table and two chairs, one candle. Original Victorian book illustration in oil paint, painted edge to edge, England 1883, fine careful detail, muted rich colours, a mood of mystery. Completely deserted and unoccupied scene, only the place and its objects, clean unsigned picture filling the whole frame",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light"
+    },
+    "vigil_room": {
+      "prompt": "Pitch black bedroom at night, a thin beam of yellow light from a small square vent high on the wall falls on a hanging thick rope and the edge of a white bed. Everything else black darkness. Victorian oil painting, 1883.",
+      "negative": "text, letters, watermark, signature, people, person, figure, gore, nudity, modern objects, electric light, window, daylight, bright, lamps, chandelier, pictures"
+    }
+  },
+  "monsters": {
+    "swamp_adder": {
+      "prompt": "a single snake, a yellow adder with brown speckles, squat diamond-shaped head and puffed neck, reared up and hissing, whole snake visible, plain dark background. Original Victorian book illustration in oil paint, painted edge to edge, England 1883, fine careful detail, muted rich colours, a mood of mystery",
+      "negative": "text, watermark, people, hands, two heads, gore"
+    }
+  },
+  "npcs": {
+    "Sherlock Holmes": {
+      "prompt": "full length standing portrait of a lean clean-shaven Victorian gentleman of thirty, bare head, dark swept back hair, sharp nose, long grey frock coat and waistcoat, hands clasped behind his back, colour oil painting",
+      "negative": "text, watermark, photo, monochrome, moustache, beard, hat, bag, cane, whip, cord, rope, sitting"
+    },
+    "Dr. Watson": {
+      "prompt": "full length standing portrait of a sturdy Victorian doctor of thirty with a neat small moustache, brown tweed three piece suit, arms at his sides, colour oil painting",
+      "negative": "text, letters, watermark, photo, monochrome, sepia, sitting, chair, cropped, beard"
+    },
+    "Dr. Grimesby Roylott": {
+      "prompt": "full length standing portrait of a huge broad-shouldered furious old man, red-yellow sunburnt wrinkled face, hooked nose, scowling, black top hat, long black frock coat, leather gaiters, gripping a riding crop, colour oil painting",
+      "negative": "text, letters, watermark, photo, monochrome, sepia, sitting, chair, cropped, white beard, gentle, smiling"
+    }
+  }
+}

@@ -1,0 +1,1200 @@
+schema_version: 2
+name: The Speckled Band
+author: Arthur Conan Doyle
+author_url: https://www.gutenberg.org/ebooks/1661
+author_url_label: Read the original at Project Gutenberg
+cover_title: The Speckled Band
+cover_author: a Sherlock Holmes story by Arthur Conan Doyle
+dedication: Dedicated to the loving memory of Bonnie Walter
+foreword: Adapted for the Amelia Project from "The Adventure of the Speckled Band" in Arthur Conan Doyle's The Adventures
+  of Sherlock Holmes, which is in the public domain in the United States. A murder mystery with some frightening
+  moments.
+description: A terrified young woman calls at Baker Street. Her sister died in a locked room, speaking of a speckled
+  band, and now she has heard the same whistle in the night.
+setting: 'London and the Surrey countryside in April 1883: rooms in Baker Street, a decaying manor house at Stoke
+  Moran and the inn across from it.'
+tone: 'a Victorian detective mystery: observant and precise, with mounting dread'
+genre: historical
+open_chapter_exits: true
+trading_post: false
+narrator_tools_off:
+- move_npc
+- npc_follows
+- npc_stays
+- create_item
+- create_npc
+- reveal_clue
+- give_item
+- take_item
+- alter_npc
+- kill_npc
+- move_item
+starting_location: baker_street
+protagonist_name: Sherlock Holmes
+auto_loot: false
+story_hook: You come to the Baker Street rooms on the morning a veiled young woman arrives in terror.
+protagonist_class: Ranger
+character_classes:
+- archetype: Ranger
+  name: Consulting Detective
+  description: Reads small signs that others pass over.
+- archetype: Cleric
+  name: Medical Man
+  description: Steady, practical and good in a crisis.
+- archetype: Fighter
+  name: Old Soldier
+  description: Keeps a cool head when there is danger.
+- archetype: Rogue
+  name: Inquiry Agent
+  description: Quick and quiet, and at home in places not meant for visitors.
+- archetype: Bard
+  name: Chronicler
+  description: Gets people talking and remembers what they say.
+protagonist_starting_equipment:
+- name: Walking Cane
+  description: A long thin cane.
+  item_type: weapon
+  properties:
+    damage_dice: 1d6
+    damage_type: bludgeoning
+- name: Magnifying Lens
+  description: Your pocket lens.
+  properties: {}
+- name: Box of Matches
+  description: Matches and the stump of a candle.
+  properties: {}
+- name: Town Coat
+  description: A good warm coat.
+  item_type: armor
+  properties:
+    armor_class: 12
+    armor_type: light
+    max_dex_bonus: null
+    strength_req: 0
+    item_type: armor
+chapters:
+- The Client
+- Stoke Moran
+- The Night Vigil
+- The Speckled Band
+- The Doctor's Chamber
+chapter_starting_locations:
+  Stoke Moran: surrey_lane
+  The Night Vigil: crown_inn
+chapter_transitions:
+  Stoke Moran: You catch a train at Waterloo for Leatherhead and hire a trap at the station inn. It is a perfect
+    spring day as you drive through the Surrey lanes.
+  The Night Vigil: You leave the house before the doctor can return and engage rooms at the Crown Inn. At dusk you
+    see Roylott drive home.
+  The Speckled Band: Shoes in hand, you make ready to climb in at the open window. The hours of waiting begin.
+  The Doctor's Chamber: The cry dies away into silence. You light the lamp. Whatever has happened lies in the doctor's
+    chamber.
+glossary:
+- terms:
+  - dog-cart
+  - dog cart
+  means: A small, light cart pulled by one horse.
+- terms:
+  - trap
+  means: A light two-wheeled carriage.
+- terms:
+  - stile
+  means: Steps for climbing over a fence or wall.
+- terms:
+  - doctors' commons
+  - doctors commons
+  means: A place in London where wills were kept.
+- terms:
+  - ventilator
+  means: A small opening in a wall to let air through.
+- terms:
+  - bell-pull
+  - bell-rope
+  - bell rope
+  means: A cord pulled to ring a bell for a servant.
+- terms:
+  - dark-lantern
+  - dark lantern
+  means: A lantern with a shutter that can hide its light.
+- terms:
+  - hasp
+  means: A metal fastening for a window or door.
+- terms:
+  - gipsies
+  - gypsies
+  means: The story's old word for travelling Romany people.
+locations:
+- id: baker_street
+  name: The Baker Street Sitting-Room
+  type: indoor
+  chapter: The Client
+  description: The sitting-room you share with Watson in Baker Street. A fire has been lit against the chill of
+    an early April morning, and a chair stands by the window.
+  connections:
+    west: doctors_commons
+    east: surrey_lane
+  dm_notes: Early April 1883, a quarter past seven and later. Mrs. Hudson has lit the fire.
+  prose:
+    arrival: The sitting-room you share with Watson in Baker Street. A fire has been lit against the chill of an
+      early April morning, and a chair stands by the window.
+    return: You are back at The Baker Street Sitting-Room. Your desk, which locks, holds your case-book.
+    look: Your desk, which locks, holds your case-book. Chairs are drawn up about the fire, and a poker stands in
+      the fireplace.
+    listen: The coals crackle, and the first traffic of the morning sounds faintly from the street.
+    examine: The desk is kept locked. The poker is solid steel, made to last.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - The fire settles in the grate.
+    - A cab rattles past in the street below.
+  nudge: Your visitor is frightened. Ask her what has happened.
+  hint_more: 'Say: "Miss Stoner, what has frightened you?"'
+- id: doctors_commons
+  name: The Wills Office at Doctors' Commons
+  type: indoor
+  chapter: The Client
+  description: An office in Doctors' Commons where wills are kept and may be read.
+  connections:
+    east: baker_street
+  dm_notes: Holmes reads the will of Roylott's late wife and works out what the investments now bring.
+  prose:
+    arrival: An office in Doctors' Commons where wills are kept and may be read.
+    return: You are back at The Wills Office at Doctors' Commons. Desks and shelves of bound records, where a person
+      with patience may look up any will.
+    look: Desks and shelves of bound records, where a person with patience may look up any will.
+    listen: Pens scratch and pages turn in a dry hush.
+    examine: The records are copied out in careful clerks' hands and filed by name and year.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - A page turns somewhere.
+    - A clerk's stool scrapes on the boards.
+  nudge: The mother's will is on record here. Take your notes on it.
+  hint_more: Press Take beside the Notes on the Will.
+- id: surrey_lane
+  name: The Surrey Lane at the Stile
+  type: outdoor
+  chapter: Stoke Moran
+  description: A lovely Surrey lane under a bright sun and a few fleecy clouds. A stile leads to a footpath over
+    the fields, and across the meadows a heavily timbered park slopes up to the grey gables of a very old mansion.
+  connections:
+    west: baker_street
+    east: crown_inn
+    north: lawn
+  dm_notes: Early afternoon. They came by train from Waterloo to Leatherhead and by trap from the station inn.
+  prose:
+    arrival: A lovely Surrey lane under a bright sun and a few fleecy clouds. A stile leads to a footpath over the
+      fields, and across the meadows a heavily timbered park slopes up to the grey gables of a very old mansion.
+    return: You are back at The Surrey Lane at the Stile. The hedges are throwing out their first green shoots.
+    look: The hedges are throwing out their first green shoots. A village shows as a cluster of roofs some way off,
+      and the footpath runs north from the stile towards the house.
+    listen: Birds in the hedges, and now and then wheels on the road.
+    examine: The stile is worn smooth by many boots. The earth is moist and smells of spring.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - A breeze stirs the new leaves.
+    - Cloud shadows cross the meadows.
+  nudge: Your client has come to meet you. Greet her.
+  hint_more: 'Say: "Good afternoon, Miss Stoner. Take us to the rooms."'
+- id: lawn
+  name: The Lawn of Stoke Moran Manor
+  type: outdoor
+  chapter: Stoke Moran
+  description: An ill-trimmed lawn before a house of grey, lichen-blotched stone, with a high central block and
+    two curving wings like the claws of a crab. Scaffolding stands against the end wall of one wing.
+  connections:
+    south: surrey_lane
+    north: corridor
+    west: vigil_room
+  dm_notes: The window nearest the main building is Roylott's, the middle one Julia's (where Helen now sleeps),
+    the far one Helen's old room.
+  prose:
+    arrival: An ill-trimmed lawn before a house of grey, lichen-blotched stone, with a high central block and two
+      curving wings like the claws of a crab. Scaffolding stands against the end wall of one wing.
+    return: You are back at The Lawn of Stoke Moran Manor. One wing has boarded windows and a roof partly caved
+      in.
+    look: One wing has boarded windows and a roof partly caved in. In the other, three bedroom windows open on to
+      the lawn, each with heavy shutters. Clumps of laurel grow nearby.
+    listen: Rooks call from the park trees.
+    examine: The stone-work of the end wall has been broken into, but there is little sign that it needed repair.
+      The old park wall has gaps in it.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - The laurels rustle.
+    - A rook flaps over the roof.
+  nudge: Study the three windows. Ask your client about the shutters.
+  hint_more: 'Say: "Miss Stoner, would you bar your shutters so that I may test them?"'
+- id: corridor
+  name: The Whitewashed Corridor
+  type: indoor
+  chapter: Stoke Moran
+  description: A whitewashed corridor from which three bedrooms open. Its windows are very small, too narrow for
+    anyone to pass through.
+  connections:
+    south: lawn
+    north: julias_room
+    west: roylott_room
+    east: vigil_room
+  dm_notes: There is no way between the three bedrooms except by this corridor.
+  prose:
+    arrival: A whitewashed corridor from which three bedrooms open. Its windows are very small, too narrow for anyone
+      to pass through.
+    return: You are back at The Whitewashed Corridor. Three doors, side by side.
+    look: Three doors, side by side. A lamp hangs to light the passage.
+    listen: Your steps sound loud between the bare walls.
+    examine: The whitewash is old. Each door has a lock of its own.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - A board creaks.
+    - A draught stirs along the passage.
+- id: julias_room
+  name: The Middle Bedroom
+  type: indoor
+  chapter: Stoke Moran
+  description: A homely little room with a low ceiling and a gaping fireplace. A narrow bed with a white counterpane
+    stands in one corner, a brown chest of drawers in another, and a dressing-table beside the window. A thick bell-rope
+    hangs down beside the bed, its tassel lying on the pillow.
+  connections:
+    south: corridor
+    north: helen_old_room
+  dm_notes: Julia died in this room two years ago. The bell-rope is a dummy hooked above the ventilator, which opens
+    into Roylott's room. Do not explain what comes through it.
+  prose:
+    arrival: A homely little room with a low ceiling and a gaping fireplace. A narrow bed with a white counterpane
+      stands in one corner, a brown chest of drawers in another, and a dressing-table beside the window. A thick
+      bell-rope hangs down beside the bed, its tassel lying on the pillow.
+    return: You are back at The Middle Bedroom. Two small wicker chairs, a square of Wilton carpet, and walls panelled
+      in old, worm-eaten brown oak.
+    look: Two small wicker chairs, a square of Wilton carpet, and walls panelled in old, worm-eaten brown oak. High
+      on the wall above the bell-rope is a small ventilator.
+    listen: Very quiet. The old house creaks now and then.
+    examine: The bell-rope is newer than anything else here. The feet of the bed are clamped to the floor.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - A faint smell of strong cigar hangs in the air.
+    - The old panelling creaks.
+  nudge: Something here is newer than the rest. Look at the bell-rope and ask about it.
+  hint_more: 'Say: "Miss Stoner, where does that bell-rope go?" and then ask about the ventilator.'
+- id: roylott_room
+  name: Dr. Roylott's Chamber
+  type: indoor
+  chapter: Stoke Moran
+  description: 'A larger room than the others, but as plainly furnished: a camp-bed with an armchair beside it,
+    a wooden shelf of technical books, a plain wooden chair against the wall, a round table and a large iron safe.'
+  connections:
+    east: corridor
+  dm_notes: A saucer of milk on the safe, a small dog lash tied into a loop on the corner of the bed. Never say
+    what is in the safe.
+  prose:
+    arrival: 'A larger room than the others, but as plainly furnished: a camp-bed with an armchair beside it, a
+      wooden shelf of technical books, a plain wooden chair against the wall, a round table and a large iron safe.'
+    return: You are back at Dr. Roylott's Chamber. The safe is the biggest thing in the room.
+    look: The safe is the biggest thing in the room. The wooden chair stands against the wall shared with the middle
+      bedroom.
+    listen: Silence, and the faint tick of the iron as the room warms.
+    examine: The seat of the wooden chair is marked, as if someone had often stood on it. The room smells of strong
+      Indian cigars.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - The smell of cigar smoke lingers.
+    - Light slides across the iron safe.
+  nudge: Look at the safe and what stands on it. Ask your client about them.
+  hint_more: 'Say: "Miss Stoner, what is in the safe? Do you keep a cat?"'
+- id: helen_old_room
+  name: Miss Stoner's Old Bedroom
+  type: indoor
+  chapter: Stoke Moran
+  description: The third bedroom, where builders have pierced the wall from outside.
+  connections:
+    south: julias_room
+  dm_notes: Holmes does not trouble to examine it. Helen sleeps here on the night of the vigil.
+  prose:
+    arrival: The third bedroom, where builders have pierced the wall from outside.
+    return: You are back at Miss Stoner's Old Bedroom. Broken stone-work and dust by the end wall.
+    look: Broken stone-work and dust by the end wall. The shutters are heavy and old.
+    listen: A little wind finds its way through the broken wall.
+    examine: The damage to the wall looks fresh, and there seems little reason for it.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - Grit trickles from the broken wall.
+    - A shutter creaks.
+- id: crown_inn
+  name: The Crown Inn Upper Room
+  type: indoor
+  chapter: The Night Vigil
+  description: A bedroom and sitting-room on the upper floor of the Crown Inn. From the window you command a view
+    of the manor's avenue gate and of the wing where the family lives.
+  connections:
+    west: surrey_lane
+  dm_notes: Evening. Roylott drives home past the gates at dusk, shouting at the lad who opens them. The signal
+    comes at eleven from the middle window.
+  prose:
+    arrival: A bedroom and sitting-room on the upper floor of the Crown Inn. From the window you command a view
+      of the manor's avenue gate and of the wing where the family lives.
+    return: You are back at The Crown Inn Upper Room. Through the window the heavy iron gates of the avenue, the
+      dark trees, and the roof of the house beyond them.
+    look: Through the window the heavy iron gates of the avenue, the dark trees, and the roof of the house beyond
+      them.
+    listen: Far off, the parish clock marks the quarters.
+    examine: A plain, clean inn room. The window is well placed for watching.
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - The dusk deepens outside.
+    - A chill wind rattles the window.
+  nudge: Watch for the signal, and talk over what you have seen with Watson while you wait.
+  hint_more: 'Say: "Watson, did you notice the ventilator?"'
+- id: vigil_room
+  name: The Dark Bedroom at Night
+  type: indoor
+  chapter: The Speckled Band
+  description: The middle bedroom at night, the shutters closed and the darkness complete. You know where the bed
+    stands, and the chair, and the table.
+  connections:
+    east: lawn
+    west: corridor
+  dm_notes: Total darkness from about eleven until past three.
+  prose:
+    arrival: The middle bedroom at night, the shutters closed and the darkness complete. You know where the bed
+      stands, and the chair, and the table.
+    return: You are back at The Dark Bedroom at Night. Nothing at all can be seen.
+    look: Nothing at all can be seen. The bed is clamped where it was, under the rope and the ventilator.
+    listen: A night-bird cries outside, and far away the parish clock strikes the quarter.
+    examine: 'By touch: the narrow bed, the thick rope, the old panelling.'
+    search_success: You go over the place with care, and your search turns something up.
+    search_empty: You go over the place with care and find nothing new.
+    ambient:
+    - The parish clock booms a quarter.
+    - Something whines, catlike, outside the window.
+  nudge: Sit still and listen. When you hear the hiss, strike a light and attack the rope.
+  hint_more: Choose to strike a match and lash the bell-rope.
+  encounters:
+  - id: swamp_adder
+    trigger: on_enter
+    once: true
+    foes_survive: true
+    creatures:
+    - ref: swamp_adder
+      count: 1
+      name: The Speckled Band
+    behavior: It comes down the bell-rope in the dark. It makes for the bed; struck, it flees back up the rope.
+    situation: Shoes off and shutters closed, you sit on the bed in total darkness, your cane beside you. A light
+      gleams at the ventilator and is gone. There is a smell of hot metal. Then comes a very gentle sound, like
+      a small jet of steam from a kettle, close to the bell-rope.
+    canon_note: Holmes strikes a match and lashes at the bell-pull. The snake goes back through the ventilator and
+      turns on Roylott.
+    book_excerpt:
+      text: a very gentle, soothing sound, like that of a small jet of steam escaping continually from a kettle
+      citation: p. 23
+    alt_approach:
+      name: Strike a match and lash the bell-rope
+      skill: Perception
+      ability: wis
+      dc: 10
+      failure_forces_combat: false
+      success: You spring from the bed, strike a match and lash furiously at the bell-rope with your cane. A low,
+        clear whistle sounds. Then from the next room rises a hoarse, dreadful cry that swells and dies away.
+      failure: The sudden glare dazzles you and your first cut goes wide. You lash again, savagely, and feel the
+        cane strike home. A low, clear whistle sounds, and then from the next room rises a hoarse, dreadful cry
+        that swells and dies away.
+    outcomes:
+      decisive_win: Your cane comes home again and again. The thing writhes away up the rope and through the ventilator.
+        A low whistle, and then from the next room a hoarse, dreadful cry.
+      merciful_or_partial_win: You drive it back up the rope and through the ventilator. From the next room comes
+        a hoarse, dreadful cry.
+      loss_or_flight: You fall back from the bed. The thing slips away up the rope, and from the next room comes
+        a hoarse, dreadful cry.
+bestiary:
+  swamp_adder:
+    name: The Speckled Band
+    size: Tiny
+    type: beast
+    ac: 11
+    hp: 7
+    hit_dice: 2d4
+    speed: 20
+    abilities:
+      str: 4
+      dex: 14
+      con: 10
+      int: 2
+      wis: 10
+      cha: 3
+    cr: 1/4
+    attacks:
+    - name: Strike
+      attack_bonus: 2
+      damage_dice: 1d4
+      damage_type: piercing
+    traits: A yellow snake with brownish speckles. It hisses like steam from a kettle.
+npcs:
+- name: Sherlock Holmes
+  race: Human
+  role: protagonist
+  personality:
+    traits: A consulting detective of rapid, logical deduction, cheery and soothing with a frightened client, unruffled
+      by threats, and grim when he sees wickedness.
+    ideals: He works for love of his art rather than for money.
+    bonds: Dr. Watson, his intimate friend and associate, who shares his rooms in Baker Street.
+    flaws: He can leap to a theory on too little evidence.
+  history: A detective who shares rooms in Baker Street with his friend Dr. Watson. He once helped a Mrs. Farintosh
+    in a case concerning an opal tiara.
+  voice: Polite, precise and quick; 'Pray be precise as to details', 'my dear madam'; dry humour under threat.
+  goals: Find the truth and keep his client alive.
+  secrets: ''
+  location: baker_street
+  hp: 22
+  armor_class: 13
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Dr. Watson
+    description: His intimate friend and associate, trusted with everything.
+    source: p. 2
+    standing: friend
+    known_before_story: true
+    address_as: Watson
+  - npc: Helen Stoner
+    description: A new client who has come to him in terror.
+    source: p. 2
+    standing: stranger
+    known_before_story: false
+    address_as: Miss Stoner
+  - npc: Dr. Grimesby Roylott
+    description: A stranger whose name he knows as that of an old Surrey family.
+    source: p. 4
+    standing: stranger
+    known_before_story: false
+    address_as: Doctor
+  physical_description: a keen-eyed clean-shaven English gentleman of about thirty in a dark Victorian suit and
+    waistcoat, holding a magnifying lens
+- name: Dr. Watson
+  race: Human
+  role: npc
+  personality: A steady, loyal medical man who admires his friend's deductions and does not flinch from danger.
+    He is a man of regular habits.
+  history: Sherlock Holmes's friend, who has shared his rooms in Baker Street as a bachelor and writes up his cases.
+    He owns a revolver.
+  voice: Warm, plain and direct; 'My dear fellow', 'My dear Holmes!'; asks the honest question.
+  goals: Stand by Holmes and see the client safe.
+  secrets: ''
+  location: baker_street
+  hp: 18
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Sherlock Holmes
+    description: His close friend, whose reasoning he admires and whom he follows into danger.
+    source: p. 2
+    standing: friend
+    known_before_story: true
+    address_as: Holmes
+  - npc: Helen Stoner
+    description: A frightened client of his friend's, whom he pities.
+    source: p. 2
+    standing: stranger
+    known_before_story: false
+    address_as: Miss Stoner
+  - npc: Dr. Grimesby Roylott
+    description: A violent stranger he takes to be dangerous.
+    source: p. 11
+    standing: stranger
+    known_before_story: false
+    address_as: Doctor
+  notable_quotes:
+  - text: My dear fellow, I would not miss it for anything.
+    citation: p. 1
+    location: baker_street
+  - text: It seems to me to be a most dark and sinister business.
+    citation: p. 10
+    location: baker_street
+  - text: You speak of danger. You have evidently seen more in these rooms than was visible to me.
+    citation: p. 20
+    location: crown_inn
+  travels_with_player: true
+  physical_description: a sturdy English doctor of about thirty with a neat moustache, brown tweed Victorian suit
+    and waistcoat
+- name: Helen Stoner
+  race: Human
+  role: npc
+  personality: A woman of thirty dressed in black, her face drawn and grey and her hair shot with early white. She
+    is terrified, honest and courteous, and she shields her stepfather.
+  history: Stepdaughter of Dr. Grimesby Roylott, living with him at Stoke Moran. Her twin sister Julia died there
+    two years ago, a fortnight before her wedding. She is now engaged to Percy Armitage, and has an aunt, Miss Honoria
+    Westphail, near Harrow.
+  voice: Low, earnest and formal; long careful sentences; 'Mr. Holmes', 'sir'.
+  goals: Learn what killed her sister and live to be married.
+  secrets: ''
+  location: baker_street
+  hp: 9
+  armor_class: 10
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Sherlock Holmes
+    description: The detective a friend told her of; her last hope.
+    source: p. 3
+    standing: stranger
+    known_before_story: false
+    address_as: Mr. Holmes
+  - npc: Dr. Watson
+    description: Mr. Holmes's friend, before whom she may speak freely.
+    source: p. 2
+    standing: stranger
+    known_before_story: false
+    address_as: Dr. Watson
+  - npc: Dr. Grimesby Roylott
+    description: Her stepfather, whose violence she fears and yet excuses.
+    source: p. 9
+    standing: family
+    known_before_story: true
+    address_as: Dr. Roylott
+  notable_quotes:
+  - text: It is fear, Mr. Holmes. It is terror.
+    citation: p. 2
+    location: baker_street
+  - text: Oh, my God! Helen! It was the band! The speckled band!
+    citation: p. 7
+    location: baker_street
+  - text: He is a hard man, and perhaps he hardly knows his own strength.
+    citation: p. 9
+    location: baker_street
+  - text: He is so cunning that I never know when I am safe from him.
+    citation: p. 14
+    location: lawn
+  location_by_chapter:
+    Stoke Moran: surrey_lane
+    The Night Vigil: helen_old_room
+  scene_locations:
+  - surrey_lane
+  - lawn
+  - julias_room
+  - roylott_room
+  physical_description: a woman of thirty in a black Victorian mourning dress with black lace cuffs and a black
+    veil raised from her face, drawn grey face, frightened eyes, brown hair streaked with premature grey
+- name: Dr. Grimesby Roylott
+  race: Human
+  role: npc
+  personality: A huge old man of immense strength and uncontrollable temper, with a yellow, deeply wrinkled face
+    and a thin, hawk-like nose. He is violent, suspicious and cunning.
+  history: A doctor, the last of the Roylotts of Stoke Moran. He practised in Calcutta, where he beat his butler
+    to death and served a long imprisonment. He keeps a cheetah and a baboon, and lets gipsies camp on his land.
+  voice: Loud, snarling and abrupt; repeats his demands; flings insults such as 'meddler' and 'busybody'.
+  goals: Keep strangers out of his affairs.
+  secrets: He kills by sending a swamp adder through the ventilator and whistling it back. A daughter's marriage
+    would cost him £250 a year.
+  location: baker_street
+  hp: 60
+  armor_class: 12
+  challenge_rating: '1'
+  fate: alive
+  known_from_start: true
+  known_relationships:
+  - npc: Sherlock Holmes
+    description: A meddler he has heard of and means to frighten off.
+    source: p. 12
+    standing: enemy
+    known_before_story: false
+    address_as: Holmes
+  - npc: Helen Stoner
+    description: His stepdaughter, whom he watches and has followed to London.
+    source: p. 11
+    standing: family
+    known_before_story: true
+    address_as: My stepdaughter
+  notable_quotes:
+  - text: I am Dr. Grimesby Roylott, of Stoke Moran.
+    citation: p. 11
+    location: baker_street
+  - text: Don't you dare to meddle with my affairs.
+    citation: p. 12
+    location: baker_street
+  - text: I am a dangerous man to fall foul of! See here.
+    citation: p. 12
+    location: baker_street
+  present_from_order: 4
+  physical_description: a huge broad old man, yellow sunburnt deeply wrinkled face, deep-set eyes, thin hooked nose,
+    black top hat, long black frock coat, high leather gaiters, holding a riding crop
+quests:
+- name: The Lady in Black
+  description: A young woman has arrived at an early hour, shivering with fear.
+  discovered: true
+  stages:
+  - description: At the Baker Street Sitting-Room, ask Helen Stoner what has frightened her.
+    completed: false
+    order: 1
+    chapter: The Client
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - frighten
+      - fear
+      - what
+      - tell
+      - story
+      - happen
+      - help
+      - shiver
+      - matter
+      - trouble
+      at: baker_street
+    dm_notes: ''
+    staging: Helen is shivering with terror; you calm her and ask for the facts. She explains that she lives with
+      her stepfather, Dr. Roylott, a violent man, and that her twin sister Julia died at Stoke Moran two years ago.
+      The scene ends when she has said who she is and that her sister is dead.
+    book_dialogue: 'Helen Stoner says: "It is not cold which makes me shiver."
+
+      Helen Stoner says: "It is fear, Mr. Holmes. It is terror."
+
+      Helen Stoner says: "She died just two years ago, and it is of her death that I wish to speak to you."'
+  - description: At the Baker Street Sitting-Room, ask Helen Stoner about the night her sister Julia died.
+    completed: false
+    order: 2
+    chapter: The Client
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - sister
+      - julia
+      - night
+      - died
+      - death
+      - whistle
+      at: baker_street
+    dm_notes: ''
+    staging: 'She tells it all: Julia asked whether she had heard a low whistle at night; on a wild night came a
+      scream; in the corridor Julia, swaying, cried out about a speckled band and pointed to the doctor''s room.
+      The door had been locked, the shutters barred. The scene ends when the account is finished.'
+    book_dialogue: 'Helen Stoner says: "It was a wild night. The wind was howling outside, and the rain was beating
+      and splashing against the windows."
+
+      Helen Stoner says: "As I opened my door I seemed to hear a low whistle, such as my sister described, and a
+      few moments later a clanging sound, as if a mass of metal had fallen."'
+  - description: At the Baker Street Sitting-Room, ask Helen Stoner about her stepfather and her own engagement.
+    completed: false
+    order: 3
+    chapter: The Client
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - stepfather
+      - roylott
+      - married
+      - marriage
+      - engage
+      - armitage
+      - wrist
+      - hurt
+      - since
+      - last night
+      at: baker_street
+    dm_notes: ''
+    staging: She says she is engaged to Percy Armitage; repairs have forced her into Julia's room, and last night
+      she heard the low whistle. Bruises show on her wrist. She agrees to meet you at Stoke Moran this afternoon.
+      The scene ends when she leaves.
+    book_dialogue: 'Helen Stoner says: "A month ago, however, a dear friend, whom I have known for many years, has
+      done me the honour to ask my hand in marriage."
+
+      Helen Stoner says: "Two days ago some repairs were started in the west wing of the building."'
+    then_tell: Hardly has she gone when the door is dashed open. A huge man fills the doorway, a black top-hat on
+      his head and a hunting-crop swinging in his hand.
+    departs:
+    - npc: Helen Stoner
+      to: surrey_lane
+      text: Miss Stoner drops her thick black veil over her face and glides from the room, promising to meet you
+        at Stoke Moran.
+- name: The Doctor and the Will
+  description: Your client has been followed, and her stepfather has a temper.
+  discovered: false
+  stages:
+  - description: At the Baker Street Sitting-Room, answer the huge man who has burst in, Dr. Grimesby Roylott.
+    completed: false
+    order: 4
+    chapter: The Client
+    advance_when:
+      talked_to: Dr. Grimesby Roylott
+      topic:
+      - roylott
+      - doctor
+      - who
+      - sir
+      - seat
+      - weather
+      - crocus
+      - cold
+      - stoner
+      - holmes
+      - what
+      - door
+      - crop
+      at: baker_street
+    dm_notes: ''
+    staging: He demands to know what Helen has said. Holmes stays cool and talks of the weather and the crocuses.
+      He threatens, bends the steel poker into a curve, and storms out. The scene ends when he has gone.
+    book_dialogue: 'Dr. Grimesby Roylott says: "Which of you is Holmes?"
+
+      Dr. Grimesby Roylott says: "What has she been saying to you?"
+
+      Dr. Grimesby Roylott says: "See that you keep yourself out of my grip."'
+    then_tell: 'The interview gives zest to the matter. Before going further you want to know what Roylott stands
+      to lose: his late wife''s will is on record at Doctors'' Commons.'
+    departs:
+    - npc: Dr. Grimesby Roylott
+      to: off_stage
+      gone: true
+      text: Roylott seizes the poker, bends it into a curve with his huge brown hands, hurls it into the fireplace
+        and strides out. You pick it up and, with a sudden effort, straighten it again.
+  - description: Go to the Wills Office at Doctors' Commons and take your Notes on the Will.
+    completed: false
+    order: 5
+    chapter: Stoke Moran
+    advance_when:
+      has_item: Notes on the Will
+    dm_notes: ''
+    then_tell: Each daughter may claim £250 a year on marrying, out of an income now no more than £750. Roylott
+      has the strongest of motives. With Watson's revolver in his pocket, you drive to Waterloo.
+- name: The House at Stoke Moran
+  description: See the rooms while the doctor is away.
+  discovered: false
+  stages:
+  - description: At the Surrey Lane at the Stile, greet Helen Stoner and tell her of the doctor's visit.
+    completed: false
+    order: 6
+    chapter: Stoke Moran
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - afternoon
+      - hello
+      - greet
+      - miss stoner
+      - doctor
+      - visit
+      - roylott
+      - word
+      - rooms
+      at: surrey_lane
+    dm_notes: ''
+    staging: Early afternoon, out of doors on the footpath. She hurries to meet you, glad. Roylott is in town. She
+      turns white on hearing he followed her. The scene ends as she takes you to the house.
+    book_dialogue: 'Helen Stoner says: "Good heavens!"
+
+      Helen Stoner says: "He is so cunning that I never know when I am safe from him."'
+    departs:
+    - npc: Helen Stoner
+      to: lawn
+      text: Miss Stoner leads the way along the footpath towards the house.
+  - description: At the Lawn of Stoke Moran Manor, ask Helen Stoner about the windows, the shutters and the repairs.
+    completed: false
+    order: 7
+    chapter: Stoke Moran
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - shutter
+      - window
+      - repair
+      - scaffold
+      - wall
+      - room
+      at: lawn
+    dm_notes: ''
+    staging: Early afternoon on the lawn. She shows which window is whose. There was no need for repairs; she thinks
+      it was an excuse to move her. She bars the shutters and Holmes cannot force them from outside. The scene ends
+      when she takes you in by the side door.
+    book_dialogue: 'Helen Stoner says: "There were none. I believe that it was an excuse to move me from my room."'
+    then_tell: She bars the shutters from inside. Try as you will, you cannot force them, and there is no slit for
+      a knife. No one could pass them if they were bolted.
+    departs:
+    - npc: Helen Stoner
+      to: julias_room
+      text: Miss Stoner goes in by the small side door towards the middle bedroom.
+  - description: In the Middle Bedroom, ask Helen Stoner about the bell-rope.
+    completed: false
+    order: 8
+    chapter: Stoke Moran
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - bell
+      - rope
+      - pull
+      - cord
+      - tassel
+      at: julias_room
+    dm_notes: ''
+    staging: It is supposed to ring in the housekeeper's room, but it was put in only two years ago and the sisters
+      never used it. A tug shows it is a dummy, fastened to a hook above the ventilator.
+    book_dialogue: 'Helen Stoner says: "It goes to the housekeeper''s room."
+
+      Helen Stoner says: "Yes, it was only put there a couple of years ago."'
+    then_tell: 'You give the rope a brisk tug. It is a dummy: not even attached to a wire, but fastened to a hook
+      just above the little opening of the ventilator.'
+  - description: In the Middle Bedroom, ask Helen Stoner about the ventilator.
+    completed: false
+    order: 9
+    chapter: Stoke Moran
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - ventilator
+      - opening
+      - vent
+      - bed
+      at: julias_room
+    dm_notes: ''
+    staging: The ventilator is also quite modern, made about the same time as the rope, and it opens into the next
+      room instead of the outer air. The bed is clamped to the floor. Holmes does not say what he concludes. The
+      scene ends when she offers the doctor's room.
+    book_dialogue: 'Helen Stoner says: "That is also quite modern."
+
+      Helen Stoner says: "Yes, there were several little changes carried out about that time."'
+    departs:
+    - npc: Helen Stoner
+      to: roylott_room
+      text: Miss Stoner leads the way into the doctor's own chamber.
+  - description: In Dr. Roylott's Chamber, ask Helen Stoner about the safe and the saucer of milk on it.
+    completed: false
+    order: 10
+    chapter: Stoke Moran
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - safe
+      - saucer
+      - milk
+      - cat
+      - lash
+      - chair
+      at: roylott_room
+    dm_notes: ''
+    staging: The safe holds her stepfather's papers, she believes. There is a saucer of milk on top, though they
+      keep no cat, only a cheetah and a baboon. A small dog lash is tied into a loop. Holmes examines the seat of
+      the chair and keeps his conclusions to himself.
+    book_dialogue: 'Helen Stoner says: "My stepfather''s business papers."
+
+      Helen Stoner says: "No; we don''t keep a cat. But there is a cheetah and a baboon."'
+    departs:
+    - npc: Helen Stoner
+      to: lawn
+      text: Miss Stoner goes out on to the lawn to wait for you.
+  - description: At the Lawn of Stoke Moran Manor, tell Helen Stoner the plan for tonight.
+    completed: false
+    order: 11
+    chapter: The Night Vigil
+    advance_when:
+      talked_to: Helen Stoner
+      topic:
+      - tonight
+      - night
+      - plan
+      - signal
+      - lamp
+      - follow
+      - advice
+      at: lawn
+    dm_notes: ''
+    staging: Late afternoon on the lawn. She must plead a headache, and when her stepfather has retired open the
+      shutters, set her lamp in the window as a signal, and go to sleep in her old room. She asks what killed her
+      sister; Holmes wants clearer proofs first.
+    book_dialogue: 'Helen Stoner says: "I assure you that I am in your hands."'
+    then_tell: You and Watson take rooms at the Crown Inn, across the way.
+    departs:
+    - npc: Helen Stoner
+      to: helen_old_room
+      text: Miss Stoner lays her hand on your sleeve, promises to do all you ask, and goes indoors.
+- name: The Night Vigil
+  description: Wait for the lamp in the middle window.
+  discovered: false
+  stages:
+  - description: At the Crown Inn Upper Room, talk to Dr. Watson about the ventilator and the danger.
+    completed: false
+    order: 12
+    chapter: The Night Vigil
+    advance_when:
+      talked_to: Dr. Watson
+      topic:
+      - ventilator
+      - danger
+      - bed
+      - rope
+      - tonight
+      - saw
+      - notice
+      at: crown_inn
+    dm_notes: ''
+    staging: Evening in the upper room of the inn. You sit in the gathering dark. Watson saw nothing but the bell-rope.
+      Holmes says he knew of the ventilator before they came, because Julia smelt the doctor's cigar, and that the
+      bed cannot be moved. He does not name what he expects.
+    book_dialogue: 'Dr. Watson says: "Yes, but I do not think that it is such a very unusual thing to have a small
+      opening between two rooms. It was so small that a rat could hardly pass through."'
+    then_tell: About nine the lights in the house go out. Two hours pass. Then, on the stroke of eleven, a single
+      bright light shines out from the middle window. It is your signal.
+  - description: Follow the signal back to the Lawn of Stoke Moran Manor.
+    completed: false
+    order: 13
+    chapter: The Speckled Band
+    advance_when:
+      location: lawn
+    dm_notes: ''
+    then_tell: 'As you cross the grass something like a hideous, twisted child darts from the laurels and runs off
+      into the dark. It is the doctor''s baboon. The middle window stands open: go west into the dark bedroom.'
+  - description: Keep watch in the Dark Bedroom at Night.
+    completed: false
+    order: 14
+    chapter: The Doctor's Chamber
+    advance_when:
+      location: vigil_room
+      encounter: swamp_adder
+    dm_notes: ''
+    staging: Absolute darkness and hours of waiting. No talking above a whisper. Do not describe any creature before
+      a light is struck.
+  - description: Go to Dr. Roylott's Chamber and see what has happened.
+    completed: false
+    order: 15
+    chapter: The Doctor's Chamber
+    advance_when:
+      location: roylott_room
+    dm_notes: ''
+  - description: In Dr. Roylott's Chamber, explain to Dr. Watson how you solved it.
+    completed: false
+    order: 16
+    chapter: The Doctor's Chamber
+    advance_when:
+      talked_to: Dr. Watson
+      topic:
+      - how
+      - explain
+      - snake
+      - adder
+      - band
+      - solve
+      - knew
+      - happened
+      at: roylott_room
+    dm_notes: ''
+    staging: 'Watson listens to you and asks plain questions about what he did not see. He never explains the case:
+      that is for you to do. The story ends here.'
+    book_dialogue: 'Dr. Watson says: "With the result of driving it through the ventilator."'
+world_lore:
+- key: return_ticket
+  value: 'A return ticket in her glove and fresh mud on her left sleeve: she drove in a dog-cart and came in by
+    an early train.'
+  discovered: false
+- key: bruised_wrist
+  value: Five livid marks on Miss Stoner's wrist show where a hand has gripped it.
+  discovered: false
+- key: whistle_and_clang
+  value: Julia heard a low whistle at night. On the night she died Helen heard it too, and a clang of metal.
+  discovered: false
+- key: motive
+  value: By the mother's will each daughter may claim £250 a year on marrying.
+  discovered: false
+- key: dummy_rope
+  value: The bell-rope by the bed rings nothing. It hangs from a hook above the ventilator.
+  discovered: false
+- key: ventilator_and_bed
+  value: The ventilator opens into the doctor's room, and the bed is clamped to the floor.
+  discovered: false
+- key: safe_and_milk
+  value: An iron safe, a saucer of milk, a dog lash tied in a loop, and a chair that has been stood on.
+  discovered: false
+reactions:
+- id: open_doctor
+  when: quest_complete:the_lady_in_black
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Doctor and the Will
+- id: will_notes
+  when: quest_complete:the_lady_in_black
+  once: true
+  then:
+  - type: spawn_item
+    location: doctors_commons
+    name: Notes on the Will
+    description: A sheet of blue paper for your notes and figures. The mother's income, little short of £1,100 at
+      her death, is now not more than £750. Each daughter can claim £250 a year in case of marriage.
+- id: open_house
+  when: chapter_reached:Stoke Moran
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The House at Stoke Moran
+- id: open_vigil
+  when: chapter_reached:The Night Vigil
+  once: true
+  then:
+  - type: reveal_quest
+    quest: The Night Vigil
+- id: roylott_dies
+  when: chapter_reached:The Doctor's Chamber
+  once: true
+  then:
+  - type: npc_death
+    npc: Dr. Grimesby Roylott
+  - type: location_text
+    location: roylott_room
+    description: 'A dark-lantern throws its beam on the iron safe, which stands ajar. In the wooden chair sits Dr.
+      Roylott in a long grey dressing-gown, dead, the dog lash across his lap and his eyes fixed on the corner of
+      the ceiling. Round his brow is a yellow band with brownish speckles. It stirs and rears a serpent''s head:
+      a swamp adder. With the noose of the lash you draw it off, throw it into the safe and close the door upon
+      it.'
+    prose:
+      arrival: 'A dark-lantern throws its beam on the iron safe, which stands ajar. In the wooden chair sits Dr.
+        Roylott in a long grey dressing-gown, dead, the dog lash across his lap and his eyes fixed on the corner
+        of the ceiling. Round his brow is a yellow band with brownish speckles. It stirs and rears a serpent''s
+        head: a swamp adder. With the noose of the lash you draw it off, throw it into the safe and close the door
+        upon it.'
+      return: 'A dark-lantern throws its beam on the iron safe, which stands ajar. In the wooden chair sits Dr.
+        Roylott in a long grey dressing-gown, dead, the dog lash across his lap and his eyes fixed on the corner
+        of the ceiling. Round his brow is a yellow band with brownish speckles. It stirs and rears a serpent''s
+        head: a swamp adder. With the noose of the lash you draw it off, throw it into the safe and close the door
+        upon it.'
+      look: 'A dark-lantern throws its beam on the iron safe, which stands ajar. In the wooden chair sits Dr. Roylott
+        in a long grey dressing-gown, dead, the dog lash across his lap and his eyes fixed on the corner of the
+        ceiling. Round his brow is a yellow band with brownish speckles. It stirs and rears a serpent''s head: a
+        swamp adder. With the noose of the lash you draw it off, throw it into the safe and close the door upon
+        it.'
+- id: clue_return_ticket
+  when: npc_conversation:helen_stoner
+  once: true
+  then:
+  - type: reveal_lore
+    key: return_ticket
+- id: clue_bruised_wrist
+  when: npc_conversation:helen_stoner
+  once: true
+  then:
+  - type: reveal_lore
+    key: bruised_wrist
+  topic:
+  - wrist
+  - stepfather
+  - roylott
+  - married
+  - marriage
+  - engage
+- id: clue_whistle_and_clang
+  when: npc_conversation:helen_stoner
+  once: true
+  then:
+  - type: reveal_lore
+    key: whistle_and_clang
+  topic:
+  - sister
+  - julia
+  - whistle
+  - night
+- id: clue_motive
+  when: quest_complete:the_doctor_and_the_will
+  once: true
+  then:
+  - type: reveal_lore
+    key: motive
+- id: clue_dummy_rope
+  when: npc_conversation:helen_stoner
+  once: true
+  then:
+  - type: reveal_lore
+    key: dummy_rope
+  topic:
+  - bell
+  - rope
+- id: clue_ventilator_and_bed
+  when: npc_conversation:helen_stoner
+  once: true
+  then:
+  - type: reveal_lore
+    key: ventilator_and_bed
+  topic:
+  - ventilator
+  - bed
+- id: clue_safe_and_milk
+  when: npc_conversation:helen_stoner
+  once: true
+  then:
+  - type: reveal_lore
+    key: safe_and_milk
+  topic:
+  - safe
+  - milk
+  - saucer
+  - lash
+  - cat
+art_style: Original Victorian book illustration in oil paint, painted edge to edge, England 1883, fine careful detail,
+  muted rich colours, a mood of mystery
+art_portrait_style: Original Victorian book illustration in oil paint, England 1883, fine careful detail, muted
+  rich colours
+art_negative: text, letters, watermark, signature, photo of a real person, gore, nudity, modern clothes, electric
+  light
+music:
+  default: Teller of the Tales.mp3
+  combat: Volatile Reaction.mp3
+  credit: 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0'
+  credits:
+  - artist: Kevin MacLeod
+    url: https://incompetech.com
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    tracks:
+    - Teller of the Tales
+    - Dark Walk
+    - Gathering Darkness
+    - Unseen Horrors
+    - Volatile Reaction
+    - Ghost Story
+  locations:
+    baker_street: Teller of the Tales.mp3
+    doctors_commons: Teller of the Tales.mp3
+    surrey_lane: Teller of the Tales.mp3
+    lawn: Dark Walk.mp3
+    corridor: Dark Walk.mp3
+    helen_old_room: Dark Walk.mp3
+    crown_inn: Dark Walk.mp3
+    julias_room: Ghost Story.mp3
+    roylott_room: Gathering Darkness.mp3
+    vigil_room: Unseen Horrors.mp3
+  tracks:
+    Teller of the Tales.mp3:
+      title: Teller of the Tales
+      artist: Kevin MacLeod
+    Dark Walk.mp3:
+      title: Dark Walk
+      artist: Kevin MacLeod
+    Gathering Darkness.mp3:
+      title: Gathering Darkness
+      artist: Kevin MacLeod
+    Unseen Horrors.mp3:
+      title: Unseen Horrors
+      artist: Kevin MacLeod
+    Volatile Reaction.mp3:
+      title: Volatile Reaction
+      artist: Kevin MacLeod
+    Ghost Story.mp3:
+      title: Ghost Story
+      artist: Kevin MacLeod
+theme:
+  base: nautical
+  font: baskerville
+  colors:
+    bg-dark: '#15100a'
+    bg-panel: '#211a10'
+    bg-card: '#2d2316'
+    bg-input: '#19130b'
+    border: '#5a4528'
+    accent: '#d4ab62'
+    accent-dim: '#80663a'
+    text-primary: '#efe3c6'
+    text-muted: '#a8946e'
+    text-dim: '#6b5a3e'

@@ -20,6 +20,7 @@ An original story created for this engine. It is part of this repository and is 
 - **The Princess and the Goblin**, adapted from the book by George MacDonald (1872).
 - **Castle Dracula**, adapted from the first four chapters of *Dracula* by Bram Stoker (1897).
 - **The Hunt for Black-beard**, adapted from *A General History of the Pyrates* by Captain Charles Johnson (1724).
+- **The Speckled Band**, adapted from *The Adventure of the Speckled Band* by Arthur Conan Doyle (1892).
 
 The books are in the public domain in the United States. The adaptations are part of this repository and are covered by the same attribution
 terms. They draw on the books only, not on any film or later adaptation, and are not affiliated with or endorsed by any

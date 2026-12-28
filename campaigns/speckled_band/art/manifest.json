@@ -1,0 +1,32 @@
+{
+  "cover": "cover.png",
+  "locations": {
+    "baker_street": "locations/baker_street.png",
+    "corridor": "locations/corridor.png",
+    "crown_inn": "locations/crown_inn.png",
+    "doctors_commons": "locations/doctors_commons.png",
+    "helen_old_room": "locations/helen_old_room.png",
+    "julias_room": "locations/julias_room.png",
+    "lawn": "locations/lawn.png",
+    "roylott_room": "locations/roylott_room.png",
+    "surrey_lane": "locations/surrey_lane.png",
+    "vigil_room": "locations/vigil_room.png"
+  },
+  "monsters": {
+    "swamp_adder": "monsters/swamp_adder.png"
+  },
+  "npcs": {
+    "Dr. Grimesby Roylott": {
+      "default": "npcs/dr_grimesby_roylott.png"
+    },
+    "Dr. Watson": {
+      "default": "npcs/dr_watson.png"
+    },
+    "Helen Stoner": {
+      "default": "npcs/helen_stoner.png"
+    },
+    "Sherlock Holmes": {
+      "default": "npcs/sherlock_holmes.png"
+    }
+  }
+}

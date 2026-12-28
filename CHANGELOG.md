@@ -2,6 +2,8 @@
 
 ## Since 0.0.5
 
+- A new story: The Speckled Band, a Varodra Brendra mystery from Arthur Conan Doyle's book. It has a murder and some
+  frightening moments.
 - Two new story genres, historical adventure and children's story, neither with magic. The Hunt for Black-beard is now
   historical; The Road of Yellow Brick, The Wind in the Willows and The Princess and the Goblin are children's stories.
 - The Goblins Under the Mountain is now named for its book: The Princess and the Goblin.

@@ -12,7 +12,7 @@ Everything runs on your own computer. Nothing leaves your computer except the up
 > by one person, so it will take time to become a finished product, and it may change significantly in both form and
 > function. Please read [the note to authors](#to-authors) below.
 
-## Campaigns available for testing: 6
+## Campaigns available for testing: 7
 
 | Campaign | Story |
 |---|---|
@@ -22,8 +22,9 @@ Everything runs on your own computer. Nothing leaves your computer except the up
 | <img src="docs/covers/the_goblins_under_the_mountain.jpg" alt="Cover of The Princess and the Goblin" width="160"><br>**The Princess and the Goblin** | Children's fantasy, from George MacDonald's *The Princess and the Goblin* (1872)<br><br>▶ **[Watch a sample](https://youtu.be/v_h5AZOiO4A)** (about 2 minutes) |
 | <img src="docs/covers/castle_dracula.jpg" alt="Cover of Castle Dracula" width="160"><br>**Castle Dracula** | Horror, from the first four chapters of Bram Stoker's *Dracula* (1897)<br><br>▶ **[Watch a sample](https://youtu.be/bQsCydLJYLw)** (about 2 minutes) |
 | <img src="docs/covers/blackbeard.jpg" alt="Cover of The Hunt for Black-beard" width="160"><br>**The Hunt for Black-beard** | Historical adventure, from Captain Charles Johnson's *A General History of the Pyrates* (1724)<br><br>▶ **[Watch a sample](https://youtu.be/gpgLxuGn9xw)** (about 2 minutes) |
+| <img src="docs/covers/speckled_band.jpg" alt="Cover of The Speckled Band" width="160"><br>**The Speckled Band** | Detective mystery with a murder and some frightening moments, from Arthur Conan Doyle's *The Adventure of the Speckled Band* (1892) |
 
-The five books are in the public domain in the United States. The engine, the campaign builder and the book importer are
+The six books are in the public domain in the United States. The engine, the campaign builder and the book importer are
 all here. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 > **Please help test these.** The campaigns have **not been independently screened**. You may meet story steps that are
@@ -80,7 +81,7 @@ Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games an
 | Folder | What it is |
 |---|---|
 | `app/`, `static/`, `templates/`, `main.py` | The engine and its web page: rules, world state, narration, combat, quests, chapters, speech |
-| `campaigns/` | Campaigns. Ships with the six campaigns listed above. Add your own here. |
+| `campaigns/` | Campaigns. Ships with the seven campaigns listed above. Add your own here. |
 | `tools/` | The book importer (`import_adventure.py`), the campaign builder (`build_campaign.py`), story checks, playtest harnesses, scene-art tools |
 | `prompts/` | The prompts the narrator and the importer use |
 | `.claude/skills/` | The Claude skill used to hand-author a campaign from a book (`CLAUDE_IMPORT.md`) |
