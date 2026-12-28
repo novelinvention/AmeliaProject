@@ -1,0 +1,103 @@
+{
+ "explain_voice": "en_GB-cori-medium",
+ "explain_speed": 0.9,
+ "steps": [
+  {
+   "say": "Castle Dracula, played in Amelia Project.",
+   "card": {
+    "title": "Castle Dracula",
+    "lines": [
+     "from the first chapters of Bram Stoker's Dracula"
+    ],
+    "image": "art/cover_titled.png"
+   }
+  },
+  {
+   "target": "#host-campaign-btn",
+   "do": "click"
+  },
+  {
+   "target": "#template-list button:has-text('Castle Dracula')",
+   "do": "click"
+  },
+  {
+   "say": "Play as the story's own hero.",
+   "target": "#protagonist-suggestion-slot button",
+   "do": "click"
+  },
+  {
+   "target": "button[onclick='createCharacter()']",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "Click a portrait to learn about that character.",
+   "target": "#scene-strip .scene-card",
+   "do": "click",
+   "hold": 4
+  },
+  {
+   "target": "button[onclick='closeNpcInfoModal()']",
+   "do": "click"
+  },
+  {
+   "say": "Click the story's name to read about the book.",
+   "target": "#session-badge",
+   "do": "click",
+   "hold": 4
+  },
+  {
+   "target": "#book-info-modal .btn-row button, #book-info-modal button:has-text('Close')",
+   "do": "click"
+  },
+  {
+   "say": "Say what you want to do, in your own words.",
+   "target": "#action-input",
+   "do": "type",
+   "text": "Ask the landlady about Count Dracula"
+  },
+  {
+   "target": "#send-btn",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "The Objective button explains what to do next.",
+   "target": "#objective-badge",
+   "do": "click",
+   "hold": 4
+  },
+  {
+   "target": "button[onclick='closeObjectiveModal()']",
+   "do": "click"
+  },
+  {
+   "say": "Tabs track your quests and the people you meet.",
+   "target": "#tab-btn-npcs",
+   "do": "click",
+   "hold": 2.5
+  },
+  {
+   "target": "#tab-btn-quests",
+   "do": "click",
+   "hold": 2.5
+  },
+  {
+   "say": "Click a place on the map to walk there.",
+   "target": ".minimap-dest.map-walk",
+   "do": "click",
+   "wait": "narrator",
+   "hold": 4
+  },
+  {
+   "say": "Try it free. It is a technology preview, so please report what you find.",
+   "card": {
+    "title": "github.com/novelinvention/AmeliaProject",
+    "lines": [
+     "Castle Dracula",
+     "Created by Michael Niles"
+    ]
+   }
+  }
+ ]
+}

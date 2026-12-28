@@ -1,7 +1,5 @@
 # Amelia Project
-<img width="1960" height="916" alt="image" src="https://github.com/user-attachments/assets/2456d18e-2373-4d7e-b518-7968ad69062f" />
-
-▶ **[Watch the demo video](https://youtu.be/Lsory4_7KVw)** (about 4 minutes).
+<img width="1600" alt="Playing The Road of Yellow Brick: character portraits, the story, the character sheet, the area map and quests" src="docs/screenshot.jpg" />
 
 **A game engine for interactive, LOCAL AI-narrated stories.** It is not a game itself: it runs *campaigns*, which are the
 stories you play.  **It allows you to import PDF stories and play them.** A campaign gives you a world, characters and a plot.
@@ -18,12 +16,12 @@ Everything runs on your own computer. Nothing leaves your computer except the up
 
 | Campaign | Story |
 |---|---|
-| <img src="docs/covers/electron_emissary.jpg" alt="Cover of The Electron Emissary" width="160"><br>**The Electron Emissary** | Original science fiction: a suit engineer on the Moon, a meteor shower, and something old under the high plateau |
-| <img src="docs/covers/road_of_yellow_brick.jpg" alt="Cover of The Road of Yellow Brick" width="160"><br>**The Road of Yellow Brick** | Fantasy, from L. Frank Baum's *The Wonderful Wizard of Oz* (1900) |
-| <img src="docs/covers/wind_in_the_willows.jpg" alt="Cover of The Wind in the Willows" width="160"><br>**The Wind in the Willows** | Fantasy, from Kenneth Grahame's book (1908) |
-| <img src="docs/covers/the_goblins_under_the_mountain.jpg" alt="Cover of The Goblins Under the Mountain" width="160"><br>**The Goblins Under the Mountain** | Fantasy, from George MacDonald's *The Princess and the Goblin* (1872) |
-| <img src="docs/covers/castle_dracula.jpg" alt="Cover of Castle Dracula" width="160"><br>**Castle Dracula** | Horror, from the first four chapters of Bram Stoker's *Dracula* (1897) |
-| <img src="docs/covers/blackbeard.jpg" alt="Cover of The Hunt for Black-beard" width="160"><br>**The Hunt for Black-beard** | Adventure, from Captain Charles Johnson's *A General History of the Pyrates* (1724) |
+| <img src="docs/covers/electron_emissary.jpg" alt="Cover of The Electron Emissary" width="160"><br>**The Electron Emissary** | Original science fiction: a suit engineer on the Moon, a meteor shower, and something old under the high plateau<br><br>▶ **[Watch the demo video](https://youtu.be/Lsory4_7KVw)** (about 4 minutes) |
+| <img src="docs/covers/road_of_yellow_brick.jpg" alt="Cover of The Road of Yellow Brick" width="160"><br>**The Road of Yellow Brick** | Fantasy, from L. Frank Baum's *The Wonderful Wizard of Oz* (1900)<br><br>▶ **[Watch a sample](docs/videos/road_of_yellow_brick.mp4)** (about 2 minutes) |
+| <img src="docs/covers/wind_in_the_willows.jpg" alt="Cover of The Wind in the Willows" width="160"><br>**The Wind in the Willows** | Fantasy, from Kenneth Grahame's book (1908)<br><br>▶ **[Watch a sample](docs/videos/wind_in_the_willows.mp4)** (about 2 minutes) |
+| <img src="docs/covers/the_goblins_under_the_mountain.jpg" alt="Cover of The Goblins Under the Mountain" width="160"><br>**The Goblins Under the Mountain** | Fantasy, from George MacDonald's *The Princess and the Goblin* (1872)<br><br>▶ **[Watch a sample](docs/videos/the_goblins_under_the_mountain.mp4)** (about 2 minutes) |
+| <img src="docs/covers/castle_dracula.jpg" alt="Cover of Castle Dracula" width="160"><br>**Castle Dracula** | Horror, from the first four chapters of Bram Stoker's *Dracula* (1897)<br><br>▶ **[Watch a sample](docs/videos/castle_dracula.mp4)** (about 2 minutes) |
+| <img src="docs/covers/blackbeard.jpg" alt="Cover of The Hunt for Black-beard" width="160"><br>**The Hunt for Black-beard** | Adventure, from Captain Charles Johnson's *A General History of the Pyrates* (1724)<br><br>▶ **[Watch a sample](docs/videos/blackbeard.mp4)** (about 2 minutes) |
 
 The five books are in the public domain in the United States. The engine, the campaign builder and the book importer are
 all here. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
