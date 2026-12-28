@@ -518,7 +518,7 @@ first, and carry on from where it says; don't start over.
      breaks anything, just without flavorful stats.
 
    - **`genre`** (top level) -- REQUIRED whenever the work is not fantasy.
-     One of exactly `fantasy` | `sci-fi` | `horror` | `modern`. This picks
+     One of exactly `fantasy` | `historical` | `childrens` | `sci-fi` | `horror` | `modern`. `historical` is a real-world past and `childrens` a children's book: neither has magic, both use old-world money. This picks
      the loot / currency / class-name flavor set
      (`app/core/genre_catalog.py`, `app/core/loot.py`) and nothing about
      combat math. The engine defaults to `fantasy` and, if this key is

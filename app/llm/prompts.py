@@ -10,6 +10,7 @@ names/functions callers already imported before that split.
 from __future__ import annotations
 
 from app.llm.prompt_loader import load_prompt
+from app.core.genre_catalog import GENRE_LABELS, NO_MAGIC_GENRES
 
 NARRATOR_SYSTEM = load_prompt("narrator_system.txt")
 RULES_SYSTEM = load_prompt("rules_system.txt")
@@ -85,7 +86,7 @@ def narrator_system(
     # this same call, there's no separate LLM call for spoken NPC lines.
     if genre:
         base += (
-            f"\n\nGenre: {genre}. Keep every physical detail -- weapons, "
+            f"\n\nGenre: {_genre_words(genre)}. Keep every physical detail -- weapons, "
             f"technology, dialogue idiom, environments -- consistent with "
             f"this genre; never describe a firearm as a blade or bow, or "
             f"medieval trappings in a modern or sci-fi setting, or vice versa."
@@ -123,6 +124,12 @@ def narrator_system(
     return base
 
 
+def _genre_words(genre: str) -> str:
+    """The genre as the narrator should read it, with the no-magic rule where the genre has one."""
+    words = GENRE_LABELS.get(genre, genre)
+    return f"{words} (the player cannot cast spells; add no magic that the story itself does not have)" if genre in NO_MAGIC_GENRES else words
+
+
 def combat_narrator_system(genre: str = "") -> str:
     """COMBAT_NARRATOR_SYSTEM, optionally with a genre paragraph appended --
     same conditional-append pattern as narrator_system's own genre/tone
@@ -131,8 +138,8 @@ def combat_narrator_system(genre: str = "") -> str:
     base = COMBAT_NARRATOR_SYSTEM
     if genre:
         base += (
-            f"\n\nThis is a {genre} campaign. Describe attacks, weapons, "
-            f"and violence in language that fits {genre} -- never fantasy "
+            f"\n\nThis is a {_genre_words(genre)} campaign. Describe attacks, weapons, "
+            f"and violence in language that fits {_genre_words(genre)} -- never fantasy "
             f"sword-and-spell flourishes in a sci-fi, horror, or modern "
             f"setting, or vice versa."
         )

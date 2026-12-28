@@ -660,6 +660,10 @@ async def load_campaign_from_yaml(
             if campaign_id:
                 logger.info("Reusing existing campaign '%s' (id=%d, template=%s)",
                             name, campaign_id, template_name)
+                if explicit_genre:      # the yaml is the authority: a saved game follows a genre corrected there
+                    await db.execute("UPDATE campaigns SET settings = json_set(COALESCE(settings, '{}'), '$.genre', ?) "
+                                     "WHERE id = ?", (explicit_genre, campaign_id))
+                    await db.commit()
             else:
                 campaign_settings = {"schema_version": schema_version, "template_name": template_name}
                 if explicit_genre:
@@ -1041,6 +1045,31 @@ _TRADING_POST_FLAVOR: dict[str, dict[str, str]] = {
         ),
         "shopkeeper_name": "Yennik the Trader",
         "shopkeeper_history": "A well-traveled trader who sets up shop wherever the roads cross. He has seen every kind of customer there is.",
+    },
+    "historical": {
+        "location_name": "The Chandlery",
+        "scene": (
+            "A low-beamed chandler's shop that smells of tar, rope and candle wax, the first stop for anyone "
+            "setting out."
+        ),
+        "sign_intro": "A painted board hangs over the counter, lettered by hand:",
+        "closing": (
+            "Coils of line, casks and plain working gear crowd the floor, tended by a shopkeeper who sells to "
+            "anyone with honest coin. The door leads on from here."
+        ),
+        "shopkeeper_name": "Martha the Chandler",
+        "shopkeeper_history": "She has fitted out sailors, soldiers and travellers for twenty years, and gives no credit.",
+    },
+    "childrens": {
+        "location_name": "The Corner Shop",
+        "scene": "A bright little shop with a bell over the door, the first stop before any adventure.",
+        "sign_intro": "A card in the window says, in big careful letters:",
+        "closing": (
+            "Jars, baskets and useful odds and ends fill the shelves, looked after by a kindly shopkeeper. "
+            "The door leads on from here."
+        ),
+        "shopkeeper_name": "Mrs. Bramble",
+        "shopkeeper_history": "She runs the corner shop, knows everybody, and always has just the thing.",
     },
     "sci-fi": {
         "location_name": "The Salvage Dock",

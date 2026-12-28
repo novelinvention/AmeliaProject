@@ -2177,7 +2177,14 @@ class NarratorAgent:
                 _reading_now = bool(await readable_texts(_ldb, campaign_id, character, player_action))
         except Exception as exc:
             logger.warning("Readable dice check error: %s", exc)
-        if not flee_results_str and not steal_results_str and not story_step_now and not _reading_now:
+        _using_power = False
+        try:                        # a power is resolved by its own rules (app/world/powers.py), not by a die
+            from app.world.powers import names_a_power
+            async with get_db() as _udb:
+                _using_power = await names_a_power(_udb, campaign_id, player_action)
+        except Exception as exc:
+            logger.warning("Power dice check error: %s", exc)
+        if not flee_results_str and not steal_results_str and not story_step_now and not _reading_now and not _using_power:
             try:
                 from app.core.turn_timing import phase as _phase
                 with _phase("rules_check"):
@@ -4228,6 +4235,11 @@ class NarratorAgent:
             if _missing:      # the small narrator often talks past the empty hand: say it plainly
                 from app.world.unowned import say_empty_handed
                 full_response = say_empty_handed(full_response, _noun)
+            # What a power found, as the room's author wrote it (`scan_result`), is told even if the model left it out.
+            # Last, because a script reply is rendered again above from what the model wrote.
+            if full_response and _power_result is not None and _power_result.report:
+                from app.world.powers import with_report
+                full_response = with_report(full_response, _power_result.report)
             display_text = full_response
             # This turn resolves the scene and the engine teleports the
             # player to a new place right after -- a trailing "What do you
@@ -7800,6 +7812,17 @@ def _norm_words(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9']+", text.lower()))
 
 
+def _drop_speech_told_twice(text: str) -> str:
+    """'Pulse out. I will tell you what came back. "Pulse out. I will tell you what came back," MICA says.' -- the
+    speech written once bare and again in quotes, right after. Only an exact copy that runs straight into the quote
+    is removed; the quoted one, with its speaker, stays."""
+    for speech in re.findall(r'["\u201c]([^"\u201c\u201d]{40,})["\u201d]', text):
+        words = speech.strip().rstrip(",.!?")
+        if len(words.split()) >= 8:
+            text = re.sub(re.escape(words) + r'[.!?]\s+(?=["\u201c]' + re.escape(words) + ")", "", text)
+    return text
+
+
 def drop_repeated_passages(text: str) -> str:
     """Remove something the narrator wrote twice in the same reply.
 
@@ -7809,6 +7832,7 @@ def drop_repeated_passages(text: str) -> str:
     (1st with 2nd, 3rd with 4th ...), so narration between two speeches is never mistaken for speech."""
     if not text or len(text) < 120:
         return text
+    text = _drop_speech_told_twice(text)
     marks = [m.start() for m in _QUOTE_CHAR.finditer(text)]
     if len(marks) % 2:                                     # unbalanced quotes: leave the text alone
         return text

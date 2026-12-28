@@ -1,7 +1,7 @@
 schema_version: 2
-name: The Goblins Under the Mountain
+name: The Princess and the Goblin
 author: George MacDonald
-cover_title: The Goblins Under the Mountain
+cover_title: The Princess and the Goblin
 cover_author: after the book by George MacDonald
 foreword: Adapted for the Amelia Project from George MacDonald's children's book The Princess and the Goblin, which
   is in the public domain in the United States.
@@ -10,7 +10,7 @@ description: A little princess climbs an old stair and finds a great-great-grand
 setting: A great country of mountains and valleys. The mountains are full of mines and caverns, and in the caverns
   live the goblins, who hate the people above and come out only at night.
 tone: a gentle, wonder-filled children's fairy tale; danger is brief and nothing is gory
-genre: fantasy
+genre: childrens
 open_chapter_exits: true
 trading_post: false
 narrator_tools_off:

@@ -47,14 +47,32 @@ HORROR_CLASSES: tuple[str, ...] = ("Survivor", "Investigator", "Brawler", "Ascet
 MODERN_RACES: tuple[str, ...] = ("Human",)
 MODERN_CLASSES: tuple[str, ...] = ("Operative", "Saboteur", "Enforcer", "Specialist", "Tech Expert")
 
+# A real-world past (pirates, knights, frontier): no magic, but the old-world class names and money. The class names
+# that would cast in a fantasy story stay as roles (a ship's surgeon, a fiddler); casting is off for the whole genre.
+HISTORICAL_RACES: tuple[str, ...] = ("Human",)
+HISTORICAL_CLASSES: tuple[str, ...] = ("Fighter", "Rogue", "Ranger", "Bard", "Cleric", "Barbarian", "Monk", "Artificer")
+
+# A children's book: no magic for the player either, and gentle gear (app/core/loot.py).
+CHILDRENS_RACES: tuple[str, ...] = ("Human",)
+CHILDRENS_CLASSES: tuple[str, ...] = HISTORICAL_CLASSES
+
+#: How a genre is named in a sentence, where the key is not already English.
+GENRE_LABELS: dict[str, str] = {"historical": "historical adventure", "childrens": "children's book"}
+#: Genres that say outright that the player has no magic.
+NO_MAGIC_GENRES: tuple[str, ...] = ("historical", "childrens")
+
 RACES_BY_GENRE: dict[str, tuple[str, ...]] = {
+    "childrens": CHILDRENS_RACES,
     "fantasy": FANTASY_RACES,
+    "historical": HISTORICAL_RACES,
     "sci-fi": SCI_FI_RACES,
     "horror": HORROR_RACES,
     "modern": MODERN_RACES,
 }
 CLASSES_BY_GENRE: dict[str, tuple[str, ...]] = {
+    "childrens": CHILDRENS_CLASSES,
     "fantasy": FANTASY_CLASSES,
+    "historical": HISTORICAL_CLASSES,
     "sci-fi": SCI_FI_CLASSES,
     "horror": HORROR_CLASSES,
     "modern": MODERN_CLASSES,

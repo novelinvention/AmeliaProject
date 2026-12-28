@@ -54,7 +54,7 @@
    "say": "Say what you want to do, in your own words.",
    "target": "#action-input",
    "do": "type",
-   "text": "Ask the Elderly Rabbit about the sixpence for the private road"
+   "text": "Say hullo to the Elderly Rabbit"
   },
   {
    "target": "#send-btn",

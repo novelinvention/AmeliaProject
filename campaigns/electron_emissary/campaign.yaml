@@ -1986,9 +1986,9 @@ quests:
       - run the test
     book_dialogue: |-
       MICA says: "Public kit first, Eden: scan sweep, triage patch, seal patch, relay ping. Four features, four green lights, and everyone goes home."
-      Eden Harper says: "And the other features?"
-      MICA says: "I don't know what you mean. Test begins on your word."
     staging: >-
+      If Eden asks about other features, MICA says she does not know what Eden means, and that the test begins on Eden's
+      word.
       The Test Plateau under a black sky. MICA is steady and dry; she walks Eden through the public kit (scan sweep, triage,
       seal patch, relay ping) and Eden is relaxed, a little proud. Let the player try each one before the test runs. This
       scene ends the moment the test is underway and the first heat spike registers; do not start the shower yet.

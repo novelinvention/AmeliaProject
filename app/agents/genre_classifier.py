@@ -21,7 +21,7 @@ from app.llm.prompt_loader import load_prompt
 
 logger = logging.getLogger(__name__)
 
-VALID_GENRES = ("fantasy", "sci-fi", "horror", "modern")
+VALID_GENRES = ("fantasy", "historical", "childrens", "sci-fi", "horror", "modern")
 DEFAULT_GENRE = "fantasy"
 
 _PROMPT = load_prompt("genre_classifier.txt")

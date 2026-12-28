@@ -105,8 +105,8 @@
       "prompt": "a strange cat with a small ordinary cat body and legs as long as a horse's, thin as stilts, bright green eyes. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, full figure, grotesque but comical storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
     },
     "path_goblin": {
-      "negative": "text, letters, watermark, signature, photo of a real person, gore, nudity",
-      "prompt": "a small stumpy goblin with a big head and long arms, in a ragged brown sackcloth tunic and trousers, bare feet shaped like two smooth round potatoes, crouching like a lump of earth. Original hand-painted storybook illustration in oil and ink, Victorian fairy tale mood, soft luminous color, full figure, grotesque but comical storybook creature, not frightening to a child. Plain flat light grey studio backdrop, nothing else in the background, clean unsigned picture"
+      "negative": "red nose, clown, jug, pot, stick, tail, bare feet, toes, claws, bare legs, bald, green skin, nudity, text, letters, watermark, signature, gore, photo",
+      "prompt": "side view of a stumpy little goblin man crouching to hide, soft brown leather boots with round toes, long baggy brown trousers, ragged tunic, shaggy grey hair, big lumpy potato nose, ruddy pink skin. Victorian storybook painting, comical, full figure, plain light grey backdrop"
     }
   },
   "npcs": {

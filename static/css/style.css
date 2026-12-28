@@ -165,6 +165,7 @@ html, body {
   }
 }
 #book-info-btn.hidden { display: none; }
+#book-info-modal a { color: var(--accent); }     /* the browser's dark blue is unreadable on every theme */
 #model-pull-prompt.hidden,
 #model-pull-progress.hidden,
 #model-pull-done.hidden { display: none; }

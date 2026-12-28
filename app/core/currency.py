@@ -23,7 +23,7 @@ _DENOM_ORDER = ("pp", "gp", "ep", "sp", "cp")
 def currency_labels(genre: str | None) -> dict[str, str]:
     """The pp/gp/ep/sp/cp -> display-label map for a campaign's genre.
     Fantasy (and any unrecognised genre) keeps the raw abbreviations."""
-    fantasy = (genre or "fantasy").strip().lower() == "fantasy"
+    fantasy = (genre or "fantasy").strip().lower() in ("fantasy", "historical", "childrens")     # all deal in coins
     return dict(_FANTASY_LABELS if fantasy else _NUMERIC_LABELS)
 
 

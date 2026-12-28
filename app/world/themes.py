@@ -60,7 +60,7 @@ PRESETS = {
     "modern":    _preset("standard", "#101113", "#18191c", "#212327", "#141518", "#33363d", "#d9a441", "#80602a", "#e6e6e3", "#83868d", "#505359"),
 }
 
-GENRE_PRESETS = {"fantasy": "standard", "horror": "gothic", "sci-fi": "scifi", "modern": "modern"}
+GENRE_PRESETS = {"fantasy": "standard", "historical": "standard", "childrens": "riverbank", "horror": "gothic", "sci-fi": "scifi", "modern": "modern"}
 
 _HEX = re.compile(r"#[0-9a-fA-F]{6}")
 _cache: dict[str, tuple[float, object]] = {}

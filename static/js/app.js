@@ -2278,7 +2278,7 @@ function renderCharacter(char) {
   // real mechanical archetype every combat/spell lookup relies on.
   // Race is dropped for non-fantasy campaigns -- "Human Operative" reads
   // oddly in a spy thriller; the class/display name carries the identity.
-  $("char-class").textContent    = `${_isNonFantasy() ? "" : char.race + " "}${char.class_display_name || char.character_class} · Lv ${char.level}`;
+  $("char-class").textContent    = `${_isNonFantasy() && state.genre !== "childrens" ? "" : char.race + " "}${char.class_display_name || char.character_class} · Lv ${char.level}`;
   const xpEl = $("char-xp");
   if (xpEl) xpEl.textContent = `${char.xp} XP`;
   // Show the location's display name, not its raw id -- a chapter jump /
@@ -3269,6 +3269,7 @@ let _sceneBackdropObjectUrl = null; // revoked once its replacement is ready, no
 // project already uses elsewhere (tools/scene_art.py's own
 // _DEFAULT_STYLE).
 function _drawGenreFrame(ctx, x, y, w, h, genre) {
+  if (genre === "historical" || genre === "childrens") genre = "fantasy";      // the same wooden frame
   ctx.save();
   if (genre === "sci-fi") {
     // Thin cyan HUD-style corner brackets, not a full rectangle --
@@ -3379,6 +3380,7 @@ function _drawModernScreenBackdrop(ctx, x, y, w, h) {
 // acceptable fallback, but "the more artistic the better"). Modern's own
 // screen-glass backdrop (above) already satisfies this for that genre.
 function _drawPortraitBackdrop(ctx, x, y, w, h, genre) {
+  if (genre === "historical" || genre === "childrens") genre = "fantasy";
   if (genre === "modern") {
     _drawModernScreenBackdrop(ctx, x, y, w, h);
     return;
@@ -3542,7 +3544,8 @@ function _drawNpcCard(img, name, w, h, genre) {
 }
 
 async function _openSceneNpc(id) {
-  if (!_npcListCache[id]) await loadNPCs();
+  // asked for directly: the NPC tab's own refresh waits while narration is read aloud, and a click must still open
+  if (!_npcListCache[id]) { try { _npcListCache[id] = await get(`/api/npcs/${id}`); } catch { return; } }
   openNpcInfoModal(id);
 }
 
@@ -5178,7 +5181,7 @@ function _buildCharacterCard(c) {
         ${takenByOther ? "disabled" : ""}
         onclick="event.stopPropagation();deleteCharacter(${c.id},this)">✕</button>
     </div>
-    <p>${_isNonFantasy() ? "" : esc(c.race) + " "}${esc(c.character_class)} · Level ${c.level}</p>
+    <p>${_isNonFantasy() && state.genre !== "childrens" ? "" : esc(c.race) + " "}${esc(c.character_class)} · Level ${c.level}</p>
     <span class="tag">HP ${c.hp}/${c.max_hp}</span>
     <span class="tag">AC ${c.armor_class}</span>
     <span class="status-tag-slot"></span>

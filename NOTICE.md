@@ -17,7 +17,7 @@ An original story created for this engine. It is part of this repository and is 
 
 - **The Road of Yellow Brick**, adapted from *The Wonderful Wizard of Oz* by L. Frank Baum (1900).
 - **The Wind in the Willows**, adapted from the book of that name by Kenneth Grahame (1908).
-- **The Goblins Under the Mountain**, adapted from *The Princess and the Goblin* by George MacDonald (1872).
+- **The Princess and the Goblin**, adapted from the book by George MacDonald (1872).
 - **Castle Dracula**, adapted from the first four chapters of *Dracula* by Bram Stoker (1897).
 - **The Hunt for Black-beard**, adapted from *A General History of the Pyrates* by Captain Charles Johnson (1724).
 

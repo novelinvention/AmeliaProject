@@ -1,27 +1,250 @@
 {
-  "explain_voice": "en_GB-cori-medium",
-  "explain_speed": 0.9,
-  "steps": [
-    {"say": "This is Amelia Project, a story you play by writing what you do. The narrator is an AI running on our own computer.",
-     "card": {"title": "Amelia Project: The Electron Emissary", "lines": ["A story you play by writing what you do"], "image": "art/cover_titled.png"}},
-    {"say": "You pick a story and make a character. This one is original science fiction, set on the Moon.", "target": "#host-campaign-btn", "do": "click"},
-    {"target": "#new-campaign-trading-post", "do": "click"},
-    {"target": "#template-list button:has-text('The Electron Emissary')", "do": "click"},
-    {"target": "#protagonist-suggestion-slot button", "do": "click"},
-    {"target": "button[onclick='createCharacter()']", "do": "click", "wait": "narrator"},
-    {"say": "The story sets the scene, and can read it aloud.", "target": "#chat-log"},
-    {"say": "There are no menus of choices. You say what you want to do, in plain words.", "target": "#action-input", "do": "type", "text": "Talk to MICA and ask her to start the test"},
-    {"target": "#send-btn", "do": "click", "wait": "narrator"},
-    {"say": "Characters answer in their own voices.", "target": "#action-input", "do": "type", "text": "Ask MICA what I should watch out for out here"},
-    {"target": "#send-btn", "do": "click", "wait": "narrator"},
-    {"say": "The game keeps track of who is here, what you carry and what you're trying to do.", "target": "#tab-btn-npcs", "do": "click", "hold": 2.5},
-    {"target": "#tab-btn-inventory", "do": "click", "hold": 2.5},
-    {"target": "#tab-btn-quests", "do": "click", "hold": 2.5},
-    {"say": "Saying it doesn't make it so. The game's rules decide what happens, not the AI.", "target": "#action-input", "do": "type", "text": "I pull out a laser cannon and blast the big rock apart"},
-    {"target": "#send-btn", "do": "click", "wait": "narrator"},
-    {"say": "Your choices move the story on.", "target": "#location-exits button", "do": "click", "wait": "narrator"},
-    {"say": "If you're stuck, ask.", "target": "#hint-btn", "do": "click", "wait": "narrator", "hold": 7},
-    {"say": "It's free. It's a technology preview, so expect rough edges. The link is below.",
-     "card": {"title": "github.com/novelinvention/AmeliaProject", "lines": ["Free. A technology preview, so expect rough edges.", "Created by Michael Niles"]}}
-  ]
+ "explain_voice": "en_GB-cori-medium",
+ "explain_speed": 0.9,
+ "steps": [
+  {
+   "say": "This is Amelia Project, a story you play by writing what you do. The narrator is an AI running on our own computer.",
+   "card": {
+    "title": "Amelia Project: The Electron Emissary",
+    "lines": [
+     "A story you play by writing what you do"
+    ],
+    "image": "art/cover_titled.png"
+   }
+  },
+  {
+   "say": "You pick a story and make a character. This one is original science fiction, set on the Moon.",
+   "target": "#host-campaign-btn",
+   "do": "click"
+  },
+  {
+   "target": "#new-campaign-trading-post",
+   "do": "click"
+  },
+  {
+   "target": "#template-list button:has-text('The Electron Emissary')",
+   "do": "click"
+  },
+  {
+   "target": "#protagonist-suggestion-slot button",
+   "do": "click"
+  },
+  {
+   "target": "button[onclick='createCharacter()']",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "The story sets the scene, and can read it aloud.",
+   "target": "#chat-log"
+  },
+  {
+   "say": "Click the story's name to read about it.",
+   "target": "#session-badge",
+   "do": "click",
+   "hold": 4
+  },
+  {
+   "target": "#book-info-modal button:has-text('Close')",
+   "do": "click"
+  },
+  {
+   "say": "There are no menus of choices. You say what you want to do, in plain words.",
+   "target": "#action-input",
+   "do": "type",
+   "text": "Tell MICA to begin the test"
+  },
+  {
+   "target": "#send-btn",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "Characters answer in their own voices.",
+   "target": "#action-input",
+   "do": "type",
+   "text": "Ask MICA what I should watch out for out here"
+  },
+  {
+   "target": "#send-btn",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "The game keeps track of who is here, what you carry and what you're trying to do.",
+   "target": "#tab-btn-npcs",
+   "do": "click",
+   "hold": 2.5
+  },
+  {
+   "target": "#tab-btn-inventory",
+   "do": "click",
+   "hold": 2.5
+  },
+  {
+   "target": "#tab-btn-quests",
+   "do": "click",
+   "hold": 2.5
+  },
+  {
+   "say": "Saying it doesn't make it so. The game's rules decide what happens, not the AI.",
+   "target": "#action-input",
+   "do": "type",
+   "text": "I pull out a laser cannon and blast the big rock apart"
+  },
+  {
+   "target": "#send-btn",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "Your choices move the story on.",
+   "target": "#location-exits button",
+   "do": "click",
+   "wait": "narrator"
+  },
+  {
+   "say": "Out here the suit is your best tool.",
+   "target": "#action-input",
+   "do": "type",
+   "text": "I use Scan Sweep"
+  },
+  {
+   "target": "#send-btn",
+   "do": "click",
+   "wait": "narrator",
+   "hold": 2
+  },
+  {
+   "say": "The map shows which way everything lies. Click a place to walk there.",
+   "target": ".minimap-dest.map-new.map-walk >> nth=0",
+   "do": "click",
+   "wait": "narrator",
+   "hold": 3
+  },
+  {
+   "target": "button:has-text('Continue to the next scene')", "hear": 16,
+   "do": "click",
+   "wait": "narrator",
+   "hold": 2
+  },
+  {
+   "target": "#chapter-transition-modal button",
+   "do": "click",
+   "optional": true
+  },
+  {
+   "say": "Everyone you meet has a portrait. Click one to learn about them.",
+   "target": "#scene-strip .scene-card >> nth=0",
+   "do": "click",
+   "hold": 3
+  },
+  {
+   "say": "You can ask them a question right here.",
+   "target": "#npc-info-question-input",
+   "do": "type",
+   "text": "Where do you come from?"
+  },
+  {
+   "target": "#npc-info-question-btn",
+   "do": "click",
+   "until": "#npc-info-answer:not(.hidden)",
+   "hold": 6
+  },
+  {
+   "target": "button[onclick='closeNpcInfoModal()']",
+   "do": "click"
+  },
+  {
+   "say": "If you're stuck, ask.",
+   "target": "#hint-btn",
+   "do": "click",
+   "wait": "narrator",
+   "hold": 7
+  },
+  {
+   "say": "The Objective button explains what you're trying to do, and why.",
+   "target": "#objective-badge",
+   "do": "click",
+   "hold": 5
+  },
+  {
+   "target": "button[onclick='closeObjectiveModal()']",
+   "do": "click"
+  },
+  {
+   "say": "Each story has its own colours and typeface, and you can change them.",
+   "target": "#menu-btn",
+   "do": "click",
+   "hold": 1
+  },
+  {
+   "target": "#theme-btn",
+   "do": "click",
+   "hold": 1
+  },
+  {
+   "say": "Here is the same scene dressed in a gothic style.",
+   "target": "#theme-look",
+   "do": "select",
+   "value": "gothic"
+  },
+  {
+   "target": "#theme-font",
+   "do": "select",
+   "value": "gothic",
+   "hold": 3
+  },
+  {
+   "say": "Or in a storybook style.",
+   "target": "#theme-look",
+   "do": "select",
+   "value": "emerald"
+  },
+  {
+   "target": "#theme-font",
+   "do": "select",
+   "value": "storybook",
+   "hold": 3
+  },
+  {
+   "target": "#theme-modal button:has-text('Close')",
+   "do": "click"
+  },
+  {
+   "say": "Music and voices are in the same menu.",
+   "target": "#menu-btn",
+   "do": "click",
+   "hold": 1
+  },
+  {
+   "target": "#music-badge",
+   "do": "click",
+   "hold": 3.5
+  },
+  {
+   "target": "#music-modal button:has-text('Done')",
+   "do": "click"
+  },
+  {
+   "say": "Nothing leaves your computer, except a check for a newer version.",
+   "target": "#engine-version",
+   "do": "click",
+   "hold": 5
+  },
+  {
+   "target": "#welcome-ok-btn",
+   "do": "click"
+  },
+  {
+   "say": "It's free. It's a technology preview, so expect rough edges. The link is below.",
+   "card": {
+    "title": "github.com/novelinvention/AmeliaProject",
+    "lines": [
+     "Free. A technology preview, so expect rough edges.",
+     "Created by Michael Niles"
+    ]
+   }
+  }
+ ]
 }

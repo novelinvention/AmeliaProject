@@ -15,7 +15,9 @@ Storyboard: {"explain_voice": "<voice id>", "explain_speed": 0.9, "steps": [...]
     say      spoken by the explanation voice (and shown as a caption)
     card     {"title", "lines": [...], "image": "art/x.png"}: a full-screen title or end card
     target   CSS selector (Playwright syntax) the pointer moves to
-    do       "click" or "type" (with "text")
+    do       "click", "type" (with "text") or "select" (with "value", for a drop-down list)
+    optional true: skip the step if its target does not appear (a screen that only sometimes comes up)
+    until    CSS selector that must appear before going on, for an answer that is not in the story log
     wait     "narrator": wait until the game has answered and finished reading aloud
     hold     seconds to stay afterwards, for text that is not read aloud
 """
@@ -43,6 +45,7 @@ WIDTH, HEIGHT, SCALE = 1920, 1080, 1            # any narrower and the game's to
 TYPE_MS = 90
 CUT_OVER_S, KEEP_HEAD_S, KEEP_TAIL_S = 6.5, 5.5, 0.6
 CAPTION_AFTER_MS = 4000
+LEAD_IN_S = 3.0     # music alone under the title card: players and speakers often swallow the first moment of sound
 MUSIC_GAIN, MUSIC_DUCKED = 0.20, 0.035
 
 PAGE_SCRIPT = """
@@ -92,6 +95,10 @@ PAGE_SCRIPT = """
       + "color:#fff;font:600 21px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none");
     n.textContent = text || "";
     n.style.display = text ? "block" : "none";
+  };
+  window.__captionBelow = (below) => {
+    const n = document.getElementById("demo-caption");
+    if (n) n.style.top = below ? "62px" : "6px";
   };
   window.__waiting = (on) => {
     const n = box("demo-waiting", "position:fixed;right:14px;bottom:86px;z-index:100000;padding:6px 14px;border-radius:8px;"
@@ -248,7 +255,8 @@ class Film:
         self.pause(self.say_until - time.time())
         self.page.evaluate("window.__caption('')")
 
-    def narrator(self):
+    def narrator(self, hear: float | None = None):
+        """Wait for the reply and its reading to end. `hear`: press the message's Stop button after that many seconds."""
         began, shown, quiet = time.time(), False, 0
         spoken = self.page.evaluate("window.__demo.speech.length")
         heard = None
@@ -264,12 +272,23 @@ class Film:
                 elif not shown and (time.time() - began) * 1000 > CAPTION_AFTER_MS:
                     self.page.evaluate("window.__waiting(true)")
                     shown = True
+            if hear is not None and heard is not None and time.time() - heard > hear:
+                stop = self.page.locator("#chapter-transition-modal button").first    # it covers the chat's Stop
+                if not stop.is_visible():
+                    stop = self.page.locator("#chat-log button:has-text('Stop')").last
+                if stop.is_visible():
+                    stop.click()
+                    hear = None
             quiet = 0 if self.page.evaluate(BUSY_SCRIPT) else quiet + 1
             self.pause(0.25)
         self.page.evaluate("window.__waiting(false)")
         self.waits.append((began, heard or time.time() - 2.0))
 
     def step(self, step: dict, clip, box: Path):
+        if step.get("optional"):
+            self.pause(1.0)
+            if not self.page.locator(step["target"]).first.is_visible():
+                return
         self.wrapped.update(self.page.evaluate(WRAPPED_SCRIPT))
         if step.get("say") or step.get("card"):
             self.finish_saying()
@@ -303,6 +322,7 @@ class Film:
                 if r:
                     break
                 self.pause(0.5)
+            self.page.evaluate("y => window.__captionBelow(y < 70)", r["y"])
             self.page.evaluate("([x, y]) => window.__pointer(x, y)", [r["x"] + r["width"] / 2, r["y"] + r["height"] / 2])
             self.pause(1.0)
             if step.get("do") == "type":
@@ -315,9 +335,17 @@ class Film:
                     self.finish_saying()          # the two voices never talk over each other
                 node.click()
                 self.pause(0.6)
+            elif step.get("do") == "select":
+                node.select_option(step["value"])
+                self.pause(1.2)
+        if step.get("until"):
+            self.finish_saying()
+            began = time.time()
+            self.page.locator(step["until"]).first.wait_for(state="visible", timeout=420000)
+            self.waits.append((began, time.time()))
         if step.get("wait") == "narrator":
             self.finish_saying()
-            self.narrator()
+            self.narrator(step.get("hear"))
         if card:
             self.finish_saying()
             self.pause(1.0)
@@ -393,6 +421,15 @@ def render(ffmpeg: str, film: Film, demo: dict, box: Path, campaign: str, end: f
 
     changes = demo["music"]
     credits = {}
+    settings = yaml.safe_load((box / "campaigns" / campaign / "campaign.yaml").read_text(encoding="utf-8")).get("music") or {}
+    opening = settings.get("default")
+    opening_file = next((box / "campaigns" / campaign).rglob(opening), None) if opening else None
+    heard = next((on_film(c["at"] / 1000, spans) for c in changes if c["file"]), length)
+    if opening_file is not None and heard > 0.5:          # the title card, until the game starts its own music
+        credits[(settings.get("tracks") or {}).get(opening, {}).get("title") or opening_file.stem] = opening
+        add(["-stream_loop", "-1", "-i", str(opening_file)],
+            f"atrim=0:{heard:.2f},afade=t=out:st={max(0.0, heard - 1.2):.2f}:d=1.2,"
+            f"volume='if(gt({ducks},0),{MUSIC_DUCKED},{MUSIC_GAIN})':eval=frame")
     for i, change in enumerate(changes):
         if not change["file"]:
             continue
@@ -481,7 +518,7 @@ def main() -> None:
                     shown["image"] = "data:image/png;base64," + base64.b64encode(raw).decode()
                 page.evaluate("card => window.__card(card)", shown)
             film.start()
-            film.pause(0.5)
+            film.pause(LEAD_IN_S)
             try:
                 for i, step in enumerate(steps):
                     print(f"step {i + 1}/{len(steps)}: {step.get('say') or step.get('target') or 'card'}", flush=True)

@@ -1,5 +1,15 @@
 # Change log
 
+## Since 0.0.5
+
+- Two new story genres, historical adventure and children's story, neither with magic. The Hunt for Black-beard is now
+  historical; The Road of Yellow Brick, The Wind in the Willows and The Princess and the Goblin are children's stories.
+- The Goblins Under the Mountain is now named for its book: The Princess and the Goblin.
+- A new picture for the path goblin.
+- Using a suit function no longer rolls a skill check as well, and a scan always tells you what it found.
+- A line of speech is no longer told twice, and clicking a portrait works while the narrator is reading aloud.
+- New sample videos for the stories.
+
 ## 0.0.5 technology preview (2026-12-27)
 
 - The game now checks GitHub for a newer version and shows a notice with links to this change log and the project page.
@@ -18,7 +28,7 @@ available for testing**. Each has its own pictures, music, colors and About page
 |---|---|
 | The Road of Yellow Brick | L. Frank Baum, *The Wonderful Wizard of Oz* (1900) |
 | The Wind in the Willows | Kenneth Grahame, *The Wind in the Willows* (1908) |
-| The Goblins Under the Mountain | George MacDonald, *The Princess and the Goblin* (1872) |
+| The Princess and the Goblin | George MacDonald (1872) |
 | Castle Dracula | Bram Stoker, *Dracula* (1897), first four chapters |
 | The Hunt for Black-beard | Captain Charles Johnson, *A General History of the Pyrates* (1724) |
 

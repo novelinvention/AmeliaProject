@@ -248,7 +248,7 @@ def assemble(title: str, plan: dict, bestiary: dict) -> dict:
         "description": _text(plot.get("summary")) or item("premise"),
         "setting": item("setting"),
         "tone": item("tone"),
-        "genre": genre if genre in ("fantasy", "sci-fi", "horror", "modern") else "fantasy",
+        "genre": genre if genre in ("fantasy", "historical", "childrens", "sci-fi", "horror", "modern") else "fantasy",
         "starting_location": start,
         "protagonist_name": hero,
         "protagonist_starting_equipment": gear,

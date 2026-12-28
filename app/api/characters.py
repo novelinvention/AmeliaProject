@@ -394,12 +394,13 @@ async def get_spells(character_id: int):
         if not char:
             raise HTTPException(status_code=404, detail="Character not found")
         raw = await repo.get_spell_state(character_id)
+        genre = await get_campaign_genre(db, char.campaign_id)
     state = normalise_spell_state(raw, char.character_class, char.level)
     return {
         "character_id": character_id,
         "character_class": char.character_class,
         "level": char.level,
-        "is_caster": any(s > 0 for s in state["max_slots"]),
+        "is_caster": genre == "fantasy" and any(s > 0 for s in state["max_slots"]),
         "spell_state": state,
         "xp": char.xp,
         "xp_to_next_level": xp_to_next_level(char.xp),

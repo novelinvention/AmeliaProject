@@ -11,7 +11,7 @@ setting: 'The Land of Oz, cut off from the rest of the world by a great desert: 
   in the East, the green Emerald City in the middle, the yellow country of the Winkies in the West and the red country
   of the Quadlings in the South.'
 tone: a gentle, wonder-filled children's fairy tale; danger is brief and nothing is gory
-genre: fantasy
+genre: childrens
 open_chapter_exits: true
 trading_post: false
 narrator_tools_off:

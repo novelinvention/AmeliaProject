@@ -413,8 +413,53 @@ MODERN_LOOT_TEMPLATES: dict[str, list[dict[str, Any]]] = {
     ],
 }
 
+def _without_magic(templates: dict[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
+    """The same old-world goods with nothing enchanted, and a surgeon's dressing where the healing potion was."""
+    plain = {tier: [t for t in items if not t.get("is_magical")] for tier, items in templates.items()}
+    plain["uncommon"] = [{**t, "name": "Surgeon's Dressing"} if t["name"] == "Potion of Healing" else t
+                         for t in plain["uncommon"]]
+    for tier, items in plain.items():
+        if not items:       # a tier that was all magic still needs something to find
+            plain[tier] = [{"name": "Strongbox of Old Coin", "item_type": "treasure", "value_cp": 100000, "weight": 8.0}]
+    return plain
+
+
+HISTORICAL_LOOT_TEMPLATES = _without_magic(FANTASY_LOOT_TEMPLATES)
+
+# A children's book: things a child would take on an adventure. A stick and a sling are the worst of it.
+CHILDRENS_LOOT_TEMPLATES: dict[str, list[dict[str, Any]]] = {
+    "common": [
+        {"name": "Pennies", "item_type": "currency", "value_cp": 1, "weight": 0.01, "quantity_range": (8, 40)},
+        {"name": "Walking Stick", "item_type": "weapon", "value_cp": 100, "weight": 2.0,
+         "properties": {"damage_dice": "1d4", "damage_type": "bludgeoning"}},
+        {"name": "Slingshot", "item_type": "weapon", "value_cp": 200, "weight": 0.5,
+         "properties": {"damage_dice": "1d4", "damage_type": "bludgeoning", "ranged": True}},
+        {"name": "Thick Winter Coat", "item_type": "armor", "value_cp": 500, "weight": 4.0,
+         "properties": {"armor_class": 11, "armor_type": "light", "max_dex_bonus": None}},
+        {"name": "Picnic Sandwich", "item_type": "potion", "value_cp": 100, "weight": 0.3,
+         "properties": {"dice": "1d4+1", "effect_type": "heal"}},
+        {"name": "Ball of String", "item_type": "misc", "value_cp": 20, "weight": 0.2},
+        {"name": "Candle Lantern", "item_type": "misc", "value_cp": 150, "weight": 1.0},
+        {"name": "Shiny Marble", "item_type": "treasure", "value_cp": 30, "weight": 0.05},
+    ],
+    "uncommon": [
+        {"name": "Shillings", "item_type": "currency", "value_cp": 100, "weight": 0.01, "quantity_range": (2, 10)},
+        {"name": "Jar of Honey", "item_type": "potion", "value_cp": 500, "weight": 1.0,
+         "properties": {"dice": "2d4+2", "effect_type": "heal"}},
+        {"name": "Stout Umbrella", "item_type": "weapon", "value_cp": 600, "weight": 2.0,
+         "properties": {"damage_dice": "1d6", "damage_type": "bludgeoning"}},
+        {"name": "Pocket Watch", "item_type": "treasure", "value_cp": 2000, "weight": 0.2},
+    ],
+    "rare": [{"name": "Silver Locket", "item_type": "treasure", "value_cp": 5000, "weight": 0.1}],
+    "very_rare": [{"name": "Grandfather's Spyglass", "item_type": "treasure", "value_cp": 15000, "weight": 1.0}],
+    "legendary": [{"name": "Long-Lost Family Treasure", "item_type": "treasure", "value_cp": 50000, "weight": 2.0}],
+}
+
+
 LOOT_TEMPLATES_BY_GENRE: dict[str, dict[str, list[dict[str, Any]]]] = {
     "fantasy": FANTASY_LOOT_TEMPLATES,
+    "historical": HISTORICAL_LOOT_TEMPLATES,
+    "childrens": CHILDRENS_LOOT_TEMPLATES,
     "sci-fi": SCIFI_LOOT_TEMPLATES,
     "horror": HORROR_LOOT_TEMPLATES,
     "modern": MODERN_LOOT_TEMPLATES,
@@ -761,6 +806,12 @@ NPC_BELONGINGS_BY_GENRE: dict[str, list[tuple[str, str, int]]] = {
     "modern": [("Phone", "A phone with a cracked corner.", 200), ("Wallet", "A worn wallet with a little cash.", 100),
                ("Keys", "A ring of keys.", 20), ("Pocket Knife", "A small folding knife.", 40),
                ("Bottle of Water", "A half-empty bottle.", 5), ("Notebook", "A small notebook and pen.", 20)],
+    "historical": [("Coin Purse", "A small leather purse with a few coins.", 50), ("Water Flask", "A stoppered flask.", 20),
+                   ("Tinderbox", "Flint, steel and dry tinder.", 20), ("Ship's Biscuit", "Hard bread wrapped in cloth.", 10),
+                   ("Clasp Knife", "A plain knife for meals and ropework.", 50), ("Clay Pipe", "A stained clay pipe.", 10)],
+    "childrens": [("Penny Purse", "A little purse with a few pennies.", 30), ("Apple", "A rosy apple.", 2),
+                  ("Handkerchief", "A clean folded handkerchief.", 5), ("Pencil Stub", "A much-chewed pencil.", 1),
+                  ("Bag of Sweets", "A paper bag of boiled sweets.", 5), ("Lucky Button", "A big brass button.", 3)],
     "horror": [("Flashlight", "A heavy flashlight.", 60), ("Wallet", "A worn wallet with a little cash.", 100),
                ("Keys", "A ring of keys.", 20), ("Pocket Knife", "A small folding knife.", 40),
                ("Candy Bar", "A squashed candy bar.", 5), ("Notebook", "A small notebook and pen.", 20)],

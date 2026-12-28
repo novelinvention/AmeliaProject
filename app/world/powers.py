@@ -388,6 +388,7 @@ class PowerResult:
     mica: str = ""
     ai: str = "The suit's AI"
     hp_restored: int | None = None
+    report: str = ""                                        # authored findings the player must be told (`scan_result`)
     opens_barrier: bool = False                             # the caller opens an adjacent barrier that lists this power
     combat_effects: list[dict] = field(default_factory=list)   # attack / stun / buff, for the combat endpoint
 
@@ -665,6 +666,13 @@ async def save(db, campaign_id: int, state: dict) -> None:
     await WorldStateRepository(db).set(campaign_id, STATE_KEY, json.dumps(state))
 
 
+async def names_a_power(db, campaign_id: int, action: str) -> bool:
+    """True if this action uses an unlocked power. Its result is decided by the power's own rules, so it takes no skill
+    check: a scan that had already reported what it found was also being told it had failed a Perception roll."""
+    cfg, state = await load(db, campaign_id, tick_now=False)
+    return bool(cfg and detect(cfg, state, action))
+
+
 async def apply_reaction(db, campaign_id: int, action: dict) -> bool:
     """Run one reaction action of a powers kind on the caller's connection. Returns True if it was one of ours.
     Kinds: attune {amount}, unlock_power {power}, damage_system {system, amount}, repair_system {system, amount},
@@ -753,9 +761,23 @@ async def _use_room_scan_result(db, campaign_id: int, character, result: PowerRe
     except Exception:
         return
     if text:
+        result.report = text
         result.notes = [n for n in result.notes if not n.startswith(marker)] + [
             "THE SCAN FINDS EXACTLY THIS. Report it in the voice of whoever runs the suit's systems (the readings first, then what they mean), add nothing, "
             "and do not say it found nothing: " + text]
+
+
+def with_report(narration: str, report: str) -> str:
+    """The narration with a power's authored findings added, if it left them out: a small narrator sometimes files them as
+    a hidden clue note and tells the player only that the function ran. Left alone when most of its sentences are there."""
+    def words(s: str) -> set[str]:
+        return {w for w in re.findall(r"[a-z']+", s.lower()) if len(w) > 3}
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", report.strip()) if words(s)]
+    told = words(narration)
+    kept = sum(1 for s in sentences if len(words(s) & told) >= 0.6 * len(words(s)))
+    if not sentences or kept * 2 >= len(sentences):
+        return narration
+    return f"{narration.rstrip()}\n\n{report.strip()}".strip()
 
 
 async def _apply_character_effects(db, character, result: PowerResult) -> None:

@@ -34,6 +34,10 @@ somewhere in the wider universe.
 Choose exactly one:
 - "fantasy": swords, bows, armor, coins, gems, medieval/magical trappings -- also the right
   choice for a hidden-technology-under-a-low-tech-surface setting, per the above
+- "historical": a real-world past with no magic at all (pirates, knights, explorers, the frontier): period weapons
+  and coins, nothing enchanted
+- "childrens": a story written for children, with no magic for the player: gentle everyday things rather than
+  deadly weapons
 - "sci-fi": pistols, rifles, energy weapons, credits, tech gear, spacecraft/futuristic trappings --
   ordinary, everyday equipment for this story's characters, not just something that exists
   somewhere in its backstory
@@ -47,4 +51,4 @@ Choose exactly one:
   with scavenged, improvised weapons -- a spy or soldier with a pistol and body armor is
   "modern," a terrified survivor with a kitchen knife and a crowbar is "horror."
 
-Respond ONLY with JSON: {{"genre": "fantasy"|"sci-fi"|"horror"|"modern", "reasoning": "<one sentence>"}}
+Respond ONLY with JSON: {{"genre": "fantasy"|"historical"|"childrens"|"sci-fi"|"horror"|"modern", "reasoning": "<one sentence>"}}

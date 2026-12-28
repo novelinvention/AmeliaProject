@@ -3,11 +3,11 @@
  "explain_speed": 0.9,
  "steps": [
   {
-   "say": "The Goblins Under the Mountain, played in Amelia Project.",
+   "say": "The Princess and the Goblin, played in Amelia Project.",
    "card": {
-    "title": "The Goblins Under the Mountain",
+    "title": "The Princess and the Goblin",
     "lines": [
-     "from George MacDonald's The Princess and the Goblin"
+     "from George MacDonald's book, 1872"
     ],
     "image": "art/cover_titled.png"
    }
@@ -17,7 +17,7 @@
    "do": "click"
   },
   {
-   "target": "#template-list button:has-text('The Goblins Under the Mountain')",
+   "target": "#template-list button:has-text('The Princess and the Goblin')",
    "do": "click"
   },
   {
@@ -94,7 +94,7 @@
    "card": {
     "title": "github.com/novelinvention/AmeliaProject",
     "lines": [
-     "The Goblins Under the Mountain",
+     "The Princess and the Goblin",
      "Created by Michael Niles"
     ]
    }
