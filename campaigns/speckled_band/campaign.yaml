@@ -637,6 +637,7 @@ quests:
     advance_when:
       talked_to: Helen Stoner
       topic:
+      - trouble
       - frighten
       - fear
       - what
@@ -658,6 +659,9 @@ quests:
 
       Helen Stoner says: "It is fear, Mr. Holmes. It is terror."
 
+      Helen Stoner says: "You can imagine from what I say that my poor sister Julia and I had no great pleasure
+      in our lives."
+
       Helen Stoner says: "She died just two years ago, and it is of her death that I wish to speak to you."'
   - description: At the Baker Street Sitting-Room, ask Helen Stoner about the night her sister Julia died.
     completed: false
@@ -666,6 +670,7 @@ quests:
     advance_when:
       talked_to: Helen Stoner
       topic:
+      - night
       - sister
       - julia
       - night
@@ -708,17 +713,18 @@ quests:
     staging: She says she is engaged to Percy Armitage; repairs have forced her into Julia's room, and last night
       she heard the low whistle. Bruises show on her wrist. She agrees to meet you at Stoke Moran this afternoon.
       The scene ends when she leaves.
-    book_dialogue: 'Helen Stoner says: "A month ago, however, a dear friend, whom I have known for many years, has
-      done me the honour to ask my hand in marriage."
+    book_dialogue: 'Helen Stoner says: "But a terrible change came over our stepfather about this time."
+
+      Helen Stoner says: "A month ago, however, a dear friend, whom I have known for many years, has done me the
+      honour to ask my hand in marriage."
 
       Helen Stoner says: "Two days ago some repairs were started in the west wing of the building."'
-    then_tell: Hardly has she gone when the door is dashed open. A huge man fills the doorway, a black top-hat on
-      his head and a hunting-crop swinging in his hand.
     departs:
     - npc: Helen Stoner
       to: surrey_lane
       text: Miss Stoner drops her thick black veil over her face and glides from the room, promising to meet you
-        at Stoke Moran.
+        at Stoke Moran. Hardly has she gone when the door is dashed open. A huge man fills the doorway, a black
+        top-hat on his head and a hunting-crop swinging in his hand.
 - name: The Doctor and the Will
   description: Your client has been followed, and her stepfather has a temper.
   discovered: false
@@ -730,6 +736,7 @@ quests:
     advance_when:
       talked_to: Dr. Grimesby Roylott
       topic:
+      - weather
       - roylott
       - doctor
       - who
@@ -747,21 +754,22 @@ quests:
     dm_notes: ''
     nudge: Answer your visitor coolly. Ask who he is, or remark on the weather.
     hint_more: 'Say: "Who are you, sir?"'
-    staging: He demands to know what Helen has said. Holmes stays cool and talks of the weather and the crocuses.
-      He threatens, bends the steel poker into a curve, and storms out. The scene ends when he has gone.
+    staging: 'He has already burst in and stands before you: do not describe him arriving again. He demands to know
+      what Helen has said. Holmes stays cool and talks of the weather and the crocuses. He threatens, bends the
+      steel poker into a curve, and storms out. The scene ends when he has gone.'
     book_dialogue: 'Dr. Grimesby Roylott says: "Which of you is Holmes?"
 
       Dr. Grimesby Roylott says: "What has she been saying to you?"
 
       Dr. Grimesby Roylott says: "See that you keep yourself out of my grip."'
-    then_tell: 'The interview gives zest to the matter. Before going further you want to know what Roylott stands
-      to lose: his late wife''s will is on record at Doctors'' Commons.'
     departs:
     - npc: Dr. Grimesby Roylott
       to: off_stage
       gone: true
-      text: Roylott seizes the poker, bends it into a curve with his huge brown hands, hurls it into the fireplace
-        and strides out. You pick it up and, with a sudden effort, straighten it again.
+      text: 'Roylott seizes the poker, bends it into a curve with his huge brown hands, hurls it into the fireplace
+        and strides out. You pick it up and, with a sudden effort, straighten it again. The interview gives zest
+        to the matter. Before going further you want to know what Roylott stands to lose: his late wife''s will
+        is on record at Doctors'' Commons.'
   - description: Go to the Wills Office at Doctors' Commons and take your Notes on the Will.
     completed: false
     order: 5
@@ -784,6 +792,7 @@ quests:
     advance_when:
       talked_to: Helen Stoner
       topic:
+      - visit
       - afternoon
       - hello
       - greet
@@ -813,6 +822,7 @@ quests:
     advance_when:
       talked_to: Helen Stoner
       topic:
+      - shutters
       - shutter
       - window
       - repair
@@ -824,8 +834,7 @@ quests:
     nudge: Study the three windows. Ask your client about the shutters.
     hint_more: 'Say: "Miss Stoner, would you bar your shutters so that I may test them?"'
     staging: Early afternoon on the lawn. She shows which window is whose. There was no need for repairs; she thinks
-      it was an excuse to move her. She bars the shutters and Holmes cannot force them from outside. The scene ends
-      when she takes you in by the side door.
+      it was an excuse to move her.
     book_dialogue: 'Helen Stoner says: "There were none. I believe that it was an excuse to move me from my room."'
     then_tell: She bars the shutters from inside. Try as you will, you cannot force them, and there is no slit for
       a knife. No one could pass them if they were bolted.
@@ -840,6 +849,7 @@ quests:
     advance_when:
       talked_to: Helen Stoner
       topic:
+      - bell-rope
       - bell
       - rope
       - pull
@@ -915,6 +925,7 @@ quests:
     advance_when:
       talked_to: Helen Stoner
       topic:
+      - plan
       - tonight
       - night
       - plan
@@ -1003,6 +1014,7 @@ quests:
     advance_when:
       talked_to: Dr. Watson
       topic:
+      - band
       - how
       - explain
       - snake

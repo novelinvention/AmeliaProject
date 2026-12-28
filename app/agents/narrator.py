@@ -5964,6 +5964,10 @@ def drop_echoed_sentences(text: str, earlier: list[str], min_words: int = 9, sim
 _QUOTE_SPAN = re.compile(r'"([^"\n]{25,}?)"')
 
 
+#: One character of a speaker's tag: anything up to the sentence's end, where a title's full stop ("Rosaric Tavirek says") is not one.
+_TAG_CHAR = r'(?:\b(?:Dr|Mr|Mrs|Ms|St)\.|[^."\n])'
+
+
 def drop_repeated_speech(text: str, earlier: list[str], min_words: int = 6, similarity: float = 0.85) -> str:
     """Remove a spoken line (with its 'X says.' tag) that is a near-copy of a line spoken in the last few replies.
 
@@ -5983,7 +5987,7 @@ def drop_repeated_speech(text: str, earlier: list[str], min_words: int = 6, simi
                 difflib.SequenceMatcher(None, w, o, autojunk=False).ratio() >= similarity for o in seen):
             continue
         # the quote and its tag: "words," Name says.  (up to the end of that sentence)
-        tagged = re.compile(re.escape(m.group(0)) + r'(?:\s+[^."\n]{0,70}?\b(?:says|asks|replies|answers|said|asked|replied|answered)\b[^."\n]{0,40})?[.!?]?\s*')
+        tagged = re.compile(re.escape(m.group(0)) + r'(?:\s+(?:' + _TAG_CHAR + r'){0,70}?\b(?:says|asks|replies|answers|said|asked|replied|answered)\b(?:' + _TAG_CHAR + r'){0,40})?[.!?]?\s*')
         result = tagged.sub("", result, count=1)
     result = re.sub(r"\n{3,}", "\n\n", result).strip()
     return result if len(_sentence_words(result)) * 4 >= len(_sentence_words(text)) and result else text
@@ -5999,7 +6003,7 @@ def drop_stray_function_lines(text: str, lines: list[str]) -> str:
     result = text
     for m in list(_QUOTE_SPAN_ANY.finditer(text)):
         if " ".join(_sentence_words(m.group(1))) in known:
-            tagged = re.compile(re.escape(m.group(0)) + r'(?:\s+[^."\n]{0,70}?\b(?:says|asks|replies|answers|said)\b[^."\n]{0,40})?[.!?]?\s*')
+            tagged = re.compile(re.escape(m.group(0)) + r'(?:\s+(?:' + _TAG_CHAR + r'){0,70}?\b(?:says|asks|replies|answers|said)\b(?:' + _TAG_CHAR + r'){0,40})?[.!?]?\s*')
             result = tagged.sub("", result, count=1)
     result = re.sub(r"\n{3,}", "\n\n", result).strip()
     return result if result and len(_sentence_words(result)) * 4 >= len(_sentence_words(text)) else text
