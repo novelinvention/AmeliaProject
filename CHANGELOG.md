@@ -6,7 +6,6 @@
   Nothing leaves your computer except this check, which sends nothing about you or your story. Turn it off with
   `check_for_updates: false` under `app:` in `config.yaml`.
 - The welcome screen now shows the large logo with the version under it, followed by that privacy note.
-- The automated test suite was not run for this version.
 
 ## 0.0.4 technology preview (2026-12-27)
 
@@ -63,7 +62,6 @@ available for testing**. Each has its own pictures, music, colors and About page
 
 - The narrator is a small AI model: it can repeat a line or invent small details.
 - Some places on the map show a plain doorway icon.
-- The automated test suite was not run for the final changes in this version.
 
 ### After updating
 
