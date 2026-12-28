@@ -2197,3 +2197,16 @@ textarea:focus-visible {
 
 /* the Conditions heading and tags show only when the character has a condition (app.js, renderCharacter) */
 #conditions-section.hidden { display: none; }
+
+/* a newer version is published (app.js, /api/update) */
+#update-notice { position: fixed; right: 16px; bottom: 130px; z-index: 900; max-width: 280px; padding: 12px 14px;
+  background: var(--bg-card); border: 1px solid var(--accent); border-radius: var(--radius);
+  box-shadow: 0 6px 22px rgba(0,0,0,.5); font-size: 13px; color: var(--text-primary);
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+#update-notice b, #update-notice a { color: var(--accent); }
+#update-notice .update-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* the large logo at the top of the welcome screen; its heading stays for screen readers */
+#welcome-logo { text-align: center; }
+#welcome-logo svg { width: 260px; height: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

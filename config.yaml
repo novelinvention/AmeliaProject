@@ -1,5 +1,6 @@
 # Amelia Project settings. Edit, then restart the game.
 app:
+  check_for_updates: true   # asks GitHub whether a newer version is out; sends nothing about you
   name: "Amelia Project"
   host: "127.0.0.1"          # only this computer. Use "0.0.0.0" to let others on your network join (see USER_GUIDE.md).
   port: 8000

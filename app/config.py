@@ -104,6 +104,8 @@ class Config:
     embed_download: bool = True
     embed_threads: int = 0
     summary_interval: int = 10
+    #: Ask GitHub on page load whether a newer version is published (app/core/update_check.py).
+    check_for_updates: bool = True
     ollama: OllamaConfig = field(default_factory=OllamaConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
     # Post-generation safety nets built specifically around qwen2.5:7b's
@@ -259,6 +261,7 @@ def get_config() -> Config:
     return Config(
         app_name=app_raw.get("name", "Amelia Project"),
         host=app_raw.get("host", "127.0.0.1"),
+        check_for_updates=bool(app_raw.get("check_for_updates", True)),
         port=app_raw.get("port", 8000),
         debug=app_raw.get("debug", False),
         database_path=db_raw.get("path", "data/dnd.db"),

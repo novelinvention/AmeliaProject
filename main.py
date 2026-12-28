@@ -5,6 +5,7 @@ Use of this code, in whole or in part, requires attribution to Michael Niles and
 """
 
 from __future__ import annotations
+import asyncio
 import hashlib
 import logging
 import logging.handlers
@@ -18,6 +19,7 @@ from fastapi.requests import Request
 from fastapi.responses import HTMLResponse
 
 from app.config import get_config
+from app.core import update_check
 from app.db.database import init_database
 from app.llm.client import OllamaClient
 from app.memory.vector_store import VectorStore
@@ -235,6 +237,13 @@ def create_app() -> FastAPI:
         """The engine's own version, e.g. {"version": <the VERSION file>, "stage": ..., "label": ...}."""
         return {"version": VERSION, "stage": VERSION_STAGE, "label": VERSION_LABEL, "author": AUTHOR,
                 "copyright": COPYRIGHT, "attribution": ATTRIBUTION}
+
+    @app.get("/api/update")
+    async def pending_update():
+        """A newer published version, if there is one (app/core/update_check.py): off in config.yaml, or offline, is none."""
+        latest = await asyncio.to_thread(update_check.latest_version) if get_config().check_for_updates else ""
+        return {"available": update_check.newer(latest, VERSION), "current": VERSION, "latest": latest,
+                "changelog_url": update_check.CHANGELOG_URL, "repo_url": update_check.REPO_URL}
 
     @app.get("/api/asset-version")
     async def asset_version():

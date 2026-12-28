@@ -8988,6 +8988,8 @@ let _engineVersionLabel = "";
 function showWelcome() {
   const m = document.getElementById("welcome-modal");
   if (!m) return;
+  const logo = document.getElementById("welcome-logo");
+  if (logo && !logo.firstElementChild) logo.innerHTML = $("logo-large").innerHTML;
   const v = document.getElementById("welcome-version");
   if (v) v.textContent = _engineVersionLabel ? "Version " + _engineVersionLabel : "";
   m.classList.remove("hidden");
@@ -9020,6 +9022,35 @@ document.addEventListener("keydown", (e) => {
   if (m && !m.classList.contains("hidden") && e.key === "Escape") closeWelcome();
   if (e.target && e.target.id === "engine-version" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showWelcome(); }
 });
+
+// A newer published version (GET /api/update): a small notice with what changed and where to get it. "Later" hides it
+// until the next version.
+const UPDATE_KEY = "amelia_update_dismissed";
+fetch("/api/update").then(r => r.ok ? r.json() : null).then(u => {
+  if (!u || !u.available) return;
+  try { if (localStorage.getItem(UPDATE_KEY) === u.latest) return; } catch (e) {}
+  const box = document.createElement("div");
+  box.id = "update-notice";
+  box.setAttribute("role", "status");
+  const link = (text, href) => {
+    const a = document.createElement("a");
+    a.textContent = text; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  };
+  const title = document.createElement("b");
+  title.textContent = `Version ${u.latest} is available`;
+  const have = document.createElement("div");
+  have.textContent = `You have ${u.current}.`;
+  const links = document.createElement("div");
+  links.className = "update-links";
+  links.append(link("What changed", u.changelog_url), link("Get it on GitHub", u.repo_url));
+  const later = document.createElement("button");
+  later.className = "btn btn-secondary";
+  later.textContent = "Later";
+  later.onclick = () => { try { localStorage.setItem(UPDATE_KEY, u.latest); } catch (e) {} box.remove(); };
+  box.append(title, have, links, later);
+  document.body.appendChild(box);
+}).catch(() => {});
 
 // ── Top-bar menu ─────────────────────────────────────────────────────────────
 {

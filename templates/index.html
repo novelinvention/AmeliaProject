@@ -714,12 +714,14 @@
 <!-- Welcome / about (first launch, and again when the version changes) -->
 <div class="modal-overlay hidden" id="welcome-modal">
   <div class="modal-box" style="width:720px" role="dialog" aria-labelledby="welcome-title">
-    <h2 id="welcome-title" style="font-size:24px">Welcome to Amelia Project</h2>
-    <div id="welcome-version" style="font-size:14px;color:var(--text-muted);margin-top:-8px"></div>
+    <div id="welcome-logo" aria-hidden="true"></div>
+    <h2 id="welcome-title" class="sr-only">Welcome to Amelia Project</h2>
+    <div id="welcome-version" style="font-size:14px;color:var(--text-muted);text-align:center;margin-top:-6px"></div>
     <div id="welcome-body" style="font-size:16px;line-height:1.6;color:var(--text-primary);display:flex;flex-direction:column;gap:12px">
+      <p id="welcome-privacy" style="font-size:16px;color:var(--text-primary);border:1px solid var(--accent);border-radius:var(--radius);padding:10px 12px;margin:0"><b style="color:var(--accent)">Your privacy.</b> Nothing leaves your computer except the update check: the game asks GitHub for the latest version number and sends nothing about you or your story.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>What this is.</b> Amelia Project is a game engine for interactive, AI-narrated stories. It is not a game itself: it runs <i>campaigns</i>, which are the stories you play. A campaign gives you a world, characters and a plot, and the engine handles the rules, remembers what happened, and has an AI narrate the scenes. You choose what your character does, and the story responds.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>What it's for.</b> Stories that make learning feel like play, and a way to explore what might happen if the story went differently. The slider "How far may the story leave the book?" sets how closely a campaign follows its source.</p>
-      <p style="font-size:16px;color:var(--text-primary)"><b>How it works.</b> The AI runs on your own computer. Nothing you type leaves it, and it works offline after setup. You can play the campaigns that come with it, build your own from an idea, or import one from a book you own.</p>
+      <p style="font-size:16px;color:var(--text-primary)"><b>How it works.</b> The AI runs on your own computer. It works offline after setup. You can play the campaigns that come with it, build your own from an idea, or import one from a book you own.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>Please read: this is not finished.</b> This software is <b>NOT fully functional</b>, and <b>there will be bugs</b>. The narrator is a small AI model, so it can also invent details, forget things or answer oddly. If a reply doesn't make sense, rephrase and try again.</p>
       <p style="font-size:16px;color:var(--text-primary)">A great deal of time has gone into creating this software, and it is being built by one person who also has to provide for a family by conventional means. It will take time to become a workable, fully functional product. It could also <b>change significantly over time, in both form and function</b>, so please be aware of this.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>About campaigns.</b> Campaigns you make from books still in copyright are for your own private use and can't be shared. The book adaptations that come with the game are of public-domain works. Original campaigns you build are yours.</p>
