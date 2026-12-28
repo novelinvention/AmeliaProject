@@ -186,6 +186,26 @@ def _corroborated(tool: str, npc_name: str, narration: str | None, player_action
     return False
 
 
+def _player_parts_with(item_name: str, narration: str | None, player_action: str | None) -> bool:
+    """Whether an item may leave the player's pack: the player offers it up, or one sentence of the story names it
+    changing hands. The model otherwise hands the player's things to whoever they happen to be talking to. A caller
+    with no narration (Arch) is trusted."""
+    if narration is None:
+        return True
+    words = _norm(item_name).split()
+    if not words:
+        return False
+    thing = rf"\b{re.escape(words[-1])}"                   # "pistol", not "captain's": that names everyone's captain
+    parting = r"\b(?:give|gives|hand|hands|pass|drop|leave|put|set|lay|toss|throw|lend|trade|sell|offer|pay|surrender|return)\b"
+    said = (player_action or "").lower()
+    if re.search(parting, said) and re.search(rf"{thing}|\b(?:it|this|that|these|those|them)\b", said):
+        return True
+    gone = (rf"{parting}|\b(?:takes?|took|taken|gave|given|handed|dropped|left|confiscat\w*|snatch\w*|grab\w*|pocket\w*|"
+            r"seiz\w*|steals?|stole|accepts?|accepted)\b")
+    return any(re.search(thing, s) and re.search(gone, s)
+               for s in re.split(r"(?<=[.!?])\s+|\n+", narration.lower()))
+
+
 def _split_args(args: str, seps: tuple[str, ...]) -> tuple[str, str] | None:
     for sep in seps:
         if sep in args:
@@ -501,6 +521,9 @@ async def apply_game_actions(campaign_id: int, character: Any, session_id: int, 
                     if not item:
                         result["ignored"].append(f"{tool} {args!r}: the giver does not hold that item")
                         continue
+                    if tool == "take_item" and not _player_parts_with(item["name"], narration, player_action):
+                        result["ignored"].append(f"{tool} {args!r}: the player did not part with it")
+                        continue
                     await db.execute("UPDATE items SET owner_type = ?, owner_id = ?, is_equipped = 0 WHERE id = ?",
                                      (dst_type, dst_id, item["id"]))
                     result["done"].append(f"{item['name']}: {src_type} -> {dst_type}")
@@ -635,6 +658,10 @@ async def apply_game_actions(campaign_id: int, character: Any, session_id: int, 
                         continue
                     if item["owner_type"] == holder[0] and item["owner_id"] == holder[1]:
                         result["ignored"].append(f"move_item {args!r}: already there")     # no change, so no notice
+                        continue
+                    if (item["owner_type"] == "player" and holder[0] != "player"
+                            and not _player_parts_with(item["name"], narration, player_action)):
+                        result["ignored"].append(f"move_item {args!r}: the player did not part with it")
                         continue
                     await db.execute("UPDATE items SET owner_type = ?, owner_id = ?, is_equipped = 0 WHERE id = ?",
                                      (holder[0], holder[1], item["id"]))

@@ -40,6 +40,15 @@ chance advantage discretion permission access credentials
 """.split())
 
 
+#: A general word for a thing, and the carried things it can mean: "my sidearm" is the Captain's Pistol.
+_KINDS = {
+    "sidearm": {"pistol", "revolver", "handgun"},
+    "handgun": {"pistol", "revolver"},
+    "firearm": {"pistol", "revolver", "handgun", "rifle", "carbine", "shotgun", "musket"},
+    "blade": {"sword", "knife", "dagger", "cutlass"},
+}
+
+
 def _singular(word: str) -> str:
     return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
 
@@ -68,7 +77,7 @@ def unheld_item(action: str, carried: list[str], known_text: list[str] = ()) -> 
             if not parts:
                 continue
             head = parts[-1]
-            if head in _ALWAYS or head in have or head in seen:
+            if head in _ALWAYS or head in have or head in seen or _KINDS.get(head, set()) & have:
                 continue
             if len(head) >= 4 and head in have_joined:      # "my sword" while carrying a "Longsword"
                 continue

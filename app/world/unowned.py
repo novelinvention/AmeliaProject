@@ -33,6 +33,9 @@ _KINDS = {
     "blade": ("sword", "cutlass", "rapier", "sabre", "saber", "scimitar", "dagger", "knife", "dirk", "blade"),
     "gun": ("pistol", "revolver", "rifle", "musket", "blaster", "shotgun", "gun"),
     "pistol": ("pistol", "revolver"),
+    "sidearm": ("pistol", "revolver", "handgun"),
+    "handgun": ("pistol", "revolver"),
+    "firearm": ("pistol", "revolver", "handgun", "rifle", "musket", "shotgun"),
 }
 _FILLER = frozenset({"the", "and", "old", "small", "large", "big", "little", "spare", "new", "some", "one", "another"})
 

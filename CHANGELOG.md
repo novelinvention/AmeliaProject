@@ -24,6 +24,9 @@
   scenes are clearer.
 - A new typeface choice for story themes: Baskerville (Libre Baskerville, SIL Open Font License).
 - A story can carry a dedication, shown at the foot of its About page.
+- The narrator can no longer move your belongings to someone else unless you offer them or the story says they were taken.
+- "Sidearm", "handgun" and "firearm" now count as a pistol you are carrying.
+- Fewer repeated lines: your own words are not said back to you, and narration no longer restates what someone just said.
 - A new story: Lasso, a science fiction adventure by Mike Coville, published with the author's permission. It was the
   first book ever tested with the engine.
 - Every story now has an ending: finish it and "See how it ends" tells the book's finale, read aloud if you like, then

@@ -464,6 +464,48 @@ def _drop_player_echo(beats: list[Beat], player_action: str) -> list[Beat]:
                                      and _close(b.text, player_action) >= (0.85 if b.kind == "narration" else 0.75))]
 
 
+_SENTENCES = re.compile(r"(?<=[.!?])\s+")
+_SMALL_WORDS = frozenset("a an the is are was were and in on at to of now it its".split())
+
+
+def _words_of(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", text.lower().replace("\u2019", "'"))
+
+
+def _drop_said_again(beats: list[Beat], player_action: str) -> tuple[list[Beat], bool]:
+    """Two ways a reply says a thing twice: the player's own line opens with the sentence they just typed (a book line that
+    starts the same way), and narration that only restates what someone has just said aloud."""
+    typed = {tuple(_words_of(s)) for s in _SENTENCES.split((player_action or "").strip().strip('"'))}
+    typed = {t for t in typed if len(t) >= 4}
+    out: list[Beat] = []
+    spoken: list[str] = []          # words said aloud so far in this reply
+    changed = False
+    for b in beats:
+        if b.kind == "control":
+            out.append(b)
+            continue
+        kept = []
+        for sentence in _SENTENCES.split(b.text):
+            words = _words_of(sentence)
+            if b.kind == "speech" and b.speaker == "player" and tuple(words) in typed:
+                changed = True
+                continue
+            if b.kind == "narration" and len(words) >= 5 and spoken and not re.search(r'["\u201c]', sentence):
+                heard = f" {' '.join(spoken)} "
+                content = [w for w in words if w not in _SMALL_WORDS]
+                run = any(f" {' '.join(words[i:i + 4])} " in heard for i in range(len(words) - 3))
+                if run and content and sum(w in spoken for w in content) >= 0.8 * len(content):
+                    changed = True
+                    continue
+            kept.append(sentence)
+        if b.kind == "speech":
+            spoken += _words_of(b.text)
+        if kept:
+            text = " ".join(kept)
+            out.append(b if text == " ".join(_SENTENCES.split(b.text)) else Beat(b.kind, text, b.speaker, b.book))
+    return out, changed
+
+
 #: A reply's opening sentence that only shows the player turning to the person and waiting ("You look at The Emissary, waiting for
 #: its response regarding the knocking."). It adds nothing: the player just did that.
 _FILLER_OPENING = re.compile(
@@ -526,6 +568,8 @@ def render_script_reply(text: str, present_names: list[str], player_names: tuple
         beats, removed = _only_these(beats, only, present_names, narration=strict_only)
     if looks_like_script(beats) and book_script:
         beats = _fill_book_lines(beats, book_script, present_names, player_names)
+    beats, said_again = _drop_said_again(beats, player_action)
+    removed = removed or said_again
     repeated: list[str] = []
     if said is not None:
         beats, repeated = _drop_said(beats, said)
