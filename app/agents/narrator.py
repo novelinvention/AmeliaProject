@@ -5065,6 +5065,11 @@ class NarratorAgent:
             from app.world.chapters import walkable_view
             async with get_db() as db:
                 hint_map = await walkable_view(db, campaign_id, all_locations)
+                async with db.execute("SELECT i.name, l.location_id FROM items i JOIN locations l ON l.id = i.owner_id "
+                                      "WHERE i.campaign_id = ? AND i.owner_type = 'location'", (campaign_id,)) as _cur:
+                    _lying = {str(r["name"]).strip().lower(): r["location_id"] for r in await _cur.fetchall()}
+                async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as _cur:
+                    _set_row = await _cur.fetchone()
             explicit = story_hint(
                 active_quests,
                 # Subscript access, not attributes: LocationRepository
@@ -5090,12 +5095,21 @@ class NarratorAgent:
                 # location, with nothing in their exits matching it).
                 all_locations=hint_map,
                 open_barriers=await _open_barrier_ids(db, campaign_id),
+                item_locations=_lying,
             )
             if explicit:
                 _here_hint = next((l for l in all_locations if l["location_id"] == character.current_location), None)
                 _hint_nudge = ""
                 if _here_hint and isinstance(_here_hint.get("state"), dict):
                     _hint_nudge = str(_here_hint["state"].get("nudge") or "")
+                # The step's own tip, where the campaign gives one, replaces the room's (app/world/step_tips.py)
+                from app.world.step_tips import step_tips
+                _beat = current_beat(active_quests)
+                _desc = str((_beat[2].get("description") if _beat and isinstance(_beat[2], dict)
+                             else getattr(_beat[2], "description", "")) or "") if _beat else ""
+                _tips = step_tips(json.loads((_set_row["settings"] if _set_row else "") or "{}").get("template_name"),
+                                  _desc, getattr(self.config, "campaigns_path", "campaigns"))
+                _hint_nudge = _tips.get("nudge", _hint_nudge)
                 # Escalating help: each time the player asks for a Hint at the SAME objective the help gets plainer
                 # (developer, 2026-10-04: a player who gives up is a failure; keep helping until they get it).
                 _hint_more, _hint_n = "", 1
@@ -5109,6 +5123,7 @@ class NarratorAgent:
                         await self.world_engine.set_state(campaign_id, f"hint_counts_{character_id}", json.dumps(_hc))
                     if _here_hint and isinstance(_here_hint.get("state"), dict):
                         _hint_more = str(_here_hint["state"].get("hint_more") or "")
+                    _hint_more = _tips.get("hint_more", _hint_more)
                 except Exception as exc:
                     logger.debug("hint escalation skipped: %s", exc)
                 if _hint_n >= 3 and _hint_more:

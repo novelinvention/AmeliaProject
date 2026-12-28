@@ -13,6 +13,8 @@
 - New sample videos for the stories.
 - The trading post checkbox is greyed for stories that begin in their own first scene.
 - When a story step is completed by walking into a room, or by Continue to the next scene, its narration is now shown.
+- Hint: when the item a step asks for is in another room, it sends you there. A story step can give its own tip in
+  place of the room's, and The Speckled Band now has one for each step.
 - A new typeface choice for story themes: Baskerville (Libre Baskerville, SIL Open Font License).
 - A story can carry a dedication, shown at the foot of its About page.
 

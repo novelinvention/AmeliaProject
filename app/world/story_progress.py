@@ -904,7 +904,8 @@ def _trigger_directions(advance_when: dict[str, Any] | None,
                         here: str,
                         npc_locations: dict[str, str] | None = None,
                         all_locations: list[dict[str, Any]] | None = None,
-                        open_barriers: set[str] | None = None) -> list[str]:
+                        open_barriers: set[str] | None = None,
+                        item_locations: dict[str, str] | None = None) -> list[str]:
     """Concrete, actionable lines derived from a stage's own trigger.
 
     This is what makes the story-mode hint an instruction rather than a
@@ -995,7 +996,12 @@ def _trigger_directions(advance_when: dict[str, Any] | None,
     item = advance_when.get("has_item")
     if item:
         items = item if isinstance(item, list) else [item]
-        out.append(f"Get hold of the {items[0]} (press Take beside it under Loot Here).")
+        lies = (item_locations or {}).get(str(items[0]).strip().lower(), "")
+        if lies and lies != here:      # "press Take" is no use in a room that hasn't got it
+            out.append(_go_to_phrase(lies, location_names.get(lies, lies), here, location_names, all_locations,
+                                     suffix=f"to find the {items[0]}", open_barriers=open_barriers))
+        else:
+            out.append(f"Get hold of the {items[0]} (press Take beside it under Loot Here).")
 
     return out
 
@@ -1013,6 +1019,7 @@ def story_hint(
     npc_locations: dict[str, str] | None = None,
     all_locations: list[dict[str, Any]] | None = None,
     open_barriers: set[str] | None = None,
+    item_locations: dict[str, str] | None = None,
 ) -> str:
     """The ONE thing to do next, or "" if this campaign can't produce one.
 
@@ -1044,7 +1051,7 @@ def story_hint(
     directions = _trigger_directions(
         _stage_field(stage, "advance_when"), location_names, here,
         npc_locations=npc_locations, all_locations=all_locations,
-        open_barriers=open_barriers,
+        open_barriers=open_barriers, item_locations=item_locations,
     )
     lines.extend(f"  \u2192 {d}" for d in directions)
 

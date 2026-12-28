@@ -649,6 +649,8 @@ quests:
       - trouble
       at: baker_street
     dm_notes: ''
+    nudge: Your visitor is frightened. Ask her what has happened.
+    hint_more: 'Say: "Miss Stoner, what has frightened you?"'
     staging: Helen is shivering with terror; you calm her and ask for the facts. She explains that she lives with
       her stepfather, Dr. Roylott, a violent man, and that her twin sister Julia died at Stoke Moran two years ago.
       The scene ends when she has said who she is and that her sister is dead.
@@ -672,6 +674,8 @@ quests:
       - whistle
       at: baker_street
     dm_notes: ''
+    nudge: She has spoken of her sister. Ask how Julia died.
+    hint_more: 'Say: "Miss Stoner, tell me about the night your sister died."'
     staging: 'She tells it all: Julia asked whether she had heard a low whistle at night; on a wild night came a
       scream; in the corridor Julia, swaying, cried out about a speckled band and pointed to the doctor''s room.
       The door had been locked, the shutters barred. The scene ends when the account is finished.'
@@ -699,6 +703,8 @@ quests:
       - last night
       at: baker_street
     dm_notes: ''
+    nudge: Ask about the man she lives with, and her own plans to marry.
+    hint_more: 'Say: "Miss Stoner, tell me about your stepfather."'
     staging: She says she is engaged to Percy Armitage; repairs have forced her into Julia's room, and last night
       she heard the low whistle. Bruises show on her wrist. She agrees to meet you at Stoke Moran this afternoon.
       The scene ends when she leaves.
@@ -739,6 +745,8 @@ quests:
       - crop
       at: baker_street
     dm_notes: ''
+    nudge: Answer your visitor coolly. Ask who he is, or remark on the weather.
+    hint_more: 'Say: "Who are you, sir?"'
     staging: He demands to know what Helen has said. Holmes stays cool and talks of the weather and the crocuses.
       He threatens, bends the steel poker into a curve, and storms out. The scene ends when he has gone.
     book_dialogue: 'Dr. Grimesby Roylott says: "Which of you is Holmes?"
@@ -761,6 +769,8 @@ quests:
     advance_when:
       has_item: Notes on the Will
     dm_notes: ''
+    nudge: The daughters' money is the thing to look into. What you need is here.
+    hint_more: Press Take beside the Notes on the Will.
     then_tell: Each daughter may claim £250 a year on marrying, out of an income now no more than £750. Roylott
       has the strongest of motives. With Watson's revolver in his pocket, you drive to Waterloo.
 - name: The House at Stoke Moran
@@ -785,6 +795,8 @@ quests:
       - rooms
       at: surrey_lane
     dm_notes: ''
+    nudge: Your client has come to meet you. Greet her and tell her who called.
+    hint_more: 'Say: "Good afternoon, Miss Stoner. We have had a visit from the doctor."'
     staging: Early afternoon, out of doors on the footpath. She hurries to meet you, glad. Roylott is in town. She
       turns white on hearing he followed her. The scene ends as she takes you to the house.
     book_dialogue: 'Helen Stoner says: "Good heavens!"
@@ -809,6 +821,8 @@ quests:
       - room
       at: lawn
     dm_notes: ''
+    nudge: Study the three windows. Ask your client about the shutters.
+    hint_more: 'Say: "Miss Stoner, would you bar your shutters so that I may test them?"'
     staging: Early afternoon on the lawn. She shows which window is whose. There was no need for repairs; she thinks
       it was an excuse to move her. She bars the shutters and Holmes cannot force them from outside. The scene ends
       when she takes you in by the side door.
@@ -833,6 +847,8 @@ quests:
       - tassel
       at: julias_room
     dm_notes: ''
+    nudge: Something here is newer than the rest. Ask about the bell-rope.
+    hint_more: 'Say: "Miss Stoner, where does that bell-rope go?"'
     staging: It is supposed to ring in the housekeeper's room, but it was put in only two years ago and the sisters
       never used it. A tug shows it is a dummy, fastened to a hook above the ventilator.
     book_dialogue: 'Helen Stoner says: "It goes to the housekeeper''s room."
@@ -853,6 +869,8 @@ quests:
       - bed
       at: julias_room
     dm_notes: ''
+    nudge: Look above the rope. Ask about the little opening.
+    hint_more: 'Say: "Miss Stoner, what is that ventilator for?"'
     staging: The ventilator is also quite modern, made about the same time as the rope, and it opens into the next
       room instead of the outer air. The bed is clamped to the floor. Holmes does not say what he concludes. The
       scene ends when she offers the doctor's room.
@@ -878,6 +896,8 @@ quests:
       - chair
       at: roylott_room
     dm_notes: ''
+    nudge: Look at the safe and what stands on it. Ask your client about them.
+    hint_more: 'Say: "Miss Stoner, what is in the safe? Do you keep a cat?"'
     staging: The safe holds her stepfather's papers, she believes. There is a saucer of milk on top, though they
       keep no cat, only a cheetah and a baboon. A small dog lash is tied into a loop. Holmes examines the seat of
       the chair and keeps his conclusions to himself.
@@ -904,6 +924,8 @@ quests:
       - advice
       at: lawn
     dm_notes: ''
+    nudge: Tell your client what she must do after dark.
+    hint_more: 'Say: "Miss Stoner, here is the plan for tonight."'
     staging: Late afternoon on the lawn. She must plead a headache, and when her stepfather has retired open the
       shutters, set her lamp in the window as a signal, and go to sleep in her old room. She asks what killed her
       sister; Holmes wants clearer proofs first.
@@ -933,6 +955,8 @@ quests:
       - notice
       at: crown_inn
     dm_notes: ''
+    nudge: While you wait for the signal, talk over what you saw with Watson.
+    hint_more: 'Say: "Watson, did you notice the ventilator?"'
     staging: Evening in the upper room of the inn. You sit in the gathering dark. Watson saw nothing but the bell-rope.
       Holmes says he knew of the ventilator before they came, because Julia smelt the doctor's cigar, and that the
       bed cannot be moved. He does not name what he expects.
@@ -947,6 +971,8 @@ quests:
     advance_when:
       location: lawn
     dm_notes: ''
+    nudge: ''
+    hint_more: ''
     then_tell: 'As you cross the grass something like a hideous, twisted child darts from the laurels and runs off
       into the dark. It is the doctor''s baboon. The middle window stands open: go west into the dark bedroom.'
   - description: Keep watch in the Dark Bedroom at Night.
@@ -957,6 +983,8 @@ quests:
       location: vigil_room
       encounter: swamp_adder
     dm_notes: ''
+    nudge: Sit still and listen. When you hear the hiss, strike a light and attack the rope.
+    hint_more: Choose to strike a match and lash the bell-rope.
     staging: Absolute darkness and hours of waiting. No talking above a whisper. Do not describe any creature before
       a light is struck.
   - description: Go to Dr. Roylott's Chamber and see what has happened.
@@ -966,6 +994,8 @@ quests:
     advance_when:
       location: roylott_room
     dm_notes: ''
+    nudge: ''
+    hint_more: ''
   - description: In Dr. Roylott's Chamber, explain to Dr. Watson how you solved it.
     completed: false
     order: 16
@@ -983,6 +1013,8 @@ quests:
       - happened
       at: roylott_room
     dm_notes: ''
+    nudge: Watson is waiting to hear how you knew. Tell him.
+    hint_more: 'Say: "Watson, let me explain how I solved it."'
     staging: 'Watson listens to you and asks plain questions about what he did not see. He never explains the case:
       that is for you to do. The story ends here.'
     book_dialogue: 'Dr. Watson says: "With the result of driving it through the ventilator."'
