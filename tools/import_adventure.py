@@ -16435,7 +16435,7 @@ def run_packaging_stage(campaign: dict, args: Any, extracts_dir: Path, source_te
 
 
 def run_story_polish_stage(campaign: dict, args: Any, extracts_dir: Path, source_text: str | None = None) -> dict:
-    """What the an example novel rewrite added by hand (tools/story_polish.py): longer conversations (`min_exchanges`), quests that
+    """What the Lasso rewrite added by hand (tools/story_polish.py): longer conversations (`min_exchanges`), quests that
     appear one at a time, evidence steps (`has_item` + `spawn_item`), a case file, one countdown, and `staging` per step.
     The import model drafts; code keeps only what is in the book. Fail-open; returns {what: message} and writes
     _extracts/_story_polish.md."""
@@ -16522,7 +16522,7 @@ def run_orientation_stage(campaign: dict, args: Any, extracts_dir: Path, source_
 
 def run_observer_scenes_stage(campaign: dict, args: Any, extracts_dir: Path) -> dict:
     """Rooms that exist only for a scene the protagonist is not in are removed and the map joined around them
-    (tools/story_polish.py remove_observer_rooms; the skill's first lesson from the an example novel playtests: never a room for a
+    (tools/story_polish.py remove_observer_rooms; the skill's first lesson from the Lasso playtests: never a room for a
     scene the player is not in -- what those pages hold goes in the chapter-transition note). No model. Works on a copy
     and swaps it in only when the whole pass succeeds. Writes _extracts/_observer_scenes.md listing every room, exit,
     move and drop so the result can be reviewed."""
@@ -20197,7 +20197,7 @@ def main() -> None:
                              "book only min_exchanges and quest order are done). Report: _extracts/_story_polish.md.")
     parser.add_argument("--art-preset", choices=["painted", "photoreal"], default=None,
                         help="Start the campaign's art_style / art_portrait_style / art_negative (what scene_art.py "
-                             "reads) from a preset taken from an example novel (painted) or an example book (photoreal).")
+                             "reads) from a preset taken from Lasso (painted) or an example book (photoreal).")
     parser.add_argument("--art-style", default=None, help="The campaign's art_style text (overrides the preset).")
     parser.add_argument("--art-portrait-style", default=None, help="The campaign's art_portrait_style text.")
     parser.add_argument("--art-negative", default=None, help="The campaign's art_negative text.")

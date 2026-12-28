@@ -1,4 +1,4 @@
-"""Story polish for an imported campaign: what the an example novel rewrite added by hand to make a story fun to play, not just
+"""Story polish for an imported campaign: what the Lasso rewrite added by hand to make a story fun to play, not just
 completable (the claude-import skill's "Stage variety and scene control").
 
   min_exchanges   a conversation that lasts: counted from the book's own lines for the step (no model)

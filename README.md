@@ -1,5 +1,5 @@
 # Amelia Project
-<img width="1600" alt="Playing The Road of Yellow Brick: character portraits, the story, the character sheet, the area map and quests" src="docs/screenshot.jpg" />
+<img width="1600" alt="Playing Lasso: character portraits, the story, the character sheet, the area map and quests" src="docs/screenshot.jpg" />
 
 **A game engine for interactive, LOCAL AI-narrated stories.** It is not a game itself: it runs *campaigns*, which are the
 stories you play.  **It allows you to import PDF stories and play them.** A campaign gives you a world, characters and a plot.
@@ -12,10 +12,11 @@ Everything runs on your own computer. Nothing leaves your computer except the up
 > by one person, so it will take time to become a finished product, and it may change significantly in both form and
 > function. Please read [the note to authors](#to-authors) below.
 
-## Campaigns available for testing: 7
+## Campaigns available for testing: 8
 
 | Campaign | Story |
 |---|---|
+| <img src="docs/covers/lasso_gold.jpg" alt="Cover of Lasso" width="160"><br>**Lasso** | Science fiction, and **the first book ever tested with the engine**. Captain Greg Daniels is a few contracts from selling his charter and going home to his family, and his mining ship DSM Boone has just reached an asteroid it has to capture. From *Lasso*, Deep Space Mining Book One, by **Mike Coville**, used with the author's permission: [mikecoville.com](https://mikecoville.com/) |
 | <img src="docs/covers/electron_emissary.jpg" alt="Cover of The Electron Emissary" width="160"><br>**The Electron Emissary** | Original science fiction: a suit engineer on the Moon, a meteor shower, and something old under the high plateau<br><br>▶ **[Watch the demo video](https://youtu.be/Lsory4_7KVw)** (about 4 minutes) |
 | <img src="docs/covers/road_of_yellow_brick.jpg" alt="Cover of The Road of Yellow Brick" width="160"><br>**The Road of Yellow Brick** | Children's fantasy, from L. Frank Baum's *The Wonderful Wizard of Oz* (1900)<br><br>▶ **[Watch a sample](https://youtu.be/vq-gBiEtw24)** (about 2 minutes) |
 | <img src="docs/covers/wind_in_the_willows.jpg" alt="Cover of The Wind in the Willows" width="160"><br>**The Wind in the Willows** | Children's story, from Kenneth Grahame's book (1908)<br><br>▶ **[Watch a sample](https://youtu.be/ZYQZ0VVw7MA)** (about 2 minutes) |
@@ -24,7 +25,7 @@ Everything runs on your own computer. Nothing leaves your computer except the up
 | <img src="docs/covers/blackbeard.jpg" alt="Cover of The Hunt for Black-beard" width="160"><br>**The Hunt for Black-beard** | Historical adventure, from Captain Charles Johnson's *A General History of the Pyrates* (1724)<br><br>▶ **[Watch a sample](https://youtu.be/gpgLxuGn9xw)** (about 2 minutes) |
 | <img src="docs/covers/speckled_band.jpg" alt="Cover of The Speckled Band" width="160"><br>**The Speckled Band** | Detective mystery with a murder and some frightening moments, from Arthur Conan Doyle's *The Adventure of the Speckled Band* (1892) |
 
-The six books are in the public domain in the United States. The engine, the campaign builder and the book importer are
+*Lasso* is copyright 2020 by Mike Coville and is included with the author's permission. The other six books are in the public domain in the United States. The engine, the campaign builder and the book importer are
 all here. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 > **Please help test these.** The campaigns have **not been independently screened**. You may meet story steps that are
@@ -81,7 +82,7 @@ Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games an
 | Folder | What it is |
 |---|---|
 | `app/`, `static/`, `templates/`, `main.py` | The engine and its web page: rules, world state, narration, combat, quests, chapters, speech |
-| `campaigns/` | Campaigns. Ships with the seven campaigns listed above. Add your own here. |
+| `campaigns/` | Campaigns. Ships with the eight campaigns listed above. Add your own here. |
 | `tools/` | The book importer (`import_adventure.py`), the campaign builder (`build_campaign.py`), story checks, playtest harnesses, scene-art tools |
 | `prompts/` | The prompts the narrator and the importer use |
 | `.claude/skills/` | The Claude skill used to hand-author a campaign from a book (`CLAUDE_IMPORT.md`) |
@@ -103,8 +104,8 @@ involved. But again, this is not made to compete with you.
 Feel free to contact me at [novelinvention@gmail.com](mailto:novelinvention@gmail.com) if you are interested in or need help
 with this engine.
 
-Special thanks to Mike Coville and his story an example novel as it was my first independent story imported and tested in the system.
-He was a great inspiration in the making of this engine.  Please see his collective works at [https://mikecoville.com]
+Special thanks to Mike Coville and his story Lasso as it was my first independent story imported and tested in the system.
+He was a great inspiration in the making of this engine.  Please see his collective works at [mikecoville.com](https://mikecoville.com/)
 
 ## Creator and attribution
 
@@ -112,5 +113,6 @@ Created by **Michael Niles**. You may use, change and share this project, includ
 in whole or in part, credits "Michael Niles, Amelia Project". See [LICENSE](LICENSE) (MIT terms plus that credit
 condition) and [ATTRIBUTION.md](ATTRIBUTION.md). Third-party material keeps its own licences: see [NOTICE.md](NOTICE.md).
 
-Books and campaigns: campaigns made from books still in copyright are for your own private use and can't be shared. The
-only book adaptations this repository ships are of public-domain works.
+Books and campaigns: campaigns made from books still in copyright are for your own private use and can't be shared without the
+author's permission. The book adaptations this repository ships are of public-domain works, and *Lasso*, which is included
+with Mike Coville's permission.

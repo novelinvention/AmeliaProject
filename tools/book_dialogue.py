@@ -2,7 +2,7 @@
 
 The engine (QuestStage.book_dialogue, app/llm/prompts.py) hands these lines to the narrator word for word when the
 player's action completes the step, so the NPC answers as the book has them answer instead of in invented words. The
-claude-import skill authors them by hand (see campaigns/example_campaign); this does the same with the large import model,
+claude-import skill authors them by hand (see campaigns/lasso_gold); this does the same with the large import model,
 under the rule that nothing unverified survives:
 
   * passages are found by code (BM25 over the step's chapter and the one before it) and numbered
@@ -180,7 +180,7 @@ def _canonical(speaker: str, cast: list[str], protagonist: str) -> str | None:
             return name
     for name in ([protagonist] if protagonist else []) + cast:
         nw = _norm_words(name)
-        if nw and (s == nw[:1] or s == nw[-1:]):          # "Teo" for "Teo Lororlen"
+        if nw and (s == nw[:1] or s == nw[-1:]):          # "Teo" for "Teo Toscani"
             return name
     return None
 

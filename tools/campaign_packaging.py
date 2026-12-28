@@ -1,7 +1,7 @@
 """Packaging for a finished campaign: the things a hand-authored campaign carries beyond the story itself.
 
   author_url     only ever taken from the book's own front matter (a link whose address contains the author's name)
-  cover          an image the user supplies, wired as the first room's picture (like an example novel's book cover)
+  cover          an image the user supplies, wired as the first room's picture (like Lasso's book cover)
   music          a folder of tracks the user supplies becomes a starting `music:` block (nothing is downloaded)
   pronunciations the words a text-to-speech voice would say wrongly, with respellings (the large import model
                  proposes, code checks), saved in the campaign's own `pronunciations:` -- never global
@@ -35,7 +35,7 @@ AUDIO_EXT = {".mp3", ".ogg", ".wav", ".m4a", ".flac"}
 # ---------------------------------------------------------------- author link
 def find_author_url(source_text: str, author: str, front_pages: int = 12) -> str | None:
     """A web address in the first pages of the book whose host contains the author's surname or full name run together
-    (the author's own site). None when the book has no such link -- a link is never guessed."""
+    (mikecoville.com for Mike Coville). None when the book has no such link -- a link is never guessed."""
     words = [w.lower() for w in re.findall(r"[A-Za-z]{3,}", author or "")]
     if not words:
         return None
@@ -144,7 +144,7 @@ def put_protagonist_class_first(campaign: dict) -> bool:
 
 
 # ---------------------------------------------------------------- art style
-# Starting points taken from the two gold campaigns whose art was tuned by hand (an example novel: painted; an example book: photographic),
+# Starting points taken from the two gold campaigns whose art was tuned by hand (Lasso: painted; an example book: photographic),
 # with their genre words (hard science fiction, noir) removed. Untested outside those two stories.
 ART_PRESETS = {
     "painted": {

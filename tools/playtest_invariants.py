@@ -163,7 +163,7 @@ class TurnInvariants:
     max_grade: float = 10.0
     grade_turns: int = 3
     slow_seconds: float = 45.0
-    #: Off for a campaign whose audience is not children (e.g. example_campaign is made for the book's author).
+    #: Off for a campaign whose audience is not children (e.g. lasso_gold is made for the book's author).
     check_reading: bool = True
 
     _speech: list[list[str]] = field(default_factory=list)

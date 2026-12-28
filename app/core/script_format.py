@@ -106,7 +106,7 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
             continue
         if re.fullmatch(r"[*_]*[A-Za-z][\w'’.\- ]{0,48}[*_]*\s*:\s*", line) and not _CONTROL.match(line):
             continue                                       # a label with nothing after it ("YOU:"): the model stopped there
-        # "Name: Rosanlen Tavolis: Consider it done." -- the format's placeholder label kept in front of the real one
+        # "Name: Stan Bass: Consider it done." -- the format's placeholder label kept in front of the real one
         line = re.sub(r"(?i)^(?:name|speaker|character|label)\s*:\s*(?=[A-Za-z][^:\n]{0,48}:)", "", line)
         marked = bool(_NARRATION.match(raw.strip()))
         lm = _LABEL.match(line)
@@ -129,7 +129,7 @@ def parse_script(text: str, present_names: list[str], player_names: tuple | list
                 continue
             speaker = (_match_speaker(who, names) or _nickname(who, names)) if names else None
             if speaker and re.fullmatch(r"[(\[][^)\]]*[)\]]\.?", words or ""):
-                continue                                  # "Kelilmir: (Silence)" -- nothing said
+                continue                                  # "Yasmin: (Silence)" -- nothing said
             if speaker and words and len(words.split()) <= 10 and _SILENCE.search(words):
                 own = {speaker, re.sub(r"^(?:the|mr\.|mrs\.|dr\.)\s+", "", speaker, flags=re.I)}
                 if re.match(r"(?:" + "|".join(re.escape(x) for x in own if x) + r"|he|she|it|they)\b", words, re.I):
@@ -455,7 +455,7 @@ def looks_like_script(beats: list[Beat]) -> bool:
 
 def _drop_player_echo(beats: list[Beat], player_action: str) -> list[Beat]:
     """The player's own words given back: copied as a narration line ("Mr. Bell? Can we overtake the asteroid?"), or put in
-    someone else's mouth ("Lorolen Wenasa: Hello, Captain. What's the situation?" after the player asked exactly that). Neither
+    someone else's mouth ("Abbott Wilder: Hello, Captain. What's the situation?" after the player asked exactly that). Neither
     is anyone's reply, so both go."""
     act = _plain(player_action)
     if len(act.split()) < 3:

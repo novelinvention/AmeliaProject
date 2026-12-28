@@ -88,7 +88,7 @@ def build_prompt(turn: dict[str, Any], people: list[dict[str, str]]) -> str:
         f"Reply with ONE short JSON object and nothing else. Usually nothing moved:\n"
         f"{{\"attacked\": [], \"moves\": []}}\n"
         f"When someone moved:\n"
-        f"{{\"attacked\": [], \"moves\": [{{\"name\": \"Kelulen Rosarka\", \"trend\": \"up\", "
+        f"{{\"attacked\": [], \"moves\": [{{\"name\": \"Paul Bell\", \"trend\": \"up\", "
         f"\"why\": \"thanked him for the repair\"}}]}}"
     )
 

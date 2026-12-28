@@ -98,7 +98,7 @@ Story actions -- the same actions the narrator can take, usable on ANY NPC or it
   npc_class, faction, alignment, history, dm_notes, voice, personality, goals, secrets (start the value with +
   to add), hp, max_hp, armor_class, str/dex/con/int/wis/cha, location, name, alive, memory (they now remember
   this), forget_memories, knowledge ("key = fact"), relationship ("OTHER NAME: how they stand")
-  e.g. "make Teo remember that I lied to Hunter" -> alter_npc {{text: "Teo Lororlen | memory | The captain lied to Hunter."}}
+  e.g. "make Teo remember that I lied to Hunter" -> alter_npc {{text: "Teo Toscani | memory | The captain lied to Hunter."}}
   e.g. "kill Hunter" -> kill_npc {{text: "Hunter Beck"}}
 
 Standing campaign rules -- for "always"/"every NPC"/"from now on" requests:

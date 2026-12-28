@@ -1,8 +1,8 @@
 """Game actions the narrator can take, written as hidden tags at the very end of its reply.
 
-    [[move_npc: Hunter Beck -> The Bridge]]     [[npc_follows: Teo Lororlen]]     [[npc_stays: Teo Lororlen]]
+    [[move_npc: Hunter Beck -> The Bridge]]     [[npc_follows: Teo Toscani]]     [[npc_stays: Teo Toscani]]
     [[give_item: Marco Vela -> Hologram Table Remote]]   [[take_item: Marco Vela <- Ship's Tablet]]
-    [[npc_attitude: Kelulen Rosarka = warmer]]          [[reveal_clue: The cage failure was not an accident.]]
+    [[npc_attitude: Paul Bell = warmer]]          [[reveal_clue: The cage failure was not an accident.]]
     [[start_combat: Hunter Beck]]
 
 The tags are stripped from the text before the player sees or hears it (strip_game_actions). Each one is checked
@@ -722,7 +722,7 @@ Every object YOU invent in the story (something the player finds, spots, notices
 Nobody's things change hands without them agreeing: only tag a move OUT of someone's belongings when that person hands it over, sells, trades or gives it in your story (or the player openly takes it by force and they react to it). A person never gives up or loses an item silently, and never one that belongs to someone who is not in the scene.\nEveryone owns things: a person's BELONGINGS line lists everything they carry, and they know it exactly. They can use, show, trade, sell, give or drop any of it, and they may come by new things. Record it: a person picks something up or acquires it with [[move_item: ITEM -> HIS NAME]] (or [[create_item: NAME | description | HIS NAME | PRICE]] for something new, such as a shopkeeper taking in goods); trading with the player uses [[give_item: HIS NAME -> ITEM]] and [[take_item: HIS NAME <- ITEM]]; passing something to another person uses [[move_item: ITEM -> OTHER NAME]]; dropping or leaving something uses [[move_item: ITEM -> here]].
 Use the exact names from this prompt. At most three tags per reply; most replies need none. Do not use tags for anything else.
 If a person says they are going somewhere ("I'll head to the bridge") and the story has them leave, use [[move_npc: NAME -> PLACE]]; npc_follows is only for someone who agrees to travel WITH the player.
-If two or more people leave together, name them all in one tag: [[move_npc: Teo Lororlen, Hunter Beck -> The Bridge]].
+If two or more people leave together, name them all in one tag: [[move_npc: Teo Toscani, Hunter Beck -> The Bridge]].
 A tag records something that physically HAPPENS in your narration. Telling the player where to go, what is available, or what they could do is NOT an action: never tag a person for moving, following, giving or dying unless your story text shows that person doing it. Answering a question about an item or a place needs no tag. Never write meta replies such as "Narrator: ..."; always answer inside the story."""
 
 

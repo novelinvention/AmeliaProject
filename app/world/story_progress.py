@@ -979,7 +979,7 @@ def _trigger_directions(advance_when: dict[str, Any] | None,
                 # "the conch" and "about the conch"). Read back to the player
                 # with an article so it scans as a sentence.
                 subject = str(topics[0])
-                # A topic that is a PERSON ("osomon", "vex") reads as a name, not as an object with "the" in front.
+                # A topic that is a PERSON ("naoki", "vex") reads as a name, not as an object with "the" in front.
                 sl = subject.strip().lower()
                 # a whole name, one word of a name, or a short form of a first name ("dom" for Dominic)
                 person = next((n for n in npc_locations

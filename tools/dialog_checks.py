@@ -83,7 +83,7 @@ def _first_name(n: str) -> str:
 
 
 def _starts_with_name(sentence: str, names: list[str]) -> str | None:
-    """The NPC whose name (or first name) a sentence opens with ('Hunter Beck, standing near...', 'Kelilmir shifted...')."""
+    """The NPC whose name (or first name) a sentence opens with ('Hunter Beck, standing near...', 'Yasmin shifted...')."""
     head = sentence.lstrip(" \"“”'").lstrip()
     low = head.lower()
     best = None
@@ -96,7 +96,7 @@ def _starts_with_name(sentence: str, names: list[str]) -> str | None:
 
 
 def _addressed(action: str, names: list[str]) -> list[str]:
-    """NPCs the player's words are aimed at by name: 'Kelilmir, SITREP?', 'Talk to Teo about...', 'tell Paul ...'."""
+    """NPCs the player's words are aimed at by name: 'Yasmin, SITREP?', 'Talk to Teo about...', 'tell Paul ...'."""
     out = []
     for n in names:
         alias = rf"(?:{re.escape(n)}|{re.escape(_first_name(n))})"
@@ -202,7 +202,7 @@ def check_dialog(action: str, text: str, present: list[str], player_names: list[
             lead_sentence = (_SENT_SPLIT.split(lead.strip()) or [""])[-1] if lead.strip() else ""
             subject = _starts_with_name(lead_sentence, present) if lead_sentence else None
             tb = re.search(rf"((?:[A-Z][\w'’.-]*)(?: [A-Z][\w'’.-]*){{0,2}}) {_TAG_VERB}[,:]?\s*$", lead)
-            if tb:                                                      # 'Teo continues, Vararvin Wenanric says, "' -> Sam
+            if tb:                                                      # 'Teo continues, Sam Williamson says, "' -> Sam
                 subject = next((n for n in present if n.lower() == tb.group(1).lower() or _first_name(n) == tb.group(1).split()[0].lower()), subject)
             after = text[s.end:s.end + 90].split("\n")[0]                        # a tag only counts on the same line
             tv = _TAG_VERB_COMMA if line.endswith(",") else _TAG_VERB       # '"...Gil," Sandra finishes' is a tag; '"..." Sandra adds, "' is not

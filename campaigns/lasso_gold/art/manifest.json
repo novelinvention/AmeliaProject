@@ -1,0 +1,130 @@
+{
+  "locations": {
+    "_trading_post": "cover.png",
+    "asteroid_surface": "locations/asteroid_surface.png",
+    "blue_mech_capsule": "locations/blue_mech_capsule.png",
+    "boone_bridge": "locations/boone_bridge.png",
+    "boone_conference_room": "locations/boone_conference_room.png",
+    "boone_engineering": "locations/boone_engineering.png",
+    "boone_greg_cabin": "locations/boone_greg_cabin.png",
+    "boone_laz_com": "locations/boone_laz_com.png",
+    "boone_main_corridor": "locations/boone_main_corridor.png",
+    "boone_mech_bay": "locations/boone_mech_bay.png",
+    "boone_medical_bay": "locations/boone_medical_bay.png",
+    "boone_ring_pod": "locations/boone_ring_pod.png",
+    "boone_security_office": "locations/boone_security_office.png",
+    "boone_supply_warehouse": "locations/boone_supply_warehouse.png",
+    "ffm_compsci_cave": "locations/ffm_compsci_cave.png",
+    "ffm_davids_office": "locations/ffm_davids_office.png",
+    "ffm_engineering": "locations/ffm_engineering.png",
+    "ffm_scouting_department": "locations/ffm_scouting_department.png",
+    "ffm_server_room": "locations/ffm_server_room.png",
+    "ffm_tower_lobby": "locations/ffm_tower_lobby.png",
+    "isc_council_chamber": "locations/isc_council_chamber.png",
+    "isc_pm_office": "locations/isc_pm_office.png",
+    "isc_side_conference_room": "locations/isc_side_conference_room.png",
+    "npd_hq_lobby": "locations/npd_hq_lobby.png",
+    "npd_interrogation_room": "locations/npd_interrogation_room.png",
+    "boone_aft_corridor": "locations/boone_main_corridor.png",
+    "boone_midship_corridor": "locations/boone_main_corridor.png"
+  },
+  "monsters": {},
+  "npcs": {
+    "Abbott Wilder": {
+      "default": "npcs/abbott_wilder.png"
+    },
+    "Bilal Sahimi": {
+      "default": "npcs/bilal_sahimi.png"
+    },
+    "Captain Tomas Pinto Ribeiro": {
+      "default": "npcs/captain_tomas_pinto_ribeiro.png"
+    },
+    "Damian Voronov": {
+      "default": "npcs/damian_voronov.png"
+    },
+    "David Rivera": {
+      "default": "npcs/david_rivera.png"
+    },
+    "Dominic Cagle": {
+      "default": "npcs/dominic_cagle.png"
+    },
+    "Earl Sosa": {
+      "default": "npcs/earl_sosa.png"
+    },
+    "Esteban Rios": {
+      "default": "npcs/esteban_rios.png"
+    },
+    "Greg Daniels": {
+      "default": "npcs/greg_daniels.png"
+    },
+    "Hunter Bailey": {
+      "default": "npcs/hunter_bailey.png"
+    },
+    "Jay Chandler": {
+      "default": "npcs/jay_chandler.png"
+    },
+    "Kobi Henson": {
+      "default": "npcs/kobi_henson.png"
+    },
+    "Leroy": {
+      "default": "npcs/leroy.png"
+    },
+    "Maison Page": {
+      "default": "npcs/maison_page.png"
+    },
+    "Mary Wilkens": {
+      "default": "npcs/mary_wilkens.png"
+    },
+    "Naoki": {
+      "default": "npcs/naoki.png"
+    },
+    "Paul Bell": {
+      "default": "npcs/paul_bell.png"
+    },
+    "Rhonda Matthews": {
+      "default": "npcs/rhonda_matthews.png"
+    },
+    "Royce Blair": {
+      "default": "npcs/royce_blair.png"
+    },
+    "Sam Williamson": {
+      "default": "npcs/sam_williamson.png"
+    },
+    "Sandra Tate": {
+      "default": "npcs/sandra_tate.png"
+    },
+    "Sean Gholston": {
+      "default": "npcs/sean_gholston.png"
+    },
+    "Sofia Cardoso Dias": {
+      "default": "npcs/sofia_cardoso_dias.png"
+    },
+    "Stan Bass": {
+      "default": "npcs/stan_bass.png"
+    },
+    "Sun Tao": {
+      "default": "npcs/sun_tao.png"
+    },
+    "Ted Hicks": {
+      "default": "npcs/ted_hicks.png"
+    },
+    "Teo Toscani": {
+      "default": "npcs/teo_toscani.png"
+    },
+    "Tracy": {
+      "default": "npcs/tracy.png"
+    },
+    "Wan Lim": {
+      "default": "npcs/wan_lim.png"
+    },
+    "Yasmin": {
+      "default": "npcs/yasmin.png"
+    },
+    "Yu Cheng": {
+      "default": "npcs/yu_cheng.png"
+    },
+    "Zayna Watson": {
+      "default": "npcs/zayna_watson.png"
+    }
+  }
+}

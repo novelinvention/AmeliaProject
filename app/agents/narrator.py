@@ -5972,7 +5972,7 @@ def drop_echoed_sentences(text: str, earlier: list[str], min_words: int = 9, sim
 _QUOTE_SPAN = re.compile(r'"([^"\n]{25,}?)"')
 
 
-#: One character of a speaker's tag: anything up to the sentence's end, where a title's full stop ("Rosaric Tavirek says") is not one.
+#: One character of a speaker's tag: anything up to the sentence's end, where a title's full stop ("Dr. Watson says") is not one.
 _TAG_CHAR = r'(?:\b(?:Dr|Mr|Mrs|Ms|St)\.|[^."\n])'
 
 
@@ -6244,7 +6244,7 @@ def npc_name_aliases(name: str, appearance: str = "") -> list[str]:
     if name:
         parts = [p for p in re.split(r"[\s,]+", name.lower()) if len(p) > 2 and p not in _NAME_PARTICLES]
         words = name.lower().split()
-        # "Captain Tomas" for Captain Tomas Pinto Rositor: the opening words of a long name, said together
+        # "Captain Tomas" for Captain Tomas Pinto Ribeiro: the opening words of a long name, said together
         out = [name.lower(), *parts, *(" ".join(words[:i]) for i in range(2, len(words)))]
     app = (appearance or "").strip().lower()
     if app:
@@ -6309,7 +6309,7 @@ def is_brief_remark(action: str, present_names: list[str]) -> bool:
 
 
 def opens_by_addressing(action: str, present_names: list[str]) -> str | None:
-    """The person present the player's words open by calling by name ("Mr. Bell, ...", "Paul: ...", "Captain Rositor, ..."),
+    """The person present the player's words open by calling by name ("Mr. Bell, ...", "Paul: ...", "Captain Ribeiro, ..."),
     or None. Words that open that way are spoken to that person."""
     m = re.match(r"^\W*(?:(?:mr|mrs|ms|miss|dr|captain|lieutenant|sir|commander|chief|doctor)\.?\s+)?"
                  r"([A-Za-z][\w'’-]*(?:\s+[A-Za-z][\w'’-]*){0,2})\s*[,:!]", action or "", re.I)
@@ -6344,8 +6344,8 @@ async def judge_asks_everyone(llm, action: str, names: list[str]) -> bool:
 
 
 def is_spoken_to(name: str, action: str) -> bool:
-    """Whether the player's words are aimed at this person, not just about them: in "Talk to Rosanlen Tavolis about Osomon" Osomon is
-    the topic, so only Stan was spoken to. (Treating the topic as an addressee made Osomon answer a scene he was not in.)"""
+    """Whether the player's words are aimed at this person, not just about them: in "Talk to Stan Bass about Naoki" Naoki is
+    the topic, so only Stan was spoken to. (Treating the topic as an addressee made Naoki answer a scene he was not in.)"""
     head = re.split(r"(?i)\b(?:about|regarding|concerning)\b", action or "", maxsplit=1)[0]
     return npc_alias_in_text(name, head)
 
@@ -8072,7 +8072,7 @@ def quote_bare_script_lines(text: str, script: str) -> str:
 
 
 def unwrap_script_labels(text: str, player_names: tuple[str, ...] | list[str] = ()) -> str:
-    """Turn a copied script line (`Tavika Seloric says: "Very well."`) back into ordinary narration.
+    """Turn a copied script line (`Sandra Tate says: "Very well."`) back into ordinary narration.
 
     The book's lines are handed to the narrator as a script of `Name says: "words"` lines. A small model sometimes
     prints those lines as they are. A line that is nothing but a label and a quotation becomes `"words" Name said.`
@@ -8085,7 +8085,7 @@ def unwrap_script_labels(text: str, player_names: tuple[str, ...] | list[str] = 
     mine = {" ".join(str(n).lower().split()) for n in player_names if n}
 
     # One speaker's back-to-back lines become ONE paragraph with ONE tag, so the voice never says
-    # "Kelulen Rosarka said." after every sentence.
+    # "Paul Bell said." after every sentence.
     out, pos, run = [], 0, None          # run = [who, pc, [quotes], start, end]
 
     def flush():

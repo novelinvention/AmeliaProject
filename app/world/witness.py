@@ -160,7 +160,7 @@ async def record_witnessed_event(
 
 
 def _core(description: str) -> str:
-    """'Gil Dawson killed Dominic Nevazel' -- the event itself, without the marker or the aside."""
+    """'Gil Dawson killed Dominic Cagle' -- the event itself, without the marker or the aside."""
     return re.sub(r"^\[(?:WITNESSED|HEARD|CONFIRMED) \w+\]\s*", "", description).split(" in front of you")[0].split(", so ")[0].split(" (What")[0].strip()
 
 

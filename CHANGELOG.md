@@ -2,7 +2,7 @@
 
 ## Since 0.0.5
 
-- A new story: The Speckled Band, a Varodra Brendra mystery from Arthur Conan Doyle's book. It has a murder and some
+- A new story: The Speckled Band, a Sherlock Holmes mystery from Arthur Conan Doyle's book. It has a murder and some
   frightening moments.
 - Two new story genres, historical adventure and children's story, neither with magic. The Hunt for Black-beard is now
   historical; The Road of Yellow Brick, The Wind in the Willows and The Princess and the Goblin are children's stories.
@@ -19,11 +19,13 @@
   full explanation from the book. A story already being played keeps the old scenes: start a new one.
 - What a story step tells you when you walk in or pick something up is shown as narration, and read aloud if
   auto-read is on.
-- A repeated line that is removed now takes its whole speaker tag with it (no more bare "Rosaric Tavirek says.").
+- A repeated line that is removed now takes its whole speaker tag with it (no more bare "Dr. Watson says.").
 - The Speckled Band: events at Baker Street happen in the right order, the shutters are barred once, and the opening
   scenes are clearer.
 - A new typeface choice for story themes: Baskerville (Libre Baskerville, SIL Open Font License).
 - A story can carry a dedication, shown at the foot of its About page.
+- A new story: Lasso, a science fiction adventure by Mike Coville, published with the author's permission. It was the
+  first book ever tested with the engine.
 - Every story now has an ending: finish it and "See how it ends" tells the book's finale, read aloud if you like, then
   points to new campaigns and to creating your own.
 - The book cover shows again in the About window.

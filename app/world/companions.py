@@ -282,7 +282,7 @@ _INTENT = re.compile(
 
 def narrated_npc_moves(text: str, npc_names: list[str], locations: list[dict], current_location_id: str) -> list[tuple[str, str]]:
     """[(npc name, destination location_id)] for NPCs the narration itself sends somewhere ("Hunter heads for the
-    bridge"). Quoted speech is ignored; the NPC must come before the movement verb (so "looking toward Kelulen Rosarka"
+    bridge"). Quoted speech is ignored; the NPC must come before the movement verb (so "looking toward Paul Bell"
     never moves Paul); a negated sentence ("refuses to go") moves nobody."""
     from app.agents.narrator import find_mentioned_far_location
     if not text or not npc_names:

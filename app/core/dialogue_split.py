@@ -324,7 +324,7 @@ _PLAYER_TAG = re.compile(
 #: "instruct" were not in _SAY. No verb list here to outgrow.
 _TRAILING_YOU_TAG = re.compile(r"^[ \t]*,?[ \t]*you\s+(?:\w+ly\s+)?([a-z]+)\b")
 #: A sentence led by "You" that runs straight into the quote (ends on a comma or colon) makes the quote its
-#: object: 'You turn to Garensa Rosorka and ask, "Jay, are we sure...?"' (an example novel, confirmed live).
+#: object: 'You turn to Jay Chandler and ask, "Jay, are we sure...?"' (Lasso, confirmed live).
 _YOU_LEAD_INTO_QUOTE = re.compile(r"^You\s+(?:\w+ly\s+)?([a-z]+)\b[^\"“”]*[,:]$")
 #: ...unless that sentence hands the line to someone else: 'You turn to Jay, who says, "..."'.
 _OTHER_SAYS = re.compile(rf"\b(?:who|he|she|they|(?!You\b)[A-Z][\w’'-]*)\s+(?:\w+ly\s+)?(?:{_SAY})\b")
@@ -474,7 +474,7 @@ def _match_speaker(raw: str, npc_names: list[str],
             if last and len(last) > 2 and last in norm.split():
                 return real
     if want and " " not in want and len(want) >= 3:
-        # a short form of a first name ("Dom" for Dominic Nevazel) -- only when exactly one person fits
+        # a short form of a first name ("Dom" for Dominic Cagle) -- only when exactly one person fits
         fits = [real for norm, real in by_norm.items()
                 if norm.split() and norm.split()[0].startswith(want) and len(norm.split()[0]) > len(want)]
         if len(fits) == 1:
@@ -586,7 +586,7 @@ def _fuzzy_forced_key(qn: str, forced: dict) -> str | None:
 
 
 #: One spoken line of a quest stage's `book_dialogue`: 'Tavawyn Loramir says: “Good evening, Venator.”' (hand
-#: import) or 'Kelulen Rosarka: "We have achieved synchronization speed," Paul said.' (tools/book_dialogue.py).
+#: import) or 'Paul Bell: "We have achieved synchronization speed," Paul said.' (tools/book_dialogue.py).
 _BOOK_LINE = re.compile(r"^\s*(?P<who>[^:\n]{1,80}?)(?:\s+says)?:\s*(?P<said>.+)$", re.MULTILINE)
 _PLAYER_MARK = re.compile(r"\(the player[’']s character\)", re.IGNORECASE)
 
@@ -698,7 +698,7 @@ def extract_speaker_markers(
 
 
 def has_say_verb_for_other(gap: str, speaker: str) -> bool:
-    """True when the gap has a say-verb tag naming someone OTHER than `speaker` ("Kelulen Rosarka confirms")."""
+    """True when the gap has a say-verb tag naming someone OTHER than `speaker` ("Paul Bell confirms")."""
     for m in re.finditer(rf"({_NAME})\s+(?:\w+ly\s+)?(?:{_SAY})\b", gap):
         who = m.group(1).strip()
         if who and not (_norm_name(who) in _norm_name(speaker) or _norm_name(speaker) in _norm_name(who)):
@@ -1126,7 +1126,7 @@ def split_dialogue(text: str, npc_names: list[str] | None = None,
                 elif (last_speaker and not gender_handoff and not has_say_verb_for_other(gap, last_speaker)
                       and len({m for m in gap_mentions if m != last_speaker}) == 1
                       and _quote_addresses(text[i_s:i_e], next(m for m in gap_mentions if m != last_speaker), title_map)):
-                    # `"...," Teo replies. He looks toward Kelulen Rosarka. "Paul, let's begin..."` -- the line is
+                    # `"...," Teo replies. He looks toward Paul Bell. "Paul, let's begin..."` -- the line is
                     # spoken TO the other person named in the gap, so it is the same speaker carrying on.
                     speaker = last_speaker
                     pronoun = pronoun or speaker_pronoun.get(last_speaker)
@@ -1180,7 +1180,7 @@ def split_dialogue(text: str, npc_names: list[str] | None = None,
             want_g = {"he": "male", "she": "female"}.get(pronoun or "")
             if want_g:
                 g_match = [n for n in recent if npc_genders.get(n) == want_g]
-                # "He shifted his attention to Kelulen Rosarka. "Paul, let's begin..."" -- the person the line is spoken TO
+                # "He shifted his attention to Paul Bell. "Paul, let's begin..."" -- the person the line is spoken TO
                 # (named in the quote, or as the object of the pronoun's own sentence) is not the "he" who speaks it.
                 _pron_sent = _sentence_before(before)
                 _not_addressee = [n for n in g_match
@@ -1217,7 +1217,7 @@ def split_dialogue(text: str, npc_names: list[str] | None = None,
         # real (Expanse playtest, 2026-09-20): Ward's question TO Naomi got Naomi's voice. Falls back to the
         # narrator, the same conservative policy as every other low-confidence case here. Checked per quote,
         # BEFORE neighbours merge: run on a merged segment, it also threw out the next, correctly attributed line
-        # of the same speaker -- confirmed live (an example novel): the player's "Jay, are we sure...?" was given to Jay, and
+        # of the same speaker -- confirmed live (Lasso): the player's "Jay, are we sure...?" was given to Jay, and
         # vetoing the merged span sent Jay's own answer, "Mech approaching ring three...", to the narrator too.
         if speaker and _opens_by_addressing(text[i_s:i_e], speaker):
             speaker = None
