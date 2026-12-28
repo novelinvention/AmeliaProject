@@ -663,6 +663,17 @@ quests:
       in our lives."
 
       Helen Stoner says: "She died just two years ago, and it is of her death that I wish to speak to you."'
+    then_tell: 'She is Helen Stoner, and she lives with her stepfather, Dr. Grimesby Roylott, in the old house of
+      Stoke Moran in Surrey. You have already read her journey from her clothes: half a return ticket in her left
+      glove, and fresh mud on the left arm of her jacket, thrown up by a dog-cart.
+
+
+      Roylott practised medicine in India, where he beat his native butler to death and served a long term of imprisonment.
+      There he married her widowed mother, who had money of her own: it went to him, with a sum to be paid to each
+      daughter if she married. The mother was killed in a railway accident eight years ago.
+
+
+      He lets wandering gipsies camp on his land, and keeps a cheetah and a baboon that roam the grounds.'
   - description: At the Baker Street Sitting-Room, ask Helen Stoner about the night her sister Julia died.
     completed: false
     order: 2
@@ -689,6 +700,19 @@ quests:
 
       Helen Stoner says: "As I opened my door I seemed to hear a low whistle, such as my sister described, and a
       few moments later a clanging sound, as if a mass of metal had fallen."'
+    then_tell: 'Her twin sister Julia was engaged, and died within a fortnight of her wedding day. Their three bedrooms
+      stand in a row on the ground floor: the doctor''s, then Julia''s, then Helen''s, all opening on one corridor,
+      with windows on the lawn. They locked their doors every night because of the animals.
+
+
+      That evening Julia smelt the doctor''s strong Indian cigar in her room. She asked whether Helen ever heard
+      a low, clear whistle about three in the morning. Later came her scream. She staggered out of her door, a burnt
+      match in one hand and a match-box in the other, and shrieked: "Oh, my God! Helen! It was the band! The speckled
+      band!" She pointed towards the doctor''s room, and died.
+
+
+      The door had been locked, the shutters barred and the chimney blocked. The coroner found no mark on her and
+      no poison.'
   - description: At the Baker Street Sitting-Room, ask Helen Stoner about her stepfather and her own engagement.
     completed: false
     order: 3
@@ -719,6 +743,14 @@ quests:
       honour to ask my hand in marriage."
 
       Helen Stoner says: "Two days ago some repairs were started in the west wing of the building."'
+    then_tell: 'Her stepfather is a man of immense strength and ungovernable temper; last week he hurled the village
+      blacksmith over a parapet into a stream. Now Helen is to marry Percy Armitage in the spring. Two days ago
+      building work forced her into Julia''s room, into the very bed Julia slept in. Last night, lying awake there,
+      she heard the low whistle.
+
+
+      On her wrist are five livid marks, the print of a hand. She asks you to come to Stoke Moran and see the rooms
+      while her stepfather is away.'
     departs:
     - npc: Helen Stoner
       to: surrey_lane
@@ -762,6 +794,8 @@ quests:
       Dr. Grimesby Roylott says: "What has she been saying to you?"
 
       Dr. Grimesby Roylott says: "See that you keep yourself out of my grip."'
+    then_tell: '"I know that Miss Stoner has been here. I traced her!" He warns you not to meddle in his affairs:
+      he is a man with something to protect.'
     departs:
     - npc: Dr. Grimesby Roylott
       to: off_stage
@@ -779,8 +813,13 @@ quests:
     dm_notes: ''
     nudge: The daughters' money is the thing to look into. What you need is here.
     hint_more: Press Take beside the Notes on the Will.
-    then_tell: Each daughter may claim £250 a year on marrying, out of an income now no more than £750. Roylott
-      has the strongest of motives. With Watson's revolver in his pocket, you drive to Waterloo.
+    then_tell: 'You have seen the will of Helen''s mother. The income, little short of £1,100 when she died, is
+      now not more than £750, and each daughter may claim £250 a year when she marries. Had both married, Roylott
+      would have been left a mere pittance; even one marriage would cripple him.
+
+
+      That is a motive. Julia died just before her wedding, and now Helen is engaged. There is no time to lose:
+      with Watson''s revolver in his pocket, you drive to Waterloo.'
 - name: The House at Stoke Moran
   description: See the rooms while the doctor is away.
   discovered: false
@@ -811,6 +850,9 @@ quests:
     book_dialogue: 'Helen Stoner says: "Good heavens!"
 
       Helen Stoner says: "He is so cunning that I never know when I am safe from him."'
+    then_tell: She turns white to the lips when she hears that he followed her. "He is so cunning that I never know
+      when I am safe from him." You tell her to lock herself away from him tonight, and that if he is violent you
+      will take her to her aunt's at Harrow.
     departs:
     - npc: Helen Stoner
       to: lawn
@@ -836,8 +878,13 @@ quests:
     staging: Early afternoon on the lawn. She shows which window is whose. There was no need for repairs; she thinks
       it was an excuse to move her.
     book_dialogue: 'Helen Stoner says: "There were none. I believe that it was an excuse to move me from my room."'
-    then_tell: She bars the shutters from inside. Try as you will, you cannot force them, and there is no slit for
-      a knife. No one could pass them if they were bolted.
+    then_tell: 'The stone of the end wall has been broken into, but it needed no repair: the work was an excuse
+      to move her into Julia''s room.
+
+
+      She bars the shutters from inside. Try as you will, you cannot force them, and there is no slit for a knife.
+      No one could pass them if they were bolted. So whatever reached Julia did not come by the window, and it did
+      not come by her locked door.'
     departs:
     - npc: Helen Stoner
       to: julias_room
@@ -864,8 +911,9 @@ quests:
     book_dialogue: 'Helen Stoner says: "It goes to the housekeeper''s room."
 
       Helen Stoner says: "Yes, it was only put there a couple of years ago."'
-    then_tell: 'You give the rope a brisk tug. It is a dummy: not even attached to a wire, but fastened to a hook
-      just above the little opening of the ventilator.'
+    then_tell: 'The thick bell-rope hangs beside the bed, its tassel lying on the pillow. It looks newer than anything
+      else in the room. You give it a brisk tug: it is a dummy, not even attached to a wire, but fastened to a hook
+      just above the little opening of the ventilator. Why hang a bell-pull that cannot ring?'
   - description: In the Middle Bedroom, ask Helen Stoner about the ventilator.
     completed: false
     order: 9
@@ -887,6 +935,12 @@ quests:
     book_dialogue: 'Helen Stoner says: "That is also quite modern."
 
       Helen Stoner says: "Yes, there were several little changes carried out about that time."'
+    then_tell: 'A builder could as easily have opened the ventilator to the outside air. Instead it leads into the
+      doctor''s room, and it was made about the same time as the false bell-rope.
+
+
+      The bed is clamped to the floor. It cannot be moved: it must always lie in the same place, under the ventilator
+      and the rope.'
     departs:
     - npc: Helen Stoner
       to: roylott_room
@@ -914,6 +968,12 @@ quests:
     book_dialogue: 'Helen Stoner says: "My stepfather''s business papers."
 
       Helen Stoner says: "No; we don''t keep a cat. But there is a cheetah and a baboon."'
+    then_tell: 'A large iron safe, and on top of it a saucer of milk, though they keep no cat. The seat of the wooden
+      chair shows that he has been in the habit of standing on it, as a man would need to do to reach the ventilator.
+      On the corner of the bed hangs a small dog lash, tied to make a loop of whipcord.
+
+
+      You have seen enough. When a clever man turns his brains to crime it is the worst of all.'
     departs:
     - npc: Helen Stoner
       to: lawn
@@ -941,7 +1001,13 @@ quests:
       shutters, set her lamp in the window as a signal, and go to sleep in her old room. She asks what killed her
       sister; Holmes wants clearer proofs first.
     book_dialogue: 'Helen Stoner says: "I assure you that I am in your hands."'
-    then_tell: You and Watson take rooms at the Crown Inn, across the way.
+    then_tell: 'She is to plead a headache when her stepfather returns. When he has gone to bed she must open her
+      shutters, set her lamp in the window as a signal, and go quietly to her old room. You and Watson will spend
+      the night in Julia''s bed-chamber and find the cause of the noise.
+
+
+      She begs to know how her sister died. You will not say until you have clearer proof, but you do not think
+      it was fright.'
     departs:
     - npc: Helen Stoner
       to: helen_old_room
@@ -973,8 +1039,16 @@ quests:
       bed cannot be moved. He does not name what he expects.
     book_dialogue: 'Dr. Watson says: "Yes, but I do not think that it is such a very unusual thing to have a small
       opening between two rooms. It was so small that a rat could hardly pass through."'
-    then_tell: About nine the lights in the house go out. Two hours pass. Then, on the stroke of eleven, a single
-      bright light shines out from the middle window. It is your signal.
+    then_tell: 'You tell Watson what you have put together. You expected a ventilator before you ever came, because
+      Julia could smell the doctor''s cigar. A ventilator is made, a cord is hung, and a lady who sleeps in the
+      bed dies. The cord was never meant for a bell-pull, and the bed cannot be moved from beneath it.
+
+
+      Something is meant to pass from his room to hers.
+
+
+      About nine the lights in the house go out. Two hours pass. Then, on the stroke of eleven, a single bright
+      light shines out from the middle window. It is your signal.'
   - description: Follow the signal back to the Lawn of Stoke Moran Manor.
     completed: false
     order: 13
@@ -1027,9 +1101,47 @@ quests:
     dm_notes: ''
     nudge: Watson is waiting to hear how you knew. Tell him.
     hint_more: 'Say: "Watson, let me explain how I solved it."'
-    staging: 'Watson listens to you and asks plain questions about what he did not see. He never explains the case:
-      that is for you to do. The story ends here.'
-    book_dialogue: 'Dr. Watson says: "With the result of driving it through the ventilator."'
+    staging: 'Write only Watson asking what it can mean, in one line, and nothing else: no summary of any explanation
+      and no guessing at it. The full explanation follows by itself.'
+    book_dialogue: 'Dr. Watson says: "What can it mean?"'
+    then_tell: '"I had," you tell him, "come to an entirely erroneous conclusion which shows, my dear Watson, how
+      dangerous it always is to reason from insufficient data. The presence of the gipsies, and the use of the word
+      ''band,'' which was used by the poor girl, no doubt, to explain the appearance which she had caught a hurried
+      glimpse of by the light of her match, were sufficient to put me upon an entirely wrong scent. I can only claim
+      the merit that I instantly reconsidered my position when, however, it became clear to me that whatever danger
+      threatened an occupant of the room could not come either from the window or the door. My attention was speedily
+      drawn, as I have already remarked to you, to this ventilator, and to the bell-rope which hung down to the
+      bed. The discovery that this was a dummy, and that the bed was clamped to the floor, instantly gave rise to
+      the suspicion that the rope was there as a bridge for something passing through the hole and coming to the
+      bed. The idea of a snake instantly occurred to me, and when I coupled it with my knowledge that the doctor
+      was furnished with a supply of creatures from India, I felt that I was probably on the right track. The idea
+      of using a form of poison which could not possibly be discovered by any chemical test was just such a one
+      as would occur to a clever and ruthless man who had had an Eastern training. The rapidity with which such
+      a poison would take effect would also, from his point of view, be an advantage. It would be a sharp-eyed coroner,
+      indeed, who could distinguish the two little dark punctures which would show where the poison fangs had done
+      their work. Then I thought of the whistle. Of course he must recall the snake before the morning light revealed
+      it to the victim. He had trained it, probably by the use of the milk which we saw, to return to him when summoned.
+      He would put it through this ventilator at the hour that he thought best, with the certainty that it would
+      crawl down the rope and land on the bed. It might or might not bite the occupant, perhaps she might escape
+      every night for a week, but sooner or later she must fall a victim.
+
+
+      "I had come to these conclusions before ever I had entered his room. An inspection of his chair showed me
+      that he had been in the habit of standing on it, which of course would be necessary in order that he should
+      reach the ventilator. The sight of the safe, the saucer of milk, and the loop of whipcord were enough to finally
+      dispel any doubts which may have remained. The metallic clang heard by Miss Stoner was obviously caused by
+      her stepfather hastily closing the door of his safe upon its terrible occupant. Having once made up my mind,
+      you know the steps which I took in order to put the matter to the proof. I heard the creature hiss as I have
+      no doubt that you did also, and I instantly lit the light and attacked it."
+
+
+      "With the result of driving it through the ventilator."
+
+
+      "And also with the result of causing it to turn upon its master at the other side. Some of the blows of my
+      cane came home and roused its snakish temper, so that it flew upon the first person it saw. In this way I
+      am no doubt indirectly responsible for Dr. Grimesby Roylott''s death, and I cannot say that it is likely to
+      weigh very heavily upon my conscience."'
 world_lore:
 - key: return_ticket
   value: 'A return ticket in her glove and fresh mud on her left sleeve: she drove in a dog-cart and came in by

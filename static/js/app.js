@@ -384,6 +384,19 @@ function addMessage(type, text) {
 
 function addSystem(text) { addMessage("system", text); }
 
+// What a completed story step has to say when no reply is being written (walking in, taking something, Continue):
+// what happened is narration, shown and read aloud like any other; the engine's own progress lines stay system lines.
+const _PROGRESS_LINE = /^(──|Part finished|The story moves forward|Story complete)/;
+function showStoryNotices(notices) {
+  const told = (notices || []).filter(n => !_PROGRESS_LINE.test(n)).join("\n\n");   // one block: one reading
+  if (told) {
+    const block = addMessage("dm", told);
+    attachTtsControls(block, told, null);
+    if (tts.available && tts.autoread) replayNarration(block, told, block.querySelector(".tts-btn"));
+  }
+  (notices || []).filter(n => _PROGRESS_LINE.test(n)).forEach(addSystem);
+}
+
 // A single, continuously-updated status line narrating character setup
 // (claim -> session -> world data -> first look) between the Create
 // Character modal closing and autoAction's own chat-log status taking
@@ -3744,7 +3757,7 @@ async function takeLocationItem(itemId) {
     const res = await post(`/api/items/${itemId}/take`, { character_id: state.character.id });
     await Promise.all([loadLocationLoot(), _reloadInventory()]);
     if (res?.notices?.length) {   // taking it completed a story step
-      res.notices.forEach(n => addSystem(n));
+      showStoryNotices(res.notices);
       refreshStoryProgress(); refreshChapterBadge(); refreshObjectiveBadge(); loadLocations();
     }
   } catch (err) {
@@ -4555,7 +4568,7 @@ async function continueStory() {
       renderLocationPanel();
       refreshOpenSidebarTab();
       _nudgeLookAfterTeleport(locBefore);
-      (r.notices || []).forEach(n => addSystem(n));   // arriving completed a story step
+      showStoryNotices(r.notices);   // arriving completed a story step
       // Build the modal from this response directly rather than waiting on
       // the server's chapter_transition broadcast (still published, for
       // OTHER connected clients) -- a dropped/delayed event used to mean
@@ -5962,7 +5975,7 @@ async function moveCharacter(direction) {
       // otherwise vanish with no acknowledgment at all.
       addSystem(newLoc.transit_note);
     }
-    (newLoc.notices || []).forEach(n => addSystem(n));   // arriving completed a story step
+    showStoryNotices(newLoc.notices);   // arriving completed a story step
     await loadPartyInRoom();
     await refreshChapterBadge();
     await refreshStoryProgress();

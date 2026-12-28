@@ -15,6 +15,10 @@
 - When a story step is completed by walking into a room, or by Continue to the next scene, its narration is now shown.
 - Hint: when the item a step asks for is in another room, it sends you there. A story step can give its own tip in
   place of the room's, and The Speckled Band now has one for each step.
+- The Speckled Band: each step now tells you what you have learned and what it means, and the story ends with the
+  full explanation from the book. A story already being played keeps the old scenes: start a new one.
+- What a story step tells you when you walk in or pick something up is shown as narration, and read aloud if
+  auto-read is on.
 - A repeated line that is removed now takes its whole speaker tag with it (no more bare "Rosaric Tavirek says.").
 - The Speckled Band: events at Baker Street happen in the right order, the shutters are barred once, and the opening
   scenes are clearer.
