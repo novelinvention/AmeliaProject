@@ -1,6 +1,6 @@
 """Extra "About this book" details read straight from campaign.yaml (so a campaign already loaded shows
 them without a re-import): the author's web page (`author_url`) and the music credits (`music.credits`, the
-structured list; `music.credit`, the older single line).
+structured list; `music.credit`, the older single line) and a `dedication` shown at the foot of the page.
 Same fail-open approach as app/world/campaign_music.py -- anything missing or odd just means "no link"."""
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ _cache: dict[str, tuple[float, dict]] = {}
 
 def load_about_extras(template_name: str | None, campaigns_path: str = "campaigns") -> dict:
     """{"author_url": str|None, "music_credit": str, "music_credits": [entry, ...], "cover_title": str,
-    "cover_author": str}. cover_title / cover_author are the optional campaign.yaml lines printed on the book cover
+    "cover_author": str, "dedication": str}. cover_title / cover_author are the optional campaign.yaml lines printed on the book cover
     (empty: the game falls back to the campaign name and author). Never raises."""
-    empty = {"author_url": None, "music_credit": "", "music_credits": [], "cover_title": "", "cover_author": "", "author_url_label": ""}
+    empty = {"author_url": None, "music_credit": "", "music_credits": [], "cover_title": "", "cover_author": "", "author_url_label": "", "dedication": ""}
     if not template_name:
         return empty
     path = Path(campaigns_path) / template_name / "campaign.yaml"
@@ -41,6 +41,7 @@ def load_about_extras(template_name: str | None, campaigns_path: str = "campaign
         "music_credits": clean_music_credits(music.get("credits")),
         "cover_title": str(data.get("cover_title") or "").strip()[:80],
         "cover_author": str(data.get("cover_author") or "").strip()[:60],
+        "dedication": str(data.get("dedication") or "").strip()[:500],
     }
     _cache[str(path)] = (mtime, extras)
     return extras

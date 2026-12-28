@@ -2187,6 +2187,8 @@ textarea:focus-visible {
 @font-face { font-family: "Courgette"; src: url("/static/fonts/Courgette-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "IM Fell English"; font-style: normal; src: url("/static/fonts/IMFeENrm28P.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "IM Fell English"; font-style: italic; src: url("/static/fonts/IMFeENit28P.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; src: url("/static/fonts/LibreBaskerville.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; font-style: italic; src: url("/static/fonts/LibreBaskerville-Italic.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
 .msg-dm, .encounter-situation, .encounter-excerpt { font-family: var(--font-story); }
 .panel-title, h1, h2, h3 { font-family: var(--font-head, var(--font-story)); }
 /* blackletter in capitals cannot be read */

@@ -92,7 +92,7 @@ function _setThemeVars(vars) {
 // ── Theme picker (PIN) ───────────────────────────────────────────────────────
 const _THEME_LOOKS = { standard: "Standard", gothic: "Gothic", nautical: "Nautical", emerald: "Emerald",
   riverbank: "Riverbank", cavern: "Cavern", scifi: "Science fiction", modern: "Modern" };
-const _THEME_FONTS = { standard: "Plain", book: "Book", display: "Display", terminal: "Terminal", gothic: "Old English", future: "Futuristic", period: "Old print", storybook: "Storybook" };
+const _THEME_FONTS = { standard: "Plain", book: "Book", display: "Display", terminal: "Terminal", gothic: "Old English", future: "Futuristic", period: "Old print", storybook: "Storybook", baskerville: "Baskerville" };
 let _themePin = null;                  // verified once per page, never stored
 let _themePreview = 0;
 
@@ -4642,7 +4642,7 @@ async function refreshBookInfoBadge() {
     // Music credits count too: a campaign with free (CC BY) music but no author or foreword still needs a place
     // where the player can see who made the music.
     const hasCredits = (info.music_credits && info.music_credits.length) || info.music_credit;
-    if (!info.author && !info.foreword && !hasCredits) { btn.classList.add("hidden"); _bookInfo = null; _linkStoryName(); return; }
+    if (!info.author && !info.foreword && !info.dedication && !hasCredits) { btn.classList.add("hidden"); _bookInfo = null; _linkStoryName(); return; }
     _bookInfo = info;
     btn.classList.remove("hidden");
   } catch {
@@ -4724,6 +4724,9 @@ function openBookInfoModal() {
   } else {
     wrap.classList.add("hidden");
   }
+  const dedication = $("book-info-dedication");
+  dedication.textContent = _bookInfo.dedication || "";
+  dedication.classList.toggle("hidden", !_bookInfo.dedication);
   $("book-info-modal").classList.remove("hidden");
 }
 

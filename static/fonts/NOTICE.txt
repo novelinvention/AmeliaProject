@@ -9,3 +9,6 @@ OFL-Orbitron.txt. Used for the headings of the gothic and science-fiction looks.
 Courgette-Regular.ttf (The Road of Yellow Brick headings) and IMFeENrm28P.ttf / IMFeENit28P.ttf (IM Fell English by Igino
 Marini, the nautical look): SIL Open Font License 1.1, unmodified; copyright lines and full texts in OFL-Courgette.txt
 and OFL-IMFellEnglish.txt.
+
+LibreBaskerville.ttf / LibreBaskerville-Italic.ttf: copyright 2012 The Libre Baskerville Project Authors, with Reserved Font
+Name Libre Baskerville. SIL Open Font License 1.1, unmodified (file names shortened); full text in OFL-LibreBaskerville.txt.

@@ -11,6 +11,8 @@
 - New sample videos for the stories.
 - The trading post checkbox is greyed for stories that begin in their own first scene.
 - When a story step is completed by walking into a room, or by Continue to the next scene, its narration is now shown.
+- A new typeface choice for story themes: Baskerville (Libre Baskerville, SIL Open Font License).
+- A story can carry a dedication, shown at the foot of its About page.
 
 ## 0.0.5 technology preview (2026-12-27)
 

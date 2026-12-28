@@ -500,6 +500,7 @@ async def get_book_info(campaign_id: int):
         "music_credits": extras["music_credits"],   # campaign.yaml `music.credits`, links already checked
         "cover_title": extras["cover_title"],       # campaign.yaml `cover_title` / `cover_author`: the cover lettering
         "cover_author": extras["cover_author"],
+        "dedication": extras["dedication"],         # campaign.yaml `dedication`: the last lines of the page
     }
 
 

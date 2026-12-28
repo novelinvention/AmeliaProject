@@ -33,6 +33,7 @@ FONTS = {
     "future": "'Orbitron', 'Segoe UI', system-ui, sans-serif",
     "period": "'IM Fell English', 'Iowan Old Style', Palatino, Georgia, serif",
     "storybook": "'Courgette', 'Iowan Old Style', Palatino, Georgia, serif",
+    "baskerville": "'Libre Baskerville', Baskerville, 'Baskerville Old Face', Georgia, serif",
 }
 
 #: A look's typeface for headings, where it differs from the story text: blackletter is hard to read at length.
