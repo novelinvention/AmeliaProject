@@ -111,8 +111,51 @@ _NOUNY_QUESTION_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Natural phrasings that reached no roll at all: the verb alone ("listen", "look", "read", "follow") is usually talk or
+# story, so each needs the words that make it an attempt.
+_LISTEN_RE = re.compile(r"\blisten(?:ing)?\s+(?:at|for|through|against)\b|\bear\s+(?:to|against)\b|"
+                        r"\blook(?:ing)?\s+for\s+(?:any\s+|the\s+|some\s+|a\s+|an\s+)?"
+                        r"(?:hidden\b|traps?\b|tracks\b|footprints\b|clues?\b|signs?\s+of\b|secret\b)", re.IGNORECASE)
+_TRACKING_RE = re.compile(r"\b(?:follow(?:ing)?|read(?:ing)?|pick(?:ing)?\s+up)\s+(?:the|their|his|her|its|those|these)\s+"
+                          r"(?:\w+\s+)?(?:tracks|trail|footprints|spoor)\b|\bnavigat(?:e|ing)\b|"
+                          r"\bI\s+track\s+(?:the|a|an|them|him|her|it)\b", re.IGNORECASE)
+_INSIGHT_RE = re.compile(r"\b(?:see|tell|judge|work(?:ing)?\s+out|figure\s+out|sense|gauge)\s+(?:if|whether)\s+"
+                         r"(?:\w+\s+){1,3}?(?:lying|telling\s+the\s+truth|hiding\s+something)\b|"
+                         r"\bread(?:ing)?\s+(?:his|her|their|the\s+\w+(?:'s|’s))\s+(?:face|expression|eyes|body\s+language)\b",
+                         re.IGNORECASE)
+_DECEPTION_RE = re.compile(r"\bpretend(?:ing)?\s+(?:to\s+be|that)\b|\bpos(?:e|ing)\s+as\b|\bdisguise\s+myself\b|"
+                           r"\btell\s+(?:\w+\s+){1,3}?(?:that\s+)?I(?:\s+am|'m|’m)\s+(?:the|a|an)\s+new\b", re.IGNORECASE)
+_ANIMAL_RE = re.compile(r"\b(?:soothe|calm|tame|gentle|settle)\s+(?:down\s+)?(?:the|a|an|that|this)\s+(?:\w+\s+)?"
+                        r"(?:horse|mare|stallion|pony|mule|camel|dog|hound|wolf|cat|bird|beast|animal|creature)\b",
+                        re.IGNORECASE)
+_DECIPHER_RE = re.compile(r"\b(?:decipher|decode)(?:ing)?\b|\bcrack(?:ing)?\s+the\s+(?:code|cipher)\b", re.IGNORECASE)
+_RECALL_RE = re.compile(r"\b(?:try(?:ing)?\s+to\s+(?:remember|recall)|rack(?:ing)?\s+my\s+(?:brains?|memory))\b",
+                        re.IGNORECASE)
+_ENDURE_RE = re.compile(r"\bhold(?:ing)?\s+my\s+breath\b|\bstay(?:ing)?\s+awake\b", re.IGNORECASE)
+
+# Looking through your own things finds what you already know you have: no check.
+_OWN_STUFF_RE = re.compile(
+    r"\b(?:check|search|study|inspect|survey|rummage)(?:s|ing)?\s+(?:(?:on|through|in)\s+)?(?:my|our)\s+(?:own\s+)?"
+    r"(?:inventory|pack|backpack|bags?|pockets?|gear|equipment|belongings|notes?|journal|map|watch|status|health|ammo|"
+    r"ammunition|supplies)\b|\bcheck(?:ing)?\s+the\s+time\b", re.IGNORECASE)
+
+# Everyday actions with nothing at stake.
+_TRIVIAL_RE = re.compile(
+    r"\border(?:ing)?\s+(?:a|an|some|another)\s+(?:drink|meal|food|ale|beer|wine|coffee|tea|water)\b|"
+    r"\b(?:climb|ascend|descend|go)(?:s|ing)?\s+(?:up\s+|down\s+)?the\s+(?:stairs|staircase|steps)\b|"
+    r"\b(?:push|pull|draw)(?:s|ing)?\s+(?:in\s+|out\s+|up\s+)?(?:the|a|my)\s+chair\b(?:\s+(?:in|out|back|up)\b)?",
+    re.IGNORECASE)
+
 _DETERMINISTIC_CLASSES = (
     # (pattern, roll_type, ability, skill, dc)
+    (_INSIGHT_RE, "ability_check", "WIS", "Insight", 12),
+    (_DECEPTION_RE, "ability_check", "CHA", "Deception", 13),
+    (_ANIMAL_RE, "ability_check", "WIS", "Animal Handling", 12),
+    (_DECIPHER_RE, "ability_check", "INT", "Investigation", 13),
+    (_RECALL_RE, "ability_check", "INT", "History", 12),
+    (_TRACKING_RE, "ability_check", "WIS", "Survival", 12),
+    (_ENDURE_RE, "ability_check", "CON", "", 12),
+    (_LISTEN_RE, "ability_check", "WIS", "Perception", 12),
     (_PERCEPTION_VERBS, "ability_check", "WIS", "Perception", 12),
     (_PERSUASION_VERBS, "ability_check", "CHA", "Persuasion", 13),
 )
@@ -125,8 +168,10 @@ def deterministic_roll_decision(action: str) -> dict[str, Any] | None:
     if _looks_like_attack(action):
         return None
     persuasion_probe = _NOUNY_QUESTION_RE.sub(" ", action)
+    perception_probe = _OWN_STUFF_RE.sub(" ", action)
     for pattern, roll_type, ability, skill, dc in _DETERMINISTIC_CLASSES:
-        target = persuasion_probe if pattern is _PERSUASION_VERBS else action
+        target = (persuasion_probe if pattern is _PERSUASION_VERBS
+                  else perception_probe if pattern is _PERCEPTION_VERBS else action)
         if pattern.search(target):
             return {
                 "requires_roll": True,
@@ -136,7 +181,7 @@ def deterministic_roll_decision(action: str) -> dict[str, Any] | None:
                 "dc": dc,
                 "attack_mod_source": None,
                 "damage_dice": None,
-                "reasoning": f"Deterministic: {skill.lower()} verb",
+                "reasoning": f"Deterministic: {(skill or ability).lower()} verb",
             }
     return None
 
@@ -156,6 +201,12 @@ class RulesAgent:
         decided = deterministic_roll_decision(action)
         if decided is not None:
             return decided
+
+        # Nothing left to decide once the everyday and own-belongings parts are taken out.
+        rest = _TRIVIAL_RE.sub(" ", _OWN_STUFF_RE.sub(" ", action))
+        if (rest != action and not _looks_like_attack(rest) and not _SKILL_KEYWORDS.search(rest)
+                and not _MECHANICAL_VERBS.search(rest)):
+            return {"requires_roll": False, "roll_type": "none", "reasoning": "Nothing at stake"}
 
         # Fast-path 2: obviously narrative actions need no roll.
         if _NO_ROLL_KEYWORDS.search(action) and not _looks_like_attack(action):

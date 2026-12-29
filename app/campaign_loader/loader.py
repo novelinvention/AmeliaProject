@@ -726,6 +726,9 @@ async def load_campaign_from_yaml(
                 # (a book whose journey simply walks on from one chapter into the next). Later chapters stay locked.
                 if data.get("open_chapter_exits"):
                     campaign_settings["open_chapter_exits"] = True
+                # Top-level `remote_callers:` -- people who are only ever a voice or a face on a screen (app/core/stage_checks.py).
+                if data.get("remote_callers"):
+                    campaign_settings["remote_callers"] = list(data["remote_callers"])
                 glossary = data.get("glossary") or []
                 if glossary:
                     campaign_settings["glossary"] = glossary

@@ -1,5 +1,20 @@
 # Change log
 
+## 0.0.8 technology preview (2026-12-29)
+
+- More things call for a skill check: listening at a door, following tracks, spotting a lie, bluffing, calming an
+  animal, deciphering, remembering, holding your breath and staying awake.
+- How far the story may leave the book now decides how much you roll. *Match the book* rolls only for physical risk,
+  *Faithful* adds searching and dealing with people, and the higher settings roll for anything with a check.
+- Trying the same thing again in the same place keeps the first result. Looking through your own pack, ordering a drink
+  and climbing the stairs no longer roll.
+- When you speak to nobody in particular, not everyone present answers.
+- Asking "What happens now?" gets you the story's real next step.
+- Someone calling from far away is no longer described as being in the room. In Lasso, a game already being played
+  keeps the old behaviour: start a new one.
+- A question with "Mr." in it no longer leaves half of itself on screen.
+- An empty room no longer says a search turned something up.
+
 ## 0.0.7 technology preview (2026-12-29)
 
 - A suit scan shows its skill check again. The scan still tells you what it found, whatever the roll.

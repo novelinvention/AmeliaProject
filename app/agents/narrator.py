@@ -1194,6 +1194,29 @@ class NarratorAgent:
                 yield ("text", _w if _i == 0 else " " + _w)
             return
 
+        # "What happens now?": the story's own next step, said by the engine. The model invents a task instead.
+        from app.core.stage_checks import asks_what_next
+        _next_step = await _current_story_objective(campaign_id) if asks_what_next(player_action) else ""
+        if _next_step:
+            _reply = f"Here is what comes next. {_next_step}"
+            if lang.translate_output:
+                from app.agents.translation import translate_notice
+                _reply = await translate_notice(_reply, lang.output, self.llm)
+            _h = _session_histories.setdefault((session_id, character_id), [])
+            _h.append({"role": "user", "content": player_action})
+            _h.append({"role": "assistant", "content": _reply})
+            try:
+                async with get_db() as _edb:
+                    _sr = SessionRepository(_edb)
+                    await _sr.log_event(session_id, campaign_id, "action", player_action, character_id)
+                    await _sr.log_event(session_id, campaign_id, "narration", _reply, character_id)
+            except Exception as exc:
+                logger.debug("next-step event log skipped: %s", exc)
+            yield ("narration_full", _reply)
+            for _i, _w in enumerate(_reply.split(" ")):
+                yield ("text", _w if _i == 0 else " " + _w)
+            return
+
         yield ("status", "sending")
 
         # Keyed by (session_id, character_id) -- a session can have multiple
@@ -1772,6 +1795,17 @@ class NarratorAgent:
                     _npc_display.pop(_r, None)
                 npcs_here_shown = apply_display(npcs_here, _npc_display)
 
+        # "...and something turns up" is only true where something lies: in an empty room a successful search gets the
+        # room's nothing-found text, or a fresh reply.
+        if prewritten_prose and "search_success" in prewritten_prose:
+            try:
+                from app.db.repositories.character import ItemRepository
+                async with get_db() as _idb:
+                    if not await ItemRepository(_idb).list_at_location(campaign_id, character.current_location):
+                        prewritten_prose.pop("search_success", None)
+            except Exception as exc:
+                logger.warning("search text check error: %s", exc)
+
         # Authored NPC dialogue rides the SAME reuse protocol as location
         # prose -- merged in as extra namespaced slots rather than given a
         # second mechanism of its own. Must come after npcs_here, which it
@@ -2201,7 +2235,21 @@ class NarratorAgent:
                             roll_decision["skill"] = "Investigation"
                 # An attack typed outside a fight hurts no one, so it gets no hit-or-miss roll.
                 if roll_decision.get("requires_roll") and roll_decision.get("roll_type") != "attack":
-                    dice_struct = self._execute_roll(roll_decision, character)
+                    # A strict game rolls less, and the same attempt is not rolled twice (app/world/roll_rules.py).
+                    # A scan is its own case: it always shows a fresh roll.
+                    from app.world.improvisation import improvisation_level
+                    from app.world import roll_rules
+                    if _power_used == "scan":
+                        dice_struct = self._execute_roll(roll_decision, character)
+                    elif roll_rules.roll_matters(await improvisation_level(campaign_id), roll_decision):
+                        _attempt = roll_rules.attempt_key(
+                            character.current_location or "", roll_decision, player_action)
+                        async with get_db() as _rdb:
+                            dice_struct = await roll_rules.earlier_roll(_rdb, campaign_id, character_id, _attempt)
+                        if dice_struct is None:
+                            dice_struct = self._execute_roll(roll_decision, character)
+                            async with get_db() as _rdb:
+                                await roll_rules.keep_roll(_rdb, campaign_id, character_id, _attempt, dice_struct)
                     dice_results_str = (dice_struct or {}).get("text", "")
             except Exception as exc:
                 logger.warning("Rules agent error: %s", exc)
@@ -2783,6 +2831,19 @@ class NarratorAgent:
             (player_action or "").strip() in m["content"] for m in history[-6:] if m["role"] == "user")
         _said = await said_lines.recent(campaign_id) if (self.config.script_format and not _asked_before) else {}
 
+        # Who is only a voice or a screen here, and how many may answer words aimed at nobody (app/core/stage_checks.py).
+        from app.core import stage_checks
+        _max_speakers = stage_checks.speaker_limit(player_action, list(npcs_here or []), group_reply_text,
+                                                   book_dialogue_this_turn)
+        _remote: list = []
+        try:
+            async with get_db() as _rcdb:
+                async with _rcdb.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as _cur:
+                    _row = await _cur.fetchone()
+            _remote = list(json.loads((_row["settings"] if _row else "") or "{}").get("remote_callers") or [])
+        except Exception as exc:
+            logger.warning("remote callers unreadable: %s", exc)
+
         def _render_script(text: str):
             """The script-format reply as prose plus its {quote -> speaker} map (app/core/script_format.py)."""
             from app.core.script_format import render_script_reply
@@ -2793,7 +2854,7 @@ class NarratorAgent:
                                        (character.name, getattr(character, "protagonist_source_name", None)),
                                        book_dialogue_this_turn, player_action,
                                        only=(only_speakers | set(_vnames)) if only_speakers is not None else None,
-                                       said=_said, strict_only=strict_only)
+                                       said=_said, strict_only=strict_only, max_speakers=_max_speakers, remote=_remote)
 
         guards_active = (
             self.config.enable_repeat_guard
@@ -4251,6 +4312,8 @@ class NarratorAgent:
             if full_response and _power_result is not None and _power_result.report:
                 from app.world.powers import with_report
                 full_response = with_report(full_response, _power_result.report)
+            if _CLOSING_PROMPT.match((full_response or "").strip()):     # everything else was a repeat and was removed
+                full_response = "Nothing new comes of it."
             display_text = full_response
             # This turn resolves the scene and the engine teleports the
             # player to a new place right after -- a trailing "What do you

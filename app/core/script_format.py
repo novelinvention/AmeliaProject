@@ -464,7 +464,8 @@ def _drop_player_echo(beats: list[Beat], player_action: str) -> list[Beat]:
                                      and _close(b.text, player_action) >= (0.85 if b.kind == "narration" else 0.75))]
 
 
-_SENTENCES = re.compile(r"(?<=[.!?])\s+")
+# A title's full stop ends no sentence: split at "Mr. A?" and a repeated line was only half removed, leaving "A?".
+_SENTENCES = re.compile(r"(?<=[.!?])(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bLt\.)(?<!\bSgt\.)\s+")
 _SMALL_WORDS = frozenset("a an the is are was were and in on at to of now it its".split())
 
 
@@ -548,7 +549,7 @@ def _drop_said(beats: list[Beat], said: dict) -> tuple[list[Beat], list[str]]:
 
 def render_script_reply(text: str, present_names: list[str], player_names: tuple | list = (), book_script: str = "",
                         player_action: str = "", only: set | None = None, said: dict | None = None,
-                        strict_only: bool = False) -> Rendered:
+                        strict_only: bool = False, max_speakers: int | None = None, remote: list | None = None) -> Rendered:
     """`only`: the people the player spoke to. Lines from anyone else are removed (None: everyone may speak). On a turn that plays
     the book's own lines the limit is ignored (the book decides who speaks) unless `strict_only`, which the two lowest stops of the
     improvisation slider set: then `only` already holds the book's own speakers, and nobody else adds lines.
@@ -570,6 +571,12 @@ def render_script_reply(text: str, present_names: list[str], player_names: tuple
         beats = _fill_book_lines(beats, book_script, present_names, player_names)
     beats, said_again = _drop_said_again(beats, player_action)
     removed = removed or said_again
+    from app.core import stage_checks
+    beats, staged = stage_checks.clean_narration(beats, list(remote or []))
+    capped = False
+    if max_speakers and not book_script and only is None:
+        beats, capped = stage_checks.cap_speakers(beats, max_speakers)
+    removed = removed or staged or capped
     repeated: list[str] = []
     if said is not None:
         beats, repeated = _drop_said(beats, said)

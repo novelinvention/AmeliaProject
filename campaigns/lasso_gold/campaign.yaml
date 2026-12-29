@@ -83,6 +83,10 @@ pronunciations:
 # the book decides who is aboard and who follows whom, so the narrator may not move, add or recruit anyone;
 # the player's own choices, fights and deaths included, stay open
 narrator_tools_off: [reveal_clue, move_npc, npc_follows, npc_stays, create_npc, create_item, alter_npc]
+# Far away: heard and seen only on a screen, never in the room with the player.
+remote_callers:
+- David Rivera
+- Captain Tomas Pinto Ribeiro
 locations:
 - id: boone_bridge
   chapter: Chapter 1
@@ -3535,7 +3539,7 @@ quests:
       ship holding its breath. One ring, extended a thousand feet; four anchors, one at a time; the graphene running out.
       A silence that lasts too long. Then Esteban: ''You lassoed that rock good!'' The ugliest cage she has ever built, and
       she smiles for Dom.'
-  - description: Captain Tomas has gone. In the mech bay, talk to Royce about the team's next steps.
+  - description: Sonhador has left with its captain. In the mech bay, talk to Royce about the team's next steps.
     completed: false
     order: 520
     nudge: 'Royce wants to know what happens to the team.'
