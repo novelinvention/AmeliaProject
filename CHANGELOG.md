@@ -1,6 +1,6 @@
 # Change log
 
-## Since 0.0.6
+## 0.0.7 technology preview (2026-12-29)
 
 - A suit scan shows its skill check again. The scan still tells you what it found, whatever the roll.
 
