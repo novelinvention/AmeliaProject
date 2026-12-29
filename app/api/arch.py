@@ -688,19 +688,28 @@ async def propose(campaign_id: int, body: ArchProposeRequest, request: Request):
         nonlocal searched
         searched = True
         from app.llm.web_search import format_for_prompt, instant_answer
-        result = await instant_answer(query)
+        if lookups and body.lookup_allowed:     # the only path that sends anything: switched on, and a yes to this query
+            found = format_for_prompt(query, await instant_answer(query))
+        else:
+            found = "Nothing: no web search was allowed."
         followup_prompt = load_prompt("arch_propose.txt", section="web_search_followup").format(
-            message=body.message, search_results=format_for_prompt(query, result),
+            message=body.message, search_results=found,
         )
         followup_raw = await llm.chat([{"role": "user", "content": followup_prompt}], temperature=0.0)
         return _extract_reply_and_raw_actions(followup_raw, "arch_propose_search_followup")
 
-    raw = await llm.chat([{"role": "user", "content": prompt}], temperature=0.0)
-    reply, raw_actions = _extract_reply_and_raw_actions(raw, "arch_propose")
-
-    query = _pop_web_search_query(raw_actions)
-    if query and not searched:
-        reply, raw_actions = await _search_followup(query)
+    from app.world import web_search_gate
+    lookups = web_search_gate.enabled()
+    if lookups and body.lookup_query:       # the player has answered the question asked about this request
+        reply, raw_actions = await _search_followup(body.lookup_query)
+    else:
+        raw = await llm.chat([{"role": "user", "content": prompt}], temperature=0.0)
+        reply, raw_actions = _extract_reply_and_raw_actions(raw, "arch_propose")
+        query = _pop_web_search_query(raw_actions)
+        if query and lookups:
+            return ArchProposeResponse(reply="", lookup_query=query[:200])
+        if query:       # switched off: have it answer without one, rather than say it is searching
+            reply, raw_actions = await _search_followup(query)
 
     actions, truncated = _build_actions_from_raw(raw_actions, snap, body.character_id)
 
@@ -722,7 +731,9 @@ async def propose(campaign_id: int, body: ArchProposeRequest, request: Request):
             reply, raw_actions = _extract_reply_and_raw_actions(retry_raw, "arch_propose_retry")
 
             query = _pop_web_search_query(raw_actions)
-            if query and not searched:
+            if query and lookups:
+                return ArchProposeResponse(reply="", lookup_query=query[:200])
+            if query:
                 reply, raw_actions = await _search_followup(query)
 
             # Use whatever this pass produced even when it ALSO found

@@ -20,6 +20,9 @@ class ArchProposeRequest(BaseModel):
     # Re-sent (never cached server-side) on every propose/apply call --
     # see app/api/arch.py's PIN check.
     pin: str
+    # Sent back with the player's answer when the first reply asked to look something up (lookup_query below).
+    lookup_query: str | None = Field(default=None, max_length=200)
+    lookup_allowed: bool = False
 
 
 class ArchAction(BaseModel):
@@ -47,6 +50,8 @@ class ArchProposeResponse(BaseModel):
     reply: str
     actions: list[ArchAction] = Field(default_factory=list)
     truncated: bool = False
+    # Set instead of an answer when Arch wants to look this up: the client asks the player, then sends the request again.
+    lookup_query: str | None = None
 
 
 class ArchApplyRequest(BaseModel):

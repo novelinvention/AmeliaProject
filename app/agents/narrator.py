@@ -2603,15 +2603,9 @@ class NarratorAgent:
             campaign_rules = await get_campaign_rules(db, campaign_id)
         from app.world.game_actions import tools_off_for_campaign
         _tools_off = await tools_off_for_campaign(campaign_id)
-        # The web lookup is PIN-gated per session (app/world/web_search_gate.py): once the player has said no it is not offered.
-        from app.world.web_search_gate import get_state as _ws_gate_state, UNLOCKED as _WS_UNLOCKED
-        try:
-            async with get_db() as _gdb:
-                _ws_state = await _ws_gate_state(_gdb, campaign_id, session_id)
-        except Exception:
-            _ws_state = ""
-        if _ws_state == "declined":
-            _tools_off = set(_tools_off) | {"web_search"}
+        from app.world import web_search_gate
+        if not web_search_gate.enabled():
+            _tools_off = set(_tools_off) | {"web_search"}   # not offered, and ignored if asked anyway
         system_msg = narrator_system(
             campaign.name, campaign.setting, campaign.tone, genre, campaign_rules,
             speaker_markers=self.config.enable_speaker_markers, script_format=self.config.script_format, game_actions=True,
@@ -2928,12 +2922,13 @@ class NarratorAgent:
         if _ws_query:
             try:
                 from app.llm.web_search import format_for_prompt, instant_answer
-                if _ws_state == _WS_UNLOCKED:
+                # Nothing is searched unless the player says yes to this request, having seen what would be looked up.
+                _ws_id = web_search_gate.open_request(session_id)
+                yield ("web_search_ask", {"id": _ws_id, "query": _ws_query})
+                if await web_search_gate.wait(_ws_id):
                     _facts = format_for_prompt(_ws_query, await instant_answer(_ws_query))
                 else:
-                    # Nothing is searched until the PIN is entered: ask the player, and carry on with the story meanwhile.
-                    yield ("web_search_pin", _ws_query)
-                    _facts = "No lookup is available right now. Answer from the story alone."
+                    _facts = "No lookup is available. Answer from the story alone."
                 _followup = messages + [
                     {"role": "assistant", "content": f"[[web_search: {_ws_query}]]"},
                     {"role": "user", "content": (

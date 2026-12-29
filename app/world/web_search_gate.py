@@ -1,32 +1,58 @@
-"""PIN gate for the narrator's web lookup (`[[web_search: ...]]`, see game_actions.py).
+"""Whether web lookups are allowed at all, and the player's yes or no before each one.
 
-The lookup sends text off this machine, so it is off until someone enters the server PIN (config.yaml `campaigns_pin`,
-the same one that guards the campaign picker). The first time the narrator wants a lookup in a session the player is
-asked for the PIN; a right PIN unlocks lookups for that session, Cancel switches the tool off for it. The state is kept per
-session in world_state so it survives a reload, and never in the browser: the client only ever learns true or false."""
+The master switch (the campaign menu, `data/web_search.json`) is off unless turned on: off, neither the narrator nor Arch
+can even ask. On, every lookup is still asked about (the narrator's `[[web_search: ...]]`, see game_actions.py).
+A lookup sends text off this machine, so every one is asked about: the player is shown what would be looked up and nothing
+is sent unless they allow that request. No answer in time means no. Nothing is remembered from one request to the next.
+(Arch asks the same way, in its own request and reply: app/api/arch.py.)"""
 from __future__ import annotations
 
-from typing import Any
+import asyncio
+import json
+import secrets
+from pathlib import Path
 
-UNLOCKED, DECLINED = "unlocked", "declined"
-
-
-def _key(session_id: int) -> str:
-    return f"web_search_gate_{session_id}"
-
-
-async def get_state(db: Any, campaign_id: int, session_id: int) -> str:
-    """'unlocked', 'declined' or '' (not asked yet)."""
-    from app.db.repositories.world import WorldStateRepository
-    value = await WorldStateRepository(db).get(campaign_id, _key(session_id))
-    return value if value in (UNLOCKED, DECLINED) else ""
+ANSWER_TIMEOUT = 300.0
+_WAITING: dict[str, tuple[int, "asyncio.Future[bool]"]] = {}
 
 
-async def set_state(db: Any, campaign_id: int, session_id: int, state: str) -> None:
-    from app.db.repositories.world import WorldStateRepository
-    await WorldStateRepository(db).set(campaign_id, _key(session_id), state)
+_SETTING = Path("data/web_search.json")
 
 
-def pin_matches(submitted: str, configured: str) -> bool:
-    import hmac
-    return bool(configured) and hmac.compare_digest(str(submitted or ""), str(configured))
+def enabled() -> bool:
+    """The master switch. Off when never set or unreadable."""
+    try:
+        return json.loads(_SETTING.read_text(encoding="utf-8")).get("enabled") is True
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def set_enabled(on: bool) -> None:
+    _SETTING.parent.mkdir(parents=True, exist_ok=True)
+    _SETTING.write_text(json.dumps({"enabled": bool(on)}), encoding="utf-8")
+
+
+def open_request(session_id: int) -> str:
+    """Register a question for this session's player; returns its id."""
+    request_id = secrets.token_hex(8)
+    _WAITING[request_id] = (session_id, asyncio.get_running_loop().create_future())
+    return request_id
+
+
+def answer(session_id: int, request_id: str, allow: bool) -> bool:
+    """Record the player's answer. False if there is no such question waiting for this session."""
+    waiting = _WAITING.get(request_id)
+    if not waiting or waiting[0] != session_id or waiting[1].done():
+        return False
+    waiting[1].set_result(bool(allow))
+    return True
+
+
+async def wait(request_id: str, timeout: float = ANSWER_TIMEOUT) -> bool:
+    """The player's answer; False when none comes in time."""
+    try:
+        return await asyncio.wait_for(_WAITING[request_id][1], timeout)
+    except (asyncio.TimeoutError, KeyError):
+        return False
+    finally:
+        _WAITING.pop(request_id, None)

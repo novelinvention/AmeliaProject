@@ -1,5 +1,12 @@
 # Change log
 
+## 0.0.10 technology preview (2026-12-29)
+
+- Web searches are now off unless you turn on **Allow web searches** in the Campaigns menu.
+- With them on, you are shown what the narrator or Arch wants to look up, and it is sent only if you say yes to that
+  search. No PIN is needed. Before, Arch could search without asking.
+- The privacy notice now says so.
+
 ## 0.0.9 technology preview (2026-12-29)
 
 - The narrator's voice now matches the sex of the story character you play: Alba for a woman, Northern English Male for

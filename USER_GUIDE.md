@@ -3,7 +3,7 @@
 Amelia Project is a game engine for AI-narrated stories. It is not a game itself. It runs **campaigns**, which are the
 stories you play. You type what your character does, in your own words, and the story answers.
 
-Everything runs on your own computer. Nothing leaves your computer except the update check: the game asks GitHub for the latest version number and sends nothing about you or your story. To turn the check off, set `check_for_updates: false` under `app:` in `config.yaml`.
+Everything runs on your own computer. Nothing leaves your computer except the update check, and web searches if you turn on **Allow web searches** in the Campaigns menu (off to begin with; even then you are shown what would be looked up before each one). The update check asks GitHub for the latest version number and sends nothing about you or your story. To turn the check off, set `check_for_updates: false` under `app:` in `config.yaml`.
 
 > **Technology preview.** This is not finished software. The narrator is a small AI model, so it can invent details,
 > forget things or answer oddly. If a reply makes no sense, say it again in other words.

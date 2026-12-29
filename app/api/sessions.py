@@ -216,9 +216,9 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
                     # the acting player only.
                     yield f"data: {json.dumps({'notice': value})}\n\n"
                     continue
-                if kind == "web_search_pin":
-                    # The narrator wants a web lookup and the session has not unlocked it: the client asks for the PIN.
-                    yield f"data: {json.dumps({'web_search_pin': True})}\n\n"
+                if kind == "web_search_ask":
+                    # The narrator wants a web lookup and is waiting: the client shows the query and asks the player.
+                    yield f"data: {json.dumps({'web_search_ask': value})}\n\n"
                     continue
                 if kind == "encounter_pending":
                     # Structured signal, not narration text -- must not
@@ -412,23 +412,27 @@ async def retry_last(session_id: int, body: dict, request: Request):
     return {"action": forgot, "model": getattr(llm, "model", "")}
 
 
+@router.get("/web-search/setting")
+async def web_search_setting():
+    from app.world import web_search_gate
+    return {"enabled": web_search_gate.enabled()}
+
+
+@router.post("/web-search/setting")
+async def set_web_search_setting(body: dict[str, Any]):
+    """The master switch in the campaign menu: `{"enabled": true}`."""
+    from app.world import web_search_gate
+    web_search_gate.set_enabled(body.get("enabled") is True)
+    return {"enabled": web_search_gate.enabled()}
+
+
 @router.post("/{session_id}/web-search")
-async def web_search_gate(session_id: int, body: dict[str, Any]):
-    """Answer the narrator's request to look something up on the web. `{"pin": "1234"}` unlocks lookups for this session when
-    the PIN matches config.yaml's campaigns_pin; `{"decline": true}` switches them off for it. Only true/false comes back."""
-    from app.config import get_config
-    from app.world.web_search_gate import DECLINED, UNLOCKED, pin_matches, set_state
-    async with get_db() as db:
-        session = await SessionRepository(db).get(session_id)
-        if not session:
-            raise HTTPException(status_code=404, detail="Session not found")
-        if body.get("decline"):
-            await set_state(db, session.campaign_id, session_id, DECLINED)
-            return {"unlocked": False, "declined": True}
-        ok = pin_matches(str(body.get("pin", "")), get_config().campaigns_pin)
-        if ok:
-            await set_state(db, session.campaign_id, session_id, UNLOCKED)
-        return {"unlocked": ok}
+async def web_search_answer(session_id: int, body: dict[str, Any]):
+    """The player's answer to one lookup the narrator asked for: `{"id": "...", "allow": true}`."""
+    from app.world import web_search_gate
+    allow = body.get("allow") is True
+    accepted = web_search_gate.answer(session_id, str(body.get("id", "")), allow)
+    return {"accepted": accepted, "allowed": accepted and allow}
 
 
 @router.post("/{session_id}/hint")

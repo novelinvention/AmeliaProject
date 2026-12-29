@@ -1479,21 +1479,19 @@ function attachTtsControls(div, text, reader) {
 }
 
 // Stream a DM response — returns the final text
-// The storyteller asked to look something up on the internet. Nothing is searched until the server PIN is entered here
-// (the same PIN as the campaign picker, checked server-side); Cancel switches lookups off for this session.
-async function askWebSearchPin(sessionId) {
-  const pin = prompt("The storyteller wants to look something up on the internet.\nEnter the PIN to allow it (Cancel to refuse):");
+// A web lookup is never made without a yes to that very request: show what would be looked up and ask.
+function confirmWebSearch(who, query) {
+  return confirm(`${who} would like to look up information on "${query}" using a web search tool.\nDo you want to allow this?`);
+}
+
+// The narrator is waiting for the answer before it finishes its reply.
+async function answerWebSearch(sessionId, ask) {
+  const allow = confirmWebSearch("The narrator", ask.query);
   try {
-    if (pin === null) {
-      await post(`/api/play/${sessionId}/web-search`, { decline: true });
-      addSystem("Web lookups are off for this game.");
-      return;
-    }
-    const result = await post(`/api/play/${sessionId}/web-search`, { pin });
-    if (result.unlocked) addSystem("Web lookups are on for this game.");
-    else { alert("Incorrect PIN. Web lookups stay off."); }
+    const result = await post(`/api/play/${sessionId}/web-search`, { id: ask.id, allow });
+    if (allow && !result.accepted) addSystem("That question had timed out, so nothing was looked up.");
   } catch (err) {
-    alert(`Could not check the PIN: ${err.message}`);
+    addSystem(`Could not send your answer, so nothing will be looked up: ${err.message}`);
   }
 }
 
@@ -1553,7 +1551,6 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
       let buffer = "";
       let fullText = "";
       let encounterPending = false;
-      let webSearchPinAsk = false;
       let debugTranslation = null;
       // Notices that belong AFTER this turn's narration (chapter advance,
       // "the story moves forward") are held until the narration has
@@ -1603,7 +1600,6 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
           renderFinal();
         }
         if (encounterPending) offerBeginEncounter(encounterPending);
-        if (webSearchPinAsk) askWebSearchPin(sessionId);
         if (state.pendingItemOffer) {
           renderItemOffer(state.pendingItemOffer);
           state.pendingItemOffer = null;
@@ -1641,8 +1637,8 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
               encounterPending = data.encounter_pending;
               continue;
             }
-            if (data.web_search_pin) {
-              webSearchPinAsk = true;
+            if (data.web_search_ask) {
+              answerWebSearch(sessionId, data.web_search_ask);
               continue;
             }
             if (data.repeat_offer) {
@@ -4775,7 +4771,18 @@ let _campaignsPin = null;      // for the campaign builder, opened from inside t
 async function openCampaignModal() {
   const modal = $("campaign-modal");
   modal.classList.remove("hidden");
-  await Promise.all([refreshCampaignList(), loadTemplateList()]);
+  await Promise.all([refreshCampaignList(), loadTemplateList(), loadWebSearchSetting()]);
+}
+
+// The master switch for web lookups; off unless the player turns it on.
+async function loadWebSearchSetting() {
+  try { $("web-search-toggle").checked = (await get("/api/play/web-search/setting")).enabled; }
+  catch { $("web-search-toggle").checked = false; }
+}
+
+async function setWebSearch(on) {
+  try { $("web-search-toggle").checked = (await post("/api/play/web-search/setting", { enabled: on })).enabled; }
+  catch (err) { alert(`Could not save that: ${err.message}`); await loadWebSearchSetting(); }
 }
 
 // Installation self-check (app/core/self_check.py): problems first, what passed folded away.
@@ -6351,9 +6358,13 @@ async function sendArchMessage(prefill) {
   cancelArchActions();
   try {
     const target = _archTarget();
-    const result = await post(`/api/campaigns/${target.campaignId}/arch/propose`, {
-      message, character_id: target.characterId, pin: _archPin,
-    });
+    const url = `/api/campaigns/${target.campaignId}/arch/propose`;
+    const ask = { message, character_id: target.characterId, pin: _archPin };
+    let result = await post(url, ask);
+    if (result.lookup_query) {
+      const allow = confirmWebSearch("Arch", result.lookup_query);
+      result = await post(url, { ...ask, lookup_query: result.lookup_query, lookup_allowed: allow });
+    }
     _archLog("arch", result.reply);
     if (result.truncated) {
       _archLog("arch", "(Only the first 8 requested changes are shown -- ask for the rest separately.)");

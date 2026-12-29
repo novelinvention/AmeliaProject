@@ -14,11 +14,11 @@ empty result as a normal, expected outcome, not an error -- see
 `instant_answer`'s own return contract below.
 
 Player-typed text (or a query derived from it) leaves the local network
-for this call, sent to DuckDuckGo -- the one deliberate exception to
+for this call, sent to DuckDuckGo, and only after the player has seen the query and allowed it -- the one deliberate exception to
 this app's otherwise fully local/offline design (local Ollama models,
 local SQLite, no other outbound calls anywhere else in app/). Only ever
-triggered when the model itself proposes a `web_search` action, never
-automatically on every request.
+triggered when the model itself proposes a `web_search` action and the
+player allows that request (app/world/web_search_gate.py, app/api/arch.py).
 """
 
 from __future__ import annotations
@@ -42,8 +42,9 @@ async def instant_answer(query: str) -> dict[str, Any] | None:
     any network/timeout error alike, since the caller's only reasonable
     response to either is the same: tell the model/player nothing useful
     turned up, never raise into the request."""
+    from app.world.web_search_gate import enabled
     query = query.strip()
-    if not query:
+    if not query or not enabled():     # the master switch, checked again at the only place that sends
         return None
     try:
         async with httpx.AsyncClient(timeout=_TIMEOUT) as client:

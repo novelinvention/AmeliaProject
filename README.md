@@ -9,7 +9,7 @@ in your own words, and the story responds.
 **New in 0.0.6: [Import your own book, the illustrated step-by-step guide](docs/import_guide/README.md).** It uses
 Claude Code to take a PDF you are allowed to use to a playable story, with pictures and music.
 
-Everything runs on your own computer. Nothing leaves your computer except the update check: the game asks GitHub for the latest version number and sends nothing about you or your story. It works offline after setup. To turn the check off, set `check_for_updates: false` under `app:` in `config.yaml`.
+Everything runs on your own computer. Nothing leaves your computer except the update check, and web searches if you turn them on (off to begin with). The update check asks GitHub for the latest version number and sends nothing about you or your story. Web searches are switched on in the Campaigns menu; even then, before each one you are shown what would be looked up, and it goes to DuckDuckGo only if you say yes. It works offline after setup. To turn the check off, set `check_for_updates: false` under `app:` in `config.yaml`.
 
 > **Technology preview, version in the [`VERSION`](VERSION) file.** This software is **not fully functional** and **there will be bugs**. It is built
 > by one person, so it will take time to become a finished product, and it may change significantly in both form and

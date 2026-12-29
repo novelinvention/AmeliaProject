@@ -1,6 +1,6 @@
 """Is there a newer version? Reads the VERSION file of the public repository and compares it with ours.
 
-This is the only thing the game asks of the internet while you play. It is a plain download of that one file: nothing
+Apart from a web search the player allows (app/world/web_search_gate.py), this is what the game asks of the internet while you play. It is a plain download of that one file: nothing
 about the player, the computer or the story is sent. Turn it off with `app: {check_for_updates: false}` in config.yaml.
 Any failure (offline, blocked, GitHub down) means no notice and nothing else.
 """

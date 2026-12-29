@@ -343,6 +343,10 @@
       <button class="btn btn-import" style="font-size:14px;padding:6px 14px" onclick="runSystemCheck()">🔧 Check installation</button>
       <span style="color:var(--text-muted)"> find anything that did not install or load</span>
     </p>
+    <p style="font-size:12px;margin:0 0 8px">
+      <label><input type="checkbox" id="web-search-toggle" onchange="setWebSearch(this.checked)"> <b>Allow web searches</b></label>
+      <span style="color:var(--text-muted)"> off: nothing is ever searched. On: you are still asked before each one (all campaigns)</span>
+    </p>
     <div id="system-check-report" class="hidden" style="flex-shrink:0;max-height:300px;overflow-y:auto;font-size:14px;margin-bottom:10px" aria-live="polite"></div>
     <div id="campaign-list"></div>
 
@@ -719,7 +723,7 @@
     <h2 id="welcome-title" class="sr-only">Welcome to Amelia Project</h2>
     <div id="welcome-version" style="font-size:14px;color:var(--text-muted);text-align:center;margin-top:-6px"></div>
     <div id="welcome-body" style="font-size:16px;line-height:1.6;color:var(--text-primary);display:flex;flex-direction:column;gap:12px">
-      <p id="welcome-privacy" style="font-size:16px;color:var(--text-primary);border:1px solid var(--accent);border-radius:var(--radius);padding:10px 12px;margin:0"><b style="color:var(--accent)">Your privacy.</b> Nothing leaves your computer except the update check: the game asks GitHub for the latest version number and sends nothing about you or your story.</p>
+      <p id="welcome-privacy" style="font-size:16px;color:var(--text-primary);border:1px solid var(--accent);border-radius:var(--radius);padding:10px 12px;margin:0"><b style="color:var(--accent)">Your privacy.</b> Nothing leaves your computer except the update check, and web searches if you turn them on (off to begin with). The update check asks GitHub for the latest version number and sends nothing about you or your story. Web searches are switched on in the Campaigns menu; even then, before each one you are shown what would be looked up, and it goes to DuckDuckGo only if you say yes.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>What this is.</b> Amelia Project is a game engine for interactive, AI-narrated stories. It is not a game itself: it runs <i>campaigns</i>, which are the stories you play. A campaign gives you a world, characters and a plot, and the engine handles the rules, remembers what happened, and has an AI narrate the scenes. You choose what your character does, and the story responds.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>What it's for.</b> Stories that make learning feel like play, and a way to explore what might happen if the story went differently. The slider "How far may the story leave the book?" sets how closely a campaign follows its source.</p>
       <p style="font-size:16px;color:var(--text-primary)"><b>How it works.</b> The AI runs on your own computer. It works offline after setup. You can play the campaigns that come with it, build your own from an idea, or import one from a book you own.</p>
