@@ -2180,14 +2180,14 @@ class NarratorAgent:
                 _reading_now = bool(await readable_texts(_ldb, campaign_id, character, player_action))
         except Exception as exc:
             logger.warning("Readable dice check error: %s", exc)
-        _using_power = False
-        try:                        # a power is resolved by its own rules (app/world/powers.py), not by a die
-            from app.world.powers import names_a_power
+        _power_used = ""
+        try:                        # a power is resolved by its own rules (app/world/powers.py); only a scan shows a roll
+            from app.world.powers import power_named
             async with get_db() as _udb:
-                _using_power = await names_a_power(_udb, campaign_id, player_action)
+                _power_used = await power_named(_udb, campaign_id, player_action)
         except Exception as exc:
             logger.warning("Power dice check error: %s", exc)
-        if not flee_results_str and not steal_results_str and not story_step_now and not _reading_now and not _using_power:
+        if not flee_results_str and not steal_results_str and not story_step_now and not _reading_now and _power_used != "other":
             try:
                 from app.core.turn_timing import phase as _phase
                 with _phase("rules_check"):
@@ -2205,6 +2205,9 @@ class NarratorAgent:
                     dice_results_str = (dice_struct or {}).get("text", "")
             except Exception as exc:
                 logger.warning("Rules agent error: %s", exc)
+        # A scan's roll is shown to the player, but the narrator and the guards below are not held to it: the scan
+        # reports what it finds either way.
+        _binding_dice = "" if _power_used == "scan" else dice_results_str
 
         # ── Memory context ─────────────────────────────────────────────
         memory_agent = _make_memory_agent(campaign_id, self.vector_store)
@@ -2697,7 +2700,7 @@ class NarratorAgent:
             active_quests=quest_names,
             recent_events=event_summaries,
             player_action=player_action,
-            dice_results=dice_results_str,
+            dice_results=_binding_dice,
             memory_context=memory_block,
             npc_context=npc_block,
             spell_context=spell_block,
@@ -3830,7 +3833,7 @@ class NarratorAgent:
                     _foes = " and ".join(
                         w if w in _people or re.match(r"(?i)(?:the|a|an|two|three|four|five|six|\d)\b", w) else f"the {w}"
                         for w in _encounter_who_list(triggered_encounter))
-                    if _foes and (barrier_dice or dice_struct):
+                    if _foes and (barrier_dice or (dice_struct and _power_used != "scan")):
                         # a roll cannot settle a waiting fight, and the model tends to say it did
                         _alt = str(((triggered_encounter or {}).get("alt_approach") or {}).get("name") or "")
                         full_response = (f"That does not settle it. You are still facing {_foes}: begin the encounter"
@@ -3861,7 +3864,7 @@ class NarratorAgent:
         # (dice_results_str, set above) -- see detect_dice_contradiction's
         # docstring for the full rationale (extracted so tools/
         # model_compare.py can reuse the exact same detection logic).
-        if self.config.enable_dice_guard and dice_results_str and full_response:
+        if self.config.enable_dice_guard and _binding_dice and full_response:
             try:
                 contradiction = detect_dice_contradiction(full_response, dice_results_str)
                 if contradiction:
@@ -3886,7 +3889,7 @@ class NarratorAgent:
             except Exception as exc:
                 logger.warning("Dice-contradiction guard error: %s", exc)
 
-        if dice_struct and dice_struct.get("outcome") == "failure" and full_response:
+        if _binding_dice and dice_struct and dice_struct.get("outcome") == "failure" and full_response:
             from app.core.reply_tidy import failed_as_tried
             full_response = failed_as_tried(full_response, player_action)
 

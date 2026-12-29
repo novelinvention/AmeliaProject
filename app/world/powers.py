@@ -666,11 +666,15 @@ async def save(db, campaign_id: int, state: dict) -> None:
     await WorldStateRepository(db).set(campaign_id, STATE_KEY, json.dumps(state))
 
 
-async def names_a_power(db, campaign_id: int, action: str) -> bool:
-    """True if this action uses an unlocked power. Its result is decided by the power's own rules, so it takes no skill
-    check: a scan that had already reported what it found was also being told it had failed a Perception roll."""
+async def power_named(db, campaign_id: int, action: str) -> str:
+    """What the action uses: "scan" (an unlocked power that reveals), "other" (any other unlocked power) or "" (none).
+    A power's result is decided by its own rules. A scan still shows its skill check, but the roll never changes or
+    contradicts what the scan reports; other powers take no check."""
     cfg, state = await load(db, campaign_id, tick_now=False)
-    return bool(cfg and detect(cfg, state, action))
+    found = detect(cfg, state, action) if cfg else None
+    if not found:
+        return ""
+    return "scan" if any(e.get("kind") == "reveal" for e in found[0].get("effects") or []) else "other"
 
 
 async def apply_reaction(db, campaign_id: int, action: dict) -> bool:
