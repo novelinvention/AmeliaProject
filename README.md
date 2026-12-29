@@ -66,7 +66,7 @@ In the game, choose a campaign in the campaign list (the PIN, if asked, is `0000
 (or play as the story's own hero) and play.
 
 Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games and start over.
-`./setup.sh --importer` / `Setup.bat importer` add the libraries for the book importer. `./setup.sh --no-voices` skips the voices.
+`./setup.sh --importer` / `Setup.bat importer` add the libraries for the book importer. `./setup.sh --art` / `Setup.bat art` also set up picture generation (NVIDIA card). `./setup.sh --no-voices` skips the voices.
 
 ## Tips
 
@@ -88,7 +88,7 @@ Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games an
 | `.claude/skills/` | The Claude skill used to hand-author a campaign from a book (`CLAUDE_IMPORT.md`) |
 | `USER_GUIDE.md` | How to play and how the screens work |
 
-Make your own campaign: in the game, **Campaigns, then "Create your own campaign"** opens a story workshop. Import one from a book you own: see `USER_GUIDE.md` and `CLAUDE_IMPORT.md`.
+Make your own campaign: in the game, **Campaigns, then "Create your own campaign"** opens a story workshop. Import one from a book you own with Claude Code: follow the [illustrated guide](docs/import_guide/README.md). For the built-in importer see `USER_GUIDE.md`.
 
 ## To authors
 

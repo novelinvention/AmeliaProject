@@ -158,6 +158,10 @@ first, and carry on from where it says; don't start over.
    - `progress.md` -- what's done, what's next, open questions. Update it at
      the end of every pass and before you stop for any reason.
 
+   `venv/bin/python tools/book_to_text.py to_import/<book>.pdf <name>`
+   does the extraction below in one step (on Windows,
+   `venv\Scripts\python.exe`).
+
    Extract the book once, with a marker before every page -- the citations
    and `tools/claude_import_checks.py` (step 6) depend on it. Any
    general-purpose PDF library works and none of them cross the boundary
@@ -1008,6 +1012,21 @@ shaped that way. Where the book supports it:
 - **Art and voice packaging** when the campaign ships art: `art_style`,
   `art_portrait_style`, `art_negative`, and per NPC `physical_description` and
   `attire_by_context` (see `tools/cast_guide.py`), drawn only from what the book says.
+
+## Pictures and music
+
+Once the campaign passes its checks, finish it with one command (it makes no
+model calls to the narrator and never runs an import):
+
+```
+venv/bin/python tools/finish_campaign.py <name>
+```
+
+It re-runs the checks, draws the pictures (when `tools/setup_art.py` has been
+run) and downloads credited music. Downloading and drawing take time and disk
+space, so tell the user before the first run. Look at every picture yourself
+and redraw any that do not match the book (`tools/scene_art.py ... --force
+--npcs "Name"` or `--locations <id>`).
 
 ## Definition of done
 

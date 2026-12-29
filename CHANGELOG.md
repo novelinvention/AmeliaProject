@@ -2,6 +2,10 @@
 
 ## Since 0.0.5
 
+- Importing is closer to one command: `./setup.sh --art` (`Setup.bat art`) sets up picture generation, and
+  `tools/finish_campaign.py` checks an imported story, draws its pictures and adds credited music.
+- A new illustrated guide to importing a book with Claude Code (`docs/import_guide`).
+- Drawing pictures no longer fails on the low-memory setting.
 - A new story: The Speckled Band, a Sherlock Holmes mystery from Arthur Conan Doyle's book. It has a murder and some
   frightening moments.
 - Two new story genres, historical adventure and children's story, neither with magic. The Hunt for Black-beard is now

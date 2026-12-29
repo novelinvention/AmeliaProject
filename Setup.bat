@@ -6,9 +6,11 @@ echo ============================================================
 echo   Amelia Project - one-time setup
 echo ============================================================
 echo   (Setup.bat importer   also installs the book importer's libraries)
+echo   (Setup.bat art        also sets up picture generation; NVIDIA card)
 echo.
 set "REQ=requirements.txt"
 if /i "%~1"=="importer" set "REQ=requirements-importer.txt"
+if /i "%~1"=="art" set "REQ=requirements-importer.txt"
 if not defined AMELIA_MODEL set "AMELIA_MODEL=gemma4:e2b"
 
 rem ---- 1. Python 3.12 (3.11 / 3.13 also work) ----
@@ -52,6 +54,12 @@ if errorlevel 1 echo The memory model did not download. The game will try again 
 rem ---- 2c. Voices for "Read to me" (about 650 MB, one time) ----
 echo Downloading narration voices (about 650 MB, one time)...
 venv\Scripts\python.exe tools\fetch_voices.py
+
+rem ---- 2d. Picture generation (optional, its own environment) ----
+if /i "%~1"=="art" (
+  venv\Scripts\python.exe tools\setup_art.py
+  if errorlevel 1 echo Picture generation was not set up. The rest of the game still works.
+)
 
 rem ---- 3. Ollama (runs the narrator AI) ----
 where ollama >nul 2>&1

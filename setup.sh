@@ -3,11 +3,12 @@
 #   ./setup.sh               play: libraries, memory model, narrator model, voices
 #   ./setup.sh --importer    also install the book importer's extra libraries
 #   ./setup.sh --no-voices   skip the spoken-narration voices
+#   ./setup.sh --art         also set up picture generation (NVIDIA card; implies --importer)
 set -u
 cd "$(dirname "$0")"
-WITH_IMPORTER=0; WITH_VOICES=1
+WITH_IMPORTER=0; WITH_VOICES=1; WITH_ART=0
 for a in "$@"; do
-  case "$a" in --importer) WITH_IMPORTER=1;; --no-voices) WITH_VOICES=0;; -h|--help) sed -n 2,6p "$0"; exit 0;; esac
+  case "$a" in --importer) WITH_IMPORTER=1;; --no-voices) WITH_VOICES=0;; --art) WITH_IMPORTER=1; WITH_ART=1;; -h|--help) sed -n 2,7p "$0"; exit 0;; esac
 done
 MODEL="${AMELIA_MODEL:-gemma4:e2b}"
 
@@ -53,6 +54,11 @@ venv/bin/python -c "from app.memory.builtin_embedder import ensure_files, resolv
 if [ "$WITH_VOICES" = 1 ]; then
   echo "Downloading narration voices (about 650 MB, once; skip with --no-voices)..."
   venv/bin/python tools/fetch_voices.py || true
+fi
+
+# 2d. Picture generation (optional, its own environment)
+if [ "$WITH_ART" = 1 ]; then
+  venv/bin/python tools/setup_art.py || echo "Picture generation was not set up. The rest of the game still works."
 fi
 
 # 3. Ollama (runs the narrator AI)

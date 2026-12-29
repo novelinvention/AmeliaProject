@@ -1345,12 +1345,19 @@ class DiffusersRenderer:
 
         if self.model == "sdxl":
             from compel import CompelForSDXL
-            # Under CPU offload the text encoders sit on the CPU between uses, but compel sends the token ids to
-            # the GPU: "Expected all tensors to be on the same device" for every prompt over 77 tokens (confirmed
-            # live: every regenerated portrait failed this way, always, without --full-vram). Encode on the CPU
-            # there; the pipeline moves the finished embeddings to the GPU itself.
-            compel = CompelForSDXL(self.pipe, device="cpu" if getattr(self, "_offload", False) else None)
-            cond = compel(job.prompt, negative_prompt=job.negative_prompt)
+            # Under CPU offload the text encoders sit on the CPU between uses, and compel reaches inside them
+            # without waking accelerate's offload hook, so the token ids and the weights end up on different
+            # devices and every picture fails. Put both encoders on the card for the encoding, then take them off.
+            offload = getattr(self, "_offload", False)
+            encoders = [self.pipe.text_encoder, self.pipe.text_encoder_2] if offload else []
+            for enc in encoders:
+                enc.to("cuda")
+            try:
+                compel = CompelForSDXL(self.pipe, device="cuda" if offload else None)
+                cond = compel(job.prompt, negative_prompt=job.negative_prompt)
+            finally:
+                for enc in encoders:
+                    enc.to("cpu")
             pipe_kwargs.update(
                 prompt_embeds=cond.embeds, pooled_prompt_embeds=cond.pooled_embeds,
                 negative_prompt_embeds=cond.negative_embeds,

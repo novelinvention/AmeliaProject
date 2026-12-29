@@ -20,6 +20,8 @@ read-only checks. A campaign made this way is the quality bar the automated impo
 The full procedure lives in
 [`.claude/skills/claude-import/SKILL.md`](.claude/skills/claude-import/SKILL.md).
 
+**New here?** Follow the [illustrated, start-to-finish guide](docs/import_guide/README.md).
+
 ## How to use it
 
 In a Claude Code session in this repo, ask for it, e.g.:
