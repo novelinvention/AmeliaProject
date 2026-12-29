@@ -1,5 +1,13 @@
 # Change log
 
+## 0.0.9 technology preview (2026-12-29)
+
+- The narrator's voice now matches the sex of the story character you play: Alba for a woman, Northern English Male for
+  a man. A voice you pick from the menu is remembered for that character. A character you create yourself keeps your
+  usual voice.
+- Moving the speed slider no longer changes your usual voice.
+- The small voice download now includes Northern English Male.
+
 ## 0.0.8 technology preview (2026-12-29)
 
 - More things call for a skill check: listening at a door, following tracks, spotting a lie, bluffing, calming an

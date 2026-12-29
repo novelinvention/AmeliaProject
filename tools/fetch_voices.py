@@ -1,7 +1,7 @@
 """Download the "Read to me" narration voices (Piper, from rhasspy/piper-voices on Hugging Face) into data/tts/piper.
 
     python tools/fetch_voices.py            # the standard set (about 650 MB, once)
-    python tools/fetch_voices.py --small    # two voices only (about 130 MB)
+    python tools/fetch_voices.py --small    # three voices only (about 190 MB)
 
 Safe to run again: files that are already there are skipped. The game plays fine without voices (no spoken narration).
 """
@@ -12,8 +12,8 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main"
-SMALL = ["en_GB-alan-medium", "en_GB-alba-medium"]
-STANDARD = SMALL + ["en_GB-cori-medium", "en_GB-jenny_dioco-medium", "en_GB-northern_english_male-medium",
+SMALL = ["en_GB-alan-medium", "en_GB-alba-medium", "en_GB-northern_english_male-medium"]
+STANDARD = SMALL + ["en_GB-cori-medium", "en_GB-jenny_dioco-medium",
                     "en_US-amy-medium", "en_US-lessac-medium", "en_US-ryan-medium", "en_US-joe-medium", "en_US-kristin-medium"]
 DEST = Path(__file__).resolve().parent.parent / "data" / "tts" / "piper"
 

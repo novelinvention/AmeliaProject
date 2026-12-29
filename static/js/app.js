@@ -543,9 +543,8 @@ const tts = {
   // per-browser value wins for an instant first paint.
   voice: localStorage.getItem("tts.voice") || null,
   speed: parseFloat(localStorage.getItem("tts.speed")) || null,
-  voiceManual: localStorage.getItem("tts.voiceManual") === "1",   // the player picked a voice themselves
   autoVoice: false,       // the current voice was chosen by _applyProtagonistVoice, not by the player
-  baseVoice: null,        // the voice to fall back to when the protagonist is not female
+  baseVoice: null,        // the player's usual voice, before matching it to a character
   autoread: (localStorage.getItem("tts.autoread") === "1") ? true
           : (localStorage.getItem("tts.autoread") === "0") ? false : null,
   audio: null,   // the currently-playing handle (Web Audio wrapper, or _el)
@@ -732,7 +731,7 @@ function _saveTtsPrefs() {
     fetch("/api/tts/prefs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ voice: tts.voice, speed: tts.speed }),
+      body: JSON.stringify({ voice: tts.autoVoice ? tts.baseVoice : tts.voice, speed: tts.speed }),
     }).catch(() => {});
   }, 400);
 }
@@ -809,13 +808,15 @@ async function initTts() {
   // retrying, so re-run it now that voices actually exist. Idempotent/cheap
   // when there was nothing to do.
   _enforceCampaignVoiceLanguage();
+  if (state.character) _applyProtagonistVoice(state.character.id);   // the character may have loaded first
 
   // .onX (not addEventListener) so re-running renderTtsVoices doesn't stack handlers.
   sel.onchange = () => {
     tts.voice = sel.value;
     tts.autoVoice = false;
+    tts.baseVoice = tts.voice;
     localStorage.setItem("tts.voice", tts.voice);
-    localStorage.setItem("tts.voiceManual", "1");   // the player chose: never auto-switch again
+    if (state.character) localStorage.setItem(`tts.voice.char.${state.character.id}`, tts.voice);
     _saveTtsPrefs();
   };
   $("tts-speed").oninput = () => {
@@ -4974,35 +4975,39 @@ async function _loadCampaignLanguage() {
 // its own independent check the same way, and an explicit same-language
 // pick made earlier is still there in localStorage to be found compatible
 // and kept next time.
-// If the protagonist is a woman, the narrator defaults to a female voice so the player need not change it by hand.
-// Never overrides a voice the player picked themselves, never overrides the language check above (a female voice in
-// the campaign's own language is chosen), and is not persisted -- re-decided each time a character is selected.
+// The narrator's voice matches the sex of the character being played: the default below, or a voice picked in the menu,
+// which is remembered for that character. Where the default is not installed or speaks another language, any matching
+// voice; where the character's sex is unknown, the player's usual voice.
+// Never overrides the language check below (the voice chosen here is in the campaign's own language).
+const DEFAULT_VOICE_BY_SEX = { female: "en_GB-alba-medium", male: "en_GB-northern_english_male-medium" };
+
 async function _applyProtagonistVoice(characterId) {
-  if (!tts.available || !tts.voices.length || tts.voiceManual) return;
-  let gender = "unknown";
-  try { gender = (await get(`/api/tts/protagonist-gender?character_id=${characterId}`)).gender; } catch { return; }
-  if (tts.baseVoice === null) tts.baseVoice = tts.voice;
+  if (!tts.available || !tts.voices.length) return;
+  if (tts.baseVoice === null) tts.baseVoice = tts.voice;   // the player's usual voice, before any matching
   const outLang = state.campaignLanguage?.output || "en";
   const inLang = (v) => v.lang_code === outLang || v.lang_code.startsWith(outLang + "-");
-  const cur = tts.voices.find(v => v.id === tts.voice);
-  if (gender === "female") {
-    if (cur && cur.gender === "female" && inLang(cur)) return;
-    const pool = tts.voices.filter(v => v.gender === "female" && inLang(v));
-    if (!pool.length) return;
-    // keep the player's accent family (en_GB vs en_US) when there is a choice
-    const fam = cur && cur.language;
-    pool.sort((a, b) => ((b.language === fam) - (a.language === fam)) || (b.recommended - a.recommended) || a.label.localeCompare(b.label));
-    tts.voice = pool[0].id;
-    tts.autoVoice = true;
-  } else if (tts.autoVoice && tts.baseVoice) {
-    tts.voice = tts.baseVoice;   // an earlier female protagonist moved us; go back
-    tts.autoVoice = false;
-    _enforceCampaignVoiceLanguage();
-  } else {
-    return;
+  const find = (id) => tts.voices.find(v => v.id === id);
+  let voice = find(localStorage.getItem(`tts.voice.char.${characterId}`));   // picked for this character
+  if (!voice || !inLang(voice)) {
+    let gender = "unknown";
+    try { gender = (await get(`/api/tts/protagonist-gender?character_id=${characterId}`)).gender; } catch { return; }
+    const usual = find(tts.baseVoice);
+    const preferred = find(DEFAULT_VOICE_BY_SEX[gender]);
+    if (gender === "unknown") voice = usual;
+    else if (preferred && inLang(preferred)) voice = preferred;
+    else if (usual && usual.gender === gender && inLang(usual)) voice = usual;
+    else {
+      const pool = tts.voices.filter(v => v.gender === gender && inLang(v));
+      pool.sort((a, b) => (b.recommended - a.recommended) || a.label.localeCompare(b.label));
+      voice = pool[0] || usual;
+    }
   }
+  if (!voice) return;
+  tts.voice = voice.id;
+  tts.autoVoice = tts.voice !== tts.baseVoice;
   const sel = $("tts-voice-select");
   if (sel) sel.value = tts.voice;
+  _enforceCampaignVoiceLanguage();
 }
 
 function _enforceCampaignVoiceLanguage() {
@@ -5297,7 +5302,7 @@ async function selectCharacter(char) {
   state.character = char;
   closeCharacterModal();
   renderCharacter(char);
-  _applyProtagonistVoice(char.id);   // female protagonist -> female narrator voice (unless the player chose one)
+  _applyProtagonistVoice(char.id);   // the narrator's voice matches the character's sex
   updateBadge();
 
   // Create or resume a session

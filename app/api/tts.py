@@ -11,6 +11,8 @@ import base64
 import json
 import logging
 
+from pathlib import Path
+import yaml
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
@@ -125,6 +127,21 @@ async def _cast_npcs(campaign_id: int, location_id: str | None = None) -> list[d
         return []
 
 
+def _template_npc(settings: str, name: str, campaigns_path: str = "campaigns") -> dict:
+    """This person's entry in the campaign's campaign.yaml, without the name (the name never decides). {} if unreadable."""
+    try:
+        template = json.loads(settings or "{}").get("template_name")
+        if not template:
+            return {}
+        data = yaml.safe_load((Path(campaigns_path) / template / "campaign.yaml").read_text(encoding="utf-8")) or {}
+        for n in data.get("npcs") or []:
+            if str(n.get("name", "")).strip().lower() == name:
+                return {**n, "name": ""}
+    except (OSError, ValueError, yaml.YAMLError, AttributeError, TypeError):
+        pass
+    return {}
+
+
 @router.get("/protagonist-gender")
 async def protagonist_gender(character_id: int):
     """Is the story's protagonist (the book character this player embodies) a woman? The client uses it to default
@@ -145,6 +162,12 @@ async def protagonist_gender(character_id: int):
             if n.name.strip().lower() == src:
                 gender = guess_gender({**_npc_cast_row(n), "name": ""})
                 break
+        if gender == "unknown":
+            # Playing the protagonist removes their entry from the cast, so read it from the campaign file.
+            async with get_db() as db:
+                async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (hero.campaign_id,)) as cur:
+                    row = await cur.fetchone()
+            gender = guess_gender(_template_npc((row["settings"] if row else "") or "", src))
         if gender == "unknown":
             gender = guess_gender({
                 "name": "", "personality": " ".join(filter(None, (getattr(hero, k, "") or "" for k in (

@@ -79,6 +79,8 @@ Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games an
 - The slider **"How far may the story leave the book?"** on the new-game screen sets how closely the narrator sticks to the
   campaign, from *Match the book* to *Wild*. It also decides how much you roll: only for physical risk at *Match the book*,
   for searching and dealing with people too at *Faithful*, and for anything with a check above that.
+- When you play a story's own character, the narrator's voice matches them (Alba or Northern English Male). Pick another
+  from the menu and it is remembered for that character.
 - Logs for bug reports are in the `logs` folder (`dnd.log`).
 
 ## What is in here
