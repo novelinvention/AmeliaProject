@@ -6,6 +6,9 @@ stories you play.  **It allows you to import PDF stories and play them.** A camp
 The engine handles the rules, remembers what happened, and has an AI narrate the scenes. You type what your character does, 
 in your own words, and the story responds.
 
+**New in 0.0.6: [Import your own book, the illustrated step-by-step guide](docs/import_guide/README.md).** It uses
+Claude Code to take a PDF you are allowed to use to a playable story, with pictures and music.
+
 Everything runs on your own computer. Nothing leaves your computer except the update check: the game asks GitHub for the latest version number and sends nothing about you or your story. It works offline after setup. To turn the check off, set `check_for_updates: false` under `app:` in `config.yaml`.
 
 > **Technology preview, version in the [`VERSION`](VERSION) file.** This software is **not fully functional** and **there will be bugs**. It is built

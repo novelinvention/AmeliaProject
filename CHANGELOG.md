@@ -1,6 +1,6 @@
 # Change log
 
-## Since 0.0.5
+## 0.0.6 technology preview (2026-12-28)
 
 - Importing is closer to one command: `./setup.sh --art` (`Setup.bat art`) sets up picture generation, and
   `tools/finish_campaign.py` checks an imported story, draws its pictures and adds credited music.
