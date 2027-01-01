@@ -45,6 +45,8 @@ class CharacterCreate(BaseModel):
     # different name than the one detected at import (PHASES.md Phase
     # 12.4) -- see Character.protagonist_source_name below.
     protagonist_source_name: str | None = None
+    #: Sent by the page, not stored: a player creating a character is held to the seat rules (app/world/party.py).
+    client_id: str | None = None
     # Starting level -- defaults to 1 for an ordinary new character. A
     # protagonist stand-in passes the suggested level derived from the
     # source NPC's HP (see level_from_npc_hp) instead, so a canonically

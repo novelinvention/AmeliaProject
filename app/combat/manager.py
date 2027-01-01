@@ -36,6 +36,7 @@ from app.db.repositories.character import (
 )
 from app.db.repositories.world import LocationRepository
 from app.core.advancement import level_for_xp
+from app.core.items import COMBAT_BUFF_EFFECTS, roll_potion_effect
 
 logger = logging.getLogger(__name__)
 
@@ -146,6 +147,10 @@ class CombatManager:
             raise ValueError("No living NPCs specified for encounter")
 
         # Build combatant list — every co-located party member joins initiative
+        from app.world import party as seats
+        async with get_db() as db:      # one fight at a time, where the story is
+            if len(await seats.active_players(db, campaign_id)) > 1 and await CombatRepository(db).get_active(session_id):
+                raise ValueError("A fight is already going on. Wait for it to end.")
         party = await self._gather_party(campaign_id, character)
         player_combatants = await self._build_player_combatants(party)
         npc_combatants = [
@@ -312,6 +317,10 @@ class CombatManager:
             monsters = monsters + [npc_combatant]
 
         # Every co-located party member joins initiative
+        from app.world import party as seats
+        async with get_db() as db:      # one fight at a time, where the story is
+            if len(await seats.active_players(db, campaign_id)) > 1 and await CombatRepository(db).get_active(session_id):
+                raise ValueError("A fight is already going on. Wait for it to end.")
         party = await self._gather_party(campaign_id, character)
         player_combatants = await self._build_player_combatants(party)
         for pc in player_combatants:
@@ -474,6 +483,7 @@ class CombatManager:
         for c in all_chars:
             if (
                 c.id != initiator.id
+                and c.in_use
                 and c.current_location == initiator.current_location
                 and c.hp > 0
             ):
@@ -500,11 +510,90 @@ class CombatManager:
 
     async def get_state(self, encounter_id: int) -> EncounterState | None:
         async with get_db() as db:
-            return await CombatRepository(db).get(encounter_id)
+            state = await CombatRepository(db).get(encounter_id)
+        return await self._sync_players(state)
 
     async def get_active(self, session_id: int) -> EncounterState | None:
         async with get_db() as db:
-            return await CombatRepository(db).get_active(session_id)
+            state = await CombatRepository(db).get_active(session_id)
+        return await self._sync_players(state)
+
+    async def _sync_players(self, state: EncounterState | None) -> EncounterState | None:
+        """The character sheet is the truth for a player's HP: a potion or a heal used mid-fight writes there, and the
+        fight's own copy must not write the old number back over it."""
+        if not state or not state.is_active:
+            return state
+        current = state.current_combatant
+        async with get_db() as db:
+            repo = CharacterRepository(db)
+            for c in state.combatants:
+                if c.combatant_type != "player":
+                    continue
+                char = await repo.get(c.db_id)
+                if char and (char.hp, char.temp_hp) != (c.hp, c.temp_hp):
+                    c.hp, c.temp_hp = char.hp, char.temp_hp
+                    if c.hp > 0:
+                        self._wake(c)
+        self._keep_turn(state, current)
+        return state
+
+    @staticmethod
+    def _wake(c: Combatant) -> None:
+        c.is_conscious = True
+        c.conditions = [x for x in c.conditions if x != "unconscious"]
+
+    @staticmethod
+    def _keep_turn(state: EncounterState, current: Combatant | None) -> None:
+        """Who is up does not change because the list of people who can act did."""
+        live = [cid for cid in state.initiative_order if state._get(cid) and state._get(cid).is_conscious]
+        if current and current.combatant_id in live:
+            state.current_turn_index = live.index(current.combatant_id)
+
+    async def _withdraw(self, state: EncounterState, leaver: Combatant) -> int | None:
+        """One player gets out of a fight that goes on for the others. Returns another player still fighting, or
+        None (and changes nothing) when nobody would be left, which ends the fight instead."""
+        absent = await self._absent_players(state)
+        stays = next((c for c in state.combatants if c.combatant_type == "player" and c is not leaver
+                      and c.is_conscious and c.db_id not in absent), None)
+        if not stays:
+            return None
+        if state.current_combatant is leaver:
+            state.advance_turn()
+        current = state.current_combatant
+        state.combatants.remove(leaver)
+        state.initiative_order.remove(leaver.combatant_id)
+        self._keep_turn(state, current)
+        async with get_db() as db:
+            await CharacterRepository(db).clear_active_effects(leaver.db_id)
+        return stays.db_id
+
+    async def _revive_left_behind(self, state: EncounterState) -> None:
+        """A fight that ends by getting away: a companion who was knocked down does not stay at 0 for good."""
+        from app.world import party as seats
+        await seats.revive_downed(state.campaign_id,
+                                  [c.db_id for c in state.combatants if c.combatant_type == "player"])
+
+    async def _drink_potion(self, state: EncounterState, actor: Combatant, target: Combatant, item_id: int,
+                            item_name: str, props: dict[str, Any]) -> TurnResult:
+        """A potion used as the turn: on yourself, or on the ally picked as the target."""
+        effect = roll_potion_effect(props)
+        before = target.hp
+        who = "themself" if target is actor else target.name
+        note = f"{actor.name} uses {item_name} on {who}."
+        if effect["effect_type"] == "heal":
+            target.hp = min(target.max_hp, target.hp + effect["amount"])
+            if target.hp > 0:
+                self._wake(target)
+            note += f" {target.name} recovers {target.hp - before} HP."
+        elif effect["effect_type"] in COMBAT_BUFF_EFFECTS:
+            self._apply_power_effects(state, target, None,
+                                      [{"kind": "buff", **COMBAT_BUFF_EFFECTS[effect["effect_type"]]}])
+        async with get_db() as db:
+            await ItemRepository(db).consume(item_id)
+        return TurnResult(
+            actor_name=actor.name, actor_type="player", action_type="use_item", target_name=target.name, hit=None,
+            critical=False, fumble=False, attack_roll=None, attack_vs_ac=None, damage=0, target_hp_before=before,
+            target_hp_after=target.hp, target_died=False, target_unconscious=False, power_note=note)
 
     # ------------------------------------------------------------------
     # Player action
@@ -533,13 +622,28 @@ class CombatManager:
             state = await CombatRepository(db).get(encounter_id)
         if not state or not state.is_active:
             raise ValueError("No active encounter found")
+        await self._sync_players(state)
+
+        absent = await self._absent_players(state)
+        absent.discard(character_id)
+        skipped: list[TurnResult] = []
+        if state.current_combatant and state.current_combatant.db_id in absent \
+                and state.current_combatant.combatant_type == "player":
+            await self._auto_resolve_npc_turns(state, skipped, character_id)
+            await self._save_state(state)
 
         current = state.current_combatant
         if not current or current.combatant_type != "player":
             raise ValueError("It is not the player's turn")
+        if current.db_id != character_id:
+            raise ValueError(f"It is {current.name}'s turn")
 
         player_combatant = current
-        results: list[TurnResult] = []
+        aimed_at = state._get(target_id) if target_id else None
+        if (aimed_at and aimed_at.combatant_type == "player" and aimed_at is not player_combatant
+                and action_type not in ("help", "use_item")):
+            raise ValueError("Players cannot attack each other.")     # no PvP (ENHANCEMENTS_BACKLOG.md)
+        results: list[TurnResult] = list(skipped)
         xp_info: dict[str, Any] = {"xp_gained": 0, "new_xp": 0, "level_up": False}
 
         # ── Disengage: break off from the fight ────────────────────────
@@ -548,7 +652,21 @@ class CombatManager:
         # enemy gets a free swing), this ends the encounter cleanly. It
         # still costs the whole turn and yields no XP (the enemies were
         # evaded, not beaten); the threat remains at the location.
+        player_combatant.conditions = [c for c in player_combatant.conditions if c != "dodging"]   # its turn again
         if action_type == "disengage":
+            stays = await self._withdraw(state, player_combatant)
+            if stays is not None:
+                results.append(TurnResult(
+                    actor_name=player_combatant.name, actor_type="player", action_type="disengage",
+                    target_name=None, hit=None, critical=False, fumble=False, attack_roll=None, attack_vs_ac=None,
+                    damage=0, target_hp_before=0, target_hp_after=0, target_died=False, target_unconscious=False,
+                    power_note=f"{player_combatant.name} breaks off from the fight and pulls back. "
+                               "The others fight on."))
+                xp_info = await self._auto_resolve_npc_turns(state, results, stays, xp_info)
+                await self._save_state(state)
+                await self._fire_death_reactions(state, results)
+                return results, xp_info
+            await self._revive_left_behind(state)
             state.is_active = False
             await self._save_state(state)
             await self._clear_player_buffs(state)
@@ -579,6 +697,27 @@ class CombatManager:
                 target_name=target.name if target else None, hit=None, critical=False, fumble=False,
                 attack_roll=None, attack_vs_ac=None, damage=0, target_hp_before=0, target_hp_after=0,
                 target_died=False, target_unconscious=False, power_note=power_note)]
+        elif (action_type == "use_item" and item_id and (item_properties or {}).get("item_type") == "potion"
+                and not item_properties.get("cures_creature_name_contains")):
+            drinker = aimed_at if aimed_at and aimed_at.combatant_type == "player" else player_combatant
+            action_results = [await self._drink_potion(state, player_combatant, drinker, item_id, item_name,
+                                                       item_properties)]
+            self._keep_turn(state, player_combatant)
+        elif action_type in ("dodge", "help"):
+            ally = aimed_at if aimed_at and aimed_at.combatant_type == "player" else None
+            ally = ally if ally is not player_combatant else None
+            ally = ally or next((c for c in state.living_players
+                                 if c is not player_combatant and c.is_conscious), None)
+            if action_type == "dodge":
+                player_combatant.conditions.append("dodging")
+                note = f"{player_combatant.name} dodges: attacks against them are harder until their next turn."
+            elif ally and ally.is_conscious:
+                ally.conditions = [c for c in ally.conditions if c != "helped"] + ["helped"]
+                note = f"{player_combatant.name} helps {ally.name}, who has the advantage on their next attack."
+            else:
+                note = f"{player_combatant.name} looks for someone to help, but there is nobody."
+            action_results = self._execute_action(state, player_combatant, action_type, target_id)
+            action_results[-1].power_note = note
         else:
             action_results = self._execute_action(state, player_combatant, action_type,
                                                    target_id, weapon_dice, item_name, item_properties)
@@ -627,6 +766,59 @@ class CombatManager:
         await self._fire_death_reactions(state, results)
         return results, xp_info
 
+    async def join(self, encounter_id: int, character_id: int) -> EncounterState:
+        """A player who is where a fight is going on, and not in it, steps into it at their own place in the order."""
+        from app.world import party as seats
+        state = await self.get_state(encounter_id)
+        if not state or not state.is_active:
+            raise ValueError("That fight is over.")
+        async with get_db() as db:
+            character = await CharacterRepository(db).get(character_id)
+            where = await seats.fight_location(db, [c.to_dict() for c in state.combatants])
+        if not character or character.campaign_id != state.campaign_id:
+            raise ValueError("Character not found.")
+        if any(c.combatant_type == "player" and c.db_id == character_id for c in state.combatants):
+            raise ValueError("You are already in this fight.")
+        if character.hp <= 0:
+            raise ValueError(f"{character.name} is unconscious and cannot join a fight.")
+        if not where or character.current_location != where:
+            raise ValueError("You are not where the fighting is.")
+        current = state.current_combatant
+        joiner = (await self._build_player_combatants([character]))[0]
+        joiner.initiative = roll_initiative(joiner.dex_score)
+        at = next((i for i, cid in enumerate(state.initiative_order)
+                   if (state._get(cid).initiative, state._get(cid).dex_score) < (joiner.initiative, joiner.dex_score)),
+                  len(state.initiative_order))
+        state.combatants.append(joiner)
+        state.initiative_order.insert(at, joiner.combatant_id)
+        if current:             # it is still the same combatant's turn
+            live = [cid for cid in state.initiative_order if state._get(cid).is_conscious]
+            state.current_turn_index = live.index(current.combatant_id)
+        await self._save_state(state)
+        async with get_db() as db:
+            await SessionRepository(db).log_event(
+                state.session_id, state.campaign_id, "combat_start", f"{character.name} joins the fight", character_id)
+        return state
+
+    async def _absent_players(self, state: EncounterState) -> set[int]:
+        """Characters in this fight that nobody is playing, when somebody else in it is being played. With no one
+        claimed at all (the project's own tools) nobody counts as absent."""
+        fighting = {c.db_id for c in state.combatants if c.combatant_type == "player"}
+        async with get_db() as db:
+            here = {c.id for c in await CharacterRepository(db).list_for_campaign(state.campaign_id) if c.in_use}
+        return fighting - here if fighting & here else set()
+
+    async def skip_absent_turn(self, encounter_id: int) -> None:
+        """Do not let a fight wait on a player who has left."""
+        state = await self.get_state(encounter_id)
+        current = state.current_combatant if state and state.is_active else None
+        if not current or current.combatant_type != "player" or current.db_id not in await self._absent_players(state):
+            return
+        here = next(c.db_id for c in state.combatants
+                    if c.combatant_type == "player" and c.db_id != current.db_id)
+        await self._auto_resolve_npc_turns(state, [], here)
+        await self._save_state(state)
+
     def _apply_power_effects(self, state: EncounterState, actor: Combatant, target_id: str | None,
                              effects: list[dict[str, Any]]) -> None:
         """A suit power's stun and buff effects, on the live combatants. A buff lasts for the rest of this fight
@@ -665,11 +857,15 @@ class CombatManager:
         rejected with "It is not the player's turn" had no way to make
         the encounter progress at all."""
         xp_info = xp_info or {"xp_gained": 0, "new_xp": 0, "level_up": False}
+        absent = await self._absent_players(state)
         while state.is_active:
             next_combatant = state.current_combatant
             if next_combatant is None:
                 break
             if next_combatant.combatant_type == "player":
+                if next_combatant.db_id in absent:      # its player has left: the turn passes
+                    state.advance_turn()
+                    continue
                 break  # back to player
             if not next_combatant.is_conscious:
                 state.advance_turn()
@@ -688,9 +884,10 @@ class CombatManager:
                     target_hp_before=0, target_hp_after=0, target_died=False, target_unconscious=False,
                     power_note=f"{next_combatant.name} is stunned and loses its turn.")]
             else:
+                targets = [p for p in state.living_players if p.db_id not in absent] or state.living_players
                 npc_action_results = self._execute_action(
                     state, next_combatant, "attack",
-                    target_id=state.living_players[0].combatant_id if state.living_players else None,
+                    target_id=targets[0].combatant_id if targets else None,
                 )
             results.extend(npc_action_results)
             npc_result = npc_action_results[-1]
@@ -1095,6 +1292,7 @@ class CombatManager:
             state = await CombatRepository(db).get_active(session_id)
         if not state or not state.is_active:
             return None
+        await self._sync_players(state)
 
         fleeing = next(
             (c for c in state.combatants
@@ -1133,13 +1331,25 @@ class CombatManager:
         await self._persist_hp_changes(state)
 
         fled = not unconscious
+        stays, after = None, []
         if fled:
-            state.is_active = False
-            await self._save_state(state)
-            await self._clear_player_buffs(state)
+            stays = await self._withdraw(state, fleeing)
+            if stays is None:
+                await self._revive_left_behind(state)
+                state.is_active = False
+                await self._save_state(state)
+                await self._clear_player_buffs(state)
+            else:
+                results: list[TurnResult] = []
+                await self._auto_resolve_npc_turns(state, results, stays)
+                after = [f"{r.actor_name} swings at {r.target_name} and {'hits' if r.hit else 'misses'}."
+                         for r in results if r.action_type == "attack" and r.target_name]
+                await self._save_state(state)
 
         return {
             "fled": fled,
+            "fight_continues": stays is not None,
+            "after": after,
             "attacks": attacks,
             "hp_after": fleeing.hp,
             "max_hp": fleeing.max_hp,
@@ -1311,10 +1521,15 @@ class CombatManager:
             attack_mod = actor.attack_bonus
             damage_dice = weapon_dice or actor.damage_dice
 
+        helped = "helped" in actor.conditions
+        if helped:
+            actor.conditions = [c for c in actor.conditions if c != "helped"]
         atk = make_attack(
             attack_mod=attack_mod,
             target_ac=target.effective_ac,
             damage_dice=damage_dice,
+            advantage=helped,
+            disadvantage="dodging" in target.conditions,
         )
 
         hp_before = target.hp

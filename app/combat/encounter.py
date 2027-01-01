@@ -686,6 +686,8 @@ class TurnResult:
                     f"healed, or anywhere specific yet."
                 )
             return result
+        if self.power_note and self.action_type in ("disengage", "dodge", "help", "use_item"):
+            return self.power_note
         if self.action_type == "disengage":
             return (f"{self.actor_name} disengages and breaks contact -- pulling back "
                     f"out of the fight cleanly, drawing no parting blows. The encounter ends; "

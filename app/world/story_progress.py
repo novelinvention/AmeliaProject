@@ -41,7 +41,7 @@ import difflib
 import json
 import re
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -643,6 +643,12 @@ async def advance_story(
 
     Does not commit: callers already inside a transaction commit once.
     """
+    # With several players, whoever picked a story item up, the party has it: the protagonist is not left stuck.
+    async with db.execute(
+        "SELECT i.name FROM items i JOIN player_characters p ON i.owner_type = 'player' AND i.owner_id = p.id "
+        "WHERE p.campaign_id = ? AND p.last_player IS NOT NULL", (campaign_id,),
+    ) as cur:
+        ctx = replace(ctx, items_held=list(ctx.items_held) + [r[0] for r in await cur.fetchall()])
     async with db.execute(
         "SELECT id, name, stages, current_stage FROM quests "
         "WHERE campaign_id = ? AND status = 'active' ORDER BY id",

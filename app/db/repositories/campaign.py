@@ -174,6 +174,22 @@ class SessionRepository:
         data: dict[str, Any] | None = None,
         location_id: str | None = None,
     ) -> int:
+        if character_id is not None:
+            # Who else was in the room to hear it: they remember it too (get_recent_events).
+            async with self.db.execute(
+                "SELECT o.id, a.name, a.current_location FROM player_characters a JOIN player_characters o "
+                "ON o.campaign_id = a.campaign_id AND o.id != a.id AND o.current_location = a.current_location "
+                "WHERE a.id = ? AND o.claimed_by IS NOT NULL AND o.claimed_at > datetime('now', '-60 seconds')",
+                (character_id,),
+            ) as cur:
+                near = await cur.fetchall()
+            if near:
+                location_id = location_id or near[0][2]
+                # who of the story's people were there too: only they can be asked about it later
+                async with self.db.execute("SELECT name FROM npcs WHERE campaign_id = ? AND location = ? AND is_alive = 1",
+                                           (campaign_id, location_id)) as cur:
+                    present = [r[0] for r in await cur.fetchall()]
+                data = {**(data or {}), "heard_by": [r[0] for r in near], "actor": near[0][1], "present": present}
         async with self.db.execute(
             "INSERT INTO events (session_id, campaign_id, character_id, event_type, description, data, location_id) "
             "VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -199,10 +215,11 @@ class SessionRepository:
         if character_id is not None:
             query = (
                 "SELECT id, character_id, event_type, description, timestamp, data, location_id "
-                "FROM events WHERE session_id = ? AND (character_id = ? OR character_id IS NULL) "
+                "FROM events WHERE session_id = ? AND (character_id = ? OR character_id IS NULL "
+                "OR EXISTS (SELECT 1 FROM json_each(events.data, '$.heard_by') WHERE value = ?)) "
                 "ORDER BY id DESC LIMIT ?"
             )
-            params: tuple = (session_id, character_id, limit)
+            params: tuple = (session_id, character_id, character_id, limit)
         else:
             query = (
                 "SELECT id, character_id, event_type, description, timestamp, data, location_id "
@@ -217,13 +234,20 @@ class SessionRepository:
                 "id": r["id"],
                 "character_id": r["character_id"],
                 "event_type": r["event_type"],
-                "description": r["description"],
+                "description": _as_heard(r["description"], json.loads(r["data"]), r["character_id"], character_id),
                 "timestamp": r["timestamp"],
                 "data": json.loads(r["data"]),
                 "location_id": r["location_id"],
             }
             for r in reversed(rows)
         ]
+
+
+def _as_heard(description: str, data: dict, actor_id: int | None, listener_id: int | None) -> str:
+    """Another player's turn, marked as theirs so the narrator does not take it for the listener's own."""
+    if listener_id is None or actor_id in (None, listener_id):
+        return description
+    return f"[{data.get('actor') or 'Another player'}'s turn, heard from nearby] {description}"
 
 
 def _row_to_session(row: aiosqlite.Row) -> Session:

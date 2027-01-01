@@ -4,6 +4,7 @@ app:
   name: "Amelia Project"
   host: "127.0.0.1"          # only this computer. Use "0.0.0.0" to let others on your network join (see USER_GUIDE.md).
   port: 8000
+  max_players: 4             # how many may play at once on your network (6 at most)
   debug: false
 
 database:

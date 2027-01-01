@@ -791,29 +791,6 @@ class WorldEngine:
         async with get_db() as db:
             return await LocationRepository(db).get_connections(campaign_id, location_id)
 
-    # ------------------------------------------------------------------
-    # Party movement mode
-    # ------------------------------------------------------------------
-    # "individual" (default): each character moves independently; nothing
-    #   else in the campaign follows.
-    # "party": moving one character brings every other conscious character
-    #   who was at the SAME location along to the new one automatically.
-    # Combat needs no separate handling for this -- CombatManager already
-    # gathers combatants by co-location, so whichever mode produced the
-    # current arrangement is what a triggered encounter will use.
-
-    async def get_party_mode(self, campaign_id: int) -> str:
-        async with get_db() as db:
-            mode = await WorldStateRepository(db).get(campaign_id, "party_mode")
-        return mode if mode in ("individual", "party") else "individual"
-
-    async def set_party_mode(self, campaign_id: int, mode: str) -> str:
-        if mode not in ("individual", "party"):
-            raise ValueError(f"Invalid party mode: {mode!r} (must be 'individual' or 'party')")
-        async with get_db() as db:
-            await WorldStateRepository(db).set(campaign_id, "party_mode", mode)
-        return mode
-
     async def list_locations(self, campaign_id: int) -> list[dict[str, Any]]:
         async with get_db() as db:
             return await LocationRepository(db).list_for_campaign(campaign_id)
@@ -894,8 +871,11 @@ class WorldEngine:
                 (dest_id, character_id),
             )
             await loc_repo.mark_visited(campaign_id, dest_id)
-            await relocate_traveling_npcs(db, campaign_id, dest_id)
-            scene_arrivals = await place_scene_npcs_for_location(db, campaign_id, dest_id)
+            scene_arrivals = []
+            from app.world import party
+            if await party.keeps_company(db, campaign_id, character_id):     # companions stay with one player
+                await relocate_traveling_npcs(db, campaign_id, dest_id)
+                scene_arrivals = await place_scene_npcs_for_location(db, campaign_id, dest_id)
             await _sweep_dead_combat_temp_npcs(db, campaign_id, current_id, moving_away=character_id)
             await db.commit()
 
@@ -919,56 +899,15 @@ class WorldEngine:
         dest: dict[str, Any],
         direction: str,
         event_bus: Any = None,
-    ) -> dict[str, Any]:
-        """Run after a single character's move succeeds. In "party" mode,
-        brings every other conscious character who was at old_location along
-        to the same destination. In "individual" mode, detects a reunion (the
-        mover arriving where others already are) so the caller can offer to
-        switch modes. Broadcasts player_move for the mover and any followers,
-        plus a party_reunited event when applicable. Returns
-        {"followers": [...], "reunion": [...]} (both lists of {id, name}).
-        """
-        mode = await self.get_party_mode(campaign_id)
-
+    ) -> None:
+        """Run after a character's move succeeds: tell the other pages. Who follows, and when, is
+        party.follow_scene's business, at the end of the request."""
         # Drop the mover's in-memory chat history now that they've actually
         # left -- shared choke point for both movement paths (explicit
         # move-button click and narrative-detected movement), so this covers
         # both without duplicating the fix at each call site.
         from app.agents.narrator import clear_history_for_character
         clear_history_for_character(mover_id)
-
-        async with get_db() as db:
-            async with db.execute(
-                "SELECT id, name, current_location, hp FROM player_characters "
-                "WHERE campaign_id = ? AND id != ?",
-                (campaign_id, mover_id),
-            ) as cur:
-                others = await cur.fetchall()
-
-        followers: list[dict[str, Any]] = []
-        reunion: list[dict[str, Any]] = []
-
-        if mode == "party":
-            for o in others:
-                if o["current_location"] == old_location and o["hp"] > 0:
-                    moved = await self.move_character(campaign_id, o["id"], dest["location_id"])
-                    if moved:
-                        clear_history_for_character(o["id"])
-                        followers.append({"id": o["id"], "name": o["name"]})
-                        if event_bus:
-                            await event_bus.publish(campaign_id, {
-                                "type": "player_move",
-                                "character_id": o["id"],
-                                "character_name": o["name"],
-                                "direction": "",
-                                "from_location_id": old_location,
-                                "to_location_id": dest["location_id"],
-                                "to_location_name": dest.get("name", ""),
-                            })
-        else:
-            for o in others:
-                if o["current_location"] == dest["location_id"] and o["hp"] > 0:
-                    reunion.append({"id": o["id"], "name": o["name"]})
 
         if event_bus:
             await event_bus.publish(campaign_id, {
@@ -980,17 +919,6 @@ class WorldEngine:
                 "to_location_id": dest["location_id"],
                 "to_location_name": dest.get("name", ""),
             })
-            if reunion:
-                await event_bus.publish(campaign_id, {
-                    "type": "party_reunited",
-                    "character_id": mover_id,
-                    "character_name": mover_name,
-                    "location_id": dest["location_id"],
-                    "location_name": dest.get("name", ""),
-                    "reunited_with": reunion,
-                })
-
-        return {"followers": followers, "reunion": reunion}
 
     async def detect_and_apply_movement(
         self,
@@ -1134,7 +1062,8 @@ class WorldEngine:
                     (json.dumps(conns), campaign_id, from_location_id),
                 )
 
-            if move_character:
+            from app.world import party
+            if move_character and (await party.may_lead(db, campaign_id, character_id))[0]:
                 await db.execute(
                     "UPDATE player_characters SET current_location = ? WHERE id = ?",
                     (loc_id, character_id),
@@ -1183,6 +1112,10 @@ class WorldEngine:
         from app.core.dice import parse_roll, ability_modifier
         from app.world.reactions import ReactionEngine
 
+        from app.world import party as _seats
+        async with get_db() as db:      # walking into a fight does not set it off a second time
+            if location.get("location_id") in await _seats.fights_at(db, campaign_id):
+                return {"encounter": None, "mechanics": []}
         state = location.get("state") or {}
         report: dict[str, Any] = {"encounter": None, "mechanics": []}
         state_changed = False
@@ -1252,6 +1185,12 @@ class WorldEngine:
                     enc.get("id"), location.get("location_id"),
                     [c.get("ref") for c in creatures], participant_name,
                 )
+                continue
+            # A player on their own: the model chooses whether the foe goes for them (app/world/party.py).
+            from app.world import party
+            async with get_db() as db:
+                waiting = await party.foe_undecided(db, campaign_id, character_id, enc)
+            if waiting:
                 continue
             # Deliberately NOT marking `consumed` here (PHASES.md Phase 41).
             # This method runs unconditionally on every arrival, but nothing

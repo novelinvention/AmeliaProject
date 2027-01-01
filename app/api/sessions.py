@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
 from app.db.database import get_db
+from app.world import party
 from app.db.repositories.campaign import SessionRepository
 from app.db.repositories.character import CharacterRepository
 from app.db.repositories.memory import SessionSummaryRepository
@@ -48,6 +49,8 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
             raise HTTPException(status_code=404, detail="Character not found")
         if character.campaign_id != session.campaign_id:
             raise HTTPException(status_code=400, detail="Character does not belong to this campaign")
+        if party.held_by_another(character, body.client_id):
+            raise HTTPException(status_code=409, detail="Someone else is playing this character")
 
     # Grab shared services from app state
     narrator  = request.app.state.narrator
@@ -65,6 +68,11 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
         from app.core import turn_timing
         _timer = turn_timing.start(session_id)
         full_narration: list[str] = []
+        mirrored: list[str] = []        # what the others in the room were sent, to tidy once it is whole
+
+        def _mirror(text: str) -> str:
+            mirrored.append(text)
+            return party.as_heard(text, character.name)
         tts_prewarmed = False
         # Set by the "speaker_map" event (app/agents/narrator.py's inline
         # ⟦NAME⟧ markers, config narration.enable_speaker_markers) just
@@ -204,7 +212,7 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
                             "type": "party_action_chunk",
                             "character_id": body.character_id,
                             "location_id": character.current_location,
-                            "text": "\n\n" + value,
+                            "text": _mirror("\n\n" + value),
                         })
                     continue
                 if kind == "notice":
@@ -215,6 +223,9 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
                     # broadcast to co-located players -- it's an aside to
                     # the acting player only.
                     yield f"data: {json.dumps({'notice': value})}\n\n"
+                    if witnessed and party.is_story_notice(value):
+                        await party.share(event_bus, session.campaign_id, body.character_id, value,
+                                          everyone=not value.rstrip().endswith("has died."))
                     continue
                 if kind == "web_search_ask":
                     # The narrator wants a web lookup and is waiting: the client shows the query and asks the player.
@@ -319,7 +330,7 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
                             "type": "party_action_chunk",
                             "character_id": body.character_id,
                             "location_id": character.current_location,
-                            "text": value,
+                            "text": _mirror(value),
                         })
                     continue
                 full_narration.append(value)
@@ -335,7 +346,7 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
                             "type": "party_action_chunk",
                             "character_id": body.character_id,
                             "location_id": character.current_location,
-                            "text": value,
+                            "text": _mirror(value),
                         })
         except Exception as exc:
             logger.error("Streaming error: %s", exc)
@@ -345,8 +356,11 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
             _timer.finish()
             yield "data: [DONE]\n\n"
             if event_bus and witnessed:
+                whole = "".join(mirrored)
                 await event_bus.publish(session.campaign_id, {
                     "type": "party_action_done",
+                    **({"text": party.as_heard(whole, character.name)}      # words streamed one by one can't be tidied singly
+                       if party.as_heard(whole, character.name) != whole else {}),
                     "character_id": body.character_id,
                     "character_name": character.name,
                     "location_id": character.current_location,
@@ -387,8 +401,38 @@ async def process_action(session_id: int, body: ActionRequest, request: Request)
         except Exception as exc:  # pragma: no cover
             logger.debug("session record skipped: %s", exc)
 
+    async def queued_stream():
+        """One action at a time per campaign (app/world/party.py): the model tells one thing at once, and a second
+        player's action waits its turn. If it changed the chapter or scene, everyone goes with it."""
+        nonlocal character, witnessed
+        campaign_id = session.campaign_id
+        if not party.queue_action(campaign_id, body.character_id):
+            yield f"data: {json.dumps({'notice': 'Your last action is still being answered.'})}\n\n"
+            yield "data: [DONE]\n\n"
+            return
+        try:
+            lock = party.turn_lock(campaign_id)
+            if lock.locked():
+                yield f"data: {json.dumps({'status': 'queued'})}\n\n"
+            async with lock:
+                async with get_db() as db:      # the party may have moved while this waited
+                    character = await CharacterRepository(db).get(body.character_id) or character
+                witnessed = "invisible" not in (character.conditions or [])
+                async with get_db() as db:
+                    hero = await party.protagonist(db, campaign_id)
+                if hero and hero.id == body.character_id:       # a search may turn up what another player took
+                    await party.hand_over_story_items(campaign_id, body.action, event_bus)
+                before = await party.scene(campaign_id, body.character_id)
+                try:
+                    async for chunk in event_stream():
+                        yield chunk
+                finally:
+                    await party.follow_scene(campaign_id, body.character_id, before, event_bus)
+        finally:
+            party.finish_action(campaign_id, body.character_id)
+
     return StreamingResponse(
-        event_stream(),
+        queued_stream(),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

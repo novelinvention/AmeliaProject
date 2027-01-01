@@ -6,6 +6,17 @@ stories you play.  **It allows you to import PDF stories and play them.** A camp
 The engine handles the rules, remembers what happened, and has an AI narrate the scenes. You type what your character does, 
 in your own words, and the story responds.
 
+**New in 0.0.12: play together (new functionality, still in testing).** Others on your local network can join your game,
+each on their own computer. In a story the first player is the main character and the others make characters of their own.
+Players in the same room see the same conversation and can fight side by side. Expect rough edges, and please
+[report](https://github.com/novelinvention/AmeliaProject/issues) what you find.
+
+<img width="1600" alt="Two players in Lasso: the captain's screen on the left and a second player's screen on the right, each seeing what the other does" src="docs/multiplayer.jpg" />
+
+To turn it on, set `host: "0.0.0.0"` under `app:` in `config.yaml`, change `campaigns_pin`, and restart the game (allow it
+if your firewall asks). The others open `http://<your computer's address>:8000` in a browser. There is no login, so do this
+only on a network you trust. More in [Playing together](USER_GUIDE.md#playing-together).
+
 **New in 0.0.6: [Import your own book, the illustrated step-by-step guide](docs/import_guide/README.md).** It uses
 Claude Code to take a PDF you are allowed to use to a playable story, with pictures and music.
 

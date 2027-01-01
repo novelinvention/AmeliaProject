@@ -9,6 +9,7 @@ import aiosqlite
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
+from app.world import party
 from app.campaign_loader.loader import _TRADING_POST_LOCATION_ID
 from app.core.vendors import is_vendor
 from app.db.database import get_db
@@ -385,12 +386,25 @@ async def get_scene_art_manifest(campaign_id: int):
 
 
 @router.get("/{campaign_id}/arrival-message/{location_id}")
-async def get_arrival_message(campaign_id: int, location_id: str):
+async def get_arrival_message(campaign_id: int, location_id: str, character_id: int = 0,
+                              request: Request = None):
     """The room's authored `on_arrival` text, once per campaign ("" afterwards). The client asks whenever the player's room
     changes, so it shows however they got there: an exit button, a typed move, a story teleport."""
     async with get_db() as db:
+        if character_id and await party.hero_if_follower(db, campaign_id, character_id):
+            return {"message": ""}      # written to the protagonist, and shown once: it waits for them
         text = await arrival_message(db, campaign_id, location_id)
         await db.commit()
+    if text and character_id:       # the others in the room hear it, and the narrator remembers they did
+        from app.db.repositories.campaign import SessionRepository
+        async with get_db() as db:
+            async with db.execute("SELECT id FROM sessions WHERE campaign_id = ? AND is_active = 1",
+                                  (campaign_id,)) as cur:
+                session = await cur.fetchone()
+            if session:
+                await SessionRepository(db).log_event(session["id"], campaign_id, "narration", text, character_id)
+        await party.share(getattr(request.app.state, "event_bus", None) if request else None,
+                          campaign_id, character_id, text)
     return {"message": text}
 
 
@@ -590,7 +604,7 @@ async def mood_check(campaign_id: int, body: dict, request: Request):
 
 
 @router.get("/{campaign_id}/locations/{location_id}/npcs")
-async def list_location_npcs(campaign_id: int, location_id: str):
+async def list_location_npcs(campaign_id: int, location_id: str, character_id: int = 0):
     """NPCs physically at this location, for the player-facing "who's here"
     panel -- includes dead ones (a body left behind is still visibly there,
     not merely absent) so the client can mark them accordingly, plus the
@@ -666,6 +680,9 @@ async def list_location_npcs(campaign_id: int, location_id: str):
         for combatant in await _pending_encounter_combatants(db, campaign_id, location_id):
             if str(combatant["name"]).strip().lower() not in have:
                 result.append(combatant)
+        if character_id:        # a lone player does not see who has chosen not to be seen
+            unseen = await party.unseen_names(db, campaign_id, character_id, location_id)
+            result = [r for r in result if str(r["name"]).strip().lower() not in unseen]
     return result
 
 
@@ -772,12 +789,18 @@ async def _unfought_room_encounter(engine, campaign_id: int, character_id: int) 
         return None
     try:
         loc_id = await _character_location(character_id)
+        async with get_db() as db:
+            if loc_id in await party.fights_at(db, campaign_id):
+                return None             # someone is already fighting it: a newcomer may join or leave
         loc = await engine.get_location(campaign_id, loc_id) if loc_id else None
         for enc in ((loc or {}).get("state") or {}).get("encounters") or []:
             if enc.get("resolved") or not enc.get("mandatory", True):
                 continue
             if enc.get("trigger", "on_enter") != "on_enter":
                 continue
+            async with get_db() as db:
+                if await party.foe_undecided(db, campaign_id, character_id, enc):
+                    continue
             import json as _json
             await engine.set_state(campaign_id, f"last_encounter_{character_id}", _json.dumps(enc))
             await engine.set_state(campaign_id, f"pending_entry_{character_id}",
@@ -798,6 +821,13 @@ class AdvanceSceneRequest(BaseModel):
     character_id: int
 
 
+async def _only_the_leader(campaign_id: int, character_id: int) -> None:
+    async with get_db() as db:
+        may, lead = await party.may_lead(db, campaign_id, character_id)
+    if not may:
+        raise HTTPException(status_code=409, detail=f"{lead} decides when the story moves on.")
+
+
 @router.post("/{campaign_id}/advance-scene")
 async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Request):
     """The player's "Continue to the next scene" control. When a chapter-jumping
@@ -809,8 +839,12 @@ async def advance_scene(campaign_id: int, body: AdvanceSceneRequest, request: Re
     modal shows, and clear the flag. A no-op (advanced: false) if nothing
     is held.
     """
-    return await _release_held_scene(campaign_id, body.character_id,
-                                     getattr(request.app.state, "event_bus", None))
+    await _only_the_leader(campaign_id, body.character_id)
+    event_bus = getattr(request.app.state, "event_bus", None)
+    before = await party.scene(campaign_id, body.character_id)
+    result = await _release_held_scene(campaign_id, body.character_id, event_bus)
+    await party.follow_scene(campaign_id, body.character_id, before, event_bus)
+    return result
 
 
 async def _release_held_scene(campaign_id: int, character_id: int, event_bus: Any, enter: bool = True) -> dict[str, Any]:
@@ -1026,6 +1060,7 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
         raise HTTPException(status_code=404, detail="Character not found")
     from_location_id = char.current_location
     char_name        = char.name
+    scene_before = await party.scene(campaign_id, body.character_id)
 
     # Refuse to move a defeated character who still has a respawn choice
     # pending (chapter-start vs. campaign-start wake-up -- see
@@ -1196,6 +1231,7 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
         )
         from app.db.repositories.campaign import SessionRepository
         async with get_db() as db:
+            drives = (await party.may_lead(db, campaign_id, body.character_id))[0]
             _chs = await get_campaign_chapters(db, campaign_id)
             _ci = await get_current_chapter_index(db, campaign_id) if _chs else 0
             advanced = await advance_story(
@@ -1203,7 +1239,7 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
                     location_id=new_loc.get("location_id", ""),
                     chapter=_chs[_ci] if 0 <= _ci < len(_chs) else "",
                 ),
-            )
+            ) if drives else []
             if advanced:
                 await db.commit()
                 # A location-triggered beat can itself complete a chapter
@@ -1240,7 +1276,9 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
             async with db.execute("SELECT value FROM world_state WHERE campaign_id = ? AND key LIKE 'scene_held_%' LIMIT 1",
                                   (campaign_id,)) as cur:
                 _held = await cur.fetchone()
-        if _held and (json.loads(_held["value"]) or {}).get("loc") == new_loc.get("location_id"):
+        async with get_db() as db:
+            leading = (await party.may_lead(db, campaign_id, body.character_id))[0]
+        if leading and _held and (json.loads(_held["value"]) or {}).get("loc") == new_loc.get("location_id"):
             await _release_held_scene(campaign_id, body.character_id, event_bus, enter=False)
     except Exception as exc:
         logger.warning("Held-scene release on move failed: %s", exc)
@@ -1306,6 +1344,8 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
         new_loc["described"] = False
 
     new_loc["notices"] = story_notices
+    for line in story_notices:
+        await party.share(event_bus, campaign_id, body.character_id, str(line), everyone=True)
 
     # For a player embodying the story's own protagonist, surface one or two
     # verbatim source-material lines spoken in this room the first time they
@@ -1322,32 +1362,10 @@ async def move_character(campaign_id: int, body: MoveRequest, request: Request):
         except Exception as exc:
             logger.warning("Arrival context-quote error: %s", exc)
 
+    # A new chapter or scene takes everyone.
+    await party.follow_scene(campaign_id, body.character_id, scene_before, event_bus)
+
     return new_loc
-
-
-# ── Party movement mode ──────────────────────────────────────────────────────
-
-class PartyModeSetRequest(BaseModel):
-    mode: str  # "individual" | "party"
-
-
-@router.get("/{campaign_id}/party-mode")
-async def get_party_mode(campaign_id: int, request: Request):
-    engine = request.app.state.world_engine
-    return {"mode": await engine.get_party_mode(campaign_id)}
-
-
-@router.post("/{campaign_id}/party-mode")
-async def set_party_mode(campaign_id: int, body: PartyModeSetRequest, request: Request):
-    engine = request.app.state.world_engine
-    event_bus = getattr(request.app.state, "event_bus", None)
-    try:
-        mode = await engine.set_party_mode(campaign_id, body.mode)
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
-    if event_bus:
-        await event_bus.publish(campaign_id, {"type": "party_mode_changed", "mode": mode})
-    return {"mode": mode}
 
 
 # ── World state ───────────────────────────────────────────────────────────────

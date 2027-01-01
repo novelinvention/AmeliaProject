@@ -133,12 +133,6 @@
       <div id="party-room-panel">
         <div class="panel-title">In This Room</div>
         <div id="party-in-room"><span style="color:var(--text-muted);font-size:11px">—</span></div>
-        <div id="party-mode-toggle" style="margin-top:8px;font-size:11px;color:var(--text-muted)">
-          Movement:
-          <button id="party-mode-btn" class="exit-btn" onclick="togglePartyMode()" title="Individual: everyone moves independently. Party: the whole group follows whoever moves.">
-            Individual
-          </button>
-        </div>
       </div>
 
       <div id="loot-here-panel">
@@ -194,6 +188,7 @@
           </label>
         </div>
         <div id="combat-initiative-list"></div>
+        <button id="combat-join-btn" class="btn btn-primary hidden" onclick="joinCombat()">Join the fight</button>
         <div id="combat-dice-log" class="hidden">
           <div class="dice-log-head">
             <span>DICE LOG</span>
@@ -217,8 +212,8 @@
               <input type="checkbox" id="combat-dual-wield-toggle">
               Two-weapon attack
             </label>
-            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('dodge')">Dodge</button>
-            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('dash')">Dash</button>
+            <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('dodge')" title="Attacks against you are harder until your next turn">Dodge</button>
+            <button id="combat-help-btn" class="combat-action-btn btn btn-secondary hidden" onclick="sendCombatAction('help')" title="Give an ally the advantage on their next attack">Help</button>
             <button class="combat-action-btn btn btn-secondary" onclick="sendCombatAction('disengage')" title="Break off and leave the fight cleanly — no parting blows, but no XP and the threat remains here if you come back">Disengage</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">

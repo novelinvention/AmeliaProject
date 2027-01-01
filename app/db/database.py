@@ -132,6 +132,13 @@ async def _run_migrations(db: aiosqlite.Connection) -> None:
         await db.execute("ALTER TABLE player_characters ADD COLUMN claimed_by TEXT DEFAULT NULL")
         await db.execute("ALTER TABLE player_characters ADD COLUMN claimed_at TEXT DEFAULT NULL")
 
+    # When the player now in this seat sat down (app/world/party.py: who leads with no protagonist).
+    async with db.execute("PRAGMA table_info(player_characters)") as cur:
+        have = {r[1] for r in await cur.fetchall()}
+    for column, kind in (("joined_at", "TEXT DEFAULT NULL"), ("last_player", "TEXT DEFAULT NULL")):
+        if column not in have:
+            await db.execute(f"ALTER TABLE player_characters ADD COLUMN {column} {kind}")
+
     # Add player_characters.protagonist_source_name (PHASES.md Phase 12.4)
     # -- set only when a player accepts the auto-suggested "play as the
     # story's protagonist" character but renames it away from the detected

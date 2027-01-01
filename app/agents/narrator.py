@@ -763,6 +763,12 @@ BARE_HINT_RE = re.compile(
     r"hints?\W*(?:pl[sz]|please|again|now)?\W*$", re.IGNORECASE)
 
 
+async def _leads(db: Any, campaign_id: int, character_id: int) -> bool:
+    """In a story only the protagonist's own actions move it on (app/world/party.py)."""
+    from app.world import party
+    return (await party.may_lead(db, campaign_id, character_id))[0]
+
+
 class NarratorAgent:
     async def _refuse_unheld_item(self, campaign_id: int, session_id: int, character_id: int,
                                   action: str) -> str | None:
@@ -889,8 +895,13 @@ class NarratorAgent:
             absent_addressed, as_typed, not_here_reply, suit_ai_name, unknown_addressed, yaml_aliases,
         )
         from app.world.npc_identity import resolve_display_names
+        from app.world import party
         who = ""
         async with get_db() as db:
+            if not npcs_named_in_action(all_npcs, npcs_here, player_action):
+                to_player = await party.to_a_player(db, campaign_id, character, player_action)
+                if to_player:
+                    return to_player
             ai = await suit_ai_name(db, campaign_id)
             async with db.execute("SELECT settings FROM campaigns WHERE id = ?", (campaign_id,)) as cur:
                 _set = await cur.fetchone()
@@ -1291,6 +1302,14 @@ class NarratorAgent:
             except Exception as exc:
                 logger.warning("improv_enabled check error: %s", exc)
 
+        # Someone who is not the protagonist: the story's objective is not theirs, and nobody may take them for the hero.
+        from app.world import party as _seats
+        async with get_db() as _fdb:
+            hero_elsewhere = await _seats.hero_if_follower(_fdb, campaign_id, character_id)
+            hero_forms = await _seats.protagonist_forms(_fdb, campaign_id, hero_elsewhere) if hero_elsewhere else []
+        if hero_elsewhere:
+            active_quests = []
+
         # ── Flee check — must run before the movement lockdown gate below ──
         # Previously, moving during active combat was indistinguishable from
         # ordinary movement: nothing checked for an active encounter, so a
@@ -1326,7 +1345,7 @@ class NarratorAgent:
                             "You are knocked unconscious (0 HP) before you can get away — "
                             "you did NOT escape and remain in the fight."
                         )
-                    else:
+                    elif not flee.get("fight_continues"):   # the others still in it: nothing to set up again
                         if self.world_engine:
                             fight_held = bool(await hold_room_fight(self.world_engine, campaign_id, character))
                         lines.append(
@@ -1344,6 +1363,20 @@ class NarratorAgent:
                     # contradictory instruction (e.g. claiming "SUCCEEDED"
                     # on the same turn the character is knocked out).
                     flee_results_str = "\n".join(lines)
+
+                    if flee.get("fight_continues"):
+                        # The game says this itself (the model garbled it), and by name: the others read it too.
+                        _gone = " ".join([f"{character.name} breaks away from the fight "
+                                          f"(HP {flee['hp_after']}/{flee['max_hp']}). The others fight on.",
+                                          *(flee.get("after") or [])])
+                        async with get_db() as _fdb:
+                            _sr = SessionRepository(_fdb)
+                            await _sr.log_event(session_id, campaign_id, "action", player_action, character_id)
+                            await _sr.log_event(session_id, campaign_id, "narration", _gone, character_id)
+                        yield ("narration_full", _gone)
+                        for _i, _w in enumerate(_gone.split(" ")):
+                            yield ("text", _w if _i == 0 else " " + _w)
+                        return
 
                     # resolve_flee wrote new HP/conditions straight to the
                     # DB; the character object fetched at the top of this
@@ -1533,7 +1566,7 @@ class NarratorAgent:
         # that calls _deterministic_look, AND by the main LLM prompt
         # (narrator_user_turn's current_objective param below) -- see
         # _current_story_objective's own docstring for why this exists.
-        story_reminder = await _current_story_objective(campaign_id)
+        story_reminder = "" if hero_elsewhere else await _current_story_objective(campaign_id)
 
         # Real, clickable exits from here, resolved to display names --
         # the narrator was never told what these actually are, so asked
@@ -1648,12 +1681,25 @@ class NarratorAgent:
             if npc.location == character.current_location and npc.is_alive
             and _npc_present_now(npc)
         ]
+        # Alone with trouble: the model chooses whether the foe attacks, shows itself or stays unseen.
+        noticed_note = ""
+        if hero_elsewhere:
+            noticed_note = await _seats.foes_act(self.llm, campaign_id, character_id, character.current_location,
+                                                 current_beat_order, player_action)
+        async with get_db() as _udb:
+            _unseen = await _seats.unseen_names(_udb, campaign_id, character_id, character.current_location)
+        npcs_here = [n for n in npcs_here if n.lower() not in _unseen]
         # ── Speaking to someone who is not in the room ──
         # Answered here, not by the model: it lets someone else answer, or describes the room and never says they're gone.
         try:
             _absent = "" if flee_results_str else await self._fixed_reply(campaign_id, character, player_action)
             _absent = _absent or await self._not_here_reply(campaign_id, character, all_npcs, npcs_here,
                                                             player_action, encounter_scene_here)
+            if not _absent:         # what was said in earlier turns is on record: quote it rather than let the model guess
+                async with get_db() as _rdb:
+                    _past = await SessionRepository(_rdb).get_recent_events(session_id, limit=200,
+                                                                            character_id=character_id)
+                _absent = _seats.recall_answer(_past, character_id, player_action, list(npcs_here or []))
             if (not _absent and not encounter_scene_here      # the step's question, asked before reaching its room
                     and not npcs_named_in_action(all_npcs, npcs_here, player_action)):   # someone named is here: let them answer
                 from app.world.story_progress import not_yet_here
@@ -2499,6 +2545,10 @@ class NarratorAgent:
         book_dialogue_this_turn = ""
         try:
             from app.world.story_progress import stage_satisfied as _ssat, TurnContext as _STC
+            from app.world import party as _party
+            async with get_db() as _pdb:
+                _drives = (await _party.may_lead(_pdb, campaign_id, character_id))[0]
+                _dead = await _party.dead_names(_pdb, campaign_id)
             _talked = _active_conversations.get(convo_key, "")
             _cur_chap = (
                 campaign_chapters[current_chapter_index]
@@ -2506,7 +2556,7 @@ class NarratorAgent:
             )
             _tc = _STC(location_id=character.current_location or "", talked_to=_talked,
                        topic=player_action, items_held=[], chapter=_cur_chap)
-            for _q in active_quests:
+            for _q in (active_quests if _drives else []):
                 if not (0 <= _q.current_stage < len(_q.stages)):
                     continue
                 _st = _q.stages[_q.current_stage]
@@ -2530,6 +2580,7 @@ class NarratorAgent:
                     if _own:
                         book_dialogue_this_turn = re.sub(rf"(?m)^[ \t]*{_own}\s*(?:says)?\s*:.*(?:\n|$)", "",
                                                          book_dialogue_this_turn).strip()
+                    book_dialogue_this_turn = _party.drop_dead_lines(book_dialogue_this_turn, _dead)
                     # The script covers only the people the book gives lines to. If the player also spoke to the
                     # room or to someone else ("a status report from everyone, and Mr. Tam, the contract?"), they answer too.
                     book_dialogue_this_turn += book_script_note(player_action, book_dialogue_this_turn, list(npcs_here or []))
@@ -2745,6 +2796,17 @@ class NarratorAgent:
                 npc_block = (npc_block + "\n\n" if npc_block else "") + _moods
         except Exception as exc:
             logger.warning("Mood block skipped: %s", exc)
+        if hero_elsewhere:
+            async with get_db() as _fdb:
+                npc_block = (npc_block + "\n\n" if npc_block else "") + await _seats.follower_note(
+                    _fdb, campaign_id, character, hero_elsewhere)
+            if noticed_note:
+                npc_block += "\n" + noticed_note
+        async with get_db() as _hdb:       # further back than the turn's own history: someone may ask about it later
+            _longer = await SessionRepository(_hdb).get_recent_events(session_id, limit=80, character_id=character_id)
+        _heard = _seats.heard_block(_longer, character_id, player_action)
+        if _heard:
+            npc_block = (npc_block + "\n\n" if npc_block else "") + _heard
         user_msg = narrator_user_turn(
             character_name=character.name,
             character_class=getattr(character, "class_display_name", None) or character.character_class,   # the story's own role ("Mech-Op"), not the engine archetype ("Trooper")
@@ -2864,6 +2926,7 @@ class NarratorAgent:
         def _render_script(text: str):
             """The script-format reply as prose plus its {quote -> speaker} map (app/core/script_format.py)."""
             from app.core.script_format import render_script_reply
+            text = _seats.not_the_hero(text, hero_forms)
             _vnames = [v["name"] for v in campaign_voices if v.get("name")]    # voice-only speakers may speak anywhere
             _foes = [str(c.get("name") or "") for c in (triggered_encounter or {}).get("creatures") or []]
             _foes.append(str((triggered_encounter or {}).get("npc_participant") or ""))
@@ -2990,6 +3053,7 @@ class NarratorAgent:
             script_npc_lines = _sr.lines or script_npc_lines
             _repeated = _sr.repeated
         # The deterministic cleanup of the model's reply (one shared function, so tools/dialog_audit.py replays exactly this).
+        full_response = _seats.not_the_hero(full_response, hero_forms)
         full_response = clean_narration_text(
             full_response, player_action=player_action,
             player_names=(character.name, getattr(character, "protagonist_source_name", None)),
@@ -4305,6 +4369,10 @@ class NarratorAgent:
             # against full_response in English, so none of those guards
             # need to change.
             full_response = strip_game_actions(full_response)
+            if not full_response.strip():       # a repeat of the last answer, removed: still answer
+                _who = next((n for n in (npcs_here or []) if re.match(rf"\W*{re.escape(n.split()[0])}\b", player_action, re.I)), "")
+                full_response = f"{_who} has nothing to add." if _who else "Nothing comes of it."
+                display_text = full_response
             if self.config.script_format:
                 # a retry or fallback written after the first pass may still be in the script format
                 _sr = _render_script(full_response)
@@ -4621,6 +4689,7 @@ class NarratorAgent:
             await sr.log_event(
                 session_id, campaign_id, "narration",
                 full_response[:500], character_id,
+                {"full": full_response[:6000]},         # others may ask about the end of a long exchange
                 location_id=character.current_location,
             )
 
@@ -4687,7 +4756,7 @@ class NarratorAgent:
                             else ""
                         ),
                     ),
-                )
+                ) if await _leads(db, campaign_id, character_id) else []
                 if advanced:
                     await db.commit()
             except Exception as exc:
@@ -4764,7 +4833,8 @@ class NarratorAgent:
                 async with get_db() as _idb:
                     _held_now = [it.name for it in await ItemRepository(_idb).list_for_owner("player", character_id)]
                     _got = await advance_story(_idb, campaign_id, TurnContext(
-                        location_id=character.current_location or "", items_held=_held_now))
+                        location_id=character.current_location or "", items_held=_held_now)) \
+                        if await _leads(_idb, campaign_id, character_id) else []
                     if _got:
                         await _idb.commit()
                         for _line in [ln for s in _got for ln in s.pop("departures", None) or []]:
@@ -5416,10 +5486,19 @@ class NarratorAgent:
             (loc["name"] for loc in all_locations if loc["location_id"] == character.current_location),
             character.current_location,
         )
+        # Alone with trouble: the model chooses whether the foe attacks, shows itself or stays unseen.
+        from app.world import party as _seats
+        async with get_db() as _udb:
+            _lone = await _seats.hero_if_follower(_udb, campaign_id, character_id)
+        if _lone:       # what a foe here does about someone on their own
+            await _seats.foes_act(self.llm, campaign_id, character_id, character.current_location,
+                                  current_beat_order, "I look around.")
+        async with get_db() as _udb:
+            _unseen = await _seats.unseen_names(_udb, campaign_id, character_id, character.current_location)
         npcs_here = [
             npc.name for npc in all_npcs
             if npc.location == character.current_location and npc.is_alive
-            and _npc_present_now(npc)
+            and _npc_present_now(npc) and npc.name.lower() not in _unseen
         ]
         # Module-mode progressive name disclosure: what the PLAYER is shown
         # for each present NPC -- the real name, or "an old tinker" until the
@@ -5487,7 +5566,7 @@ class NarratorAgent:
                 )
                 await sr.log_event(
                     session_id, campaign_id, "narration", full_response[:500], character_id,
-                    location_id=character.current_location,
+                    {"full": full_response[:6000]}, location_id=character.current_location,
                 )
         except Exception as exc:
             logger.warning("Describe-scene event log error: %s", exc)

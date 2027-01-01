@@ -44,7 +44,6 @@ const state = {
   partyHere: [],        // other player characters co-located with this one
   partyPollTimer: null, // periodic party-panel refresh
   charPollTimer: null,  // periodic character-select-modal refresh (in_use status)
-  partyMode: "individual", // "individual" | "party" -- see togglePartyMode()
   locationLoot: [],      // items lying on the ground at the current location
   protagonistSuggestion: null, // story-mode detected-protagonist stand-in offer, see loadProtagonistSuggestion()
   pendingProtagonist: null,    // set while the create-character form is pre-filled from protagonistSuggestion
@@ -521,6 +520,7 @@ function _statusLabel(status) {
   switch (status) {
     case "sending":    return "Sending your action to the Narrator…";
     case "waiting":    return "Waiting for the Narrator to respond…";
+    case "queued":     return "Waiting for another player's turn to finish…";
     case "processing": return "Reviewing the response…";
     // Translation is its own local-model call, on top of narration --
     // called out explicitly since a cold/first-use local model can take a
@@ -1521,7 +1521,7 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
     // a non-English input campaign would try to translate this always-
     // English string as if it were written in that language.
     const body = JSON.stringify({
-      character_id: characterId, action,
+      character_id: characterId, client_id: state.clientId, action,
       ...(isSystemAction ? { is_system_action: true } : {}),
       // Lets the server pre-synthesise this turn's narration in the voice
       // this player will actually use, so "Read to me" is instant.
@@ -1738,7 +1738,7 @@ async function streamDmResponse(sessionId, characterId, action, { isSystemAction
 // also has a real non-combat option (app/agents/narrator.py's
 // _encounter_pending_payload) -- in that case a second "Attempt <name>"
 // button is offered alongside it, same two-inline-buttons-in-one-system-
-// log-div shape as the existing addReunionPrompt().
+// log-div shape as the other log entries.
 function offerBeginEncounter(pending) {
   const log = $("chat-log");
   const div = document.createElement("div");
@@ -2604,7 +2604,7 @@ async function loadCharacterData() {
   state.quests    = quests;
   renderInventory(items);
   renderQuests(quests);
-  await Promise.all([loadLocations(), loadSpells(), loadSuit(), loadPartyMode()]);
+  await Promise.all([loadLocations(), loadSpells(), loadSuit()]);
   if (_currentTab === "npcs") loadNPCs();
   if (_currentTab === "memories") loadMemories();
   // A "an NPC handed you something" offer that was pending when the page
@@ -2626,52 +2626,6 @@ async function loadCharacterData() {
     const pending = await get(`/api/characters/${state.character.id}/respawn-choice-pending`);
     if (pending) handleRespawnChoicePending([pending]);
   } catch { /* no pending choice */ }
-}
-
-// ── Party movement mode ──────────────────────────────────────────────────────
-
-async function loadPartyMode() {
-  if (!state.campaign) return;
-  try {
-    const result = await get(`/api/world/${state.campaign.id}/party-mode`);
-    _setPartyModeButton(result.mode);
-  } catch { /* non-fatal */ }
-}
-
-function _setPartyModeButton(mode) {
-  state.partyMode = mode;
-  const btn = $("party-mode-btn");
-  if (!btn) return;
-  btn.textContent = mode === "party" ? "Party" : "Individual";
-  btn.title = mode === "party"
-    ? "Party mode: the whole group follows whoever moves. Click to switch to Individual."
-    : "Individual mode: everyone moves independently. Click to switch to Party.";
-}
-
-async function togglePartyMode() {
-  if (!state.campaign) return;
-  const newMode = state.partyMode === "party" ? "individual" : "party";
-  try {
-    const result = await post(`/api/world/${state.campaign.id}/party-mode`, { mode: newMode });
-    _setPartyModeButton(result.mode);
-    addSystem(`Movement mode set to ${result.mode === "party" ? "Party" : "Individual"}.`);
-  } catch (err) {
-    addSystem(`Could not change movement mode: ${err.message}`);
-  }
-}
-
-function addReunionPrompt(ev) {
-  const names = (ev.reunited_with || []).map(c => c.name).join(", ");
-  const log = $("chat-log");
-  const div = document.createElement("div");
-  div.className = "msg msg-presence";
-  div.innerHTML =
-    `${esc(ev.character_name)} has reunited with ${esc(names)}. Switch to Party mode ` +
-    `so the group moves together from now on? ` +
-    `<button class="exit-btn" onclick="togglePartyMode(); this.parentElement.remove();">Party mode</button> ` +
-    `<button class="exit-btn" onclick="this.parentElement.remove();">Stay individual</button>`;
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
 }
 
 async function refreshCharacter() {
@@ -3084,7 +3038,7 @@ async function loadPartyInRoom() {
   try {
     const [allChars, locNpcs] = await Promise.all([
       get(`/api/campaigns/${state.campaign.id}/party`).catch(() => []),
-      get(`/api/world/${state.campaign.id}/locations/${state.character.current_location}/npcs`).catch(() => []),
+      get(`/api/world/${state.campaign.id}/locations/${state.character.current_location}/npcs?character_id=${state.character.id}`).catch(() => []),
       refreshAttitudes(),
     ]);
 
@@ -4207,10 +4161,10 @@ function handlePartyEvent(ev) {
         break;
       }
       if (ev.from_location_id === myLoc) {
-        addPresenceMsg(`${ev.character_name} departs to the ${ev.direction}.`);
+        addPresenceMsg(ev.direction ? `${ev.character_name} departs to the ${ev.direction}.` : `${ev.character_name} leaves.`);
         loadPartyInRoom();
       } else if (ev.to_location_id === myLoc) {
-        addPresenceMsg(`${ev.character_name} arrives from the ${ev.direction}.`);
+        addPresenceMsg(ev.direction ? `${ev.character_name} arrives from the ${ev.direction}.` : `${ev.character_name} arrives.`);
         loadPartyInRoom();
       }
       break;
@@ -4220,9 +4174,19 @@ function handlePartyEvent(ev) {
         // Show the question as a shared player message, then open a streaming DM div
         addSharedPlayerMsg(ev.character_name, ev.action);
         _openPartyDmDiv(ev.character_id);
-        // Block local input while a party DM stream is in progress
-        state.streaming = true;
-        $("send-btn").disabled = true;
+        // Input stays open: the server answers one action at a time and queues the next.
+      }
+      break;
+
+    case "party_story":       // story text another player was shown, and I was there for (or it moves us all)
+      if (ev.to?.includes(state.character?.id)) {
+        const log = $("chat-log");
+        const div = document.createElement("div");
+        div.className = "msg msg-dm";
+        div.textContent = ev.text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        attachTtsControls(div, ev.text, null);
       }
       break;
 
@@ -4246,9 +4210,8 @@ function handlePartyEvent(ev) {
 
     case "party_action_done":
       if (ev.location_id === myLoc) {
+        if (ev.text && _partyDmDivs.has(ev.character_id)) _partyDmDivs.get(ev.character_id).text = ev.text;
         _closePartyDmDiv(ev.character_id, ev.character_name);
-        state.streaming = false;
-        $("send-btn").disabled = false;   // Look Around is only a nudge now, never a lock
         // Quests are shared campaign-wide state -- a co-located party
         // member's turn can advance the same quest this client is showing,
         // and nothing else refreshes this panel from an SSE event.
@@ -4262,27 +4225,11 @@ function handlePartyEvent(ev) {
       }
       break;
 
-    case "party_mode_changed":
-      _setPartyModeButton(ev.mode);
-      addSystem(`Movement mode is now ${ev.mode === "party" ? "Party" : "Individual"}.`);
-      break;
-
-    case "party_reunited":
-      // Only relevant to whoever is actually at the reunion location --
-      // that's the mover and everyone listed in reunited_with by definition.
-      if (ev.location_id === myLoc && state.partyMode === "individual") {
-        addReunionPrompt(ev);
-      }
-      break;
-
     case "chapter_transition":
       // The chapter marker is shared, campaign-wide state (see
       // app/world/chapters.py) -- every connected client sees the modal.
-      // The relocation itself, though, only happened to whichever
-      // character actually completed the triggering beat, so the
-      // location line/refresh below is scoped to ev.character_id, same
-      // pattern as player_move/player_respawned above.
-      showChapterTransition(ev, ev.character_id === state.character?.id);
+      // The party stays together (app/world/party.py), so it moved us too.
+      showChapterTransition(ev, true);     // the party stays together: everyone has moved
       break;
 
     case "campaign_restarted":
@@ -5343,6 +5290,8 @@ async function selectCharacter(char) {
     return;
   }
 
+  // Joining moves a character to the party's scene (app/world/party.py): take where they are now, not the list's copy.
+  char = await get(`/api/characters/${char.id}`).catch(() => char);
   state.character = char;
   closeCharacterModal();
   renderCharacter(char);
@@ -5381,7 +5330,7 @@ async function selectCharacter(char) {
   if (state.partyPollTimer) clearInterval(state.partyPollTimer);
   state.partyPollTimer = setInterval(
     () => {
-      loadPartyInRoom(); loadLocationLoot();
+      loadPartyInRoom(); loadLocationLoot(); syncSharedCombat();
       if (_currentTab === "npcs" && !state.streaming) loadNPCs();     // keep "Here" honest when people move without a turn
       refreshChapterBadge(); refreshStoryProgress(); refreshObjectiveBadge();
     }, 5000
@@ -5524,6 +5473,7 @@ async function createCharacter() {
       background: bg, alignment: align,
       personality_traits, ideals, bonds, flaws,
       protagonist_source_name,
+      client_id: state.clientId,
       attributes: attrs,
       level,
     });
@@ -5585,7 +5535,7 @@ let _arrivalCheckedFor = null;
 async function _checkArrivalMessage(locationId) {
   if (!state.campaign || !locationId) return;
   try {
-    const r = await get(`/api/world/${state.campaign.id}/arrival-message/${encodeURIComponent(locationId)}`);
+    const r = await get(`/api/world/${state.campaign.id}/arrival-message/${encodeURIComponent(locationId)}?character_id=${state.character.id}`);
     if (r && r.message) {
       // Shown as narration (the story's own text, not a grey system note) and read aloud when voice is on.
       const log = $("chat-log");
@@ -7662,6 +7612,44 @@ async function resumeActiveCombat() {
   }
 }
 
+// In a fight myself, not merely watching one go on.
+function inCombat() {
+  const e = combatState.encounter;
+  return !!e && !e.is_over && e.combatants.some(c => c.combatant_id === `player_${state.character?.id}`);
+}
+
+async function joinCombat() {
+  if (!combatState.encounter || !state.character) return;
+  try {
+    combatState.encounter = await post(`/api/combat/${combatState.encounter.encounter_id}/join`,
+      { character_id: state.character.id, client_id: state.clientId });
+    renderCombatTracker(combatState.encounter);
+    addSystem(`${state.character.name} joins the fight.`);
+  } catch (err) {
+    addSystem(err.message);
+  }
+}
+
+// With several players a fight moves without this tab doing anything: fetch it while one is on, or may start.
+async function syncSharedCombat() {
+  if (!state.session || combatState.streaming || state.streaming) return;
+  if (!combatState.encounter && state.partyNames.length < 2) return;
+  let encounter = null;
+  try {
+    encounter = await get(`/api/combat/active/${state.session.id}`);
+  } catch (err) {
+    if (!/No active encounter/i.test(err.message)) return;
+  }
+  // Redraw when the fight changes, and when I move: that decides whether I may join it.
+  const seen = JSON.stringify([encounter, state.character?.current_location]);
+  if (combatState.streaming || seen === combatState.seen) return;
+  combatState.seen = seen;
+  const over = !encounter;
+  combatState.encounter = encounter;
+  renderCombatTracker(encounter);
+  if (over) await refreshCharacter();
+}
+
 async function openCombatModal() {
   if (!state.campaign) { addSystem("Select a campaign first."); return; }
   if (!state.character) { addSystem("Select a character first."); return; }
@@ -7696,7 +7684,7 @@ async function openCombatModal() {
     // won't appear here -- they don't exist as an NPC row until that
     // location's own on_enter trigger fires; this picker only ever lists
     // persistent, already-present NPCs, not upcoming scripted encounters.
-    const npcs = await get(`/api/world/${state.campaign.id}/locations/${state.character.current_location}/npcs`).catch(() => []);
+    const npcs = await get(`/api/world/${state.campaign.id}/locations/${state.character.current_location}/npcs?character_id=${state.character.id}`).catch(() => []);
     list.innerHTML = "";
     // pending_combatant rows have no NPC id -- they're fought via Begin
     // Encounter, not hand-picked here.
@@ -7789,11 +7777,21 @@ function renderCombatTracker(encounter) {
     list.appendChild(chip);
   });
 
+  // A fight I am not in: offer to join it if I am where it is.
+  const inIt = encounter.combatants.some(c => c.combatant_id === `player_${state.character?.id}`);
+  const joinBtn = $("combat-join-btn");
+  joinBtn.classList.toggle("hidden", inIt);
+  joinBtn.disabled = !!encounter.location && encounter.location !== state.character?.current_location;
+  joinBtn.textContent = joinBtn.disabled ? "Go where the fight is to join it" : "Join the fight";
+  if (!inIt) $("combat-flee-btn").style.display = "none";
+
   // Actions panel
-  const isPlayerTurn = encounter.current_turn && encounter.current_turn.startsWith("player_");
+  const isPlayerTurn = encounter.current_turn === `player_${state.character?.id}`;     // mine, not just a player's
   $("combat-actions").classList.toggle("hidden", !isPlayerTurn || combatState.streaming);
   fillCombatSystems();
   $("combat-waiting").classList.toggle("hidden", isPlayerTurn || combatState.streaming || encounter.is_over);
+  $("combat-waiting").textContent = String(encounter.current_turn).startsWith("player_")
+    ? `Waiting for ${encounter.current_turn_name}…` : "Enemies acting…";
 
   // Populate target dropdown, strongest (by challenge rating) first.
   const sel = $("combat-target-select");
@@ -7810,13 +7808,24 @@ function renderCombatTracker(encounter) {
     sel.appendChild(opt);
   });
 
+  // The others in the fight, for Help and for giving someone a potion.
+  const allies = encounter.combatants
+    .filter(c => c.combatant_type === "player" && c.combatant_id !== `player_${state.character?.id}`);
+  allies.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.combatant_id;
+    opt.textContent = `${c.name}, ally (HP ${c.hp}/${c.max_hp})`;
+    sel.appendChild(opt);
+  });
+  $("combat-help-btn").classList.toggle("hidden", !allies.length);
+
   // Keep whatever the player already had targeted if it's still alive --
   // this runs on every streamed state update during a turn, not just once,
   // so re-defaulting every time would keep yanking a deliberately-chosen
   // (e.g. nearly-dead) target back to the strongest enemy mid-decision.
   // Only fall back to auto-picking the strongest when there's no valid
   // selection to preserve (combat just started, or the prior target died).
-  if (previousTarget && aliveEnemies.some(c => c.combatant_id === previousTarget)) {
+  if (previousTarget && [...aliveEnemies, ...allies].some(c => c.combatant_id === previousTarget)) {
     sel.value = previousTarget;
   } else if (aliveEnemies.length) {
     sel.value = aliveEnemies[0].combatant_id;
@@ -7898,6 +7907,7 @@ async function sendCombatAction(actionType) {
   try {
     const body = JSON.stringify({
       character_id: state.character.id,
+      client_id: state.clientId,
       action_type: actionType,
       target_id,
       weapon_dice,
@@ -7950,6 +7960,10 @@ async function sendCombatAction(actionType) {
             if (su.state) { combatState.encounter = su.state; renderCombatTracker(su.state); }
             appendDiceRows(su.rolls);
             playCombatSoundsForRolls(su.rolls);
+            if (!su.combat_over && su.state && !su.state.combatants.some(c => c.combatant_id === `player_${state.character?.id}`)) {
+              addSystem("⚔ You break off from the fight. The others fight on.");
+              refreshCharacter();
+            }
             if (su.level_up) {
               $("levelup-detail").textContent = `You gained ${su.xp_gained} XP and reached a new level!`;
               $("levelup-xp").textContent = `Total XP: ${su.xp_gained} earned this encounter`;
@@ -8168,7 +8182,7 @@ function renderSpellSlots(data) {
 // Spells tab -- which holds the normal Rest buttons -- is hidden.
 async function requestLongRest() {
   if (!state.session || !state.character) { addSystem("No active character."); return; }
-  if (combatState.encounter && !combatState.encounter.is_over) {
+  if (inCombat()) {
     addSystem("You can't take a long rest during combat.");
     return;
   }
@@ -8183,7 +8197,7 @@ async function requestLongRest() {
 
 async function takeRest(restType) {
   if (!state.character) { addSystem("No character selected."); return; }
-  if (combatState.encounter && !combatState.encounter.is_over) {
+  if (inCombat()) {
     addSystem("You can't rest during combat.");
     return;
   }
@@ -8538,7 +8552,7 @@ async function loadNPCs() {
       _ensureSceneArtManifest(),
       refreshAttitudes(),
       // The same list the "people in the room" panel uses: the single source of truth for who is here now.
-      hereLoc ? get(`/api/world/${state.campaign.id}/locations/${hereLoc}/npcs`).catch(() => null) : Promise.resolve(null),
+      hereLoc ? get(`/api/world/${state.campaign.id}/locations/${hereLoc}/npcs?character_id=${state.character.id}`).catch(() => null) : Promise.resolve(null),
     ]);
     const roomIds = roomNow ? new Set(roomNow.map(n => n.id)) : null;
     el.innerHTML = "";

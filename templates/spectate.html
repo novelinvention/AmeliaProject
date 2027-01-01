@@ -239,6 +239,7 @@ function handle(ev) {
     }
     case "party_action_done": {
       const n = open.get(ev.character_id);
+      if (n && ev.text) n.textContent = ev.text;
       if (n) { n.classList.remove("live"); if (!n.textContent.trim()) n.parentNode.remove(); }
       open.delete(ev.character_id);
       break;
@@ -261,14 +262,14 @@ function handle(ev) {
     case "player_defeated_awaiting_respawn_choice":
       add(`☠ ${esc(ev.character_name)} was defeated and is choosing where to wake up.`, "note");
       break;
+    case "party_story":     // chapter text, story steps and arrival speech the other players were shown
+      add(`<div class="nar">${esc(ev.text)}</div>`);
+      break;
     case "chapter_transition":
       add(`── The story moves on${ev.chapter_title ? ": " + esc(ev.chapter_title) : ""} ──`, "note");
       break;
     case "item_taken": case "item_dropped": case "item_bought": case "item_sold": case "item_given":
       add(`${esc(ev.character_name || "")} ${esc(ev.type.replace("item_", ""))}: ${esc(ev.item_name || "")}`, "note");
-      break;
-    case "party_mode_changed":
-      add(`Movement mode is now ${esc(ev.mode)}.`, "note");
       break;
     case "campaign_restarted": case "campaign_activated":
       add(`The campaign was ${esc(ev.type.replace("campaign_", ""))}.`, "note");

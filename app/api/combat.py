@@ -10,8 +10,10 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
+from app.world import party
 from app.config import get_config
 from app.core.dice import ability_check
+from app.core.items import infer_item_properties
 from app.db.database import get_db
 from app.db.repositories.combat import CombatRepository
 from app.db.repositories.campaign import SessionRepository
@@ -254,6 +256,9 @@ async def _advance_story_after_encounter_resolution(
     diner firefight ended and Reed was on the capital carpet with no
     transition at all).
     """
+    async with get_db() as db:
+        if not await party.with_leader(db, campaign_id, character_id):
+            return []
     from app.world.story_progress import TurnContext, advance_story
     from app.world.chapters import (
         apply_advance_steps, get_campaign_chapters, get_current_chapter_index,
@@ -657,6 +662,7 @@ async def attempt_alt_approach(body: dict, request: Request):
     event_bus = getattr(request.app.state, "event_bus", None)
     campaign_id  = int(body.get("campaign_id", 0))
     character_id = int(body.get("character_id", 0))
+    scene_before = await party.scene(int(body.get("campaign_id", 0)), character_id)
     session_id   = int(body.get("session_id", 0)) or None
 
     raw = await world.get_state(campaign_id, f"last_encounter_{character_id}")
@@ -684,6 +690,8 @@ async def attempt_alt_approach(body: dict, request: Request):
     score = _get_attr(character, alt["ability"])
     roll = ability_check(score, max(1, int(alt["dc"]) - int(_help["bonus"])))
     await _record_alt_outcome(session_id, campaign_id, character_id, alt.get("success" if roll["success"] else "failure"))
+    await party.share(getattr(request.app.state, "event_bus", None), campaign_id, character_id,
+                      alt.get("success" if roll["success"] else "failure") or "")
 
     # Settled without a fight (a success, or a failure that ends the scene): this fight can no longer be started.
     settled = bool(roll["success"] or alt.get("failure_forces_combat", True) is False)
@@ -760,6 +768,7 @@ async def attempt_alt_approach(body: dict, request: Request):
                 )
             except Exception as exc:
                 logger.warning("Story progression error after non-forcing alt-approach failure (non-fatal): %s", exc)
+    await party.follow_scene(campaign_id, character_id, scene_before, getattr(request.app.state, "event_bus", None))
 
     return {"success": False, "settled": settled, "narration": alt.get("failure", "")}
 
@@ -769,9 +778,32 @@ async def get_active_encounter(session_id: int, request: Request):
     """Return the active encounter for a session, or 404."""
     mgr = request.app.state.combat_manager
     state = await mgr.get_active(session_id)
+    if state:
+        async with party.combat_lock(state.campaign_id):
+            await mgr.skip_absent_turn(state.encounter_id)
+            state = await mgr.get_active(session_id)
     if not state:
         raise HTTPException(status_code=404, detail="No active encounter")
-    return state.to_api_dict()
+    async with get_db() as db:
+        where = await party.fight_location(db, [c.to_dict() for c in state.combatants])
+    return {**state.to_api_dict(), "location": where}
+
+
+@router.post("/{encounter_id}/join")
+async def join_encounter(encounter_id: int, body: dict, request: Request):
+    """Step into a fight going on where this character is."""
+    async with get_db() as db:
+        character = await CharacterRepository(db).get(int(body.get("character_id") or 0))
+    if not character:
+        raise HTTPException(status_code=404, detail="Character not found")
+    if party.held_by_another(character, body.get("client_id")):
+        raise HTTPException(status_code=409, detail="Someone else is playing this character")
+    async with party.combat_lock(character.campaign_id):
+        try:
+            state = await request.app.state.combat_manager.join(encounter_id, character.id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+    return {**state.to_api_dict(), "location": character.current_location}
 
 
 @router.get("/{encounter_id}")
@@ -787,6 +819,18 @@ async def get_encounter(encounter_id: int, request: Request):
 async def combat_action(
     encounter_id: int, body: CombatActionRequest, request: Request
 ):
+    """One combat action at a time per campaign, and only by whoever is playing that character."""
+    async with get_db() as db:
+        character = await CharacterRepository(db).get(body.character_id)
+    if not character:
+        raise HTTPException(status_code=404, detail="Character not found")
+    if party.held_by_another(character, body.client_id):
+        raise HTTPException(status_code=409, detail="Someone else is playing this character")
+    async with party.combat_lock(character.campaign_id):
+        return await _combat_action(encounter_id, body, request)
+
+
+async def _combat_action(encounter_id: int, body: CombatActionRequest, request: Request):
     """Resolve a player combat action and stream narration for all resulting turns."""
     mgr = request.app.state.combat_manager
     llm = request.app.state.llm
@@ -809,7 +853,7 @@ async def combat_action(
         if not item or item.owner_type != "player" or item.owner_id != body.character_id:
             raise HTTPException(status_code=400, detail="You don't have that item")
         item_name = item.name
-        item_properties = item.properties
+        item_properties = item.properties or infer_item_properties(item.name, item.item_type)
 
     # A suit power (app/world/powers.py): check it is the player's turn BEFORE any cost is paid, then pay for it and
     # turn its combat effects into an ordinary attack (with the power's own dice), or a stun / buff on the live fight.
@@ -826,6 +870,8 @@ async def combat_action(
         cur = st0.current_combatant
         if not cur or cur.combatant_type != "player":
             raise HTTPException(status_code=400, detail="It is not the player's turn")
+        if cur.db_id != body.character_id:
+            raise HTTPException(status_code=400, detail=f"It is {cur.name}'s turn")
         async with get_db() as db:
             cfg, pstate = await _powers.load(db, st0.campaign_id)
             if not cfg:
@@ -847,6 +893,7 @@ async def combat_action(
         power_block = pres.to_context_block()
         power_note = power_block
 
+    scene_before = await party.scene(character.campaign_id, body.character_id)
     try:
         turn_results, xp_result = await mgr.resolve_player_action(
             encounter_id=encounter_id,
@@ -914,7 +961,12 @@ async def combat_action(
     # Build ordered list of mechanical hints for LLM narration. Story
     # fallout (e.g. a quest whose giver just died) rides along here too --
     # same channel as hit/miss/death -- so the narrator can't skip it.
-    hints = [r.to_narration_hint() for r in turn_results]
+    # Leaving, dodging, helping and drinking are said by the game itself: the model turned them into attacks that
+    # never happened. It narrates only what the others then did.
+    own = turn_results[0] if turn_results[0].action_type in ("disengage", "dodge", "help", "use_item") \
+        and turn_results[0].power_note else None
+    own_line = own.power_note if own else ""
+    hints = [r.to_narration_hint() for r in turn_results if r is not own]
     if power_block and eff_action_type != "power":
         hints.insert(0, power_block)          # an attacking power: the cost and MICA's words ride with the attack
     quests_failed: list[str] = []
@@ -976,7 +1028,15 @@ async def combat_action(
             return yield_data
 
         try:
-            if not guard_enabled:
+            if own_line:
+                said = own_line
+                if lang.translate_output:
+                    from app.agents.translation import translate_notice
+                    said = await translate_notice(said, lang.output, llm)
+                yield await _emit(said + (" " if hints else ""))
+            if own_line and not hints:
+                pass
+            elif not guard_enabled:
                 # Unguarded path, unchanged from before Phase 57: stream
                 # each chunk live the moment it arrives.
                 async for chunk in llm.stream_chat(messages):
@@ -999,7 +1059,7 @@ async def combat_action(
                         "character=%s -- %s; replacing with a safe description",
                         encounter_id, body.character_id, violation,
                     )
-                    full_response = _deterministic_combat_narration(turn_results)
+                    full_response = _deterministic_combat_narration([r for r in turn_results if r is not own])
                 display_text = full_response
                 if lang.translate_output:
                     # Combat's SSE stream previously had no phase-progress
@@ -1058,9 +1118,18 @@ async def combat_action(
                     c.name for c in final_state.combatants
                     if c.combatant_type == "npc" and (not c.is_alive or not c.is_conscious)
                 } if final_state else set()
-                await _queue_encounter_outcome(
-                    world, campaign_id, body.character_id, last.victor, defeated_names,
-                )
+                fighters = [c.db_id for c in final_state.combatants if c.combatant_type == "player"] if final_state else []
+                starter = body.character_id
+                for fighter in fighters:
+                    if await world.get_state(campaign_id, f"active_encounter_outcomes_{fighter}"):
+                        starter = fighter
+                        break
+                await _queue_encounter_outcome(world, campaign_id, starter, last.victor, defeated_names)
+                if last.victor == "players":    # a fight the others won: those knocked down get back up
+                    await party.revive_downed(campaign_id, fighters)
+                for fighter in fighters:        # nobody who fought stays held by it
+                    for key in ("owed_encounter", "last_encounter", "pending_entry"):
+                        await world.set_state(campaign_id, f"{key}_{fighter}", "")
             except Exception as exc:
                 logger.warning("Encounter-outcome queue error: %s", exc)
 
@@ -1071,6 +1140,7 @@ async def combat_action(
                     session_id=final_state.session_id if final_state else None,
                 )
                 for _line in _adv_notices:
+                    await party.share(event_bus, campaign_id, body.character_id, _line, everyone=True)
                     yield f"data: {json.dumps({'text': chr(10) + _line})}\n\n"
             except Exception as exc:
                 logger.warning("Story progression error after combat (non-fatal): %s", exc)
@@ -1092,6 +1162,8 @@ async def combat_action(
         }
         if final_state:
             state_update["state"] = final_state.to_api_dict()
+        if campaign_id is not None:      # the fight may have moved the story to a new scene
+            await party.follow_scene(campaign_id, body.character_id, scene_before, event_bus)
         yield f"data: {json.dumps({'state_update': state_update})}\n\n"
         yield "data: [DONE]\n\n"
 

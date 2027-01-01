@@ -225,9 +225,9 @@ async def build_witness_block(campaign_id: int, character_id: int, present_names
             async with db.execute(
                 """SELECT n.name, n.personality, e.description FROM npc_encounters e
                    JOIN npcs n ON n.id = e.npc_id
-                   WHERE e.campaign_id = ? AND e.character_id = ? AND n.name = ? COLLATE NOCASE
+                   WHERE e.campaign_id = ? AND n.name = ? COLLATE NOCASE
                      AND e.description LIKE ? ORDER BY e.id DESC LIMIT 4""",
-                (campaign_id, character_id, name, MARK + "%"),
+                (campaign_id, name, MARK + "%"),
             ) as cur:
                 rows = await cur.fetchall()
             if not rows:

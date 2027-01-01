@@ -206,6 +206,26 @@ def _player_parts_with(item_name: str, narration: str | None, player_action: str
                for s in re.split(r"(?<=[.!?])\s+|\n+", narration.lower()))
 
 
+def _story_moves(item_name: str, narration: str | None, player_action: str | None) -> bool:
+    """Whether the turn shows this thing changing hands or place. The model otherwise has people pick up, drop and
+    collect things nobody mentioned, while answering something else. A caller with no narration (Arch) is trusted."""
+    if narration is None or _player_parts_with(item_name, narration, player_action):
+        return True
+    words = _norm(item_name.split(",")[0]).split()
+    if not words:
+        return False
+    thing = rf"\b{re.escape(words[-1])}"
+    moving = (r"\b(?:pick\w*|takes?|took|taken|grab\w*|get|gets|got|collect\w*|retriev\w*|receiv\w*|carr(?:y|ies|ied)|"
+              r"draws?|drew|pulls?|pulled|tuck\w*|stow\w*|buys?|bought|sells?|sold|hands?|handed|gives?|gave|places?|"
+              r"placed|puts?|sets?|drops?|dropped|leaves|left|lays?|laid|toss\w*|pass\w*|offers?|offered|accepts?|accepted|"
+              r"borrow\w*|fetch\w*|brings?|brought|slides?|slid|pockets|pocketed|snatch\w*|seiz\w*|steals?|stole)\b")
+    said = (player_action or "").lower()
+    if re.search(moving, said) and re.search(rf"{thing}|\b(?:it|this|that|these|those|them)\b", said):
+        return True
+    return any(re.search(thing, s) and re.search(moving, s)
+               for s in re.split(r"(?<=[.!?])\s+|\n+", narration.lower()))
+
+
 def _split_args(args: str, seps: tuple[str, ...]) -> tuple[str, str] | None:
     for sep in seps:
         if sep in args:
@@ -662,6 +682,9 @@ async def apply_game_actions(campaign_id: int, character: Any, session_id: int, 
                     if (item["owner_type"] == "player" and holder[0] != "player"
                             and not _player_parts_with(item["name"], narration, player_action)):
                         result["ignored"].append(f"move_item {args!r}: the player did not part with it")
+                        continue
+                    if not anywhere and not _story_moves(item["name"], narration, player_action):
+                        result["ignored"].append(f"move_item {args!r}: nothing in this turn shows it moving")
                         continue
                     await db.execute("UPDATE items SET owner_type = ?, owner_id = ?, is_equipped = 0 WHERE id = ?",
                                      (holder[0], holder[1], item["id"]))

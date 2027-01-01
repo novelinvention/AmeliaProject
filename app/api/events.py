@@ -97,6 +97,17 @@ async def campaign_event_stream(
             "location_id": char_location,
         })
 
+        async def keep_seat():
+            # By the clock, not by silence: other players' events must not postpone it until the seat lapses.
+            while client_id:
+                await asyncio.sleep(_KEEPALIVE_INTERVAL)
+                try:
+                    async with get_db() as db:
+                        await CharacterRepository(db).touch_claim(character_id, client_id)
+                except Exception as exc:
+                    logger.warning("Claim heartbeat error: %s", exc)
+
+        beat = asyncio.create_task(keep_seat())
         try:
             yield ": connected\n\n"
             while True:
@@ -124,14 +135,9 @@ async def campaign_event_stream(
                         continue
                     yield f"data: {json.dumps(event)}\n\n"
                 except asyncio.TimeoutError:
-                    if client_id:
-                        try:
-                            async with get_db() as db:
-                                await CharacterRepository(db).touch_claim(character_id, client_id)
-                        except Exception as exc:
-                            logger.warning("Claim heartbeat error: %s", exc)
                     yield ": keepalive\n\n"
         finally:
+            beat.cancel()
             bus.unsubscribe(campaign_id, q)
             if client_id:
                 try:

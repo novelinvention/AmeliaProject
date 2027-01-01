@@ -1525,6 +1525,8 @@ html, body {
 .combatant-chip.npc-chip .chip-name { color: var(--red); }
 
 #combat-actions, #combat-waiting { padding: 4px 0; }
+/* !important: #combat-waiting carries an inline style */
+#combat-actions.hidden, #combat-waiting.hidden, #combat-join-btn.hidden { display: none !important; }
 .combat-action-btn { font-size: 12px; padding: 4px 12px; }
 
 /* ── Spell slot pips ───────────────────────────────────────────────────── */

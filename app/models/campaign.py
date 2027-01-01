@@ -74,6 +74,8 @@ class Session(BaseModel):
 
 class ActionRequest(BaseModel):
     character_id: int
+    #: The browser's id; required when someone holds the character (app/world/party.py).
+    client_id: str | None = None
     action: str = Field(..., min_length=1, max_length=2000)
     # Overrides which Ollama model the DM uses for this single turn.
     # Unused by real play (always None) -- exists for tools/model_compare.py

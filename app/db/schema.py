@@ -155,6 +155,8 @@ CREATE TABLE IF NOT EXISTS player_characters (
     current_location  TEXT    NOT NULL DEFAULT 'Starting Area',
     claimed_by        TEXT    DEFAULT NULL,
     claimed_at        TEXT    DEFAULT NULL,
+    joined_at         TEXT    DEFAULT NULL,
+    last_player       TEXT    DEFAULT NULL,
     protagonist_source_name TEXT DEFAULT NULL,
     created_at        TEXT    NOT NULL DEFAULT (datetime('now'))
 );

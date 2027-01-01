@@ -106,6 +106,8 @@ class Config:
     summary_interval: int = 10
     #: Ask GitHub on page load whether a newer version is published (app/core/update_check.py).
     check_for_updates: bool = True
+    #: How many people may play at once on the network (app/world/party.py caps it at 6).
+    max_players: int = 4
     ollama: OllamaConfig = field(default_factory=OllamaConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
     # Post-generation safety nets built specifically around qwen2.5:7b's
@@ -263,6 +265,7 @@ def get_config() -> Config:
         host=app_raw.get("host", "127.0.0.1"),
         check_for_updates=bool(app_raw.get("check_for_updates", True)),
         port=app_raw.get("port", 8000),
+        max_players=int(app_raw.get("max_players", 4)),
         debug=app_raw.get("debug", False),
         database_path=db_raw.get("path", "data/dnd.db"),
         campaigns_path=raw.get("campaigns_path", "campaigns"),

@@ -14,6 +14,7 @@ class StartEncounterRequest(BaseModel):
 
 class CombatActionRequest(BaseModel):
     character_id: int
+    client_id: str | None = None
     action_type: str = "attack"   # attack | attack_nonlethal | attack_dual | use_item | power | dodge | dash | disengage | hide | help
     target_id: str | None = None  # "npc_5" or "player_1"
     weapon_dice: str | None = None

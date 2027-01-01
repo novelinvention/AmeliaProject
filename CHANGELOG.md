@@ -1,7 +1,16 @@
 # Change log
 
-## Unreleased
+## 0.0.12 technology preview (2027-01-01)
 
+- **New, and still in testing: play together.** Others on your local network can join your game (up to 4 players, 6 at
+  most). See "Playing together" in the [user guide](USER_GUIDE.md). Expect rough edges.
+  - In a story the first player is the main character, and later players make characters of their own.
+  - Players in the same room hear the same conversation, and can ask about what they heard.
+  - Players can fight side by side: join a fight, Help an ally, give them a potion, or leave while the others fight on.
+  - Players cannot attack each other.
+- Fixed: a potion drunk during a fight could lose its healing on the next turn.
+- Dodge now makes you harder to hit, and a potion can be drunk as your turn. The Dash button, which did nothing, is
+  gone.
 - Something loud or violent that the people present were not expecting now gets a reaction from everyone there, not
   just one or two of them.
 - Firing a gun into a wall, ceiling or the air when nobody expects it sours the mood of everyone who saw it.

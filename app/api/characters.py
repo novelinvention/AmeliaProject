@@ -32,6 +32,7 @@ from app.core.items import infer_item_properties, effective_ac, MAX_INVENTORY_IT
 from app.core.loot import fallback_protagonist_weapon, fallback_protagonist_armor
 from app.core.rules import attacks_per_turn, currency_to_cp, cp_to_currency
 from app.world.language_settings import get_campaign_language
+from app.world import party
 from app.agents.genre_classifier import get_campaign_genre
 from app.agents.item_classifier import classify_unrecognized_weapon
 from app.core.genre_catalog import classes_for_genre
@@ -86,6 +87,11 @@ async def create_character(data: CharacterCreate, request: Request):
                 ),
             )
         repo = CharacterRepository(db)
+        if data.client_id:
+            refusal = await party.creation_refusal(
+                db, data.campaign_id, data.name, data.protagonist_source_name, data.client_id)
+            if refusal:
+                raise HTTPException(status_code=409, detail=refusal)
         character = await repo.create(data)
 
         # Signature starting gear (PHASES.md Phase 30) -- only for someone
@@ -95,13 +101,17 @@ async def create_character(data: CharacterCreate, request: Request):
         # narrative claim to it. Declared once in the campaign's own YAML
         # (protagonist_starting_equipment:) and stashed in campaigns.settings
         # by the loader alongside protagonist_name.
-        if data.protagonist_source_name:
+        # A player joining a party is not the story's hero, but must not face its fights bare-handed either.
+        later_player = bool(data.client_id) and not data.protagonist_source_name \
+            and len(await repo.list_for_campaign(data.campaign_id)) > 1
+        if data.protagonist_source_name or later_player:
             async with db.execute(
                 "SELECT settings FROM campaigns WHERE id = ?", (data.campaign_id,)
             ) as cur:
                 row = await cur.fetchone()
             settings = json.loads(row["settings"] or "{}") if row else {}
-            starting_equipment = list(settings.get("protagonist_starting_equipment") or [])
+            starting_equipment = [] if later_player else \
+                list(settings.get("protagonist_starting_equipment") or [])
 
             # A story whose hero carries no weapon or armour says so (`protagonist_fallback_gear: false`).
             add_fallback = settings.get("protagonist_fallback_gear") is not False
@@ -283,7 +293,9 @@ async def create_character(data: CharacterCreate, request: Request):
         engine = request.app.state.world_engine
         event_bus = getattr(request.app.state, "event_bus", None)
         loc = await engine.get_location(data.campaign_id, character.current_location)
-        if loc:
+        async with get_db() as db:      # a later joiner goes to the party on claiming, and does not open a scene
+            in_progress = bool(data.client_id and await party.active_players(db, data.campaign_id))
+        if loc and not in_progress:
             entry_result = await engine.process_location_entry(
                 data.campaign_id, character.id, loc, event_bus
             )
@@ -320,7 +332,7 @@ async def delete_character(character_id: int):
 
 
 @router.post("/{character_id}/claim")
-async def claim_character(character_id: int, body: dict[str, Any]):
+async def claim_character(character_id: int, body: dict[str, Any], request: Request = None):
     """Claim a character for this browser session before entering the game.
     Rejects with 409 if another still-active session already holds it --
     this is what stops two players from ending up in control of the same
@@ -330,14 +342,25 @@ async def claim_character(character_id: int, body: dict[str, Any]):
         raise HTTPException(status_code=422, detail="client_id required")
     async with get_db() as db:
         repo = CharacterRepository(db)
-        if not await repo.get(character_id):
+        character = await repo.get(character_id)
+        if not character:
             raise HTTPException(status_code=404, detail="Character not found")
-        claimed = await repo.claim(character_id, client_id)
+        async with party.seat_lock(character.campaign_id):
+            refusal = await party.claim_refusal(db, character, client_id)
+            if refusal:
+                raise HTTPException(status_code=409, detail=refusal)
+            rejoining = character.in_use and character.claimed_by == client_id
+            claimed = await repo.claim(character_id, client_id)
+            if claimed:
+                await party.release_other_seats(db, character.campaign_id, character_id, client_id)
+                await party.note_joined(db, character_id, client_id, rejoining)
     if not claimed:
         raise HTTPException(
             status_code=409,
             detail="This character is currently being played by someone else",
         )
+    await party.join_party(character.campaign_id, character_id,
+                           getattr(request.app.state, "event_bus", None) if request else None)
     return {"success": True}
 
 
@@ -609,9 +632,12 @@ async def resolve_respawn_choice(character_id: int, body: RespawnChoiceRequest, 
         if not loc_id:
             raise HTTPException(status_code=400, detail="That wake-up location is not available.")
 
+        scene_before = await party.scene(char.campaign_id, character_id)
         await char_repo.respawn(character_id, loc_id)
         await engine.set_state(char.campaign_id, key, "")
 
+    # The protagonist waking elsewhere takes the party; anyone else goes back to it.
+    await party.follow_scene(char.campaign_id, character_id, scene_before, event_bus)
     char = await _reload(character_id)
     if event_bus:
         await event_bus.publish(char.campaign_id, {

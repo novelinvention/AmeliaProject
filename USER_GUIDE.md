@@ -179,8 +179,35 @@ press it. It stays lit until you do. For a place that is not next door, it gives
 
 This keeps the story and the map from drifting apart, so the narrator never describes you somewhere you are not.
 
-In a group game, the **Individual / Party** switch decides whether everyone moves alone or the whole group follows
-whoever moves.
+### Playing together
+
+*New in 0.0.12 and still in testing.*
+
+Other computers on your local network can join the same game (up to 4 players; `max_players` in `config.yaml` allows
+up to 6).
+
+- In a story, the first player plays the main character and nobody else can. Later players make characters of their
+  own, with names that are not used in the book.
+- In a story, the others may walk about on their own, anywhere the main character could. When the story moves to its
+  next scene, everyone starts it where the main character is. While the main character's player is away, the story
+  waits. Only the main character's actions move the story on.
+- Wandering off alone is not safe: a lone player can be attacked, and the others cannot help from another room. The
+  narrator decides what a foe does about a lone player, from the scene and what the player does: attack, show itself, or stay
+  unseen, sometimes with a Perception roll to spot it.
+- If another player picks up something the story needs, it passes to the main character when they are in the same
+  room, or when the main character searches for it.
+- Players in the same room hear the same conversation. What one player does to someone stays done for everyone.
+- Ask "What did Beck say about the report?" and the game quotes what you heard. Ask someone who was not there when
+  it was said, and they tell you so.
+- In a module there is no main character and there are no scenes: everyone goes where they like.
+- Players who join after the first start with a basic weapon and armor.
+- In a fight, leaving (Disengage, or running away) takes only you out; the others fight on. **Help** gives an ally the
+  advantage on their next attack, **Dodge** makes you harder to hit until your next turn, and you can drink a potion
+  or give one to an ally with **Use Item**.
+- Actions are answered one at a time. If someone else's is being answered, yours waits its turn.
+- A player who is in, or walks into, the room where others are fighting can join with the **Join the fight** button.
+- Players cannot attack each other.
+- In a fight, each player acts on their own turn. A player who leaves has their turns passed over.
 
 ---
 
