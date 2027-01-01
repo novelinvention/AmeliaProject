@@ -117,7 +117,8 @@ German, Italian, Portuguese, Japanese, Chinese (Simplified), Korean or Russian. 
 - **Writing practice:** type in the language you are learning and read the replies in English.
 - **Immersion:** use the new language for both.
 
-Setup installs English only. The other languages appear in the game's menus once they are installed:
+**Available to download now:** Spanish, French, German, Italian, Portuguese, Japanese, Chinese (Simplified), Korean and
+Russian. Setup installs English only, and the others appear in the game's menus once you have downloaded them:
 **[how to add other languages](docs/LANGUAGES.md)**.
 
 Characters keep their own voices in the new language, as far as it has enough of them (Chinese and Korean have only
