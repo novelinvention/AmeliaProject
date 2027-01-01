@@ -574,7 +574,8 @@ def render_script_reply(text: str, present_names: list[str], player_names: tuple
     from app.core import stage_checks
     beats, staged = stage_checks.clean_narration(beats, list(remote or []))
     capped = False
-    if max_speakers and not book_script and only is None:
+    if max_speakers and not book_script and only is None and not stage_checks.startling(
+            narration=" ".join(b.text for b in beats if b.kind == "narration")):
         beats, capped = stage_checks.cap_speakers(beats, max_speakers)
     removed = removed or staged or capped
     repeated: list[str] = []

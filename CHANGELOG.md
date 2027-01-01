@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Something loud or violent that the people present were not expecting now gets a reaction from everyone there, not
+  just one or two of them.
+- Firing a gun into a wall, ceiling or the air when nobody expects it sours the mood of everyone who saw it.
 - Minimap pictures suit the setting: science fiction stories get their own set (bridge, airlock, engine room,
   lunar surface and more), and other stories gain cells, ruins, rooftops, streets, offices and shops.
 

@@ -38,7 +38,7 @@ TREND_STEP = {"up": 1, "better": 1, "warmer": 1, "down": -1, "worse": -1, "colde
 
 def remember_turn(campaign_id: int, character_id: int, session_id: int, character_name: str, action: str,
                   narration: str, present_names: list[str], place: str = "", told: list[str] | None = None,
-                  location_id: str = "") -> None:
+                  location_id: str = "", already_down: list[str] | None = None) -> None:
     """Queue a finished turn for its mood check. Cheap; never raises."""
     try:
         if not present_names or not (action or "").strip() or not (narration or "").strip():
@@ -46,7 +46,8 @@ def remember_turn(campaign_id: int, character_id: int, session_id: int, characte
         q = _PENDING.setdefault((int(campaign_id), int(character_id)), deque(maxlen=MAX_PENDING))
         q.append({"session_id": session_id, "character_name": character_name, "action": action,
                   "narration": narration, "present": list(present_names), "place": place or "",
-                  "told": list(told or []), "location_id": location_id or "", "ts": time.time()})
+                  "told": list(told or []), "location_id": location_id or "",
+                  "already_down": list(already_down or []), "ts": time.time()})
     except Exception:  # pragma: no cover
         logger.debug("mood: could not remember turn", exc_info=True)
 
@@ -177,8 +178,11 @@ async def apply_assessment(campaign_id: int, character_id: int, turn: dict[str, 
             present, turn["action"], turn["narration"])
     from app.world.attitude import set_mood_level
     touched = 0
+    counted = {n.lower() for n in turn.get("already_down") or []}     # the engine moved them for this turn already
     async with get_db() as db:
         for name, step in result["moves"].items():
+            if step < 0 and name.lower() in counted:
+                continue
             async with db.execute(
                     "SELECT id FROM npcs WHERE campaign_id = ? AND name = ? COLLATE NOCASE AND is_alive = 1",
                     (campaign_id, name)) as cur:

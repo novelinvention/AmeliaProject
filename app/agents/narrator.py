@@ -2696,6 +2696,24 @@ class NarratorAgent:
                 _carrying = [i.name for i in await _ItemRepo(_cdb).list_for_owner("player", character_id)]
         except Exception as exc:
             logger.debug("carrying lookup skipped: %s", exc)
+        # Something loud or violent that the people here were not expecting (app/core/stage_checks.py): all may react, and
+        # after a shot into the room (app/world/gunfire.py) they think the worse of you before the narrator is told it.
+        _shaken: list[str] = []
+        _surprise = False
+        try:
+            from app.core import stage_checks
+            from app.world import gunfire
+            if not is_system_action and npcs_here and stage_checks.startling(player_action):
+                _surprise = not await stage_checks.expected(
+                    self.llm, player_action, current_location_name,
+                    [m["content"] for m in history if m["role"] == "assistant"][-2:], list(npcs_here))
+            if _surprise and gunfire.fired_into_the_room(player_action, _carrying or []):
+                _shaken = await gunfire.react(campaign_id, character_id, session_id, character.name, player_action,
+                                              list(npcs_here))
+        except Exception as exc:
+            logger.warning("Gunfire reaction skipped: %s", exc)
+        if _surprise:   # everyone may answer: no short reply, and nobody's line is taken out
+            brief_reply_this_turn, group_reply_text, only_speakers = False, "", None
         try:
             from app.world.witness import build_witness_block
             _witness = await build_witness_block(campaign_id, character_id, list(npcs_here or []), character.name)
@@ -2779,6 +2797,9 @@ class NarratorAgent:
             book_dialogue=book_dialogue_this_turn,
             scene_staging=scene_staging,
         )
+        if _shaken:   # last in the prompt: a small model obeys what it read last
+            from app.world import gunfire
+            user_msg += "\n\n" + gunfire.narrator_block(character.name, [_npc_display.get(n, n) for n in _shaken])
 
         messages: list[Message] = [{"role": "system", "content": system_msg}]
         messages.extend(history)
@@ -2787,7 +2808,7 @@ class NarratorAgent:
         # A turn that is only talk gets the short character prompt (app/core/conversation_turn.py). Anything with a
         # roll, a fight, a book script, a first look at a room or a mechanic keeps the full narrator prompt.
         from app.core import conversation_turn as _talk
-        conversation = bool(
+        conversation = not _shaken and bool(
             self.config.conversation_turn and not _book_only and self.config.script_format and speaking and npcs_here and npc_block
             and (turn_addressed_npc or group_reply_text) and _talk.is_plain_talk(player_action)
             and scene_established and not is_system_action and not scene_resolves_this_turn
@@ -2829,6 +2850,8 @@ class NarratorAgent:
         from app.core import stage_checks
         _max_speakers = stage_checks.speaker_limit(player_action, list(npcs_here or []), group_reply_text,
                                                    book_dialogue_this_turn)
+        if _surprise:
+            _max_speakers = None      # the limit is for words aimed at nobody
         _remote: list = []
         try:
             async with get_db() as _rcdb:
@@ -4762,7 +4785,7 @@ class NarratorAgent:
                 from app.world.mood import remember_turn
                 from app.world.attitude import mark_present_known
                 remember_turn(campaign_id, character_id, session_id, character.name, player_action, full_response,
-                              list(npcs_here or []), place=current_location_name,
+                              list(npcs_here or []), place=current_location_name, already_down=_shaken,
                               location_id="" if prose_reused else character.current_location,   # authored text invents nothing
                               told=[n for n in (npcs_here or [])          # who the player's words were for
                                     if addressing and (n == turn_addressed_npc or is_spoken_to(n, dialogue_action)
