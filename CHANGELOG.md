@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased
+
+- Minimap pictures suit the setting: science fiction stories get their own set (bridge, airlock, engine room,
+  lunar surface and more), and other stories gain cells, ruins, rooftops, streets, offices and shops.
+
 ## 0.0.11 technology preview (2026-12-31)
 
 - The language menus now list only English and the languages you have installed.

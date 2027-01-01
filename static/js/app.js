@@ -5868,17 +5868,64 @@ const _MAP_ICONS = [
   [/\bwoods?\b|forest|\btrees?\b/, "M8 3l-5 8h3l-4 6h12l-4-6h3zM8 17v4M18 8l-4 6h2l-3 4h9l-3-4h2zM18 18v3"],
   [/\broad\b|\blane\b|\bpath\b|highway/, "M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"],
   [/garden|field|meadow|lawn|clearing|\byard\b|plain|country|picnic/, "M12 21v-9M12 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM12 17c-3 0-5-1-6-4 3 0 5 1 6 4zM12 18c3 0 5-1 6-4-3 0-5 1-6 4z"],
-  [/mountain|rock|\bhill\b|plateau|\bpass\b|overhang|precipice|rising ground/, "M2 20L9 6l4 8 3-5 6 11zM7 10l2 2 2-2"],
+  [/mountain|rock|\bhill\b|plateau|\bpass\b|overhang|precipice|rising ground|gorge|canyon|ravine|valley/, "M2 20L9 6l4 8 3-5 6 11zM7 10l2 2 2-2"],
   [/courtyard|\bcourt\b|forecourt/, "M3 21V9h4v12M17 21V9h4v12M7 21h10M12 6v15"],
+  [/dungeon|prison|\bcell\b|\bjail\b|holding/, "M4 3h16v18H4zM8 3v18M12 3v18M16 3v18M4 12h16"],
+  [/\broof|balcony|terrace/, "M2 12l10-7 10 7M5 12v8M19 12v8M3 16h18M8 16v4M12 16v4M16 16v4"],
+  [/\bruin|deserted|\bdead city/, "M3 21h18M5 21V6l3 2 2-3v16M14 21v-9l3-2 2 3v8"],
+  [/plaza|\bcity\b|street|avenue|market|bazaar|turnpike|district|edifice|building/, "M3 21V10h6v11M9 21V4h7v17M16 21v-8h5v8M2 21h20M12 8h1M12 12h1M12 16h1"],
+  [/\bsky\b|balloon|\bair\b|flight|\bplane\b|liner|airport/, "M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 0 7z"],
+  [/office|headquarters|security|duty desk|interview|conference|briefing/, "M3 10h18M5 10v10M19 10v10M13 10v6h6M8 10V7h6v3M9 7V4h4v3"],
+  [/\bshop\b|trading|merchant/, "M4 10v11h16V10M3 10l2-6h14l2 6zM9 21v-6h6v6"],
   [/house|cottage|cabin|\bhome\b|\bend\b|village|parlour|annex|farm|\bloft\b/, "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"],
   [/\bhall\b|chamber|gallery|cradle/, "M3 8l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"],
 ];
 const _MAP_DOORWAY = "M7 21V4h10v17M4 21h16M14 12v2";
 
-function _mapIcon(name) {
-  const n = String(name).toLowerCase();
-  const hit = _MAP_ICONS.find(([words]) => words.test(n));
-  return hit ? hit[1] : _MAP_DOORWAY;
+// Science fiction has its own set, tried before the ordinary one: ships, stations and other worlds.
+const _MAP_ICONS_SCIFI = [
+  // net or simulated space
+  [/cyberspace|construct\b|matrix|simulation|virtual/, "M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"],
+  // out on the surface in a suit: a helmet
+  [/outside|away from|\beva\b|spacewalk/, "M12 3a8 8 0 0 1 8 8v6l-2 2H6l-2-2v-6a8 8 0 0 1 8-8zM7.500 11a4.500 3.500 0 0 0 9 0 4.500 3.500 0 0 0-9 0zM6 22h12"],
+  [/airlock|hatch|\block\b/, "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v6M12 16v6M2 12h6M16 12h6"],
+  [/corridor|passage|tunnel|\btube\b|gangway|concourse/, "M2 3l7 6h6l7-6M2 21l7-6h6l7 6M9 9v6M15 9v6"],
+  [/elevator|\blift\b|\bshaft\b/, "M5 3h14v18H5zM12 3v18M8 10l1-2 1 2M14 14l1 2 1-2"],
+  // bridge, cockpit, operations: a ship's wheel of screens
+  [/bridge\b|cockpit|\bops\b|operations|navigation|control|\bpod\b/, "M3 4h18v10H3zM3 14l-1 6h20l-1-6M7 11l3-3 3 2 4-4M8 17h8"],
+  [/engine|reactor|foundry|power|thermal|fission|\bcore/, "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"],
+  [/mech\b|machine|maintenance|workshop|repair/, "M14 7a4 4 0 0 1 6-4l-3 3 1 3 3 1 3-3a4 4 0 0 1-6 5L9 21l-3-3 9-9z"],
+  [/med|sick ?bay|infirmary|clinic/, "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"],
+  [/laz|comm?s?\b|relay|antenna|radio|signal/, "M4 9a11 11 0 0 0 11 11zM10 14l5-5M15 5a4 4 0 0 1 4 4M15 2a7 7 0 0 1 7 7M7 22h8"],
+  [/server|data|console|computer|silicon|software/, "M5 3h14v6H5zM5 9h14v6H5zM5 15h14v6H5zM8 6h1M8 12h1M8 18h1"],
+  [/cargo|supply|warehouse|storage|storeroom|\bhold\b/, "M3 13h8v8H3zM13 13h8v8h-8zM8 3h8v8H8zM7 13v3M17 13v3M12 3v3"],
+  [/dock|hangar|spaceport|landing|launch|\bport\b|shuttle|receiving/, "M12 2c4 3 5 8 3 14H9C7 10 8 5 12 2zM9 12l-4 6h4M15 12l4 6h-4M12 8v1M10 19v3M14 19v3"],
+  [/galley|mess\b|kitchen|sushi|coffee|restaurant|cafe/, "M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2.500 2.500 0 0 1 0 5h-2M8 3v4M12 3v4"],
+  [/quarters|cabin|bunk|coffin|crew|suite|room\b.*hotel|flophouse|apartment/, "M3 19V6M3 15h18v4M3 11h5v4M10 15v-4h8a3 3 0 0 1 3 3v1"],
+  [/vault|strongroom|sealed/, "M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3M12 15v3"],
+  [/\bhall\b|chamber|gallery|cradle|compartment|lobby|lounge/, "M2 21V10l5-6h10l5 6v11M2 21h20M7 21v-8h10v8M12 4v4"],
+  [/habitat|dome|bunker|annex|\bbase\b|colony|enclosure|incubator/, "M3 19a9 9 0 0 1 18 0zM2 19h20M12 10v9M6 13h12M10 19v-3h4v3"],
+  [/moon|lunar|surface|plateau|crater|regolith|\bflats\b|basin|barren|desert|martian (territory|hills|valley)|\bfield\b|\bground\b|\bhills?\b|scrub/, "M2 17c4-3 16-3 20 0M2 21h20M6 18a2 1 0 1 0 4 0 2 1 0 0 0-4 0M14 19a2 1 0 1 0 4 0 2 1 0 0 0-4 0M16 4a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM4 5h1M9 9h1M8 3h1"],
+  [/station|ring\b|orbit/, "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v6M12 15v6M3 12h6M15 12h6"],
+  [/\bship\b|\bdeck\b/, "M12 2l4 9 5 8-6-2-3 4-3-4-6 2 5-8zM12 8v5"],
+];
+// anywhere unrecognised aboard: a pressure hatch, not a house door
+const _MAP_HATCH = "M8 3h8l3 3v12l-3 3H8l-3-3V6zM9 8h6v8H9zM12 12h1";
+
+// "Ship, Room" names are read by the room first, so that every room aboard does not get the ship's picture.
+function _mapIcon(name, genre) {
+  const n = String(name).toLowerCase().replace(/_/g, " ");
+  const room = n.slice(n.lastIndexOf(",") + 1).trim();
+  const scifi = genre === "sci-fi";
+  if (scifi && _MAP_ICONS_SCIFI[0][0].test(n)) return _MAP_ICONS_SCIFI[0][1];   // all of cyberspace looks alike
+  const sets = scifi ? [_MAP_ICONS_SCIFI, _MAP_ICONS] : [_MAP_ICONS];
+  for (const text of [room, n]) {
+    for (const set of sets) {
+      const hit = set.find(([words]) => words.test(text));
+      if (hit) return hit[1];
+    }
+  }
+  return scifi ? _MAP_HATCH : _MAP_DOORWAY;
 }
 
 function renderMiniMap() {
@@ -5926,7 +5973,7 @@ function renderMiniMap() {
       (dir || route ? ` data-room="${esc_(id)}" role="button" tabindex="0">` : ` role="img">`) +
       (here ? `<rect class="map-pulse" x="${x - bw / 2 - 3}" y="${y - bh / 2 - 3}" width="${bw + 6}" height="${bh + 6}" rx="11"/>` : "") +
       `<rect class="map-room" x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8"/>` +
-      `<path class="map-icon" transform="translate(${x - 11} ${y - 11}) scale(0.92)" d="${_mapIcon(room.name)}"/>` +
+      `<path class="map-icon" transform="translate(${x - 11} ${y - 11}) scale(0.92)" d="${_mapIcon(room.name, state.genre)}"/>` +
       (id === goal || id === towards ? `<text class="map-star" x="${x + bw / 2 - 2}" y="${y - bh / 2 + 4}" text-anchor="middle">★</text>` : "") +
       (dir === "up" || dir === "down" ? `<text class="map-floor" x="${x - bw / 2 + 5}" y="${y - bh / 2 + 3}">${dir === "up" ? "▲" : "▼"}</text>` : "") +
       `</g>`;
