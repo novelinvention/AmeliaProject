@@ -19,7 +19,7 @@ Everything runs on your own computer. Nothing leaves your computer except the up
 
 | Campaign | Story |
 |---|---|
-| <div align="center"><img src="docs/covers/lasso_gold.jpg" alt="Cover of Lasso" width="160"><br><strong>Lasso</strong></div> | Science fiction, and **the first book ever tested with the engine**. Captain Greg Daniels is a few contracts from selling his charter and going home to his family, and his mining ship DSM Boone has just reached an asteroid it has to capture. From *Lasso*, Deep Space Mining Book One, by **Mike Coville**, used with the author's permission: [mikecoville.com](https://mikecoville.com/)<br><br>▶ **[Watch a sample](https://youtu.be/lm1YUGoH4kU)** (about 10 minutes) |
+| <div align="center"><img src="docs/covers/lasso_gold.jpg" alt="Cover of Lasso" width="160"><br><strong>Lasso</strong></div> | Science fiction, and **the first book ever tested with the engine**. Captain Greg Daniels is a few contracts from selling his charter and going home to his family, and his mining ship DSM Boone has just reached an asteroid it has to capture. From *Lasso*, Deep Space Mining Book One, by **Mike Coville**, used with the author's permission: [mikecoville.com](https://mikecoville.com/)<br><br>▶ **[Watch a sample](https://youtu.be/lm1YUGoH4kU)** (about 10 minutes)<br>▶ **[Watch it played in Spanish](https://youtu.be/EwRTT7Q3Z-Q)** (about 2 minutes) |
 | <div align="center"><img src="docs/covers/electron_emissary.jpg" alt="Cover of The Electron Emissary" width="160"><br><strong>The Electron Emissary</strong></div> | Original science fiction: a suit engineer on the Moon, a meteor shower, and something old under the high plateau<br><br>▶ **[Watch the demo video](https://youtu.be/QUAEw2UO2oM)** (about 7 minutes) |
 | <div align="center"><img src="docs/covers/road_of_yellow_brick.jpg" alt="Cover of The Road of Yellow Brick" width="160"><br><strong>The Road of Yellow Brick</strong></div> | Children's fantasy, from L. Frank Baum's *The Wonderful Wizard of Oz* (1900)<br><br>▶ **[Watch a sample](https://youtu.be/vq-gBiEtw24)** (about 2 minutes) |
 | <div align="center"><img src="docs/covers/wind_in_the_willows.jpg" alt="Cover of The Wind in the Willows" width="160"><br><strong>The Wind in the Willows</strong></div> | Children's story, from Kenneth Grahame's book (1908)<br><br>▶ **[Watch a sample](https://youtu.be/ZYQZ0VVw7MA)** (about 2 minutes) |
@@ -120,6 +120,8 @@ German, Italian, Portuguese, Japanese, Chinese (Simplified), Korean or Russian. 
 **Available to download now:** Spanish, French, German, Italian, Portuguese, Japanese, Chinese (Simplified), Korean and
 Russian. Setup installs English only, and the others appear in the game's menus once you have downloaded them:
 **[how to add other languages](docs/LANGUAGES.md)**.
+
+▶ **[Watch Lasso played in Spanish](https://youtu.be/EwRTT7Q3Z-Q)** (about 2 minutes)
 
 Tick the box to verify the English, and each turn gets a link showing what the game understood and what the narrator
 said before translation. Choose the languages before you start, as they can't be changed afterwards. Menus and buttons
