@@ -368,7 +368,7 @@ Open `config.yaml` in the project folder. The ones you are likely to want:
 | `ollama.temperature` | How creative the narration is. 0 is the most steady. |
 | `tts.enabled`, `tts.default_voice` | Voice on or off, and the starting voice. |
 
-Restart the game after you change `config.yaml`. The **Model** button in the top bar changes the narrator for the
+Restart the game after you change `config.yaml`. **Model**, in the **☰** menu at the top, changes the narrator for the
 current session only. It goes back to `config.yaml` at the next restart.
 
 ---

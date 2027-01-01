@@ -79,20 +79,29 @@ cd AmeliaProject
 In the game, choose a campaign in the campaign list (the PIN, if asked, is `0000`), create your character
 (or play as the story's own hero) and play.
 
-Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games and start over.
+**Starting over:** in the game, open **Campaigns** and press **⟲** beside an adventure to restart it (your characters are
+kept), or **✕** to delete that saved game. To erase every saved game at once, run `./reset_game.sh` / `Reset_Game.bat`.
+
+Setup options:
 `./setup.sh --importer` / `Setup.bat importer` add the libraries for the book importer. `./setup.sh --art` / `Setup.bat art` also set up picture generation (NVIDIA card). `./setup.sh --no-voices` skips the voices.
-To play in another language, see [how to add other languages](docs/LANGUAGES.md).
+To play in another language, pick it under **Language** in the **Campaigns** window. A language appears there once its
+voices are downloaded, which takes one command: see [how to add other languages](docs/LANGUAGES.md).
 
 ## Tips
 
 - The first reply after starting is slow while the model loads; later ones are faster.
-- If the page says it cannot reach the narrator, make sure Ollama is running and that Setup finished the model download.
-- To use a different narrator model, edit `ollama.model` in `config.yaml` (and `ollama pull` it first).
+- If something is not working, open **Campaigns** and press **🔧 Check installation**. It finds what did not install or load.
+- If the page says it cannot reach the narrator, make sure Ollama is running. If the narrator model is missing, the page
+  offers to download it (**Pull Now**).
+- **The easiest way to change the narrator model is in the game:** open the **☰** menu, choose **Model:** followed by the current model's name (PIN `0000`
+  unless you changed it), pick a model and press **Switch**. No restart is needed. It lists the models you have already
+  downloaded (`ollama pull <name>` adds one), changes it for every player, and lasts until the game is restarted. To make
+  a model the default, edit `ollama.model` in `config.yaml`.
 - The slider **"How far may the story leave the book?"** on the new-game screen sets how closely the narrator sticks to the
   campaign, from *Match the book* to *Wild*. It also decides how much you roll: only for physical risk at *Match the book*,
   for searching and dealing with people too at *Faithful*, and for anything with a check above that.
 - When you play a story's own character, the narrator's voice matches them (Alba or Northern English Male). Pick another
-  from the menu and it is remembered for that character.
+  under **☰**, then **Voice**, and it is remembered for that character.
 - Logs for bug reports are in the `logs` folder (`dnd.log`).
 
 ## What is in here
@@ -106,7 +115,8 @@ To play in another language, see [how to add other languages](docs/LANGUAGES.md)
 | `.claude/skills/` | The Claude skill used to hand-author a campaign from a book (`CLAUDE_IMPORT.md`) |
 | `USER_GUIDE.md` | How to play and how the screens work |
 
-Make your own campaign: in the game, **Campaigns, then "Create your own campaign"** opens a story workshop. Import one from a book you own with Claude Code: follow the [illustrated guide](docs/import_guide/README.md). For the built-in importer see `USER_GUIDE.md`.
+Make your own campaign: in the game, **Campaigns, then "Create your own campaign"** opens a story workshop. Import one from a book you own with Claude Code: follow the [illustrated guide](docs/import_guide/README.md). For the built-in importer, open **Campaigns** and choose
+**Import a new adventure →** (run `Setup.bat importer` / `./setup.sh --importer` first; see `USER_GUIDE.md`).
 
 ## To educators and teachers
 
@@ -117,7 +127,7 @@ they take part in it, and have to understand what is happening to decide what to
 
 - Set "How far may the story leave the book?" to *Match the book* to keep the narrator close to the source.
 - Have students read the original first, then play it and discuss what matched and what differed.
-- "Friendly check-ins", made for younger players, has the narrator encourage students who sound frustrated or unsure.
+- Tick **Friendly check-ins** on the new-game screen. Made for younger players, it has the narrator encourage students who sound frustrated or unsure.
 
 **Language study**
 
