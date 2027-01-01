@@ -6,5 +6,10 @@ or add anything that is not in the original.
 Keep any character or place names exactly as spelled in the English text
 -- do not translate, transliterate, or alter proper nouns.
 
-Respond with ONLY the translated text -- no preamble, no quotation marks,
-no explanation, nothing but the translation itself.
+Every line that is in quotation marks in the English must be in straight
+double quotation marks (") in your translation: one pair for each pair, in
+the same order, whatever the usual punctuation of {target_lang}. Do not add
+quotation marks anywhere else.
+
+Respond with ONLY the translated text -- no preamble, no quotation marks around the
+whole reply, no explanation, nothing but the translation itself.

@@ -188,15 +188,18 @@ class VoiceCast:
     def _pick_locked(self, campaign_id: int, key: str, narrator_voice: str,
                       npc: dict | None, pronoun: str | None) -> str:
         cache = self._by_campaign.setdefault(campaign_id, {})
-        if key in cache:
+        nlang = narrator_voice[0]
+        foreign = nlang not in ("a", "b")     # "a" and "b" are the US and UK English voices
+        if key in cache and not (foreign and cache[key][0] != nlang):
             return cache[key]
 
         all_ids = list(self._voice_ids() or [])
         if not all_ids:
             return narrator_voice
-        nlang = narrator_voice[0]
         pool = [v for v in all_ids if v[0] == nlang and v != narrator_voice]
         if not pool:  # narrator's language has only this one voice
+            if foreign:
+                return narrator_voice   # only a voice that is fluent in the language may read it
             pool = [v for v in all_ids if v[0] in ("a", "b") and v != narrator_voice] or all_ids
 
         gender = guess_gender(npc, pronoun=pronoun)

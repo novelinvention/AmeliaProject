@@ -1009,8 +1009,10 @@ async def combat_action(
                     # whole extra stretch (same gap process_action had
                     # before its own "translating" status was added).
                     yield f"data: {json.dumps({'status': 'translating'})}\n\n"
-                    from app.agents.translation import translate_from_english
-                    display_text = await translate_from_english(full_response, lang.output, llm)
+                    from app.core.translated_speech import translate_narration
+                    display_text, _ = await translate_narration(
+                        full_response, lang.output, llm, campaign_id=campaign_id,
+                        location_id=character.current_location)
                     if lang.debug_translation:
                         # Raw SSE line, not routed through _emit -- this is
                         # a structured signal for the acting player only,

@@ -12,12 +12,14 @@
 # "female"/"male" in its own speaker map, and is treated as narrator-eligible
 # in app/core/tts_piper.py -- see _BANK_NARRATOR_VOICES there.
 #
-# Non-English voices additionally need the `unicode_rbnf` package for zh_CN
+# Chinese also needs the `unicode_rbnf` package and Japanese `pyopenjtalk-plus`
 # (see requirements.txt) -- everything else here works with piper-tts alone.
 set -u
 cd "$(dirname "$0")/.."
 D=data/tts/piper
-BASE=https://huggingface.co/rhasspy/piper-voices/resolve/main
+BASE=https://huggingface.co/rhasspy/piper-voices/resolve
+# The Chinese voice retrained upstream on 2026-12-28 needs the much larger g2pW add-on: take the one before it.
+ZH_REV=6992629d6fdfcf57cbf19cae34e747a532a390f6
 mkdir -p "$D"
 
 dl() {  # $1 = voice key, e.g. es_ES-davefx-medium
@@ -26,7 +28,8 @@ dl() {  # $1 = voice key, e.g. es_ES-davefx-medium
   for ext in onnx onnx.json; do
     f="$D/$key.$ext"
     if [ -s "$f" ]; then echo "have $key.$ext"; continue; fi
-    url="$BASE/$family/$lang/$name/$qual/$key.$ext"
+    rev=main; [ "$key" = zh_CN-huayan-medium ] && rev=$ZH_REV
+    url="$BASE/$rev/$family/$lang/$name/$qual/$key.$ext"
     if curl -sL --fail -o "$f" "$url"; then
       echo "ok   $key.$ext"
     else
@@ -64,9 +67,9 @@ en_US-l2arctic-medium en_GB-aru-medium en_GB-semaine-medium
 # that exists upstream in rhasspy/piper-voices (Portuguese has no female
 # voice at all; Korean and Japanese have only one/two voices, period).
 NON_ENGLISH="
-es_ES-davefx-medium es_ES-carlfm-x_low es_AR-daniela-high
+es_ES-davefx-medium es_ES-carlfm-medium es_AR-daniela-high
 es_MX-ald-medium es_MX-claude-high
-fr_FR-siwis-medium fr_FR-tom-medium fr_FR-gilles-low
+fr_FR-siwis-medium fr_FR-tom-medium fr_FR-gilles-medium
 de_DE-thorsten-medium de_DE-kerstin-low de_DE-karlsson-low de_DE-ramona-low
 it_IT-paola-medium it_IT-riccardo-x_low it_IT-serena-medium
 pt_BR-faber-medium pt_BR-cadu-medium pt_BR-jeff-medium
@@ -75,7 +78,7 @@ ko_KR-kss-medium
 ru_RU-irina-medium ru_RU-denis-medium ru_RU-dmitri-medium ru_RU-ruslan-medium
 "
 NON_ENGLISH_BANKS="
-ja_JA-hi_fi_captain-medium
+ja_JP-hi_fi_captain-medium
 "
 
 for k in $NAMED; do dl "$k"; done

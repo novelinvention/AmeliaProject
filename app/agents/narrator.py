@@ -4358,8 +4358,10 @@ class NarratorAgent:
                 forced_speakers = {**forced_speakers, **script_forced}
             if lang.translate_output:
                 yield ("status", "translating")
-                from app.agents.translation import translate_from_english
-                display_text = await translate_from_english(display_text, lang.output, self.llm)
+                from app.core.translated_speech import translate_narration
+                display_text, forced_speakers = await translate_narration(
+                    display_text, lang.output, self.llm, campaign_id=campaign_id,
+                    location_id=character.current_location, forced=forced_speakers)
                 if lang.debug_translation:
                     yield ("debug_translation", {"narrated_english": full_response})
             # Repair any dialogue quote the model opened and never closed,
@@ -5601,8 +5603,10 @@ class NarratorAgent:
             lang = await get_campaign_language(db, campaign_id)
         if lang.translate_output:
             yield ("status", "translating")
-            from app.agents.translation import translate_from_english
-            display_text = await translate_from_english(full_response, lang.output, self.llm)
+            from app.core.translated_speech import translate_narration
+            display_text, _ = await translate_narration(
+                full_response, lang.output, self.llm, campaign_id=campaign_id,
+                location_id=character.current_location)
             if lang.debug_translation:
                 # No player-typed input on this button-triggered path, so
                 # unlike process_action's debug event there is no

@@ -68,7 +68,7 @@ importer needs. `./setup.sh --no-voices` skips the voices.
 | Option | What it does |
 |---|---|
 | **How far may the story leave the book?** | A slider from *Match the book* to *Wild*. Left: the narrator sticks to the story. Right: it improvises more. |
-| **You type in / Narrator responds in** | Play in another language. English, Spanish, French, German, Italian, Portuguese, Japanese, Chinese, Korean and Russian. You cannot change this after the game starts. |
+| **You type in / Narrator responds in** | Play in another language. English, Spanish, French, German, Italian, Portuguese, Japanese, Chinese, Korean and Russian. A language is listed once its voices are installed ([how](docs/LANGUAGES.md)). You cannot change this after the game starts. |
 | **Narrator style: friendly check-ins** | The narrator asks how you are feeling, and cheers you on. Made for younger players. Fixed once the game starts. |
 | **Start in a trading post** | Begin in a shop where you can buy supplies. Turn it off to begin in the story's first scene. |
 | **Eliminate vehicle scenes / Prune sparse locations** | Make the map shorter by skipping rooms where nothing happens. |

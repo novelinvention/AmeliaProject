@@ -70,6 +70,7 @@ In the game, choose a campaign in the campaign list (the PIN, if asked, is `0000
 
 Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games and start over.
 `./setup.sh --importer` / `Setup.bat importer` add the libraries for the book importer. `./setup.sh --art` / `Setup.bat art` also set up picture generation (NVIDIA card). `./setup.sh --no-voices` skips the voices.
+To play in another language, see [how to add other languages](docs/LANGUAGES.md).
 
 ## Tips
 
@@ -95,6 +96,47 @@ Other useful commands: `./reset_game.sh` / `Reset_Game.bat` erase saved games an
 | `USER_GUIDE.md` | How to play and how the screens work |
 
 Make your own campaign: in the game, **Campaigns, then "Create your own campaign"** opens a story workshop. Import one from a book you own with Claude Code: follow the [illustrated guide](docs/import_guide/README.md). For the built-in importer see `USER_GUIDE.md`.
+
+## To educators and teachers
+
+This could be a useful tool for **reading comprehension** and **language study**. Students don't only read a story:
+they take part in it, and have to understand what is happening to decide what to do next, in their own words.
+
+**Reading comprehension**
+
+- Set "How far may the story leave the book?" to *Match the book* to keep the narrator close to the source.
+- Have students read the original first, then play it and discuss what matched and what differed.
+- "Friendly check-ins", made for younger players, has the narrator encourage students who sound frustrated or unsure.
+
+**Language study**
+
+You can choose the language you type in and the language the narrator replies in, separately: English, Spanish, French,
+German, Italian, Portuguese, Japanese, Chinese (Simplified), Korean or Russian. For example:
+
+- **Reading practice:** type in English and read the replies in the language you are learning.
+- **Writing practice:** type in the language you are learning and read the replies in English.
+- **Immersion:** use the new language for both.
+
+Setup installs English only. The other languages appear in the game's menus once they are installed:
+**[how to add other languages](docs/LANGUAGES.md)**.
+
+Characters keep their own voices in the new language, as far as it has enough of them (Chinese and Korean have only
+one). Tick the box to verify the English, and each turn gets a link showing what the game understood and what the narrator
+said before translation. Choose the languages before you start, as they can't be changed afterwards. Menus and buttons
+stay in English, and translated replies take longer.
+
+**It doesn't have to be a story**
+
+The source can be a historical account or many other kinds of document, as long as it has people, places and actions in
+readable text. The importer builds a narrative around them. *The Hunt for Black-beard*, for example, was adapted from a
+1724 history, with some invented scenes.
+
+**Before using it in class**
+
+An AI narrates and translates, so it can get facts or wording wrong, or add things that aren't in the source. Play
+through a campaign yourself first, and don't treat it as an authority. Importing your own documents still takes some
+work, and importing with Claude Code sends the document's text to Anthropic. Only use material you have the right to
+use.
 
 ## To authors
 

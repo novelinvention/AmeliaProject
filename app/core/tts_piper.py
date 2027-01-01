@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import importlib.util
 import io
 import json as _json
 import logging
@@ -137,6 +138,8 @@ _VOICES: dict[str, dict] = {
                             "gender": "male", "tone": "", "recommended": True},
     "es_ES-carlfm-x_low": {"label": "Carlfm (ES)", "language": "Spanish",
                            "gender": "male", "tone": "", "recommended": False},
+    "es_ES-carlfm-medium": {"label": "Carlfm (ES)", "language": "Spanish",
+                            "gender": "male", "tone": "", "recommended": False},
     "es_AR-daniela-high": {"label": "Daniela (AR)", "language": "Spanish",
                            "gender": "female", "tone": "", "recommended": False},
     "es_MX-ald-medium": {"label": "Ald (MX)", "language": "Spanish",
@@ -149,6 +152,8 @@ _VOICES: dict[str, dict] = {
                          "gender": "male", "tone": "", "recommended": False},
     "fr_FR-gilles-low": {"label": "Gilles (FR)", "language": "French",
                          "gender": "male", "tone": "", "recommended": False},
+    "fr_FR-gilles-medium": {"label": "Gilles (FR)", "language": "French",
+                            "gender": "male", "tone": "", "recommended": False},
     # fr_FR-mls_1840-low was tried and dropped: reproducibly synthesizes
     # some short phrases at 5x+ their expected duration (e.g. "Bonjour,
     # bienvenue." -> 10+ seconds) -- a real instability in this specific
@@ -215,6 +220,10 @@ _VOICES: dict[str, dict] = {
 # left for _gender_of's existing pitch-probe to fill in, same as any other
 # bank speaker, rather than hardcoded here.
 _BANK_NARRATOR_VOICES: dict[str, dict] = {
+    "ja_JP-hi_fi_captain-medium#female": {
+        "label": "Hi-Fi Captain (JA, Female)", "language": "Japanese", "recommended": True},
+    "ja_JP-hi_fi_captain-medium#male": {
+        "label": "Hi-Fi Captain (JA, Male)", "language": "Japanese", "recommended": False},
     "ja_JA-hi_fi_captain-medium#female": {
         "label": "Hi-Fi Captain (JA, Female)", "language": "Japanese", "recommended": True},
     "ja_JA-hi_fi_captain-medium#male": {
@@ -236,6 +245,7 @@ _MULTI_BANKS: dict[str, dict] = {
     "en_GB-aru-medium":        {"language": "English (UK)"},   # 12
     "en_GB-semaine-medium":    {"language": "English (UK)"},   # 4
     "ja_JA-hi_fi_captain-medium": {"language": "Japanese"},    # 2 (female/male)
+    "ja_JP-hi_fi_captain-medium": {"language": "Japanese"},    # 2 (female/male)
 }
 _BANK_SEP = "#"
 
@@ -275,6 +285,14 @@ def _voice_meta(vid: str, gender: str | None = None) -> dict:
         "gender": gender or v.get("gender", "other"),
         "recommended": bool(v.get("recommended")),
     }
+
+
+#: Extra library a language family's voices need before they can speak (piper-tts alone covers the rest).
+_FAMILY_NEEDS = {"zh": "unicode_rbnf", "ja": "pyopenjtalk"}
+
+#: Voice files no longer published upstream under these names (checked 2026-12-31). Copies already on disk still play;
+#: the downloaders fetch their replacements, listed above.
+_RETIRED_VOICE_FILES = {"es_ES-carlfm-x_low", "fr_FR-gilles-low", "ja_JA-hi_fi_captain-medium"}
 
 
 class PiperTTSEngine:
@@ -354,9 +372,18 @@ class PiperTTSEngine:
         file and speaker actually exist. This is the UI picker's list and
         the narrator-voice pool -- deliberately NOT the big multi-speaker
         cast (see `_cast_ids`)."""
-        ids = [v for v in _VOICES if self._voice_file(v).is_file()]
-        ids += [v for v in _BANK_NARRATOR_VOICES if self._voice_exists(v)]
+        ids = [v for v in _VOICES if self._installed(v)]
+        ids += [v for v in _BANK_NARRATOR_VOICES if self._installed(v) and self._voice_exists(v)]
         return ids
+
+    def _installed(self, vid: str) -> bool:
+        """Can this voice speak: its model and settings files are both there and not empty, and so is any extra
+        library its language needs. The campaign screen offers a language only when one of its voices passes."""
+        model = self._voice_file(vid)
+        needs = _FAMILY_NEEDS.get(_lang_family(vid))
+        if needs and importlib.util.find_spec(needs) is None:
+            return False
+        return all(f.is_file() and f.stat().st_size > 0 for f in (model, Path(f"{model}.json")))
 
     def _present_banks(self) -> list[str]:
         return [b for b in _MULTI_BANKS if (self.voices_dir / f"{b}.onnx").is_file()]
@@ -784,12 +811,16 @@ class PiperTTSEngine:
         self._load_persisted_cast(campaign_id)
         cache = self._cast_cache.setdefault(campaign_id, {})
         said = guess_gender(npc)
+        nlang = _lang_family(narrator_voice)
+        foreign = nlang != "en" and (narrator_voice in _VOICES or narrator_voice in _BANK_NARRATOR_VOICES)
 
         def remembered() -> str | None:
             # A saved voice of the wrong sex (picked before the profile could be read right) is not kept.
             voice = cache.get(key)
             if not voice or not self._voice_exists(voice):
                 return None
+            if foreign and _lang_family(voice) != nlang:
+                return None             # a saved voice that cannot read this language
             bank, spk = _bank_and_speaker(voice)
             if spk is not None and spk not in self._gender_maps.get(bank, {}):
                 return voice            # bank not probed yet: _gender_of would only be guessing "male"
@@ -822,14 +853,14 @@ class PiperTTSEngine:
             # Keep an NPC's voice in the SAME language as the narrator --
             # with non-English voices now sharing one pool with English,
             # nothing else stops a German narrator from handing a Spanish-
-            # or English-sounding voice to an NPC. Same fallback shape as
-            # Kokoro's VoiceCast._pick_locked: if the narrator's own
-            # language has nothing else, fall back to English, then to the
-            # full pool as a last resort.
-            nlang = _lang_family(narrator_voice)
+            # or English-sounding voice to an NPC. A non-English language with no
+            # other voice shares the narrator's: an English voice cannot read it
+            # (Chinese comes out as "Chinese letter" over and over).
             ids = [v for v in all_ids if _lang_family(v) == nlang]
             if not ids:
-                ids = [v for v in all_ids if _lang_family(v) == "en"] or all_ids
+                if foreign:
+                    return narrator_voice
+                ids = all_ids
             gender = guess_gender(npc, pronoun=pronoun)
             gendered = [v for v in ids if self._gender_of(v) == gender] or ids
             tone = guess_tone(npc) or ""

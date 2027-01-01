@@ -343,7 +343,7 @@ _HONORIFICS = re.compile(
     r"sergeant|castellan|father|mother|brother|sister|saint|dr|doctor)\b",
     re.IGNORECASE,
 )
-_HAS_ALNUM = re.compile(r"[A-Za-z0-9]")
+_HAS_ALNUM = re.compile(r"[^\W_]")     # any alphabet: translated lines are speakable too
 _HAS_LETTER = re.compile(r"[^\W\d_]")
 
 

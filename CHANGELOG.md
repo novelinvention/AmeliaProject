@@ -1,5 +1,18 @@
 # Change log
 
+## 0.0.11 technology preview (2026-12-31)
+
+- The language menus now list only English and the languages you have installed.
+- New: [how to add other languages](docs/LANGUAGES.md), with one command for Windows and Linux.
+- Fixed: the Spanish, French and Japanese voice downloads had stopped working because the voices moved. Chinese is
+  fetched in the version the game can speak, and Japanese now installs the library it needs.
+- Characters now keep their own voices in translated games. Before, their lines were usually read by the narrator.
+- Only voices made for the chosen language are used. Where there are too few (Chinese and Korean have one), characters
+  share them rather than borrowing an English voice.
+- Fixed: lines in Russian, Japanese, Chinese and Korean could be passed over by the code that splits speech into voices.
+- A game in another language now starts with a note on its limits: translation, speed and voices.
+- A note for educators and teachers in the README.
+
 ## 0.0.10 technology preview (2026-12-29)
 
 - Web searches are now off unless you turn on **Allow web searches** in the Campaigns menu.

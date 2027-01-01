@@ -4771,7 +4771,25 @@ let _campaignsPin = null;      // for the campaign builder, opened from inside t
 async function openCampaignModal() {
   const modal = $("campaign-modal");
   modal.classList.remove("hidden");
-  await Promise.all([refreshCampaignList(), loadTemplateList(), loadWebSearchSetting()]);
+  await Promise.all([refreshCampaignList(), loadTemplateList(), loadWebSearchSetting(), loadLanguageChoices()]);
+}
+
+// The language menus offer English, plus each language the server has a read-aloud voice installed for
+// (docs/LANGUAGES.md). Asked again every time the screen opens, so newly installed voices show without a restart.
+let _allLanguageOptions = null;
+
+async function loadLanguageChoices() {
+  const selects = ["new-campaign-input-language", "new-campaign-output-language"].map($);
+  _allLanguageOptions ||= [...selects[0].options].map(o => [o.value, o.textContent]);
+  let voices = [];
+  try { voices = (await get("/api/tts/voices")).voices || []; } catch { /* English only */ }
+  const installed = (code) => code === "en" || voices.some(v => v.lang_code === code || v.lang_code.startsWith(code + "-"));
+  const offered = _allLanguageOptions.filter(([code]) => installed(code));
+  for (const sel of selects) {
+    const chosen = sel.value;
+    sel.replaceChildren(...offered.map(([code, name]) => new Option(name, code)));
+    sel.value = offered.some(([code]) => code === chosen) ? chosen : "en";
+  }
 }
 
 // The master switch for web lookups; off unless the player turns it on.
@@ -5049,6 +5067,25 @@ async function _warmTranslationIfNeeded() {
   } catch { /* best-effort -- the first real translation call just pays the load cost instead */ }
   div.classList.remove("cursor-blink");
   div.textContent = "Translation system ready.";
+  _addLanguageNotice();
+}
+
+// Said at the start of a game in another language, so players know what to expect (docs/LANGUAGES.md).
+function _addLanguageNotice() {
+  const out = state.campaignLanguage.output;
+  const names = { es: "Spanish", fr: "French", de: "German", it: "Italian", pt: "Portuguese", ja: "Japanese",
+                  zh: "Chinese", ko: "Korean", ru: "Russian" };
+  const lines = ["Playing in another language: the game translates on your computer, so it can make mistakes and "
+    + "replies take longer. Menus and buttons stay in English."];
+  if (names[out]) {
+    const voices = tts.voices.filter(v => v.lang_code === out || v.lang_code.startsWith(out + "-"));
+    if (voices.length === 1) {
+      lines.push(`There is only one ${names[out]} voice, so every character sounds like the narrator.`);
+    } else if (voices.length > 1 && voices.length < 4) {
+      lines.push(`There are only ${voices.length} ${names[out]} voices, so some characters will share one.`);
+    }
+  }
+  addSystem(lines.join(" "));
 }
 
 async function createCampaign() {
