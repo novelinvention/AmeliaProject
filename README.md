@@ -121,10 +121,27 @@ German, Italian, Portuguese, Japanese, Chinese (Simplified), Korean or Russian. 
 Russian. Setup installs English only, and the others appear in the game's menus once you have downloaded them:
 **[how to add other languages](docs/LANGUAGES.md)**.
 
-Characters keep their own voices in the new language, as far as it has enough of them (Chinese and Korean have only
-one). Tick the box to verify the English, and each turn gets a link showing what the game understood and what the narrator
+Tick the box to verify the English, and each turn gets a link showing what the game understood and what the narrator
 said before translation. Choose the languages before you start, as they can't be changed afterwards. Menus and buttons
 stay in English, and translated replies take longer.
+
+**How many character voices each language has**
+
+A story can have any number of characters. The table shows how many can sound different: one voice narrates, and once
+the others are used up, characters share them.
+
+| Language | Voices (female, male) | Character voices besides the narrator |
+|---|---|---|
+| English (installed by setup) | 10 (5, 5) | 9 |
+| Spanish | 5 (3, 2) | 4 |
+| German | 4 (2, 2) | 3 |
+| Russian | 4 (2, 2) | 3 |
+| French | 3 (1, 2) | 2 |
+| Italian | 3 (2, 1) | 2 |
+| Portuguese | 3 (all male) | 2 |
+| Japanese | 2 (1, 1) | 1 |
+| Chinese (Simplified) | 1 (female) | none: everyone sounds like the narrator |
+| Korean | 1 (female) | none: everyone sounds like the narrator |
 
 **It doesn't have to be a story**
 

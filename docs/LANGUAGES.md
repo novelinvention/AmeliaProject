@@ -51,6 +51,24 @@ The two are separate, so you can for instance type in English and read Spanish. 
 campaign; they cannot be changed afterwards. If the game was already running, close the campaign screen and open it
 again to see a newly installed language.
 
+## How many characters sound different
+
+A story can have any number of characters. The table shows how many can sound different: one voice narrates, and once
+the others are used up, characters share them.
+
+| Language | Voices (female, male) | Character voices besides the narrator |
+|---|---|---|
+| English (installed by setup) | 10 (5, 5) | 9 |
+| Spanish | 5 (3, 2) | 4 |
+| German | 4 (2, 2) | 3 |
+| Russian | 4 (2, 2) | 3 |
+| French | 3 (1, 2) | 2 |
+| Italian | 3 (2, 1) | 2 |
+| Portuguese | 3 (all male) | 2 |
+| Japanese | 2 (1, 1) | 1 |
+| Chinese (Simplified) | 1 (female) | none: everyone sounds like the narrator |
+| Korean | 1 (female) | none: everyone sounds like the narrator |
+
 ## Checking the translation
 
 Tick **Show a link to verify the English** under the language menus. Each turn then gets a link showing the English the
@@ -62,10 +80,9 @@ When you start a game in another language, a note at the top of the story tells 
 
 - The narrator model does the translating, on your computer. It can make mistakes, and replies take longer.
 - Menus and buttons stay in English. Names of people and places keep their English spelling.
-- **Characters keep their own voices, as far as the language has them.** Only voices for your chosen language are used.
-  Spanish, German and Russian have several; Japanese has two, so characters share; Chinese and Korean have one, so
-  everyone sounds like the narrator. Now and then, if the translation drops or splits a line of speech, the narrator
-  reads that passage.
+- **Characters keep their own voices, as far as the language has them** (see the table below). Only voices for your
+  chosen language are used. Now and then, if the translation drops or splits a line of speech, the narrator reads that
+  passage.
 - Removing a language: delete its files from `data/tts/piper` (for Spanish, those starting `es_`).
 
 ## If a language does not appear
