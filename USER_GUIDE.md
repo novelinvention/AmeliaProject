@@ -217,6 +217,7 @@ Open the **NPCs** tab to see everyone in the story. People in your room are list
 
 - The **coloured circle** by each name shows how they feel about you. Green is friendly, yellow is neutral, red is
   hostile, and an empty circle means they have no opinion of you yet. **Click the circle** to see what changed their mood.
+  Other players have no circle: what they think of you is up to them.
 - **Click a person** to open their card. It shows their picture and what you know about them. The **Ask a question** box
   answers from what is known. It never tells you their secrets.
 

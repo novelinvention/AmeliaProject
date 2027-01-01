@@ -3072,8 +3072,8 @@ async function loadPartyInRoom() {
       here.forEach(c => {
         const chip = document.createElement("div");
         chip.className = "party-member-chip";
+        // No dot of any colour: what another player thinks of you is theirs to decide, and a green one reads as a mood.
         chip.innerHTML =
-          `<span class="pm-dot"></span>` +
           `<span class="pm-name">${esc(c.name)}</span>` +
           `<span class="pm-tag">PC</span>` +
           `<span class="pm-class">Lv${c.level} ${esc(c.character_class)}</span>`;
