@@ -27,7 +27,9 @@ def _engine(request: Request):
 @router.get("/status")
 async def status(request: Request):
     engine = _engine(request)
-    return {"available": bool(engine and engine.available)}
+    # https_port: where a browser on another computer must go to be given the microphone (app/core/tls.py).
+    return {"available": bool(engine and engine.available),
+            "https_port": getattr(request.app.state, "https_port", None)}
 
 
 async def _names_in_view(db, campaign_id: int, character_id: int) -> list[str]:

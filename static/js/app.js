@@ -7,6 +7,13 @@
 // login/auth system in this app, so this is the only identity we have.
 function _getOrCreateClientId() {
   const KEY = "dnd_client_id";
+  // Moving to the https address (initStt) is a new origin with empty storage: the link carries who we are, so the
+  // player keeps their character. It travels after "#", which is never sent to the server.
+  const carried = window.isSecureContext && /^#client=([\w-]{8,64})$/.exec(location.hash);
+  if (carried) {
+    localStorage.setItem(KEY, carried[1]);
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   let id = localStorage.getItem(KEY);
   if (!id) {
     id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -8759,10 +8766,31 @@ let _sttRecorder = null;
 
 async function initStt() {
   const btn = $("mic-btn");
-  if (!btn || !window.isSecureContext || !navigator.mediaDevices || !window.MediaRecorder) return;
-  try { if (!(await get("/api/stt/status")).available) return; } catch { return; }
+  if (!btn) return;
+  let status;
+  try { status = await get("/api/stt/status"); } catch { return; }
+  if (!status.available) return;
+  if (window.isSecureContext && navigator.mediaDevices && window.MediaRecorder) {
+    btn.onclick = () => (_sttRecorder ? _sttRecorder.stop() : _sttStart(btn));
+  } else if (!window.isSecureContext) {
+    // Another computer on plain http: say so, and take them to the address where it works.
+    btn.title = "Speak your action (switches to the secure address)";
+    btn.onclick = () => _sttGoSecure(status.https_port);
+  } else {
+    return;                          // this browser cannot record
+  }
   btn.classList.remove("hidden");
-  btn.onclick = () => (_sttRecorder ? _sttRecorder.stop() : _sttStart(btn));
+}
+
+function _sttGoSecure(port) {
+  if (!port) {
+    addSystem("The microphone needs a secure (https) address, and this game is not offering one. " +
+              "Use it on the computer running the game.");
+    return;
+  }
+  if (!confirm("The microphone only works on the game's secure (https) address. Your browser will warn you once " +
+               "about the game's own certificate: choose Advanced, then continue to the site.\n\nSwitch now?")) return;
+  location.href = `https://${location.hostname}:${port}/#client=${encodeURIComponent(state.clientId)}`;
 }
 
 function _sttIdle(btn) {

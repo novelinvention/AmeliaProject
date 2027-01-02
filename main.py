@@ -46,6 +46,7 @@ from app.api.campaign_builder import router as campaign_builder_router
 from app.api.powers import router as powers_router
 from app.core.tts import TTSEngine
 from app.core.stt import SpeechToText
+from app.core import tls
 from app.world.event_bus import CampaignEventBus
 
 
@@ -237,6 +238,11 @@ def create_app() -> FastAPI:
 
     asset_v = _asset_version()
 
+    @app.middleware("http")
+    async def _to_https(request: Request, call_next):
+        page = tls.hop_page(request)
+        return HTMLResponse(page, headers={"Cache-Control": "no-store"}) if page else await call_next(request)
+
     @app.get("/api/version")
     async def engine_version():
         """The engine's own version, e.g. {"version": <the VERSION file>, "stage": ..., "label": ...}."""
@@ -305,10 +311,12 @@ if __name__ == "__main__":
     import uvicorn
 
     cfg = get_config()
-    uvicorn.run(
-        "main:app",
-        host=cfg.host,
-        port=cfg.port,
-        reload=cfg.debug,
-        log_level="info",
-    )
+    # Open to the network: also serve https, which browsers require before they hand over the microphone.
+    if not (tls.wanted(cfg) and tls.serve(app, cfg)):
+        uvicorn.run(
+            "main:app",
+            host=cfg.host,
+            port=cfg.port,
+            reload=cfg.debug,
+            log_level="info",
+        )

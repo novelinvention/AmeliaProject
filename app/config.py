@@ -102,6 +102,8 @@ class Config:
     app_name: str = "Amelia Project"
     host: str = "127.0.0.1"
     port: int = 8000
+    #: Also serve https here when the game is open to the network (app/core/tls.py). 0 turns it off.
+    https_port: int = 8443
     debug: bool = False
     database_path: str = "data/dnd.db"
     campaigns_path: str = "campaigns"
@@ -283,6 +285,7 @@ def get_config() -> Config:
         host=app_raw.get("host", "127.0.0.1"),
         check_for_updates=bool(app_raw.get("check_for_updates", True)),
         port=app_raw.get("port", 8000),
+        https_port=int(app_raw.get("https_port", 8443) or 0),
         max_players=int(app_raw.get("max_players", 4)),
         debug=app_raw.get("debug", False),
         database_path=db_raw.get("path", "data/dnd.db"),

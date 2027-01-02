@@ -16,3 +16,5 @@ soundfile==0.14.0
 # Optional speech to text on the action line (CPU only; model fetched by tools/fetch_speech_model.py).
 faster-whisper==1.2.1
 av==17.1.0  # faster-whisper 1.2.1 cannot read recordings with av 19
+# The game's own https certificate, for the microphone on other computers (app/core/tls.py).
+cryptography>=42

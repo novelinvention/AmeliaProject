@@ -296,8 +296,10 @@ Because the narrator is a small model, it can still slip. If it contradicts some
 - **Voice** reads the narration aloud and lets you choose the voice. Different characters speak with different voices.
   This works offline.
 - **Speak** your action: click 🎤 beside the action line, talk, then click it again. The words appear on the line; fix
-  anything it misheard and press Enter. It works offline, on the computer running the game. Players joining over your
-  network do not get the button, because browsers only allow the microphone on that computer (or over `https`).
+  anything it misheard and press Enter. It works offline. Other computers on your network are moved to the game's
+  secure `https` address automatically, because browsers only allow the microphone there. The browser warns once about
+  the game's own certificate: choose **Advanced**, then continue. The host's firewall must allow port 8443 as well as
+  8000.
 - **Pictures.** Campaigns can include a cover, a picture for each room and a portrait for each person. Hover over the
   scene to see it. A campaign without pictures simply shows none.
 

@@ -1,9 +1,12 @@
 # Change log
 
-## Not yet released
+## 0.0.13 technology preview (2027-01-01)
 
 - Speak your action: a 🎤 button beside the action line turns what you say into text, on your computer. You read it and
-  press Enter. It works on the computer running the game, and needs a one-time model download.
+  press Enter. It needs a one-time model download.
+- A game open to your network also serves `https` on port 8443, and other computers are moved there from port 8000,
+  so the microphone works for them. The game makes its own certificate, which each browser asks you to accept once.
+  Allow port 8443 in the host's firewall.
 
 ## 0.0.12 technology preview (2027-01-01)
 

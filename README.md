@@ -16,7 +16,8 @@ Players in the same room see the same conversation and can fight side by side. E
 <img width="1600" alt="Two players in Lasso: the captain's screen on the left and a second player's screen on the right, each seeing what the other does" src="docs/multiplayer.jpg" />
 
 To turn it on, set `host: "0.0.0.0"` under `app:` in `config.yaml`, change `campaigns_pin`, and restart the game (allow it
-if your firewall asks). The others open `http://<your computer's address>:8000` in a browser. There is no login, so do this
+if your firewall asks). The others open `http://<your computer's address>:8000` in a browser, and are moved to the `https` address on port 8443 (allow that too).
+Their browser warns once about the game's own certificate: choose **Advanced**, then continue. There is no login, so do this
 only on a network you trust. More in [Playing together](USER_GUIDE.md#playing-together).
 
 **New in 0.0.6: [Import your own book, the illustrated step-by-step guide](docs/import_guide/README.md).** It uses
