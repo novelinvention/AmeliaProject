@@ -56,6 +56,10 @@ if [ "$WITH_VOICES" = 1 ]; then
   venv/bin/python tools/fetch_voices.py || true
 fi
 
+# 2c2. Speech to text (the microphone beside the action line)
+echo "Downloading the speech-to-text model (about 150 MB, once)..."
+venv/bin/python tools/fetch_speech_model.py || true
+
 # 2d. Picture generation (optional, its own environment)
 if [ "$WITH_ART" = 1 ]; then
   venv/bin/python tools/setup_art.py || echo "Picture generation was not set up. The rest of the game still works."

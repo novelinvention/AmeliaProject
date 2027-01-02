@@ -55,6 +55,10 @@ rem ---- 2c. Voices for "Read to me" (about 650 MB, one time) ----
 echo Downloading narration voices (about 650 MB, one time)...
 venv\Scripts\python.exe tools\fetch_voices.py
 
+rem ---- 2c2. Speech to text (the microphone beside the action line) ----
+echo Downloading the speech-to-text model (about 150 MB, one time)...
+venv\Scripts\python.exe tools\fetch_speech_model.py
+
 rem ---- 2d. Picture generation (optional, its own environment) ----
 if /i "%~1"=="art" (
   venv\Scripts\python.exe tools\setup_art.py

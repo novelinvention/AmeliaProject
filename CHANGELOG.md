@@ -1,5 +1,10 @@
 # Change log
 
+## Not yet released
+
+- Speak your action: a 🎤 button beside the action line turns what you say into text, on your computer. You read it and
+  press Enter. It works on the computer running the game, and needs a one-time model download.
+
 ## 0.0.12 technology preview (2027-01-01)
 
 - **New, and still in testing: play together.** Others on your local network can join your game (up to 4 players, 6 at

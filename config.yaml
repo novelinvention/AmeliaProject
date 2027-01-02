@@ -36,6 +36,11 @@ tts:                           # "Read to me": spoken narration, on your compute
   lead_silence_ms: 1000
   tail_silence_ms: 150
 
+stt:                           # microphone beside the action line: speech to text on your computer (CPU only).
+  enabled: true
+  model: "base"                # "small" hears better and is slower
+  threads: 4
+
 memory:
   max_context_events: 15
   embed_provider: builtin      # runs on the CPU, no extra server. Downloaded once into data/embedder.

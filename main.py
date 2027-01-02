@@ -39,11 +39,13 @@ from app.api.dev_jump import router as dev_jump_router
 from app.api.events import router as events_router
 from app.api.arch import router as arch_router
 from app.api.tts import router as tts_router
+from app.api.stt import router as stt_router
 from app.api.importer import router as importer_router
 from app.api.template_review import router as template_review_router
 from app.api.campaign_builder import router as campaign_builder_router
 from app.api.powers import router as powers_router
 from app.core.tts import TTSEngine
+from app.core.stt import SpeechToText
 from app.world.event_bus import CampaignEventBus
 
 
@@ -158,6 +160,9 @@ async def lifespan(app: FastAPI):
     else:
         tts_engine = TTSEngine(cfg.tts)
     app.state.tts = tts_engine
+
+    # Speech to text for the action line; the microphone appears only if its model is installed.
+    app.state.stt = SpeechToText(cfg.stt)
     if tts_engine.available:
         import asyncio as _asyncio
         _asyncio.get_running_loop().run_in_executor(None, tts_engine.warm)
@@ -283,6 +288,7 @@ def create_app() -> FastAPI:
         events_router,
         arch_router,
         tts_router,
+        stt_router,
         importer_router,
         template_review_router,
         campaign_builder_router,

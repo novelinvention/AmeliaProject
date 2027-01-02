@@ -67,6 +67,9 @@ https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), run in-process on the CP
 (`tools/fetch_voices.py`) into `data/tts/piper/`. Each voice keeps its own licence, listed on its model card at
 https://huggingface.co/rhasspy/piper-voices.
 
+Speech to text uses **faster-whisper** (https://github.com/SYSTRAN/faster-whisper, MIT) with OpenAI's Whisper model as
+converted by SYSTRAN (MIT), downloaded by Setup (`tools/fetch_speech_model.py`) into `data/stt/`.
+
 ## Your own campaigns
 
 The book importer makes campaigns from works you supply. Import only works you have the right to use. A campaign made

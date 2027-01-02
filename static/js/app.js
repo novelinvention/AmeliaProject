@@ -8751,6 +8751,81 @@ function esc(str) {
   return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
 
+// ── Speech to text ───────────────────────────────────────────────────────────
+// Click, speak, click again: the words are added to the action line. Nothing is sent until the player presses Enter.
+// Browsers give the microphone only to localhost or https, so the button stays hidden for other computers on http.
+const _STT_MAX_MS = 60000;
+let _sttRecorder = null;
+
+async function initStt() {
+  const btn = $("mic-btn");
+  if (!btn || !window.isSecureContext || !navigator.mediaDevices || !window.MediaRecorder) return;
+  try { if (!(await get("/api/stt/status")).available) return; } catch { return; }
+  btn.classList.remove("hidden");
+  btn.onclick = () => (_sttRecorder ? _sttRecorder.stop() : _sttStart(btn));
+}
+
+function _sttIdle(btn) {
+  btn.disabled = false;
+  btn.textContent = "🎤";
+  btn.classList.remove("recording");
+  btn.setAttribute("aria-pressed", "false");
+}
+
+async function _sttStart(btn) {
+  if (!state.campaign || btn.disabled) return;
+  btn.disabled = true;               // until the browser hands over the microphone
+  ttsStop();                         // or it records the narrator
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    _sttIdle(btn);
+    addSystem("The microphone is not available. Allow it for this page in your browser.");
+    return;
+  }
+  const parts = [];
+  const rec = new MediaRecorder(stream);
+  const limit = setTimeout(() => rec.state === "recording" && rec.stop(), _STT_MAX_MS);
+  rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  rec.onstop = async () => {
+    clearTimeout(limit);
+    stream.getTracks().forEach(t => t.stop());
+    _sttRecorder = null;
+    btn.disabled = true;
+    btn.classList.remove("recording");
+    btn.textContent = "…";
+    try {
+      await _sttSend(new Blob(parts, { type: rec.mimeType }));
+    } catch (err) {
+      addSystem(`Speech to text: ${err.message}`);
+    } finally {
+      _sttIdle(btn);
+    }
+  };
+  _sttRecorder = rec;
+  rec.start();
+  btn.disabled = false;
+  btn.textContent = "⏹";
+  btn.classList.add("recording");
+  btn.setAttribute("aria-pressed", "true");
+}
+
+async function _sttSend(blob) {
+  const form = new FormData();
+  form.append("audio", blob, "speech");
+  const cid = (state.character && state.character.id) || 0;
+  const r = await fetch(`/api/stt/transcribe?campaign_id=${state.campaign.id}&character_id=${cid}`,
+                        { method: "POST", body: form });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || r.statusText);
+  if (!data.text) { addSystem("I did not hear any words."); return; }
+  const input = $("action-input");
+  input.value = (input.value.trim() + " " + data.text).trim();
+  input.dispatchEvent(new Event("input"));
+  input.focus();
+}
+
 // ── Keyboard shortcuts ────────────────────────────────────────────────────────
 function initKeyboard() {
   const input = $("action-input");
@@ -8846,6 +8921,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await checkOllama();
   setInterval(checkOllama, 30_000);
   initTts();
+  initStt();
 
   document.querySelectorAll(".dice-btn[data-dice]").forEach(btn => {
     btn.addEventListener("click", () => rollDice(btn.dataset.dice));

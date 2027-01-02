@@ -89,6 +89,15 @@ class TTSConfig:
 
 
 @dataclass
+class STTConfig:
+    """Speech to text for the action line (app/core/stt.py). CPU only; off by itself when the model is absent."""
+    enabled: bool = True
+    model: str = "base"
+    models_dir: str = "data/stt"
+    threads: int = 4
+
+
+@dataclass
 class Config:
     app_name: str = "Amelia Project"
     host: str = "127.0.0.1"
@@ -110,6 +119,7 @@ class Config:
     max_players: int = 4
     ollama: OllamaConfig = field(default_factory=OllamaConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
+    stt: STTConfig = field(default_factory=STTConfig)
     # Post-generation safety nets built specifically around qwen2.5:7b's
     # observed unreliability (repeating itself verbatim, narrating a
     # location the character isn't in). A stronger model may not need
@@ -260,6 +270,14 @@ def get_config() -> Config:
         autoread_default=bool(tts_raw.get("autoread_default", tts_defaults.autoread_default)),
     )
 
+    stt_raw = raw.get("stt", {}) or {}
+    stt = STTConfig(
+        enabled=bool(stt_raw.get("enabled", True)),
+        model=str(stt_raw.get("model", "base")),
+        models_dir=str(stt_raw.get("models_dir", "data/stt")),
+        threads=int(stt_raw.get("threads", 4)),
+    )
+
     return Config(
         app_name=app_raw.get("name", "Amelia Project"),
         host=app_raw.get("host", "127.0.0.1"),
@@ -277,6 +295,7 @@ def get_config() -> Config:
         summary_interval=memory_raw.get("summary_interval", 10),
         ollama=ollama,
         tts=tts,
+        stt=stt,
         enable_repeat_guard=narration_raw.get("enable_repeat_guard", True),
         enable_drift_guard=narration_raw.get("enable_drift_guard", True),
         enable_dice_guard=narration_raw.get("enable_dice_guard", True),

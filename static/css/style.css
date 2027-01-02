@@ -878,6 +878,17 @@ html, body {
   white-space: nowrap;
 }
 #send-btn { padding: 0 18px; }
+#mic-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  cursor: pointer;
+}
+#mic-btn.hidden { display: none; }
+#mic-btn.recording { border-color: var(--red); background: rgba(201, 76, 76, 0.2); }
+#mic-btn:disabled { opacity: 0.5; cursor: wait; }
 #action-input {
   flex: 1;
   background: var(--bg-input);
