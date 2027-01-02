@@ -6,6 +6,8 @@ stories you play.  **It allows you to import PDF stories and play them.** A camp
 The engine handles the rules, remembers what happened, and has an AI narrate the scenes. You type what your character does, 
 in your own words, and the story responds.
 
+**IMPORTANT NOTE ->** [To educators and teachers](#to-educators-and-teachers) · [To authors](#to-authors)
+
 **New in 0.0.12: play together (new functionality, still in testing).** Others on your local network can join your game,
 each on their own computer. In a story the first player is the main character and the others make characters of their own.
 Players in the same room see the same conversation and can fight side by side. Expect rough edges, and please
