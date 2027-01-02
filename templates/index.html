@@ -249,6 +249,14 @@
           </div>
         </div>
 
+        <!-- Microphone: which one, and how loud it hears you (shown while recording, or from the ▾ button) -->
+        <div id="mic-panel" class="hidden">
+          <label for="mic-select">Microphone</label>
+          <select id="mic-select"></select>
+          <div id="mic-level" title="How loud the microphone hears you"><div id="mic-level-fill"></div></div>
+          <label id="mic-handsfree-label"><input type="checkbox" id="mic-handsfree" disabled> Hands-free</label>
+        </div>
+
         <!-- Action input -->
         <div class="action-row">
           <textarea
@@ -261,6 +269,7 @@
           <button id="hint-btn" title="Ask the Narrator for a hint">💡 Hint</button>
           <button id="action-rest-btn" class="hidden" title="Take a long rest to recover all HP (out of combat only)" onclick="requestLongRest()">🌙 Rest</button>
           <button id="mic-btn" class="hidden" type="button" title="Speak your action" aria-label="Speak your action" aria-pressed="false">🎤</button>
+          <button id="mic-pick-btn" class="hidden" type="button" title="Choose a microphone" aria-label="Choose a microphone" aria-expanded="false">▾</button>
           <button id="send-btn">Send</button>
         </div>
       </div>

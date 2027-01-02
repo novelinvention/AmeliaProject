@@ -889,6 +889,29 @@ html, body {
 #mic-btn.hidden { display: none; }
 #mic-btn.recording { border-color: var(--red); background: rgba(201, 76, 76, 0.2); }
 #mic-btn:disabled { opacity: 0.5; cursor: wait; }
+#mic-pick-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  border-radius: var(--radius);
+  padding: 0 6px;
+  cursor: pointer;
+}
+#mic-pick-btn.hidden, #mic-panel.hidden { display: none; }
+#mic-panel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-dim); }
+#mic-select {
+  max-width: 45%;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3px 6px;
+}
+#mic-level { flex: 1; height: 8px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+#mic-level-fill { width: 0; height: 100%; background: var(--accent); }
+#mic-handsfree-label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+#mic-handsfree:disabled, #mic-handsfree:disabled + span { opacity: 0.5; }
+#mic-btn.listening { background: rgba(var(--accent-rgb), 0.25); border-color: var(--accent); }
 #action-input {
   flex: 1;
   background: var(--bg-input);

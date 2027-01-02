@@ -296,7 +296,11 @@ Because the narrator is a small model, it can still slip. If it contradicts some
 - **Voice** reads the narration aloud and lets you choose the voice. Different characters speak with different voices.
   This works offline.
 - **Speak** your action: click 🎤 beside the action line, talk, then click it again. The words appear on the line; fix
-  anything it misheard and press Enter. It works offline. Other computers on your network are moved to the game's
+  anything it misheard and press Enter. It works offline. While you record, a bar shows how loud you are; if it does
+  not move, press ▾ beside 🎤 and choose another microphone. To speak without clicking, choose your microphone there
+  by name and then tick **Hands-free**: the game records when you start talking and stops at a pause. It does not listen
+  while the narrator is speaking. Click 🎤 to switch it off. It can pick up other people and loud music, so check the
+  words before you press Enter. Other computers on your network are moved to the game's
   secure `https` address automatically, because browsers only allow the microphone there. The browser warns once about
   the game's own certificate: choose **Advanced**, then continue. The host's firewall must allow port 8443 as well as
   8000.

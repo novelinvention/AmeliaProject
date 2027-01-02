@@ -8762,7 +8762,23 @@ function esc(str) {
 // Click, speak, click again: the words are added to the action line. Nothing is sent until the player presses Enter.
 // Browsers give the microphone only to localhost or https, so the button stays hidden for other computers on http.
 const _STT_MAX_MS = 60000;
+const _STT_MIC_KEY = "dnd_mic_id";      // the microphone this browser was told to use ("" = its default)
+const _STT_SILENT_PEAK = 0.005;         // loudest sample (0..1) at or below this: the microphone sent nothing
+const _STT_QUIET_PEAK = 0.05;
 let _sttRecorder = null;
+// Hands-free: once a microphone has been chosen, listen all the time and record each thing said, ending at a pause.
+const _STT_HF_KEY = "dnd_handsfree";
+const _HF = {
+  tick: 60,        // ms between looks at the loudness
+  minLevel: 0.04,  // never treat anything quieter as speech
+  overNoise: 3,    // speech is this many times louder than the room
+  startMs: 180,    // loud this long: someone is talking (not a click)
+  pauseMs: 1200,   // quiet this long after talking: they have finished
+  maxMs: 30000,    // longest single recording
+  idleMs: 10000,   // nothing said: start a fresh recording, so silence does not pile up
+  afterVoiceMs: 600,  // wait after the narrator stops before listening again
+};
+let _hf = null;
 
 async function initStt() {
   const btn = $("mic-btn");
@@ -8771,7 +8787,15 @@ async function initStt() {
   try { status = await get("/api/stt/status"); } catch { return; }
   if (!status.available) return;
   if (window.isSecureContext && navigator.mediaDevices && window.MediaRecorder) {
-    btn.onclick = () => (_sttRecorder ? _sttRecorder.stop() : _sttStart(btn));
+    btn.onclick = () => {
+      if (_hf) {                     // listening hands-free: the button switches that off
+        _hfStop();
+        $("mic-handsfree").checked = false;
+        localStorage.setItem(_STT_HF_KEY, "0");
+      } else if (_sttRecorder) _sttRecorder.stop();
+      else _sttStart(btn);
+    };
+    _sttInitPicker();
   } else if (!window.isSecureContext) {
     // Another computer on plain http: say so, and take them to the address where it works.
     btn.title = "Speak your action (switches to the secure address)";
@@ -8800,31 +8824,256 @@ function _sttIdle(btn) {
   btn.setAttribute("aria-pressed", "false");
 }
 
+function _sttInitPicker() {
+  const pick = $("mic-pick-btn"), panel = $("mic-panel"), select = $("mic-select");
+  pick.classList.remove("hidden");
+  pick.onclick = async () => {
+    const open = panel.classList.contains("hidden");
+    panel.classList.toggle("hidden", !open);
+    pick.setAttribute("aria-expanded", String(open));
+    if (open) await _sttListMics(true);
+  };
+  select.onchange = () => {
+    localStorage.setItem(_STT_MIC_KEY, select.value);
+    if (_sttRecorder) addSystem("The new microphone is used from your next recording.");
+    _hfAllow();
+    if (_hf) { _hfStop(); if (select.value) _hfStart(); }
+  };
+  $("mic-handsfree").onchange = e => {
+    localStorage.setItem(_STT_HF_KEY, e.target.checked ? "1" : "0");
+    if (!e.target.checked) _hfStop();
+    else if (_sttRecorder) { e.target.checked = false; localStorage.setItem(_STT_HF_KEY, "0"); }
+    else _hfStart();
+  };
+  navigator.mediaDevices.addEventListener?.("devicechange", () => _sttListMics(false));
+  // A browser keeps audio analysis asleep until the page is clicked: wake it for hands-free left on from last time.
+  ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => _hf?.ctx?.resume()));
+  if (localStorage.getItem(_STT_HF_KEY) === "1" && localStorage.getItem(_STT_MIC_KEY)) {
+    _sttListMics(false).then(_hfStart);
+  }
+}
+
+// Hands-free needs a microphone the player has picked by name.
+function _hfAllow() {
+  const box = $("mic-handsfree"), ok = !!$("mic-select").value;
+  box.disabled = !ok;
+  $("mic-handsfree-label").title = ok ? "Record whenever you speak, without clicking"
+                                      : "First choose your microphone from the list";
+}
+
+// Browsers give device names only once the page has been allowed the microphone: `ask` requests it if needed.
+async function _sttListMics(ask) {
+  let mics = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+  if (ask && !mics.some(d => d.label)) {
+    try {
+      (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop());
+    } catch {
+      addSystem("The microphone is not available. Allow it for this page in your browser.");
+      return;
+    }
+    mics = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+  }
+  const select = $("mic-select");
+  const chosen = localStorage.getItem(_STT_MIC_KEY) || "";
+  select.replaceChildren(new Option("Browser's default", ""));
+  mics.filter(d => d.label && d.deviceId && d.deviceId !== "default")
+      .forEach(d => select.add(new Option(d.label, d.deviceId)));
+  select.value = [...select.options].some(o => o.value === chosen) ? chosen : "";
+  _hfAllow();
+}
+
+async function _sttOpenMic() {
+  const id = localStorage.getItem(_STT_MIC_KEY);
+  if (id) {
+    try {
+      return await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id } } });
+    } catch (err) {
+      if (err.name === "NotAllowedError") throw err;   // the chosen one is unplugged: fall back to the default
+    }
+  }
+  return navigator.mediaDevices.getUserMedia({ audio: true });
+}
+
+// Moves the level bar while recording. stop() returns the loudest sample heard, or null if it could not listen.
+function _sttMeter(stream) {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return { stop: () => null };
+  const ctx = new Ctx();
+  ctx.resume().catch(() => {});
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 2048;
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  const samples = new Float32Array(analyser.fftSize), fill = $("mic-level-fill");
+  let peak = 0, heard = false;
+  const tick = setInterval(() => {
+    if (ctx.state !== "running") return;
+    analyser.getFloatTimeDomainData(samples);
+    const now = samples.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    heard = true;
+    peak = Math.max(peak, now);
+    fill.style.width = Math.round(Math.min(1, Math.sqrt(now)) * 100) + "%";   // square root: speech is small
+  }, 60);
+  return {
+    stop() {
+      clearInterval(tick);
+      ctx.close().catch(() => {});
+      fill.style.width = "0";
+      return heard ? peak : null;
+    },
+  };
+}
+
+function _sttNarratorSounding() {
+  return !!tts._node || !!(tts._el && !tts._el.paused && !tts._el.ended);
+}
+
+async function _hfStart() {
+  const id = localStorage.getItem(_STT_MIC_KEY), btn = $("mic-btn"), box = $("mic-handsfree");
+  if (_hf || !id) return;
+  const me = _hf = {};                 // claimed now, so a second call cannot open the microphone twice
+  let stream;
+  try {
+    // Only the chosen microphone: listening all the time on whatever else is plugged in would be a surprise.
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: id } } });
+  } catch {
+    if (_hf === me) { _hf = null; box.checked = false; }
+    addSystem("Hands-free could not open your microphone. Plug it in or choose another, then switch it on again.");
+    return;
+  }
+  if (_hf !== me) { stream.getTracks().forEach(t => t.stop()); return; }   // switched off while asking
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new Ctx();
+  ctx.resume().catch(() => {});
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 2048;
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  const samples = new Float32Array(analyser.fftSize), fill = $("mic-level-fill");
+  let noise = 0.01, loud = 0, quiet = 0, age = 0, talking = false, voiceAt = 0, sending = Promise.resolve();
+
+  // A recording runs from before the speech, so the first word is not cut off.
+  const record = () => {
+    const parts = [], rec = new MediaRecorder(stream);
+    rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+    rec.onstop = () => {
+      if (!rec.keep || _hf !== me) return;
+      const blob = new Blob(parts, { type: rec.mimeType });
+      sending = sending.then(() => _sttSend(blob)).catch(err => addSystem(`Speech to text: ${err.message}`));
+    };
+    rec.start();
+    me.rec = rec;
+    loud = quiet = age = 0;
+    talking = false;
+    btn.classList.remove("recording");
+  };
+  const finish = keep => {
+    if (me.rec) { me.rec.keep = keep; me.rec.stop(); me.rec = null; }
+    btn.classList.remove("recording");
+  };
+
+  const timer = setInterval(() => {
+    if (ctx.state !== "running") return;
+    if (_sttNarratorSounding()) voiceAt = Date.now();
+    // Not while the narrator speaks (it would record itself), answers, or nobody could act on the words.
+    if (!state.campaign || state.streaming || document.hidden || $("action-input").disabled ||
+        Date.now() - voiceAt < _HF.afterVoiceMs) {
+      finish(false);
+      fill.style.width = "0";
+      return;
+    }
+    if (!me.rec) record();
+    analyser.getFloatTimeDomainData(samples);
+    const now = samples.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    fill.style.width = Math.round(Math.min(1, Math.sqrt(now)) * 100) + "%";
+    const threshold = Math.max(_HF.minLevel, noise * _HF.overNoise);
+    age += _HF.tick;
+    if (!talking) {
+      noise += (now - noise) * (now < noise ? 0.2 : 0.02);    // falls fast, rises slowly
+      loud = now > threshold ? loud + _HF.tick : 0;
+      if (loud >= _HF.startMs) { talking = true; age = loud; btn.classList.add("recording"); }
+      else if (age >= _HF.idleMs && !loud) finish(false);
+    } else {
+      quiet = now < threshold * 0.7 ? quiet + _HF.tick : 0;
+      if (quiet >= _HF.pauseMs || age >= _HF.maxMs) finish(true);
+    }
+  }, _HF.tick);
+
+  Object.assign(me, {
+    ctx,
+    stop() {
+      clearInterval(timer);
+      finish(false);
+      ctx.close().catch(() => {});
+      stream.getTracks().forEach(t => t.stop());
+      fill.style.width = "0";
+    },
+  });
+  // The chosen microphone was unplugged.
+  stream.getAudioTracks()[0]?.addEventListener("ended", () => {
+    if (_hf !== me) return;
+    _hfStop();
+    box.checked = false;
+    addSystem("Hands-free stopped: your microphone was disconnected.");
+  });
+  box.checked = true;
+  box.disabled = false;
+  btn.classList.add("listening");
+  btn.title = "Hands-free is listening. Click to turn it off";
+  btn.setAttribute("aria-pressed", "true");
+  $("mic-panel").classList.remove("hidden");
+}
+
+function _hfStop() {
+  if (!_hf) return;
+  const me = _hf, btn = $("mic-btn");
+  _hf = null;
+  me.stop?.();
+  btn.classList.remove("listening", "recording");
+  btn.title = "Speak your action";
+  btn.setAttribute("aria-pressed", "false");
+}
+
+function _sttNoWords(peak) {
+  if (peak !== null && peak <= _STT_SILENT_PEAK)
+    return "Your microphone sent no sound. Pick another one below, and check it is not muted.";
+  if (peak !== null && peak < _STT_QUIET_PEAK)
+    return "I could barely hear you. Move closer, turn the microphone up in your computer's sound settings, " +
+           "or pick another one below.";
+  return "I did not hear any words.";
+}
+
 async function _sttStart(btn) {
   if (!state.campaign || btn.disabled) return;
   btn.disabled = true;               // until the browser hands over the microphone
   ttsStop();                         // or it records the narrator
   let stream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream = await _sttOpenMic();
   } catch {
     _sttIdle(btn);
     addSystem("The microphone is not available. Allow it for this page in your browser.");
     return;
   }
+  const panel = $("mic-panel");
+  const wasOpen = !panel.classList.contains("hidden");
+  panel.classList.remove("hidden");
+  _sttListMics(false);
+  const meter = _sttMeter(stream);
   const parts = [];
   const rec = new MediaRecorder(stream);
   const limit = setTimeout(() => rec.state === "recording" && rec.stop(), _STT_MAX_MS);
   rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
   rec.onstop = async () => {
     clearTimeout(limit);
+    const peak = meter.stop();
     stream.getTracks().forEach(t => t.stop());
     _sttRecorder = null;
     btn.disabled = true;
     btn.classList.remove("recording");
     btn.textContent = "…";
     try {
-      await _sttSend(new Blob(parts, { type: rec.mimeType }));
+      const words = await _sttSend(new Blob(parts, { type: rec.mimeType }));
+      if (!words) addSystem(_sttNoWords(peak));
+      else if (!wasOpen) panel.classList.add("hidden");   // it worked: put the panel away again
     } catch (err) {
       addSystem(`Speech to text: ${err.message}`);
     } finally {
@@ -8847,11 +9096,12 @@ async function _sttSend(blob) {
                         { method: "POST", body: form });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(data.detail || r.statusText);
-  if (!data.text) { addSystem("I did not hear any words."); return; }
+  if (!data.text) return "";
   const input = $("action-input");
   input.value = (input.value.trim() + " " + data.text).trim();
   input.dispatchEvent(new Event("input"));
   input.focus();
+  return data.text;
 }
 
 // ── Keyboard shortcuts ────────────────────────────────────────────────────────

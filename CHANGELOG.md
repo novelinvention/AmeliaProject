@@ -3,7 +3,10 @@
 ## 0.0.13 technology preview (2027-01-01)
 
 - Speak your action: a 🎤 button beside the action line turns what you say into text, on your computer. You read it and
-  press Enter. It needs a one-time model download.
+  press Enter. It needs a one-time model download. While you record, a bar shows how loud you are, and ▾ beside the
+  button lets you choose the microphone.
+- Hands-free: once you have chosen a microphone, you can have the game record whenever you speak, without clicking.
+  The words still wait on the action line for you to press Enter.
 - A game open to your network also serves `https` on port 8443, and other computers are moved there from port 8000,
   so the microphone works for them. The game makes its own certificate, which each browser asks you to accept once.
   Allow port 8443 in the host's firewall.
