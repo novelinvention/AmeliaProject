@@ -8770,8 +8770,11 @@ let _sttRecorder = null;
 const _STT_HF_KEY = "dnd_handsfree";
 const _HF = {
   tick: 60,        // ms between looks at the loudness
-  minLevel: 0.04,  // never treat anything quieter as speech
-  overNoise: 3,    // speech is this many times louder than the room
+  minLevel: 0.015, // never treat anything quieter (average loudness, 0..1) as speech
+  overNoise: 2.5,  // speech is this many times louder than the room
+  pauseNoise: 1.8, // back to within this many times the room: not talking
+  pauseSpeech: 0.25, // or down to this share of how loud the talking was
+  roomMs: 5000,    // the room's noise is the quiet end of what was heard over this long
   startMs: 180,    // loud this long: someone is talking (not a click)
   pauseMs: 1200,   // quiet this long after talking: they have finished
   maxMs: 30000,    // longest single recording
@@ -8927,6 +8930,11 @@ function _sttNarratorSounding() {
   return !!tts._node || !!(tts._el && !tts._el.paused && !tts._el.ended);
 }
 
+// The player is speaking to the game: music.js holds the background music for this.
+function _sttHearing() {
+  return !!_sttRecorder || !!_hf?.talking;
+}
+
 async function _hfStart() {
   const id = localStorage.getItem(_STT_MIC_KEY), btn = $("mic-btn"), box = $("mic-handsfree");
   if (_hf || !id) return;
@@ -8948,7 +8956,9 @@ async function _hfStart() {
   analyser.fftSize = 2048;
   ctx.createMediaStreamSource(stream).connect(analyser);
   const samples = new Float32Array(analyser.fftSize), fill = $("mic-level-fill");
-  let noise = 0.01, loud = 0, quiet = 0, age = 0, talking = false, voiceAt = 0, sending = Promise.resolve();
+  let loud = 0, quiet = 0, age = 0, talking = false, spoke = 0, voiceAt = 0, sending = Promise.resolve();
+  // Measured all the time, talking or not, so a room that turns noisy is learned and a pause is still a pause.
+  const recent = [];
 
   // A recording runs from before the speech, so the first word is not cut off.
   const record = () => {
@@ -8962,11 +8972,12 @@ async function _hfStart() {
     rec.start();
     me.rec = rec;
     loud = quiet = age = 0;
-    talking = false;
+    talking = me.talking = false;
     btn.classList.remove("recording");
   };
   const finish = keep => {
     if (me.rec) { me.rec.keep = keep; me.rec.stop(); me.rec = null; }
+    me.talking = false;
     btn.classList.remove("recording");
   };
 
@@ -8982,17 +8993,22 @@ async function _hfStart() {
     }
     if (!me.rec) record();
     analyser.getFloatTimeDomainData(samples);
-    const now = samples.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-    fill.style.width = Math.round(Math.min(1, Math.sqrt(now)) * 100) + "%";
-    const threshold = Math.max(_HF.minLevel, noise * _HF.overNoise);
+    // Average loudness, not the loudest sample: one click or crackle in a pause must not count as talking.
+    const now = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
+    fill.style.width = Math.round(Math.min(1, Math.sqrt(now * 3)) * 100) + "%";
+    recent.push(now);
+    if (recent.length > _HF.roomMs / _HF.tick) recent.shift();
+    const room = [...recent].sort((a, b) => a - b)[Math.floor(recent.length * 0.1)];
+    const threshold = Math.max(_HF.minLevel, room * _HF.overNoise);
     age += _HF.tick;
     if (!talking) {
-      noise += (now - noise) * (now < noise ? 0.2 : 0.02);    // falls fast, rises slowly
       loud = now > threshold ? loud + _HF.tick : 0;
-      if (loud >= _HF.startMs) { talking = true; age = loud; btn.classList.add("recording"); }
+      if (loud >= _HF.startMs) { talking = me.talking = true; spoke = now; age = loud; btn.classList.add("recording"); }
       else if (age >= _HF.idleMs && !loud) finish(false);
     } else {
-      quiet = now < threshold * 0.7 ? quiet + _HF.tick : 0;
+      spoke = Math.max(now, spoke * 0.99);     // how loud the talking has been lately
+      const pause = Math.max(_HF.minLevel * 0.7, room * _HF.pauseNoise, spoke * _HF.pauseSpeech);
+      quiet = now < pause ? quiet + _HF.tick : 0;
       if (quiet >= _HF.pauseMs || age >= _HF.maxMs) finish(true);
     }
   }, _HF.tick);

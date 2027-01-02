@@ -7,6 +7,7 @@
   button lets you choose the microphone.
 - Hands-free: once you have chosen a microphone, you can have the game record whenever you speak, without clicking.
   The words still wait on the action line for you to press Enter.
+- Background music pauses while you speak.
 - A game open to your network also serves `https` on port 8443, and other computers are moved there from port 8000,
   so the microphone works for them. The game makes its own certificate, which each browser asks you to accept once.
   Allow port 8443 in the host's firewall.

@@ -3,7 +3,8 @@
 //   - moves to a room's track when it differs from the one playing, fading the
 //     old one out as the new one fades in;
 //   - keeps the current track looping when a room names none (or the same one);
-//   - goes quieter while narration plays or a fight is on.
+//   - goes quieter while narration plays or a fight is on;
+//   - pauses while the player is speaking into the microphone.
 // It only reads game state, never changes it, so any failure stays silent.
 function _musicSaved(key, fallback) {
   try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
@@ -114,6 +115,14 @@ function _musicTick() {
   if (!music.cfg || !Object.keys(music.cfg.tracks).length) { if (!music.sampling) return; }
   const playing = music.on && music.started && !!state.character;
   if (playing && !music.sampling) _musicStart(_musicWanted());
+  if (typeof _sttHearing === "function" && _sttHearing()) {   // at once, not faded: it would be recorded
+    for (let i = 0; i < 2; i++) {
+      const el = music.els[i]; if (!el) continue;
+      music.level[i] = 0; el.volume = 0;
+      if (!el.paused) { try { el.pause(); } catch {} }
+    }
+    return;                                          // afterwards the usual glide brings it back
+  }
   const gain = Math.min(music.vol, 1) * MUSIC_FULL * (_musicBusy() ? MUSIC_DUCK : 1);
   for (let i = 0; i < 2; i++) {
     const el = music.els[i]; if (!el) continue;
