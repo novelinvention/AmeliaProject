@@ -390,7 +390,7 @@ def route_question(text: str, npc_names: list[str], pending: str | None = None) 
     low = t.lower()
     named = next((n for n in npc_names if n and (n.lower() in low or n.split()[0].lower() in re.findall(r"[a-z']+", low))), None)
     if pending:
-        if named:
+        if named and _only_names(t, named):
             return {"kind": "npc", "npc": named, "question": pending}
         if MEANS_NARRATOR_RE.search(t) and len(t.split()) <= 8:
             return {"kind": "narrator", "question": pending}
@@ -401,6 +401,18 @@ def route_question(text: str, npc_names: list[str], pending: str | None = None) 
     if (HELP_REQUEST_RE.search(t) or is_bare_help(t)) and not named:
         return {"kind": "ask", "question": t}
     return {"kind": "normal"}
+
+
+#: Words that may sit beside a name when the player is only saying whom they meant.
+_ONLY_WHOM = frozenset("""i i'm im am was mean meant ask asking talk talking speak speaking to the a him her them that
+this one character please pls just oh um uh ok okay yes yeah it's its is""".split())
+
+
+def _only_names(text: str, named: str) -> bool:
+    """Is the reply just who they meant ("Rios", "I'm asking Marco")? Anything more ("Rios, who did it?") is a new
+    message, and must not be swapped for the question that was waiting."""
+    parts = set(re.findall(r"[a-z']+", named.lower()))
+    return all(w in parts or w in _ONLY_WHOM for w in re.findall(r"[a-z']+", text.lower()))
 
 
 def clarify_question(npc_names: list[str]) -> str:
