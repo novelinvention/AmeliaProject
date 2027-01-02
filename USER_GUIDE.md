@@ -299,7 +299,7 @@ Because the narrator is a small model, it can still slip. If it contradicts some
   anything it misheard and press Enter. It works offline. Background music pauses while you speak. While you record, a bar shows how loud you are; if it does
   not move, press ▾ beside 🎤 and choose another microphone. To speak without clicking, choose your microphone there
   by name and then tick **Hands-free**: the game records when you start talking and stops at a pause. It does not listen
-  while the narrator is speaking. Click 🎤 to switch it off. It can pick up other people and loud music, so check the
+  while the narrator is speaking. Click 🎤 to switch it off. If it keeps recording after you stop, drag the slider under the level bar to the right until the bar stays faded when you are quiet and lights up when you talk. It can pick up other people and loud music, so check the
   words before you press Enter. Other computers on your network are moved to the game's
   secure `https` address automatically, because browsers only allow the microphone there. The browser warns once about
   the game's own certificate: choose **Advanced**, then continue. The host's firewall must allow port 8443 as well as

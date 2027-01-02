@@ -907,7 +907,10 @@ html, body {
   border-radius: var(--radius);
   padding: 3px 6px;
 }
-#mic-level { flex: 1; height: 8px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+#mic-level-box { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+#mic-line { width: 100%; margin: 0; accent-color: var(--accent); }
+#mic-level-fill.under { opacity: 0.35; }
+#mic-level { height: 8px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
 #mic-level-fill { width: 0; height: 100%; background: var(--accent); }
 #mic-handsfree-label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 #mic-handsfree:disabled, #mic-handsfree:disabled + span { opacity: 0.5; }

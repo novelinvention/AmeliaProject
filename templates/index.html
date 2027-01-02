@@ -253,7 +253,12 @@
         <div id="mic-panel" class="hidden">
           <label for="mic-select">Microphone</label>
           <select id="mic-select"></select>
-          <div id="mic-level" title="How loud the microphone hears you"><div id="mic-level-fill"></div></div>
+          <div id="mic-level-box">
+            <div id="mic-level" title="How loud the microphone hears you"><div id="mic-level-fill"></div></div>
+            <input type="range" id="mic-line" min="0" max="100" step="1" value="0" aria-label="Silence level"
+                   title="Hands-free: anything quieter than this counts as silence. Far left is automatic">
+            <span id="mic-line-note"></span>
+          </div>
           <label id="mic-handsfree-label"><input type="checkbox" id="mic-handsfree" disabled> Hands-free</label>
         </div>
 

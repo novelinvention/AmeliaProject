@@ -8768,6 +8768,7 @@ const _STT_QUIET_PEAK = 0.05;
 let _sttRecorder = null;
 // Hands-free: once a microphone has been chosen, listen all the time and record each thing said, ending at a pause.
 const _STT_HF_KEY = "dnd_handsfree";
+const _STT_LINE_KEY = "dnd_mic_line";   // the player's silence level, in level-bar percent (0 = work it out)
 const _HF = {
   tick: 60,        // ms between looks at the loudness
   minLevel: 0.015, // never treat anything quieter (average loudness, 0..1) as speech
@@ -8851,6 +8852,15 @@ function _sttInitPicker() {
   navigator.mediaDevices.addEventListener?.("devicechange", () => _sttListMics(false));
   // A browser keeps audio analysis asleep until the page is clicked: wake it for hands-free left on from last time.
   ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => _hf?.ctx?.resume()));
+  const line = $("mic-line");
+  const note = () => {
+    $("mic-line-note").textContent = +line.value
+      ? "Silence level: talk so the bar passes the slider; the room should stay below it."
+      : "Silence level: automatic. Drag right if hands-free keeps recording when you stop.";
+  };
+  line.value = localStorage.getItem(_STT_LINE_KEY) || "0";
+  line.oninput = () => { localStorage.setItem(_STT_LINE_KEY, line.value); note(); };
+  note();
   if (localStorage.getItem(_STT_HF_KEY) === "1" && localStorage.getItem(_STT_MIC_KEY)) {
     _sttListMics(false).then(_hfStart);
   }
@@ -8995,11 +9005,15 @@ async function _hfStart() {
     analyser.getFloatTimeDomainData(samples);
     // Average loudness, not the loudest sample: one click or crackle in a pause must not count as talking.
     const now = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
-    fill.style.width = Math.round(Math.min(1, Math.sqrt(now * 3)) * 100) + "%";
+    const pct = Math.round(Math.min(1, Math.sqrt(now * 3)) * 100);     // the slider is on this same scale
+    const line = +$("mic-line").value;
+    fill.style.width = pct + "%";
+    fill.classList.toggle("under", line > 0 && pct <= line);
     recent.push(now);
     if (recent.length > _HF.roomMs / _HF.tick) recent.shift();
     const room = [...recent].sort((a, b) => a - b)[Math.floor(recent.length * 0.1)];
-    const threshold = Math.max(_HF.minLevel, room * _HF.overNoise);
+    const set = (line / 100) ** 2 / 3;          // the player's silence level as a loudness
+    const threshold = line ? set : Math.max(_HF.minLevel, room * _HF.overNoise);
     age += _HF.tick;
     if (!talking) {
       loud = now > threshold ? loud + _HF.tick : 0;
@@ -9007,8 +9021,9 @@ async function _hfStart() {
       else if (age >= _HF.idleMs && !loud) finish(false);
     } else {
       spoke = Math.max(now, spoke * 0.99);     // how loud the talking has been lately
-      const pause = Math.max(_HF.minLevel * 0.7, room * _HF.pauseNoise, spoke * _HF.pauseSpeech);
-      quiet = now < pause ? quiet + _HF.tick : 0;
+      // A level the player set is the whole rule: at or under it is silence.
+      const pause = line ? set : Math.max(_HF.minLevel * 0.7, room * _HF.pauseNoise, spoke * _HF.pauseSpeech);
+      quiet = now <= pause ? quiet + _HF.tick : 0;
       if (quiet >= _HF.pauseMs || age >= _HF.maxMs) finish(true);
     }
   }, _HF.tick);
